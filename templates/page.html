@@ -175,7 +175,7 @@ table.cmp td.n small{display:block;color:var(--mute);font-size:12px}table.cmp td
 
 <main id="home" class="view on">
 <section class="band lead" id="lead" data-pg="home"><div class="wrap">
- <div class="lcol"><div class="htxt"><h1>See what utilities asked for, and what they got</h1><p class="hline" id="hline">Free US electric and gas rate case data, every figure linked to the order behind it.</p></div>
+ <div class="lcol"><div class="htxt"><h1>See what utilities asked for, and what they got</h1><p class="hline" id="hline">Free US electric and gas rate case data, every figure linked to its source.</p></div>
  <p class="sub">US electric and gas rate case decisions, pending cases and the commissioners who decide them, each figure linked to the order or release behind it.</p>
  <form class="hsearch" id="hsf" role="search" autocomplete="off">
   <label for="hq" class="vh">Search a utility, state or docket</label>
@@ -205,7 +205,7 @@ table.cmp td.n small{display:block;color:var(--mute);font-size:12px}table.cmp td
 <section class="hero" data-pg="none">
  <div class="copy">
   <h2 id="headline" class="hl">Utilities asked for more than commissions gave</h2>
-  <p>Every recent US rate case decision in one free table: what each utility asked for, what the state commission allowed, and the order behind it. Electric and gas, with pending cases, state scorecards and the commissioners who vote.</p>
+  <p>Every recent US rate case decision in one free table: what each utility asked for, what the state commission allowed, and the source behind each figure. Electric and gas, with pending cases, state scorecards and the commissioners who vote.</p>
   <div class="figs">
    <div><span class="big" id="f1">–</span><small>median share of requested revenue granted, all cases with both figures</small></div>
    <div><span class="big" id="f2">–</span><small>average allowed ROE</small></div>
@@ -266,7 +266,7 @@ table.cmp td.n small{display:block;color:var(--mute);font-size:12px}table.cmp td
  <p class="lede">Planning a filing, or judging one? Enter the state, service, revenue ask and ROE. The planner shows what commissions there have typically granted, the likely ROE range, what usually gets fought over, and the closest recent decisions. These are estimates from past decisions in our database, not advice.</p>
  <div class="calc">
   <form id="cform" novalidate>
-   <label>State<select id="cst"><option value="">All states</option></select></label>
+   <label>State<select id="pst"><option value="">All states</option></select></label>
    <label>Service<select id="csv"><option value="">Electric and gas</option><option>Electric</option><option>Gas</option></select></label>
    <label>Revenue increase requested ($ millions)<input id="crev" type="number" min="0" step="any" value="250" inputmode="decimal"></label>
    <label>ROE requested (%)<input id="croe" type="number" min="0" max="20" step="0.05" value="10.5" inputmode="decimal"></label>
@@ -523,9 +523,9 @@ addEventListener('claude:export',e=>e.detail.setRows('#dt',shown.map(r=>({Date:r
 
 
 // ask vs get calculator
-$('#cst').innerHTML+=st.map(x=>`<option value="${x}">${esc(SN[x])}</option>`).join('');
+$('#pst').innerHTML+=st.map(x=>`<option value="${x}">${esc(SN[x])}</option>`).join('');
 const q=(a,p)=>{a=[...a].sort((x,y)=>x-y);if(!a.length)return null;const i=(a.length-1)*p,l=Math.floor(i);return a[l]+(a[Math.min(l+1,a.length-1)]-a[l])*(i-l)};
-function calc(){const S=$('#cst').value,V=$('#csv').value,R=parseFloat($('#crev').value),E=parseFloat($('#croe').value);
+function calc(){const S=$('#pst').value,V=$('#csv').value,R=parseFloat($('#crev').value),E=parseFloat($('#croe').value);
  const pick=(useS,useV)=>DEC.filter(r=>(!useS||!S||r.state===S)&&(!useV||!V||r.service===V));
  let pool=pick(1,1),scope=(S?SN[S]:'all states')+(V?', '+V.toLowerCase():'');
  const enough=p=>p.filter(r=>r.share!=null).length>=3;
@@ -550,7 +550,7 @@ function calc(){const S=$('#cst').value,V=$('#csv').value,R=parseFloat($('#crev'
  $('#ppeer tbody').innerHTML=recent.slice(0,6).map(r=>`<tr><td>${r.date.slice(0,7)}</td><td><a href="#u-${r.ukey}">${esc(r.utility)}</a> <small>${esc(r.state)}</small></td><td class="n">${num(r.req_rev)}</td><td class="n">${r.share!=null?Math.round(r.share)+'%':num(r.appr_rev)}</td><td class="n">${r.req_roe==null&&r.appr_roe==null?'':`${r.req_roe!=null?pct(r.req_roe):'–'} / ${r.appr_roe!=null?pct(r.appr_roe):'–'}`}</td></tr>`).join('');
  const pc=CAL.filter(c=>(!S||c.state===S)&&(!V||c.service===V));
  $('#ppend').innerHTML=pc.length?'Now under review here: '+pc.map(c=>`${esc(c.utility)} (${!c.due?'no decision date published':`decision ${/Estimate|expected/i.test(c.due_note)?'expected':'due'} ${fmtD(c.due)}`})`).join('; ')+'. <a href="#calendar">See the calendar</a>.':''}
-for(const id of ['#cst','#csv','#crev','#croe'])$(id).addEventListener('input',calc);$('#cform').addEventListener('submit',e=>e.preventDefault());calc();
+for(const id of ['#pst','#csv','#crev','#croe'])$(id).addEventListener('input',calc);$('#cform').addEventListener('submit',e=>e.preventDefault());calc();
 
 // Exhibit builder
 const RG={NE:'CT DE MA MD ME NH NJ NY PA RI VT DC',SE:'AL AR FL GA KY LA MS NC SC TN VA WV',MW:'IA IL IN KS MI MN MO ND NE OH SD WI',SW:'AZ NM OK TX',W:'AK CA CO HI ID MT NV OR UT WA WY'};
@@ -850,7 +850,7 @@ const M$=v=>{v=+v;const a=Math.abs(v);return (v<0?'-$':'$')+(a>=1000?(a/1000).to
 const fdt=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d||1).toLocaleDateString('en-US',d?{month:'short',day:'numeric',year:'numeric'}:{month:'short',year:'numeric'})};
 // one line under the headline, live counts
 {const n=new Set(DEC.map(r=>r.state)),ns=n.has('DC')?`${n.size-1} states and DC`:`${n.size} states`;
- $('hline').innerHTML=`Free US electric and gas rate case data: <b>${DEC.length} decisions</b> in ${ns} and <b>${CAL.length} pending cases</b>, each figure linked to the order behind it.`}
+ $('hline').innerHTML=`Free US electric and gas rate case data: <b>${DEC.length} decisions</b> in ${ns} and <b>${CAL.length} pending cases</b>, each figure linked to its source.`}
 // asked vs got: latest decisions with both dollar figures, from commission documents
 {const rows=DEC.filter(r=>r.req_rev!=null&&r.appr_rev!=null&&r.req_rev>0&&r.src_type!=='press').sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0).slice(0,6);
  $('avg').innerHTML=rows.map(r=>{const sh=r.appr_rev/r.req_rev*100,w=Math.max(0,Math.min(100,sh));
