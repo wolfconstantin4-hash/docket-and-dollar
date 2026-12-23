@@ -119,6 +119,18 @@ for c in CAL:
         p_ = round(sum(parts) / len(parts), 2)
         lo, hi = min(lo, p_ - .15), max(hi, p_ + .15)
         c.update(pred=p_, pred_lo=round(lo, 2), pred_hi=round(hi, 2), pred_basis="; ".join(notes))
+# ---- Topic labels for pending cases (data/pending_topics.py) ----
+from pending_topics import PENDING_TOPICS
+_pk = {(c["state"], c["utility"], c["service"]) for c in CAL}
+_porph = sorted(str(k) for k in PENDING_TOPICS if k not in _pk)
+if _porph:
+    sys.exit("Topic labels in data/pending_topics.py have no matching pending case (fix the key): " + ", ".join(_porph))
+_pbad = sorted({t for v in PENDING_TOPICS.values() for t in v if t not in EX.TAG_ORDER})
+if _pbad:
+    sys.exit("Unknown topic names in data/pending_topics.py: " + ", ".join(_pbad))
+for c in CAL:
+    _t = PENDING_TOPICS.get((c["state"], c["utility"], c["service"]), [])
+    c["tags"] = [t for t in EX.TAG_ORDER if t in _t]
 log_path = os.path.join(ROOT, "data", "predictions_log.json")
 log = json.load(open(log_path)) if os.path.exists(log_path) else {}
 for c in CAL:
@@ -160,9 +172,9 @@ with open(os.path.join(docs, "downloads", "us-utility-commissioners.csv"), "w", 
         for p in c["people"]:
             w.writerow([c["state"], c["name"], c["sel"], c["seats"], p["name"], "yes" if p["chair"] else "", p["party"], p.get("party_src", ""), p.get("role", ""), p.get("role_src", ""), p.get("by", ""), p.get("by_party", ""), p.get("by_src", ""), p["start"], (p["end"] + " (est.)" if p.get("end_est") else p["end"]), ((p.get("term_note", "") + "; " if p.get("term_note") else "") + "end estimated from start and legal term length: " + p["term_law"] if p.get("end_est") else p.get("term_note", "")), p.get("term_src", ""), p["src"]])
 with open(os.path.join(docs, "downloads", "us-pending-rate-cases.csv"), "w", newline="", encoding="utf-8") as f:
-    k = ["state", "utility", "service", "docket", "filed", "req_rev", "cur_roe", "req_roe", "pred", "pred_lo", "pred_hi", "pred_basis", "notes", "next_dates", "sched_checked", "due", "due_note", "src", "url"]
+    k = ["state", "utility", "service", "docket", "filed", "req_rev", "cur_roe", "req_roe", "pred", "pred_lo", "pred_hi", "pred_basis", "topics", "notes", "next_dates", "sched_checked", "due", "due_note", "src", "url"]
     _today = datetime.date.today().isoformat()
-    w = csv.DictWriter(f, k, extrasaction="ignore"); w.writeheader(); w.writerows([dict(c, next_dates="; ".join(f"{e['d']}: {e['what']}" for e in c.get("events", []) if e["d"] >= _today)) for c in CAL])
+    w = csv.DictWriter(f, k, extrasaction="ignore"); w.writeheader(); w.writerows([dict(c, topics="; ".join(c["tags"]), next_dates="; ".join(f"{e['d']}: {e['what']}" for e in c.get("events", []) if e["d"] >= _today)) for c in CAL])
 
 j = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
 d = datetime.date.fromisoformat(UPDATED)

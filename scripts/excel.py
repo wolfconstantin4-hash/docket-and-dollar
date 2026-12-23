@@ -53,8 +53,8 @@ def write(path, dec, cal, coms, updated, site):
         pos, {"Utility": 30, "Party": 36, "Source link": 50}, links=("Source link",))
     sheet(wb, "Pending cases", [("utility", "Utility"), ("state", "State"), ("service", "Service"), ("docket", "Docket"), ("filed", "Filed"),
         ("due", "Expected decision"), ("due_note", "Decision date basis"), ("req_rev", "Asked $M"), ("cur_roe", "Current ROE %"), ("req_roe", "ROE asked %"),
-        ("pred", "Predicted ROE % (estimate)"), ("pred_lo", "Range low %"), ("pred_hi", "Range high %"), ("pred_basis", "How estimated"), ("notes", "Notes"),
-        ("src", "Source"), ("url", "Source link")], cal, {"Utility": 28, "Notes": 70, "How estimated": 50, "Decision date basis": 40, "Source link": 50}, links=("Source link",))
+        ("pred", "Predicted ROE % (estimate)"), ("pred_lo", "Range low %"), ("pred_hi", "Range high %"), ("pred_basis", "How estimated"), (lambda c: "; ".join(c.get("tags", [])), "Topics"), ("notes", "Notes"),
+        ("src", "Source"), ("url", "Source link")], cal, {"Utility": 28, "Notes": 70, "How estimated": 50, "Decision date basis": 40, "Topics": 30, "Source link": 50}, links=("Source link",))
     ppl = [dict(state=c["state"], commission=c["name"], sel=c["sel"], seats=c["seats"], name=p["name"], chair="yes" if p["chair"] else "",
                 party=p["party"], party_src=p.get("party_src", ""), role=p.get("role", ""), role_src=p.get("role_src", ""), by=p.get("by", ""), by_party=p.get("by_party", ""), by_src=p.get("by_src", ""), start=p["start"], end=(p["end"] + " (est.)" if p.get("end_est") else p["end"]), term_note=((p.get("term_note", "") + "; " if p.get("term_note") else "") + "end estimated from start and legal term length: " + p["term_law"] if p.get("end_est") else p.get("term_note", "")), term_src=p.get("term_src", ""), src=p["src"]) for c in coms for p in c["people"]]
     sheet(wb, "Commissioners", [("state", "State"), ("commission", "Commission"), ("sel", "Selection"), ("seats", "Seats"), ("name", "Commissioner"),
