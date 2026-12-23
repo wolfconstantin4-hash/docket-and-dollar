@@ -2169,4 +2169,11 @@ UPD += [
  dict(key=("FL","Electric","20240026-EI","2024-12-03"),set=dict(appr_eq=54.0),fsrc=dict(appr_eq=_t)),
  dict(key=("FL","Electric","20240025-EI","2024-08-21"),set=dict(appr_eq=53.0),fsrc=dict(appr_eq=_d)),
 ]
+# Dec 23, 2026: Duke North Carolina dockets corrected (company summaries of the orders filed with the SEC); Xcel Colorado gas request (Colorado PUC bulletin).
+_g=("Colorado PUC bulletin","https://content.govdelivery.com/accounts/CODORA/bulletins/423911b")
+UPD += [
+ dict(key=("NC","Electric","E-7, Sub 1320","2026-11-17"),was=dict(docket="E-7, Sub 1320",note="Two-year plan total. Docket number to verify."),set=dict(docket="E-7, Sub 1329",note="Two-year plan total.")),
+ dict(key=("NC","Electric","E-2, Sub 1350","2026-11-17"),was=dict(docket="E-2, Sub 1350",note="Two-year plan total. Docket number to verify."),set=dict(docket="E-2, Sub 1380",note="Two-year plan total.")),
+ dict(key=("CO","Gas","25AL-0538G","2026-09-04"),set=dict(req_rev=190.0),fsrc=dict(req_rev=_g)),
+]
 # ---- new updates go above this line ----
