@@ -53,6 +53,12 @@ for i, r in enumerate(sorted(D, key=lambda r: r["date"], reverse=True)):
     r["fsrc"] = {k: list(v) for k, v in r.get("fsrc", {}).items()}
     dec.append(r)
 
+# Every topic label key must match a decision row (docket, or STATE|date when the docket is n/s)
+_keys = {r["docket"] if r["docket"] != "n/s" else f"{r['state']}|{r['date']}" for r in dec}
+_orphan = sorted(k for k in EX.TAGS if k not in _keys)
+if _orphan:
+    sys.exit("Topic labels in data/extras.py _T have no matching decision (fix the key): " + ", ".join(_orphan))
+
 # ---- Predicted ROE for pending cases (estimate, not advice) ----
 # Central estimate = average of the parts we have:
 #   A) median allowed ROE of the 5 most recent decisions in the same state and service
