@@ -3046,5 +3046,41 @@ D[-1].update(filed="2019-02-04")
 LABELS = {
 "Formula rates and annual adjusters": ["24-SPEE-688-RTS","23-SPEE-792-RTS"],
 }
+# Batch 35 (round 31), Dec 23, 2026: Texas gas orders 2016-2020, Kentucky gas. LABELS at the end.
+_rr="https://www.rrc.texas.gov/media/portalvhdskzlfb8q9lqr9/"
+def _t(u,h,n,dt,rr,ar,r,eq,note,when,url,**k):
+    pr("TX",u,h,"Gas",n,dt,rr,ar,None,r,None,eq,"Settled",note,"Texas Railroad Commission order, "+when,url,"order")
+    D[-1].update(**k)
+_t("Atmos Energy (Mid-Tex)","Atmos Energy","GUD 10742","2018-12-11",-1.998597,-2.850968,9.8,60.18,"Covers customers outside city limits only. The order puts the cut for the whole division at about $63.2M.","Dec 11, 2018",_rr+"49078/10742finalorder.pdf",filed="2018-06-29",appr_ror=7.97,appr_cod=5.2,bill=-3.99,bill_note="$54.54 to $50.55",
+   fsrc={"bill":("Texas Railroad Commission judges' proposal, 2018",_rr+"48752/10742pfd.pdf")})
+_t("Atmos Energy (West Texas)","Atmos Energy","GUD 10743","2018-12-11",-0.484804,-0.86609,9.8,60.18,"Covers customers outside city limits only. The order puts the cut for the whole division at about $9.0M.","Dec 11, 2018",_rr+"49079/10743finalorder.pdf",filed="2018-06-29",appr_ror=7.97,appr_cod=5.2)
+_t("Texas Gas Service (North Texas)","ONE Gas","GUD 10739","2018-11-13",None,0.167893,9.75,62.16,"Covers customers outside city limits only. A separate charge for pipeline testing adds about $19,313 a year.","Nov 13, 2018",_rr+"48563/10739finalorder.pdf",filed="2018-06-20",appr_ror=7.55,appr_cod=3.94)
+_t("Texas Gas Service (Rio Grande Valley)","ONE Gas","GUD 10656","2018-03-20",None,0.253516,9.5,61.29,"Covers customers outside city limits only. A separate charge for pipeline testing adds about $247,367 a year.","Mar 20, 2018",_rr+"44518/10656finalorderwithattachments.pdf",filed="2017-10-12",appr_ror=7.35,appr_cod=3.94)
+_t("T&L Gas","T&L Gas","GUD 10738","2018-10-30",0.088616,0.088616,None,None,"A small system near Conroe. The order states no return.","Oct 30, 2018","https://portalvhdskzlfb8q9lqr9.blob.core.windows.net/media/48347/10738finalorder.pdf",filed="2018-06-12")
+
+pr("TX","Atmos Pipeline-Texas","Atmos Energy","Gas","GUD 10580","2017-08-01",72.918007,30.697359,13.5,11.5,59.83,52.64,"Fully litigated","Change in base transport rates, from the schedules attached to the order. The company later raised its request to $80.8M.","Texas Railroad Commission order, Aug 1, 2017",_rr+"41221/10580-final-order.pdf","order")
+D[-1].update(filed="2017-01-06",req_rb=1771.755131,appr_rb=1767.599981,req_ror=10.47,appr_ror=8.87,appr_cod=5.95)
+
+_p28=("Texas Railroad Commission judges' proposal, 2020",_rr+"58910/10928-pfd.pdf")
+pr("TX","Texas Gas Service (Central-Gulf)","ONE Gas","Gas","GUD 10928","2020-08-04",17.046666,10.3,10.0,9.5,62.12,59.0,"Partly settled","The company later lowered its request to $15.7M. Joining the Central Texas and Gulf Coast areas was the one point not settled, and it was approved.","ONE Gas results release, third quarter 2020","https://www.sec.gov/Archives/edgar/data/1587732/000158773220000070/ogsq32020earningsrelea.htm")
+D[-1].update(filed="2019-12-20",req_ror=7.93,appr_ror=7.46,req_cod=4.53,appr_cod=4.53,
+  fsrc={k:_p28 for k in ("filed","req_rev","req_roe","req_eq","req_ror","appr_ror","req_cod","appr_cod")})
+
+_q16="https://www.sec.gov/Archives/edgar/data/1587732/000158773216000145/onegas10-qx9302016.htm"
+_p06=("Texas Railroad Commission judges' proposal, Sep 2016",_rr+"35591/gud-10506-first-amended-proposal-for-decision.pdf")
+pr("TX","Texas Gas Service (West Texas)","ONE Gas","Gas","GUD 10506","2016-09-27",12.8,8.8,10.0,9.5,60.1,60.1,"Fully litigated","El Paso, Permian and Dell City areas, joined into one by this case.","ONE Gas quarterly report, third quarter 2016",_q16)
+D[-1].update(filed="2016-03-30",req_rb=266.650553,req_ror=7.59,fsrc={k:_p06 for k in ("filed","req_roe","req_eq","req_rb","req_ror")})
+pr("TX","Texas Gas Service (Gulf Coast)","ONE Gas","Gas","GUD 10488","2016-05-03",3.1,2.3,None,None,None,None,"Settled","Galveston and South Jefferson County, joined into one area by this case. The source gives no return.","ONE Gas quarterly report, third quarter 2016",_q16)
+D[-1].update(filed="2015-12")
+
+pr("KY","Atmos Energy (Kentucky)","Atmos Energy","Gas","2015-00343","2016-08-04",3.3,0.5,None,None,None,None,"Settled","The company later lowered its request to $3.0M. The order states no ROE for this case.","Kentucky PSC order, Aug 4, 2016","https://psc.ky.gov/pscscf/2015%20Cases/2015-00343//20160804_PSC_ORDER.pdf","order")
+D[-1].update(filed="2015-11-23",bill=0.05,bill_note="5.5 Mcf a month: $51.13 to $51.18")
+pr("KY","B&H Gas","B&H Gas","Gas","2018-00433","2019-07-30",0.431433,0.0,None,None,None,None,"Fully litigated","The commission refused the new rates and closed the case. The company may file again.","Kentucky PSC order, Jul 30, 2019","http://psc.ky.gov/pscscf/2018%20Cases/2018-00433/20190730_PSC_ORDER.pdf","order")
+D[-1].update(filed="2019-02-04")
+
+LABELS = {
+"Riders and surcharges": ["GUD 10739","GUD 10656"],
+}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
