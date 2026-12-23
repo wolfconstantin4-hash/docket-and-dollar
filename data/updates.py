@@ -2142,4 +2142,10 @@ UPD += [
  dict(key=("MN","Gas","G-008/GR-21-435","2022-08-18"),set=dict(req_roe=10.2,appr_roe=9.39,req_ror=7.06,appr_ror=6.65,filed="2021-11-01"),fsrc=dict(req_roe=_p,appr_roe=_p,req_ror=_p,appr_ror=_p,filed=_p)),
  dict(key=("MN","Gas","G-008/GR-23-173","2025-05-29"),set=dict(req_ror=7.55,appr_ror=7.07),fsrc=dict(req_ror=_r,appr_ror=_r)),
 ]
+# Updates 22, Dec 23, 2026 (round 24)
+_g=("South Carolina Office of Regulatory Staff, 2023-70-G summary","https://ors.sc.gov/sites/scors/files/Documents/News%20Archive/DESC%20Rate%20Increase%20Request%202023-70-G.pdf")
+UPD += [
+ dict(key=("SC","Gas","n/s (Order No. 2023-737)","2023-10-02"),was=dict(docket="n/s (Order No. 2023-737)",note="The source states only the ROE."),
+  set=dict(docket="2023-70-G",req_rev=19.0,filed="2023-03-31",note="Order No. 2023-737. The sources state no amount granted."),fsrc=dict(docket=_g,req_rev=_g,filed=_g)),
+]
 # ---- new updates go above this line ----

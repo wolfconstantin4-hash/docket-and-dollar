@@ -1,6 +1,7 @@
 """One static page per utility and per state, readable without scripts, for search engines.
 Called from build.py. Pages: utilities/<key>/ and states/<state-name>/."""
 import os, re, html as H, statistics, datetime
+import seo_meta
 
 def _slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 def _d(s):
@@ -18,7 +19,7 @@ E = H.escape
 def _shell(html, title, desc, canon, nav, home, body, signup_url, root, ix):
     head = html[:html.index("</head>")]
     head = (head.replace("__TITLE__", E(title)).replace("__DESC__", E(desc)).replace("__CANON__", canon)
-                .replace("__PAGECSS__", "main#none").replace("__ROOT__", root).replace("__IX__", ix))
+                .replace("__PAGECSS__", "main#none").replace("__LD__", seo_meta.crumbs(title, canon)).replace("__ROOT__", root).replace("__IX__", ix))
     head += "<style>.seo h1{margin:6px 0 4px}.seo .sub{color:var(--mute);margin:0 0 18px}.seo h2{margin-top:40px}.seo td small{display:block;color:var(--mute)}.seo .crumb{font-size:14px;margin:0 0 6px}.seo .crumb a{color:var(--mute)}.seo ul.cols{columns:3 220px;padding-left:18px}</style>\n</head>\n"
     hdr = html[html.index('<header class="top">'):html.index("</header>") + 9].replace("__NAV__", nav).replace("__HOME__", home)
     ebar = ('<div class="ebar" id="ebar"><div class="wrap"><p><b>Free weekly rate case email</b><span>: new decisions, filings and ROEs every Monday</span></p>'

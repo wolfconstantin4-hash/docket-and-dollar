@@ -200,6 +200,7 @@ _uu = sorted({(re.sub(r"\s*\(.*?\)", "", r["utility"]).strip(), r["ukey"]) for r
 html = html.replace("__SEO_UL__", "".join(f'<li><a href="__ROOT__utilities/{k}/{IX}">{_h.escape(n)}</a></li>' for n, k in _uu))
 html = html.replace("__SEO_SL__", "".join(f'<li><a href="__ROOT__states/{_sl(c["state"])}/{IX}">{_h.escape(c["state"])}</a></li>' for c in sorted(coms, key=lambda c: c["state"])))
 pages_out = []
+import seo_meta
 def make_nav(root, slug):
     on = ' class="on" aria-current="page"'
     n = "".join(tools_menu(root, s2 == slug) if s2 == "tools" else '<a href="' + root + s2 + '/' + IX + '"' + (on if s2 == slug else "") + '>' + l2 + '</a>' for s2, l2, *_ in PAGES if s2 != "home")
@@ -212,11 +213,12 @@ for slug, label, title, desc in PAGES:
     links = "".join(f'<a href="{root}{s2}/{IX}"><b>{l2}</b><span>{BLURB[s2]}</span></a>' for s2, l2, *_ in PAGES if s2 != "home")
     sel = ",".join(f'main#home>section[data-pg~="{x}"]' for x in (slug, "all"))
     canon = SITE_URL + ("" if slug == "home" else slug + "/")
-    out = (html.replace("__NAV__", nav).replace("__HOME__", home).replace("__HOMELINKS__", links).replace("__PAGECSS__", sel)
+    out = (seo_meta.page(html, slug, title, desc, canon, SITE_URL).replace("__NAV__", nav).replace("__HOME__", home).replace("__HOMELINKS__", links).replace("__PAGECSS__", sel)
            .replace("__PAGE__", slug).replace("__TITLE__", _h.escape(title)).replace("__DESC__", _h.escape(desc)).replace("__CANON__", canon)
            .replace("__ROOT__", root).replace("__IX__", IX))
     d_ = docs if slug == "home" else os.path.join(docs, slug)
     os.makedirs(d_, exist_ok=True)
+    if not PREVIEW: out = seo_meta.move_data(out, docs, root)
     open(os.path.join(d_, "index.html"), "w", encoding="utf-8").write(out)
     pages_out.append(canon)
 open(os.path.join(docs, ".nojekyll"), "w").close()
