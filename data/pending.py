@@ -422,6 +422,12 @@ CAL += [
       due_basis="no date published", due=None, due_note="In hearings; no decision date published",
       notes="Transmission rates only. The city-owned utility asks for $31.8M a year, less than its 2023 rates bring in. Its last full case was in 2001.", src="Texas PUC preliminary order, May 7, 2026", url=_txp+"58830_31_1639510.PDF"),
 ]
+# Pending cases batch 11, collected Dec 23, 2026. Same placement as pending-01.
+CAL += [
+ dict(state="AK", utility="Alaska Electric Light and Power", holding="Avista Corp.", service="Electric", docket="TA545-1", filed="2026-05", req_rev=10.0, req_roe=13.2,
+      due_basis="company expectation", due=None, due_note="Company expects a decision by August 2027",
+      notes="An increase of 25.1% in base rates in Juneau, with 58.33% equity. The company also asked for 12.5% from late June 2026 as a temporary, refundable step.", src="Avista investor presentation, May 2026", url="https://www.sec.gov/Archives/edgar/data/104918/000119312526221870/ava-ex99_1.htm"),
+]
 for _c in CAL:
     _k = _c["docket"] if _c["docket"] != "n/s" else "n/s|" + _c["utility"]
     _c.update(sched_checked="2026-12-22", events=[], sched_note="")

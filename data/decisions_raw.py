@@ -3011,5 +3011,40 @@ D[-1].update(filed="2015-11-20",req_rb=203.987349,appr_rb=203.130417)
 LABELS = {
 "Multi-year rate plan": ["A.13-12-012"],
 }
+# Batch 34 (round 30), Dec 23, 2026: small Texas gas utilities, Kansas, Arizona cooperatives, Kentucky. LABELS at the end.
+_bl="https://portalvhdskzlfb8q9lqr9.blob.core.windows.net/media/"
+_rr="https://www.rrc.texas.gov/media/"
+def _t(u,h,n,dt,rr,ar,r,eq,note,when,url,**k):
+    pr("TX",u,h,"Gas",n,dt,rr,ar,None,r,None,eq,"Settled",note,"Texas Railroad Commission order, "+when,url,"order")
+    D[-1].update(**k)
+_t("CenterPoint Energy Texas Gas (South Texas)","CenterPoint Energy","GUD 10669","2018-05-22",0.490778,-3.0,9.8,55.0,"The settlement gives one total without the detail behind it.","May 22, 2018",_bl+"45517/10669finalorder.pdf",filed="2017-11-16",appr_ror=8.1116,appr_cod=6.048)
+_t("SiEnergy","SiEnergy","GUD 10679","2018-06-19",2.267,1.773,None,None,"No ROE was found in the order.","Jun 19, 2018",_bl+"46114/10679finalorder.pdf",filed="2018-01-05")
+_t("Atmos Energy (West Texas, Triangle system)","Atmos Energy","GUD 10900","2020-04-21",None,-0.3,9.8,60.12,"A small system that carries gas to towns and large customers. Base revenue falls 3.76%.","Apr 21, 2020",_rr+"azliyxkz/gud-10900-order.pdf",filed="2019-09-27",appr_ror=7.71,appr_cod=4.57)
+_t("NatGas (Ozona, Texas)","NatGas","GUD 10899","2020-04-21",0.150821,0.165392,11.0,33.74,"The settled increase is a little more than the company first asked.","Apr 21, 2020",_rr+"0a2nxfxl/gud-10899.pdf",filed="2019-09-27",appr_ror=7.687,appr_cod=6.0)
+pr("TX","West Texas Gas Utility","West Texas Gas","Gas","OS-24-00017816","2025-01-29",None,None,None,9.4,None,59.0,"Not stated","The figures come from the company's later yearly filing, which does not give the increase in dollars.","Company filing with the Texas Railroad Commission, Oct 24, 2025","https://wtg-energy.com/wp-content/uploads/2025/10/WTG-Utility-1st-Annual-GRIP-RRC-29516-min.pdf")
+D[-1].update(filed="2024-07-16",appr_ror=6.8,appr_cod=3.06)
+pr("TX","West Texas Gas Utility","West Texas Gas","Gas","OS-20-00004347","2021-02-10",None,None,None,9.5,None,59.0,"Not stated","The figures come from the company's later yearly filing, which does not give the increase in dollars.","Company filing with the Texas Railroad Commission, May 17, 2024","https://wtg-energy.com/wp-content/uploads/2024/06/WTG-Utility-4th-Annual-GRIP-RRC-17395.pdf")
+D[-1].update(appr_ror=7.32,appr_cod=4.18)
+
+_cn="https://curb.kansas.gov/curb_news/"
+pr("KS","Southern Pioneer Electric","Pioneer Electric Cooperative","Electric","24-SPEE-688-RTS","2024-07-30",None,0.840462,None,None,None,None,"Not stated","Yearly formula review. The return is based on 1.60 times debt payments, not an ROE.","Kansas consumer board newsletter, third quarter 2024",_cn+"CURB_News_24Q3.pdf")
+D[-1].update(filed="2024-05-01")
+pr("KS","Southern Pioneer Electric","Pioneer Electric Cooperative","Electric","23-SPEE-792-RTS","2023-07-27",None,None,None,None,None,None,"Not stated","Yearly formula review. The source gives an increase of $1.49M in operating income, not in revenue.","Kansas consumer board newsletter, third quarter 2023",_cn+"CURB_News_23Q3.pdf")
+
+_az="https://azcc.gov/news/home/2024/01/18/azcc-january-09-open-meeting-highlights"
+pr("AZ","Duncan Valley Electric Cooperative","Member-owned cooperative","Electric","E-01703A-23-0257","2024-01-09",None,0.173587,None,None,None,None,"Not stated","The source gives no return.","Arizona Corporation Commission meeting summary, Jan 2024",_az,"release")
+D[-1].update(bill=5.5,bill_note="798 kWh a month")
+pr("AZ","Duncan Valley Electric Cooperative (gas)","Member-owned cooperative","Gas","G-02528A-23-0256","2024-01-09",None,0.027501,None,None,None,None,"Not stated","Homes pay about $4.76 more a month in summer and $0.83 more in winter. The source gives no return.","Arizona Corporation Commission meeting summary, Jan 2024",_az,"release")
+pr("AZ","Trico Electric Cooperative","Member-owned cooperative","Electric","E-01461A-24-0244","2025-11-13",None,None,None,None,None,None,"Not stated","Decision No. 81550. The fixed charge for homes rose from $20 to $25 a month. The source does not give the total increase in dollars.","Trico Electric Cooperative","https://trico.coop/new-rates-go-in-effect-jan-1-2026/")
+D[-1].update(bill=10.1,bill_note="935 kWh a month: $139.79 to $149.89")
+
+pr("KY","Kentucky Frontier Gas","Kentucky Frontier Gas","Gas","2017-00263","2017-12-22",0.37206,0.307907,None,None,None,None,"Fully litigated","The return is based on a set ratio of costs to revenue (88%), not an ROE. The fixed charge for homes rose from $10 to $13 a month.","Kentucky PSC order, Dec 22, 2017","http://psc.ky.gov/pscscf/2017%20Cases/2017-00263//20171222_PSC_ORDER.pdf","order")
+D[-1].update(filed="2017-06-30")
+pr("KY","Johnson County Gas","Johnson County Gas","Gas","2018-00434","2019-07-30",0.153608,0.0,None,None,None,None,"Fully litigated","The commission refused the new rates and closed the case. The company may file again.","Kentucky PSC order, Jul 30, 2019","http://psc.ky.gov/pscscf/2018%20Cases/2018-00434/20190730_PSC_ORDER.pdf","order")
+D[-1].update(filed="2019-02-04")
+
+LABELS = {
+"Formula rates and annual adjusters": ["24-SPEE-688-RTS","23-SPEE-792-RTS"],
+}
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

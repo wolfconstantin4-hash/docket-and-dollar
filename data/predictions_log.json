@@ -419,5 +419,12 @@
   "lo": 9.4,
   "hi": 9.75,
   "basis": "recent allowed ROE, TX electric: 9.60% (last 5 decisions)"
+ },
+ "AK|Alaska Electric Light and Power|TA545-1": {
+  "made": "2026-12-23",
+  "pred": 11.0,
+  "lo": 9.5,
+  "hi": 11.15,
+  "basis": "recent allowed ROE, US electric: 9.55% (last 5 decisions); 13.20% asked less typical cut of 75 bp (US electric)"
  }
 }
