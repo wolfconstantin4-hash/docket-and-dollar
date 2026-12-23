@@ -244,7 +244,6 @@ table.cmp td.n small{display:block;color:var(--mute);font-size:12px}table.cmp td
 </div></section>
 <section class="band" id="totals" data-pg="decisions"><div class="wrap">
  <h2>National totals</h2>
- <p class="lede">Money asked for and granted in the cases we track. These cover only our database, not every rate case in the country.</p>
  <div class="tot" id="tot"></div>
  <div class="scroll"><table id="toty"></table></div>
  <p style="font-size:14px;color:var(--mute)" id="totn"></p>
@@ -984,7 +983,7 @@ if($('tot')){const yr=DEC.reduce((m,r)=>r.date>m?r.date:m,'').slice(0,4);
  $('tot').innerHTML=`<div><b>${usd(pa)}</b><small>a year asked for in the ${pend.length} pending cases we track${CAL.length>pend.length?` (${CAL.length-pend.length} more don't state an amount)`:''}</small></div><div><b>${usd(got)}</b><small>a year granted in ${yr} decisions, of ${usd(ask)} asked (${Math.round(100*got/ask)}%), across the ${both.length} decisions that state both</small></div><div><b>${er!=null?er.toFixed(2)+'%':'–'} / ${gr!=null?gr.toFixed(2)+'%':'–'}</b><small>average allowed ROE in ${yr}, electric / gas</small></div>`;
  const ys=[...new Set(DEC.map(r=>r.date.slice(0,4)))].sort().reverse();
  $('toty').innerHTML=`<thead><tr><th>Year</th><th class="n">Decisions tracked</th><th class="n">Asked</th><th class="n">Granted</th><th class="n">Share granted</th><th class="n">Average allowed ROE</th></tr></thead><tbody>${ys.map(y=>{const d=DEC.filter(r=>r.date.startsWith(y)),b=d.filter(r=>r.req_rev>0&&r.appr_rev!=null),a=b.reduce((s,r)=>s+r.req_rev,0),g=b.reduce((s,r)=>s+r.appr_rev,0),ro=avg(d.map(r=>r.appr_roe));return `<tr><td>${y}</td><td class="n">${d.length}</td><td class="n">${a?usd(a):'–'}</td><td class="n">${a?usd(g):'–'}</td><td class="n">${a?Math.round(100*g/a)+'%':'–'}</td><td class="n">${ro!=null?ro.toFixed(2)+'%':'–'}</td></tr>`}).join('')}</tbody>`;
- $('totn').textContent='Asked and granted count only decisions that state both amounts, per year (the first year for multi-year plans). Coverage before 2021 is thinner, so earlier years are not comparable with recent ones.'}
+ $('totn').textContent='These totals cover only the cases in our database, not every rate case in the country. Asked and granted count only decisions that state both amounts, per year (the first year for multi-year plans). Coverage before 2021 is thinner, so earlier years are not comparable with recent ones.'}
 })()</script>
 </body>
 </html>

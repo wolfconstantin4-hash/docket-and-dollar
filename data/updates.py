@@ -2148,4 +2148,8 @@ UPD += [
  dict(key=("SC","Gas","n/s (Order No. 2023-737)","2023-10-02"),was=dict(docket="n/s (Order No. 2023-737)",note="The source states only the ROE."),
   set=dict(docket="2023-70-G",req_rev=19.0,filed="2023-03-31",note="Order No. 2023-737. The sources state no amount granted."),fsrc=dict(docket=_g,req_rev=_g,filed=_g)),
 ]
+# Updates 23, Dec 23, 2026: the source does not say that this case was settled.
+UPD += [
+ dict(key=("IN","Gas","Cause 44880","2017-08-16"), utility="Midwest Natural Gas (Indiana)", was={"outcome":"Settled"}, set={"outcome":"Not stated"}, fsrc={}),
+]
 # ---- new updates go above this line ----

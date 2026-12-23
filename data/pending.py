@@ -409,6 +409,19 @@ CAL += [
       due_basis="no date published", due=None, due_note="Settled; final order not yet published",
       notes="City-owned utility, so no ROE is asked. The city and the state consumer counselor settled on $10.05M (10.50%).", src="Consumer counselor settlement testimony, Aug 28, 2026", url="https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/ba4d9a93-56a5-f111-b8de-001dd80673f1/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=46397_OUCC%20Public%20Exhibit%20No%201-S_Settlement%20Testimony%20of%20OUCC%20Witness%20Thomas%20W%20Malan_08-28-2026.pdf"),
 ]
+# Pending cases batch 10, collected Dec 23, 2026. Same placement as pending-01.
+_txp="https://interchange.puc.texas.gov/Documents/"
+CAL += [
+ dict(state="TX", utility="Pedernales Electric Cooperative", holding="Member-owned cooperative", service="Electric", docket="PUCT 59756", filed="2026-05-28", req_rev=89.591606, req_roe=None,
+      due_basis="no date published", due=None, due_note="In hearings; no decision date published",
+      notes="Transmission rates only. The cooperative asks for $96.5M a year. The increase is measured from its last full case in 2001.", src="Texas PUC preliminary order, Aug 20, 2026", url=_txp+"59756_52_1675916.PDF"),
+ dict(state="TX", utility="CPS Energy", holding="City of San Antonio", service="Electric", docket="PUCT 59968", filed="2026-07-17", req_rev=None, req_roe=None,
+      due_basis="no date published", due=None, due_note="In hearings; no decision date published",
+      notes="Transmission rates only. The city-owned utility asks to raise its rate from $3.18 to $3.35 per kilowatt a year. Its last full case was in 2007.", src="Texas PUC preliminary order, Dec 3, 2026", url=_txp+"59968_70_1706730.PDF"),
+ dict(state="TX", utility="Bryan Texas Utilities", holding="City of Bryan", service="Electric", docket="PUCT 58830", filed="2025-10-30", req_rev=-6.921315, req_roe=None,
+      due_basis="no date published", due=None, due_note="In hearings; no decision date published",
+      notes="Transmission rates only. The city-owned utility asks for $31.8M a year, less than its 2023 rates bring in. Its last full case was in 2001.", src="Texas PUC preliminary order, May 7, 2026", url=_txp+"58830_31_1639510.PDF"),
+]
 for _c in CAL:
     _k = _c["docket"] if _c["docket"] != "n/s" else "n/s|" + _c["utility"]
     _c.update(sched_checked="2026-12-22", events=[], sched_note="")

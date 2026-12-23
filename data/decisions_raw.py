@@ -2980,5 +2980,36 @@ LABELS = {
 "Multi-year rate plan": ["A.16-07-017"],
 "Future test year": ["20190083-GU"],
 }
+# Batch 33 (round 29), Dec 23, 2026: Texas transmission cases, California 2016, small Kentucky gas utilities. LABELS at the end.
+_ca="https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/"
+pr("CA","Liberty Utilities (CalPeco Electric)","Algonquin Power & Utilities","Electric","A.15-05-008","2016-12-01",13.571,None,10.5,10.0,55.0,52.5,"Settled","The adopted total of $77.8M is 0.71% below the rates then in force, mainly because fuel and power costs fell. The commission changed how the settlement treated some taxable income.","California PUC decision, Dec 1, 2016",_ca+"M170/K774/170774569.pdf","order")
+D[-1].update(filed="2015-05-01",req_ror=7.92,appr_ror=7.51,appr_cod=4.92,appr_rb=145.662,bill=-10.98,bill_note="Average home")
+pr("CA","Pacific Gas and Electric (gas transmission)","PG&E Corp.","Gas","A.13-12-012","2016-06-23",571.515,314.504,None,None,None,None,"Fully litigated","Amounts are for 2015, against rates set for 2014. The decision also sets rates for 2016, 2017 and 2018. The first increase customers paid was held to $193M because PG&E broke rules on private contacts with the commission. The return is set in a separate case.","California PUC decision, Jun 23, 2016",_ca+"M164/K610/164610296.pdf","order")
+D[-1].update(filed="2013-12-19")
+
+_px="https://interchange.puc.texas.gov/Documents/"
+def _x(u,h,n,dt,note,when,f,**k):
+    pr("TX",u,h,"Electric",f"PUCT {n}",dt,None,None,None,None,None,None,k.pop("out"),"Transmission rates only. "+note,f"Texas PUC order, {when}, Docket {n}",_px+f,"order")
+    D[-1].update(**k)
+_x("Rayburn Country Electric Cooperative","Member-owned cooperative",52353,"2022-10-06","The total yearly transmission cost is set at $48.77M, against $48.79M asked. The return is based on debt payments, not an ROE. The commission first sent the case back for more evidence on the return.","Oct 6, 2022","52353_53_1244050.PDF",out="Settled",filed="2021-07-26",req_rb=176.711076,appr_rb=176.711076,appr_ror=11.0826)
+_x("Rayburn Country Electric Cooperative","Member-owned cooperative",47370,"2017-12-14","The total yearly transmission cost is set at $4.04M, against $4.12M asked. The return is based on debt payments, not an ROE.","Dec 14, 2017","47370_50_964390.PDF",out="Settled",filed="2017-06-30",appr_rb=18.104007,appr_ror=12.114)
+_x("Golden Spread Electric Cooperative","Member-owned cooperative",52828,"2023-03-09","The total yearly transmission cost is set at $7.23M, against $7.40M asked. The return is based on 1.75 times debt payments, not an ROE. The commission refused about $0.4M for an executive retirement plan.","Mar 9, 2023","52828_160_1279296.PDF",out="Fully litigated",filed="2021-11-10",req_rb=12.90797,appr_ror=5.459)
+_x("New Braunfels Utilities","City of New Braunfels",47129,"2017-09-29","The total yearly transmission cost is set at $1.67M, against $1.75M asked. City-owned utility, so no ROE is set.","Sep 29, 2017","47129_29_956635.PDF",out="Settled",filed="2017-05-02",appr_rb=13.956495)
+
+_ks="https://psc.ky.gov/pscscf/"
+def _g(u,h,n,dt,rr,ar,note,f,when,**k):
+    pr("KY",u,h,"Gas",n,dt,rr,ar,None,None,None,None,"Fully litigated",note,"Kentucky PSC order, "+when,_ks+f,"order")
+    D[-1].update(**k)
+_or="The return is based on a set ratio of costs to revenue (88%), not an ROE."
+_g("Kentucky Frontier Gas","Kentucky Frontier Gas","2025-00277","2026-04-29",1.162024,0.693079,_or+" An order on rehearing of June 5, 2026 changed the rate design but not the total.","2025%20Cases/2025-00277//20260429_PSC_ORDER.pdf","Apr 29, 2026",filed="2025-09-19",bill=10.58,bill_note="37.5 Ccf a month: $28.83 to $39.41, with the June 2026 rates",fsrc=dict(bill=("Kentucky PSC rehearing order, Jun 5, 2026","https://psc.ky.gov/PSCSCF/2025%20cases/2025-00277/20260605_PSC_ORDER.pdf")))
+_g("Valley Gas","Valley Gas","2022-00315","2023-08-18",0.059255,0.012311,_or+" The fixed monthly charge rose from $15.00 to $15.85.","2022%20Cases/2022-00315//20230818_PSC_ORDER.pdf","Aug 18, 2023",filed="2022-10-24")
+_g("CitiPower","CitiPower","2020-00342","2021-04-27",0.239627,0.156743,_or,"2020%20Cases/2020-00342//20210427_PSC_ORDER.pdf","Apr 27, 2021",filed="2020-10-28",bill=7.16,bill_note="2.58 Mcf a month: $37.42 to $44.59")
+_g("Navitas KY NG","Navitas Utility","2019-00430","2020-06-17",0.23,0.0,"The commission refused the new rates. It allowed a separate charge of $0.24 per Mcf for ten years to recover a $235,338 debt to a supplier.","2019%20Cases/2019-00430//20200617_PSC_ORDER.pdf","Jun 17, 2020",filed="2020-01-17")
+pr("KY","Kenergy","Member-owned cooperative","Electric","2015-00312","2016-09-15",2.563807,2.359811,None,None,None,None,"Fully litigated","The return is based on 2.00 times interest payments, not an ROE. The fixed charge for homes rose from $15.60 to $18.20 a month.","Kentucky PSC order, Sep 15, 2016",_ks+"2015%20Cases/2015-00312//20160915_PSC_ORDER.pdf","order")
+D[-1].update(filed="2015-11-20",req_rb=203.987349,appr_rb=203.130417)
+
+LABELS = {
+"Multi-year rate plan": ["A.13-12-012"],
+}
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

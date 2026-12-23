@@ -398,5 +398,26 @@
   "lo": 9.6,
   "hi": 9.9,
   "basis": "recent allowed ROE, IN electric: 9.75% (last 5 decisions)"
+ },
+ "TX|Pedernales Electric Cooperative|PUCT 59756": {
+  "made": "2026-12-23",
+  "pred": 9.6,
+  "lo": 9.4,
+  "hi": 9.75,
+  "basis": "recent allowed ROE, TX electric: 9.60% (last 5 decisions)"
+ },
+ "TX|CPS Energy|PUCT 59968": {
+  "made": "2026-12-23",
+  "pred": 9.6,
+  "lo": 9.4,
+  "hi": 9.75,
+  "basis": "recent allowed ROE, TX electric: 9.60% (last 5 decisions)"
+ },
+ "TX|Bryan Texas Utilities|PUCT 58830": {
+  "made": "2026-12-23",
+  "pred": 9.6,
+  "lo": 9.4,
+  "hi": 9.75,
+  "basis": "recent allowed ROE, TX electric: 9.60% (last 5 decisions)"
  }
 }
