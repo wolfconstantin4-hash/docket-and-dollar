@@ -370,5 +370,19 @@
   "lo": 9.65,
   "hi": 9.95,
   "basis": "recent allowed ROE, NC electric: 9.80% (last 5 decisions); 10.50% asked less typical cut of 70 bp (NC electric)"
+ },
+ "TX|Electric Transmission Texas|PUCT 59642": {
+  "made": "2026-12-23",
+  "pred": 9.56,
+  "lo": 9.4,
+  "hi": 9.71,
+  "basis": "recent allowed ROE, TX electric: 9.60% (last 5 decisions); 10.50% asked less typical cut of 98 bp (TX electric)"
+ },
+ "IN|Indiana Michigan Power|Cause 46454": {
+  "made": "2026-12-23",
+  "pred": 9.75,
+  "lo": 9.6,
+  "hi": 9.9,
+  "basis": "recent allowed ROE, IN electric: 9.75% (last 5 decisions)"
  }
 }

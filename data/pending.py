@@ -296,10 +296,10 @@ CAL += [
       due_basis="no date published", due=None, due_note="AEP expected an order by the end of 2026; none found yet",
       notes="A settlement with staff and all intervenors would allow $47.5M net and a 9.53% ROE, raising a 1,000 kWh home's bill 7.7% to about $145.72 a month, plus a surcharge back to March 2026.",
       positions=[("Commission staff", 9.6)], src="Energy and Policy Institute report on the settlement", url="https://energyandpolicy.org/aep-swepco-customer-bills/"),
- dict(state="TX", utility="Electric Transmission Texas", holding="AEP / Berkshire Hathaway Energy", service="Electric", docket="n/s", filed="2026-04", req_rev=42.0, req_roe=10.5, cur_note="last decision (October 2025) not yet in our database",
+ dict(state="TX", utility="Electric Transmission Texas", holding="AEP / Berkshire Hathaway Energy", service="Electric", docket="PUCT 59642", filed="2026-04-20", req_rev=42.1, req_roe=10.5,
       due_basis="no date published", due=None, due_note="No decision date published; interim rates since Aug 1, 2026, refundable",
-      notes="A transmission-only company. All parties agreed a settlement in principle in July 2026; its terms had not been published when we last checked. It asked for 45% equity.",
-      src=_aq[0], url=_aq[1]),
+      notes="A transmission-only company. The parties signed an amended settlement on Aug 28, 2026: yearly revenue of $404.8M against $439.3M asked, a 9.60% ROE and 41% equity. The commission has not yet signed a final order. It asked for 45% equity.",
+      src="PUCT Docket 59642, revised proposed order (item 100)", url="https://interchange.puc.texas.gov/search/documents/?controlNumber=59642&itemNumber=100"),
  dict(state="ND", utility="Northern States Power (North Dakota gas)", holding="Xcel Energy", service="Gas", docket="PU-26-52", filed="2026-01-30", req_rev=13.761, req_roe=10.85, cur_note="9.9% was approved in 2024, per the application",
       due_basis="no date published", due=None, due_note="No schedule set as of the company's October 2026 report",
       notes="An 11.9% rise at 52.5% equity on a $235M rate base. Interim rates of about $12M have been charged since April 1, 2026.",
@@ -310,7 +310,7 @@ _S.update({
  "PUR-2026-00051": dict(events=[_e("2026-11-12", "hearings", "Public hearing", *_od), _e("2027-02-01", "rates", "New rates proposed to start", *_od, est=True)], sched_note="The commission has not published a decision date."),
  "n/s|Southwestern Public Service (New Mexico)": dict(events=[_e("2026-10-23", "rec", "Hearing examiners recommended approving the settlement", *_xq)], sched_note="The last update we could read was from early November 2026."),
  "PUCT 58819": dict(events=[], sched_note="The settlement is awaiting a commission vote."),
- "n/s|Electric Transmission Texas": dict(events=[_e("2026-08-01", "interim", "Interim rates start, refundable", *_aq)], sched_note="The hearing schedule was suspended in July 2026 because of the settlement."),
+ "PUCT 59642": dict(events=[_e("2026-08-01", "interim", "Interim rates start, refundable", *_aq)], sched_note="The hearing schedule was suspended in July 2026 because of the settlement."),
  "PU-26-52": dict(events=[_e("2026-04-01", "interim", "Interim rates start, refundable", *_xq)], sched_note="No hearing schedule found yet."),
 })
 
@@ -389,6 +389,16 @@ CAL += [
 ]
 _S.update({
  "E-22, Sub 765": dict(events=[dict(d="2026-11-20", stage="hearings", what="Expert witness hearing, Raleigh", src=_dh[0], url=_dh[1]), dict(d="2027-03-01", stage="rates", what="Final rates expected to start", src=_dn[0], url=_dn[1], est=True)], sched_note="The commission has not published a decision date."),
+})
+# Pending cases batch 8, collected Dec 23, 2026. Same placement as pending-01.
+_im = ("Indiana Utility Regulatory Commission interim order, Dec 9, 2026", "https://www.in.gov/iurc/files/ord_46454_120926.pdf")
+CAL += [
+ dict(state="IN", utility="Indiana Michigan Power", holding="American Electric Power", service="Electric", docket="Cause 46454", filed="2026-08-26", req_rev=-42.0, req_roe=None,
+      due_basis="no date published", due=None, due_note="No decision date published",
+      notes="A three-year plan for 2027 to 2029 that starts with a cut of about $42M. Large load customers are left out of the cut. Homes would get an extra credit of about $17M a year. A temporary bill credit starts January 1, 2027, until the final order.", src=_im[0], url=_im[1]),
+]
+_S.update({
+ "Cause 46454": dict(events=[dict(d="2027-01-01", stage="interim", what="Temporary bill credit starts", src=_im[0], url=_im[1])], sched_note="The commission has not published a decision date."),
 })
 for _c in CAL:
     _k = _c["docket"] if _c["docket"] != "n/s" else "n/s|" + _c["utility"]

@@ -2665,5 +2665,93 @@ pr("VA","Virginia Natural Gas","Southern Company Gas","Gas","PUR-2020-00095","20
 D[-1].update(filed="2020-06")
 pr("IL","Commonwealth Edison (ComEd)","Exelon","Electric","n/s (ComEd 2021 formula update)","2021-12-01",51.0,46.0,None,7.36,None,None,"Not stated","Yearly formula rate update for 2022: a $37M increase plus $9M to true up 2020. The ROE is set by formula from Treasury yields.","Exelon 10-K for 2021 (SEC)","https://www.sec.gov/Archives/edgar/data/8192/000110935722000039/R9.htm")
 D[-1].update(filed="2021-04-16",appr_ror=5.72)
+# Batch 28 (round 25), Dec 23, 2026: TX transmission and city utilities, LA yearly reviews, PA small utilities, OH, OK. LABELS at the end.
+_P="https://www.puc.pa.gov/press-release/"
+_u=_P+"2025/puc-approves-rate-case-settlements-with-pike-county-light-power-for-electric-and-natural-gas-distribution-services-8-28-25"
+pr("PA","Pike County Light & Power","Corning Natural Gas Holding","Electric","R-2024-3052359","2025-08-28",1.8746,1.59,None,None,None,None,"Settled","The request was $2.1439M counting $269,300 already collected through the system improvement charge.","PA PUC release, Aug 28, 2025",_u,"release")
+D[-1].update(bill=8.28,bill_note="674 kWh a month: $146.31 to $154.59")
+pr("PA","Pike County Light & Power (gas)","Corning Natural Gas Holding","Gas","R-2024-3052357","2025-08-28",0.9059,0.825,None,None,None,None,"Settled","In two steps: $0.495M from October 15, 2025, and $0.330M from October 15, 2026. A weather adjustment clause was not adopted.","PA PUC release, Aug 28, 2025",_u,"release")
+D[-1].update(bill=25.91,bill_note="80 Ccf a month: $127.00 to $152.91 in the first step, then $172.35")
+pr("PA","Pike County Light & Power","Corning Natural Gas Holding","Electric","R-2020-3022135","2021-07-15",1.933,1.4,None,None,None,None,"Settled","","PA PUC release, Jul 15, 2021",_P+"2021/puc-approves-lower-rate-increase-than-requested-for-pike-county-light-power-co","release")
+D[-1].update(filed="2020-10",bill=12.59,bill_note="Average home: $103.90 to $116.49 a month")
+pr("PA","Pike County Light & Power (gas)","Corning Natural Gas Holding","Gas","R-2020-3022134","2021-06-17",0.262,0.225,9.75,None,None,None,"Settled","","PA PUC release, Jun 17, 2021",_P+"2021/puc-approves-settlement-for-pike-county-light-power-s-natural-gas-rate-increase-request","release")
+_pk=("PA PUC judge's recommended decision","https://www.puc.pa.gov/pcdocs/1702432.pdf")
+D[-1].update(filed="2020-10-26",bill=14.92,bill_note="Average home: $109.93 to $124.85 a month",fsrc=dict(req_roe=_pk,filed=_pk))
+pr("PA","National Fuel Gas Distribution (Pennsylvania)","National Fuel Gas","Gas","R-2022-3035730","2023-06-15",28.1,23.0,None,None,None,None,"Settled","","PA PUC release, Jun 15, 2023",_P+"2023/puc-approves-settlement-for-smaller-than-requested-increase-in-rates-for-national-fuel-gas","release")
+D[-1].update(bill=6.84,bill_note="84 ccf a month: $99.93 to $106.77")
+pr("PA","Leatherstocking Gas","Corning Natural Gas Holding","Gas","R-2022-3032764","2023-02-09",0.7012,0.645,None,None,None,None,"Settled","In two steps: $0.520M from April 1, 2023, and $0.125M from April 1, 2024.","PA PUC release, Feb 9, 2023",_P+"2023/puc-approves-rate-settlement-with-leatherstocking-gas-company-llc-for-natural-gas-services-in-susquehanna-and-bradford-counties","release")
+D[-1].update(filed="2022-07-01",bill=46.59,bill_note="79 Ccf a month: $95.21 to $141.80 in the first year")
+# Ohio
+_so=("Ohio Consumers' Counsel fact sheet","https://www.occ.ohio.gov/index.php/factsheet/suburban-natural-gas-25-0553-ga-air")
+pr("OH","Suburban Natural Gas","","Gas","25-0553-GA-AIR","2026-03-18",1.64,1.19,11.7,9.75,None,None,"Settled","Includes $8,000 a year of bill payment assistance.","PUCO bulletin, Mar 2026","https://content.govdelivery.com/accounts/OHPUC/bulletins/40ee92c","release")
+D[-1].update(bill=4.73,bill_note="Average home, per month",fsrc=dict(req_rev=_so,req_roe=_so))
+pr("OH","Duke Energy Ohio (gas)","Duke Energy","Gas","22-507-GA-AIR","2023-11-01",49.0,32.0,None,9.6,None,52.32,"Partly settled","The Ohio Consumers' Counsel opposed the settlement; the state supreme court upheld the order in 2026. It also changed the caps on the rider for capital spending.","Duke Energy 10-K for 2023, as filed in Florida","https://www.floridapsc.com/library/filings/2024/01488-2024/01488-2024.pdf")
+D[-1].update(filed="2022-06",fsrc=dict(docket=("Ohio Supreme Court, 2026-Ohio-2064","https://www.supremecourt.ohio.gov/rod/docs/pdf/0/2026/2026-Ohio-2064.pdf")))
+# Oklahoma
+pr("OK","Summit Utilities Oklahoma","Summit Utilities","Gas","PUD2025-000028","2026-01-01",4.937453,4.4,10.75,None,None,None,"Not stated","The date is when new rates took effect; approval came shortly before.","Southwest Ledger, 2025","https://www.southwestledger.news/node/21546")
+D[-1].update(filed="2025-06-27",req_ror=7.77)
+# Louisiana
+_L="https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId="
+_K="Yearly review under the rate stabilization plan. The ROE range of 9.45% to 10.45% was set earlier and did not change."
+_ce="CenterPoint Energy"
+for _un,_dk,_dt,_amt,_n,_sl,_f,_t in [
+ ("CenterPoint Energy Arkla (Louisiana)","U-35740","2021-01-04",2.488707," The company had earned 6.21%.","LPSC order U-35740","p%2Fc1CstDNLo%3D","order"),
+ ("CenterPoint Energy Entex (Louisiana)","U-35739","2021-01-12",-0.936242," The company had earned 10.79%.","LPSC order U-35739","McFVTVP7dhk%3D","order"),
+ ("CenterPoint Energy Arkla (Louisiana)","U-36151","2022-01-04",-0.874032,"","LPSC bulletin, Jan 2022","7mPrvMwY7%2Fg%3D","release"),
+ ("CenterPoint Energy Entex (Louisiana)","U-36152","2022-01-04",7.491561,"","LPSC bulletin, Jan 2022","7mPrvMwY7%2Fg%3D","release"),
+ ("CenterPoint Energy Entex (Louisiana)","U-37386","2025-04-25",5.577232,"","LPSC bulletin, May 2025","2un1oAOjOhE%3D","release"),
+]:
+    pr("LA",_un,_ce,"Gas",_dk,_dt,None,_amt,None,None,None,None,"Settled" if _t=="order" else "Not stated",_K+_n,_sl,_L+_f,_t)
+pr("LA","Delta South Louisiana Gas","Delta Utilities","Gas","U-37742","2026-07-17",None,7.440653,None,None,None,None,"Not stated","Yearly review under the rate stabilization plan. The company had earned 5.51%. The ROE range is 9.45% to 10.45%. Formerly CenterPoint Energy's Entex system.","LPSC order U-37742",_L+"Cf9vHzDd6do%3D","order")
+pr("LA","CenterPoint Energy Arkla (Louisiana)",_ce,"Gas","U-37346","2025-04-25",None,None,None,9.95,None,None,"Not stated","Renews the rate stabilization plan with a midpoint ROE of 9.95%. No revenue change is set here; the yearly review approved the same day (U-37385) added $6.488614M.","LPSC order U-37346",_L+"3wkI%2FY%2F2kR0%3D","order")
+D[-1].update(filed="2024-08-01")
+_A="Atmos Energy (Louisiana)"
+pr("LA",_A,"Atmos Energy","Gas","U-35525","2021-01-12",None,14.780953,None,None,None,None,"Not stated","Yearly review under the rate stabilization clause.","LPSC order U-35525",_L+"40iBbR23M4I%3D","order")
+pr("LA",_A,"Atmos Energy","Gas","U-35535","2021-04-15",None,None,9.8,None,None,None,"Not stated","Reviews the terms of the rate stabilization clause. The order sets an overall return of 7.30% and states no separate ROE.","LPSC order U-35535",_L+"Ee8QFUyXR5E%3D","order")
+D[-1].update(filed="2020-04-14",appr_ror=7.3)
+pr("LA",_A,"Atmos Energy","Gas","U-35951","2021-08-10",14.236397,0.0,None,None,None,None,"Not stated","Yearly review under the rate stabilization clause; no increase was allowed.","LPSC order U-35951",_L+"xQuAPmVQcKM%3D","order")
+D[-1].update(filed="2021-03-31",appr_ror=7.3)
+pr("LA",_A,"Atmos Energy","Gas","U-36721","2023-09-18",None,14.465645,None,None,None,None,"Not stated","Yearly review under the rate stabilization clause.","LPSC bulletin, Sep 2023",_L+"xV%2FdigdJFTM%3D","release")
+pr("LA",_A,"Atmos Energy","Gas","U-37185","2024-08-28",None,35.479071,None,None,None,None,"Not stated","Yearly review under the rate stabilization clause.","LPSC bulletin, Sep 2024",_L+"4z53UNhk6qg%3D","release")
+_R="Yearly review under the rate stabilization plan."
+pr("LA","South Coast Gas","","Gas","U-36173","2022-03-18",None,0.28397265,None,None,None,None,"Not stated",_R,"LPSC order U-36173",_L+"bAUxzdZkzgw%3D","order")
+pr("LA","South Coast Gas","","Gas","U-37777","2026-03-16",None,-1.473879,None,None,None,None,"Not stated",_R,"LPSC bulletin, Mar 2026",_L+"5E2yps6JHIE%3D","release")
+pr("LA","Pierre Part Natural Gas","","Gas","U-36180","2022-03-18",None,0.007268,None,None,None,None,"Not stated",_R,"LPSC bulletin, Mar 2022",_L+"vPaY9PTs7ho%3D","release")
+pr("LA","Pierre Part Natural Gas","","Gas","U-37774","2026-03-16",None,-0.225885,None,None,None,None,"Not stated",_R,"LPSC bulletin, Mar 2026",_L+"5E2yps6JHIE%3D","release")
+pr("LA","Washington-St. Tammany Electric Cooperative","Member-owned cooperative","Electric","U-37573","2025-10-13",None,0.587732,None,None,None,None,"Not stated","","LPSC bulletin, Oct 2025",_L+"kN98sodlsuE%3D","release")
+_en=("Entergy 10-K for 2023 (SEC)","https://www.sec.gov/Archives/edgar/data/7323/000006598424000012/R11.htm")
+_ed=("Alliance for Affordable Energy, Sep 2023","https://www.all4energy.org/watchdog/new-orleans-city-council-approves-an-increase-in-eno-revenues")
+_ek="Yearly formula review for 2022 (Resolution R-23-423). The 9.35% ROE was set in 2019 and did not change."
+pr("LA","Entergy New Orleans","Entergy","Electric","UD-18-07 (2023 review)","2023-09-07",17.4,10.5,None,None,None,None,"Not stated",_ek+" Credits lowered the first bills further.",*_en)
+D[-1].update(filed="2023-04",fsrc=dict(date=_ed))
+pr("LA","Entergy New Orleans (gas)","Entergy","Gas","UD-18-07 (gas, 2023 review)","2023-09-07",8.2,6.9,None,None,None,None,"Not stated",_ek,*_en)
+D[-1].update(filed="2023-04",fsrc=dict(date=_ed))
+# Texas: transmission-only companies
+_X=lambda n,i:f"https://interchange.puc.texas.gov/search/documents/?controlNumber={n}&itemNumber={i}"
+def _tx(u,h,n,i,dt,rr,ar,rroe,aroe,req,aeq,out,note,**k):
+    pr("TX",u,h,"Electric",f"PUCT {n}",dt,rr,ar,rroe,aroe,req,aeq,out,note,f"Texas PUC order, Docket {n}",_X(n,i),"order"); D[-1].update(**k)
+_tx("Sharyland Utilities","Sempra (50%)",51611,215,"2021-07-15",None,2.59,None,9.38,None,40.0,"Settled","Transmission only. Total yearly revenue is set at $41.07M; the company asked for $44.34M, 15.25% more than it had been collecting.",filed="2020-12-18",appr_ror=5.75,appr_cod=3.33)
+_tx("Sharyland Utilities","Sempra (50%)",57994,128,"2025-11-14",None,4.8,None,9.6,None,41.0,"Settled","Transmission only. Total yearly revenue is set at $53.1M; the company asked for $55.1M, 14% more than it had been collecting.",filed="2025-05-01",appr_ror=6.6,appr_cod=4.52)
+_tx("Wind Energy Transmission Texas","Axium Infrastructure",57299,180,"2025-06-20",15.949204,None,10.5,9.6,45.0,41.0,"Settled","Transmission only. The total yearly cost of service is set at $130.6M, against $136.8M asked; the order states no net increase.",filed="2024-12-03",req_ror=7.109,appr_ror=6.493,req_cod=4.334,appr_cod=4.33,appr_rb=873.755938,fsrc=dict(holding=("Winston & Strawn","https://www.winston.com/en/insights-news/client-success/axium-infrastructure-completes-acquisition-of-wett-holdings-llc")))
+_tx("Cross Texas Transmission","LS Power",57467,198,"2025-09-11",5.037282,None,10.6,9.6,44.93,41.0,"Settled","Transmission only. The total yearly cost of service is set at $72.6M, against $76.5M asked; the order states no net increase.",filed="2025-01-14",req_ror=6.93,appr_ror=6.26,req_cod=3.94,appr_cod=3.94,appr_rb=421.671332)
+_tx("Electric Transmission Texas","AEP / Berkshire Hathaway Energy",57518,142,"2025-10-02",56.6,None,10.6,9.6,45.0,41.0,"Settled","Transmission only. Total yearly revenue is set at $390M, against $426.3M asked and $369.7M in the test year; the order states no net increase.",filed="2025-01-31",appr_ror=6.4671,appr_cod=4.29,appr_rb=2913.0)
+_tx("Lone Star Transmission","NextEra Energy",59245,175,"2026-10-15",5.78553,-2.706163,10.55,9.6,45.0,45.0,"Settled","Transmission only. Total yearly revenue is set at $107.4M, against $115.9M asked. A $3.5M credit also applies to later interim updates.",filed="2026-02-06",appr_ror=6.92,appr_cod=4.72,appr_rb=749.541951)
+# Texas: city, river authority and cooperative transmission rates (no ROE; return set from debt service)
+_N="Transmission rates only. "
+_tx("LCRA Transmission Services","Lower Colorado River Authority",55867,209,"2024-11-14",None,None,None,None,None,None,"Not stated",_N+"The total yearly transmission cost is set at $661.9M. The return is based on 1.50 times debt payments, not an ROE.",filed="2023-11-30",req_rb=4272.972401)
+_tx("Brazos Electric Power Cooperative","Member-owned cooperative",57131,169,"2026-03-12",None,None,None,None,None,None,"Not stated",_N+"The total yearly transmission cost is set at $151.7M. The return is based on 1.70 times debt payments, not an ROE.",filed="2024-11-06",req_rb=1116.616068,appr_rb=1116.616068,appr_ror=6.8692)
+_tx("Lubbock Power & Light","City of Lubbock",54657,101,"2024-10-24",None,None,None,None,None,None,"Fully litigated",_N+"The total yearly transmission cost is set at $43.6M, against $44.4M asked. The return is based on 1.50 times debt payments, not an ROE.",filed="2023-06-28",req_ror=7.5,appr_ror=7.46,appr_rb=322.091427)
+_tx("Denton Municipal Electric","City of Denton",52715,194,"2023-10-12",None,None,None,None,None,None,"Fully litigated",_N+"The total yearly transmission cost is set at $25.5M, against $38.4M asked, mainly because debt coverage was held to 1.25 times and part of a transfer to the city was refused. The case was sent back to the commission in December 2026 (Docket 60549).",filed="2021-11-01",req_rb=194.443862,appr_rb=192.251567,req_ror=11.99,appr_ror=6.21)
+_tx("College Station Electric Utility","City of College Station",52728,211,"2024-07-11",None,None,None,None,None,None,"Partly settled",_N+"The total yearly transmission cost is set at $5.88M, against $6.01M asked. The city must also refund transfers to its general fund collected in earlier interim rates. The date is the order on rehearing.",filed="2021-11-03",appr_rb=26.864373)
+_tx("New Braunfels Utilities","City of New Braunfels",56440,57,"2025-01-31",None,None,None,None,None,None,"Settled",_N+"The total yearly transmission cost is set at $3.51M, against $3.70M asked.",filed="2024-04-11",appr_rb=18.318172,appr_ror=5.03)
+_tx("Brownsville Public Utilities Board","City of Brownsville",51536,52,"2022-01-14",None,None,None,None,None,None,"Settled",_N+"The total yearly transmission cost is set at $9.85M, against $10.08M asked.",filed="2020-11-20",appr_rb=27.77703,appr_ror=13.83)
+_tx("GEUS (Greenville Electric Utility System)","City of Greenville",51556,59,"2021-09-29",None,None,None,None,None,None,"Settled",_N+"The total yearly transmission cost is set at $3.21M, against $3.31M asked.",filed="2020-11-24",appr_rb=6.67759,appr_ror=13.12)
+
+LABELS = {
+"Formula rates and annual adjusters": ["U-35740","U-35739","U-36151","U-36152","U-37386","U-37742","U-37346","U-35525","U-35535","U-35951","U-36721","U-37185","U-36173","U-37777","U-36180","U-37774","UD-18-07 (2023 review)","UD-18-07 (gas, 2023 review)"],
+"Riders and surcharges": ["22-507-GA-AIR"],
+"Storm and wildfire costs": ["PUCT 51611","PUCT 57994","PUCT 57518"],
+"Low-income customers": ["25-0553-GA-AIR"],
+}
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
