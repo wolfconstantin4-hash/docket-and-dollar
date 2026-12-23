@@ -2819,5 +2819,50 @@ LABELS = {
 "Formula rates and annual adjusters": ["24-1709-TF","23-1852-TF"],
 "Settlement changed by commission": ["24-0832-GA-AIR"],
 }
+# Batch 30 (round 27), Dec 23, 2026: Kentucky cooperatives, California cost of capital, Texas transmission, Maryland, Illinois. LABELS at the end.
+_ky="https://psc.ky.gov/"
+_V=_ky+"order_vault/"
+def _k(u,n,dt,rr,ar,tier,url,f,b=None,bn=None,x="",when=""):
+    pr("KY",u,"Member-owned cooperative","Electric",n,dt,rr,ar,None,None,None,None,"Fully litigated",f"The return is based on {tier} times interest payments, not an ROE."+x,"Kentucky PSC order, "+when,url,"order")
+    D[-1].update(filed=f)
+    if b: D[-1].update(bill=b,bill_note=bn)
+_k("Big Sandy Rural Electric Cooperative","2024-00287","2025-06-20",3.457517,2.827493,"2.00",_V+"Orders_2025/202400287_06202025.pdf","2024-09-01",17.83,"1,027 kWh a month: $125.31 to $143.14",when="Jun 20, 2025")
+_k("Licking Valley Rural Electric Cooperative","2024-00211","2025-06-06",2.836901,2.590331,"2.00",_V+"Orders_2025/202400211_06062025.pdf","2024-08-08",12.92,"891 kWh a month: $101.59 to $114.51",when="Jun 6, 2025")
+_k("Licking Valley Rural Electric Cooperative","2020-00338","2021-04-08",0.59556,0.795228,"1.67",_ky+"pscscf/2020%20Cases/2020-00338/20210408_PSC_ORDER.pdf","2020-12-18",4.13,"969 kWh a month: $101.59 to $105.72"," The commission granted more than the company asked and told it to file a full rate case within a year.","Apr 8, 2021")
+_k("Clark Energy Cooperative","2025-00230","2025-10-24",2.82055,2.82055,"1.96",_V+"Orders_2025/202500230_10242025.pdf","2025-08-12",9.15,"1,042 kWh a month: $124.13 to $133.28",when="Oct 24, 2025")
+_k("Clark Energy Cooperative","2020-00104","2020-08-11",0.916755,1.054917,"2.08",_ky+"pscscf/2020%20Cases/2020-00104/20200811_PSC_ORDER.pdf","2020-05-01",3.55,"1,103 kWh a month: $109.85 to $113.40"," The commission granted more than the company asked.","Aug 11, 2020")
+_k("South Kentucky Rural Electric Cooperative","2024-00402","2025-12-02",10.766999,9.765701,"2.08",_ky+"PSCSCF/2024%20cases/2024-00402/20251202_PSC_ORDER.pdf","2025-02-03",12.5,"993 kWh a month: $114.97 to $127.47",when="Dec 2, 2025")
+_k("Jackson Purchase Energy","2024-00085","2025-02-28",5.585876,3.993497,"2.00",_V+"Orders_2025/202400085_02282025.pdf","2024-05-01",10.27,"1,116 kWh a month: $172.50 to $182.77"," The company lowered its request to $4.18M in January 2025.","Feb 28, 2025")
+_k("Kenergy","2023-00276","2024-07-31",4.876566,4.536916,"2.00",_V+"Orders_2024/202300276_07312024.pdf","2023-10-02",when="Jul 31, 2024")
+_k("Cumberland Valley Electric","2024-00388","2025-07-10",2.248438,2.248438,"2.21",_ky+"pscscf/2024%20Cases/2024-00388//20250710_PSC_ORDER.pdf","2025-04-30",5.7,"995 kWh a month: $114.04 to $119.75"," The commission kept the amount but changed how it is spread across charges.","Jul 10, 2025")
+_k("Cumberland Valley Electric","2020-00264","2020-12-30",0.921195,0.92,"1.91",_ky+"pscscf/2020%20Cases/2020-00264/20201230_PSC_ORDER.pdf","2020-09-23",3.62,"1,111 kWh a month: $104.67 to $108.29",when="Dec 30, 2020")
+_k("Farmers Rural Electric Cooperative","2025-00107","2026-01-29",2.365822,2.327595,"2.10",_ky+"pscscf/2025%20Cases/2025-00107/20260129_PSC_ORDER.pdf","2025-05-05",x=" The commission set the fixed charge for homes at $23.00 a month, against $27.79 asked.",when="Jan 29, 2026")
+_k("Meade County Rural Electric Cooperative","2025-00159","2025-09-26",1.75078,1.760817,"2.08",_ky+"pscscf/2025%20Cases/2025-00159//20250926_PSC_ORDER.pdf","2025-07-15",4.92,"Average home: $113.44 to $118.36 a month",when="Sep 26, 2025")
+_SV=lambda u:"Gas" if u.endswith("California Gas") else "Electric"
+_cb="https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/"
+for _u,_h,_r in (("Pacific Gas and Electric","PG&E Corp.",10.28),("Southern California Edison","Edison International",10.33),("San Diego Gas & Electric","Sempra",10.23),("Southern California Gas","Sempra",10.08)):
+    pr("CA",_u,_h,_SV(_u),"A.22-04-008 et al. (D.24-10-008)","2024-10-17",None,None,None,_r,None,None,"Fully litigated","Cost of capital only, for 2025. The commission cut the yearly adjustment for interest rates from 50% of the change in bond yields to 20%, so the ROE sits less far above the level set in 2022.","California PUC Decision 24-10-008",_cb+"M544/K150/544150643.PDF","order")
+_eq=("California PUC Decision 19-12-056",_cb+"M322/K633/322633896.PDF")
+for _u,_h,_q,_r in (("Pacific Gas and Electric","PG&E Corp.",11.0,10.25),("Southern California Edison","Edison International",10.53,10.3),("San Diego Gas & Electric","Sempra",10.55,10.2)):
+    pr("CA",_u,_h,_SV(_u),"A.21-08-013 et al. (D.22-11-018)","2022-11-03",None,None,_q,_r,None,52.0,"Fully litigated","Cost of capital only, for 2022. The commission kept the ROE set in 2019 and did not apply a yearly adjustment that would have cut it by 0.58 points, because of the pandemic.","California PUC Decision 22-11-018",_cb+"M498/K338/498338741.PDF","order")
+    D[-1].update(filed="2021-08-23",fsrc=dict(appr_eq=_eq))
+_X2=lambda n,i:f"https://interchange.puc.texas.gov/search/documents/?controlNumber={n}&itemNumber={i}"
+pr("TX","Lubbock Power & Light","City of Lubbock","Electric","PUCT 51100","2021-08-03",None,None,None,None,None,None,"Settled","Transmission rates only, its first after joining the main Texas grid. The total yearly transmission cost is set at $15.9M, against $45.0M asked. The return is based on 1.75 times debt payments, not an ROE.","Texas PUC order, Docket 51100",_X2(51100,123),"order")
+D[-1].update(filed="2020-08-18",appr_rb=85.23833,appr_ror=8.27)
+pr("TX","Golden Spread Electric Cooperative","Member-owned cooperative","Electric","PUCT 48500","2019-04-04",None,None,None,None,None,None,"Settled","Transmission rates only. The total yearly transmission cost is set at $2.37M. The return is based on debt payments, not an ROE.","Texas PUC order, Docket 48500",_X2(48500,69),"order")
+D[-1].update(appr_rb=6.075027,appr_ror=5.46)
+_md="https://psc.maryland.gov/wp-content/uploads/"
+pr("MD","Columbia Gas of Maryland","NiSource","Gas","Case 9417","2016-09-26",6.484426,3.7,None,None,None,None,"Settled","The date is the judge's order approving the settlement, which became Order 87851 without an appeal. A plan to move pipe replacement costs into base rates outside a rate case was refused.","Maryland PSC 2016 annual report",_md+"2016-MD-PSC-Annual-Report.pdf","order")
+D[-1].update(filed="2016-04-15")
+pr("MD","Choptank Electric Cooperative","Member-owned cooperative","Electric","Case 9459","2018-04-10",8.3,5.573573,None,None,None,None,"Fully litigated","The company asked for a return of 1.94 times debt payments, not an ROE. The fixed monthly charge rose by 50 cents.","Maryland PSC 2018 annual report",_md+"2018-MD-PSC-Annual-Report.pdf","order")
+D[-1].update(filed="2017-09-12")
+pr("MD","Elkton Gas","South Jersey Industries","Gas","Case 9488","2019-01-07",None,0.090507,None,None,None,None,"Settled","The date is the judge's order approving the settlement, which became Order 89026 without an appeal.","Maryland PSC 2019 annual report",_md+"2019-MD-PSC-Annual-Report.pdf","order")
+D[-1].update(filed="2018-06-29")
+pr("IL","Ameren Illinois","Ameren","Electric","19-0436","2019-12-17",None,-7.05,None,None,None,None,"Not stated","Yearly update under the state's formula rate law. The date is the company's announcement of the approval.","Ameren Illinois release, Dec 17, 2019","https://ameren.mediaroom.com/2019-12-17-ICC-approves-Ameren-Illinois-rate-decrease")
+
+LABELS = {
+"Cost of capital only": ["A.22-04-008 et al. (D.24-10-008)","A.21-08-013 et al. (D.22-11-018)"],
+"Formula rates and annual adjusters": ["A.22-04-008 et al. (D.24-10-008)","A.21-08-013 et al. (D.22-11-018)","19-0436"],
+}
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
