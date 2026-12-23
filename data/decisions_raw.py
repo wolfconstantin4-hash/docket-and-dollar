@@ -2926,5 +2926,59 @@ D[-1].update(fsrc=dict(date=("Entergy investor page, list of regulatory decision
 LABELS = {
 "Formula rates and annual adjusters": ["21-00019","19-00018","18-00067","17-00091","21-00048","20-00049","18-0807","20-0381","n/s (Ameren Illinois 2021 formula update)","22-0297","n/s (Entergy Mississippi 2022 plan)","2022-UN-137 (2023 plan)"],
 }
+# Batch 32 (round 28), Dec 23, 2026: Kentucky cooperatives, small Indiana, California, Florida and North Carolina utilities. LABELS at the end.
+_ks="https://psc.ky.gov/pscscf/"
+def _q(u,n,dt,rr,ar,tier,url,f,when,b=None,bn=None,x="",**k):
+    pr("KY",u,"Member-owned cooperative","Electric",n,dt,rr,ar,None,None,None,None,"Fully litigated",f"The return is based on {tier} times interest payments, not an ROE."+x,"Kentucky PSC order, "+when,url,"order")
+    D[-1].update(filed=f,**k)
+    if b: D[-1].update(bill=b,bill_note=bn)
+_q("Farmers Rural Electric Cooperative","2016-00365","2017-05-12",1.873993,1.705468,"2.00",_ks+"2016%20Cases/2016-00365/20170512_PSC_ORDER.pdf","2016-11-15","May 12, 2017",4.49,"1,092 kWh a month: $106.46 to $110.95",req_rb=63.277446,appr_rb=62.917682)
+_q("Licking Valley Rural Electric Cooperative","2016-00174","2017-03-01",1.562659,1.282465,"2.00",_ks+"2016%20Cases/2016-00174//20170301_PSC_ORDER.pdf","2016-08-31","Mar 1, 2017",5.66,"985 kWh a month: $101.47 to $107.13"," The company asked for 2.25 times.",req_rb=36.300796,appr_rb=35.760054)
+_q("Shelby Energy Cooperative","2023-00213","2023-10-17",2.179595,1.174574,"2.00",_ks+"2023%20Cases/2023-00213//20231017_PSC_ORDER.pdf","2023-08-04","Oct 17, 2023",x=" Orders on rehearing in September and October 2024 changed some of the energy rates.")
+_q("Farmers Rural Electric Cooperative","2023-00158","2023-10-03",2.415704,2.34289,"2.00",_ks+"2023%20Cases/2023-00158//20231003_PSC_ORDER.pdf","2023-07-20","Oct 3, 2023",x=" The fixed charge for homes rose from $14.49 to $18.12 a month.")
+_q("Inter-County Energy Cooperative","2018-00129","2019-01-25",3.198468,3.068612,"2.00",_ks+"2018%20Cases/2018-00129/20190125_PSC_ORDER.pdf","2018-05-29","Jan 25, 2019",8.99,"Average home: $108.65 to $117.64 a month"," The fixed charge for homes rose from $8.97 to $15.20 a month.",req_rb=92.376455)
+
+_ca="https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/"
+def _w(n,dt,rr,ar,qr,out,note,when,f,**k):
+    pr("CA","West Coast Gas","West Coast Gas","Gas",n,dt,rr,ar,qr,8.5,70.0 if qr else None,70.0,out,note,"California PUC decision, "+when,_ca+f,"order")
+    D[-1].update(**k)
+_w("A.16-07-017",  "2018-05-10",0.314791,0.289606,10.0,"Fully litigated","Rates also adjust for inflation in 2018, 2019 and 2020.","May 10, 2018","M214/K574/214574563.pdf",filed="2016-07-29",req_ror=8.5,appr_ror=7.45,req_cod=5.0,appr_cod=5.0)
+_w("A.20-09-002","2021-11-18",None,-0.045133,None,"Partly settled","A small decrease.","Nov 18, 2021","M424/K371/424371436.PDF",filed="2020-09-08",appr_ror=7.45,appr_cod=5.0,appr_rb=0.573396)
+_w("A.24-05-002","2025-10-30",0.115469,0.096358,None,"Settled","","Oct 30, 2025","M585/K848/585848590.PDF",filed="2024-05-03",appr_ror=7.68,appr_cod=5.75,appr_rb=0.577533)
+
+_iu="https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/"
+_it="/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file="
+def _i(u,h,s,n,dt,rr,ar,qr,r,eq,out,note,when,url,**k):
+    pr("IN",u,h,s,"Cause "+n,dt,rr,ar,qr,r,None,eq,out,note,"Indiana Utility Regulatory Commission order, "+when,url,"order")
+    D[-1].update(**k)
+_i("Boonville Natural Gas","Boonville Natural Gas","Gas","45215","2019-10-29",0.356915,0.134712,None,10.1,None,"Settled","","Oct 29, 2019",_iu+"5785c02f-57fa-e911-a996-001dd800b582"+_it+"45215+ORDER+20191029092624609.pdf",filed="2019-03-27",appr_ror=7.89,req_rb=5.833645,appr_rb=5.837802)
+_i("Sycamore Gas","Sycamore Gas","Gas","45072","2019-03-06",0.773651,0.771216,None,10.05,88.79,"Settled","The equity share is of the capital structure used to set rates.","Mar 6, 2019",_iu+"940fbabc-2d40-e911-814f-1458d04ef938"+_it+"45072_ord_20190306101813281.pdf",filed="2018-03-29",appr_ror=8.97,appr_rb=15.826644,bill=9.07,bill_note="Home using 10 dekatherms in a month")
+_i("Richmond Power & Light","City of Richmond","Electric","45361","2021-01-20",7.735848,5.833797,None,None,None,"Settled","City-owned utility, so no ROE is set. The increase comes in three steps of 3.72%, 2.26% and 1.10%.","Jan 20, 2021","https://www.in.gov/iurc/files/ord_45361_012021.pdf",filed="2020-03-24",req_ror=6.59,appr_ror=4.59)
+_i("Crawfordsville Electric Light & Power","City of Crawfordsville","Electric","45420","2021-04-21",6.207752,None,None,None,None,"Settled","City-owned utility, so no ROE is set. The approved increase is 13.72% in two steps, a year apart, against 18.06% asked. The order gives total revenue of $39.5M but not the increase in dollars.","Apr 21, 2021",_iu+"b61d50e3-c8a2-eb11-b1ac-001dd8012e13"+_it+"ord_45420_042121.pdf",filed="2020-08-19")
+_i("Frankfort Electric Utility","City of Frankfort","Electric","44856","2017-07-05",3.05914,2.616027,None,None,None,"Settled","City-owned utility, so no ROE is set. Revenue rises 8.63%.","Jul 5, 2017",_iu+"8799d52a-b361-e711-810d-1458d04e9f68"+_it+"44856_Order_070517_201707051351.pdf",filed="2016-09-27")
+_oc=("Indiana consumer counselor's 2016-17 annual report","https://www.in.gov/oucc/files/AnnualReport16-17OUCCWeb.pdf")
+_os=("Company testimony, May 17, 2023 (Cause 45888)",_iu+"ffb36307-ecf4-ed11-a7c6-001dd8070653"+_it+"MidwestNatGas_David%20Osmon%20Direct%20Testimony_051723.pdf")
+pr("IN","Midwest Natural Gas (Indiana)","Midwest Natural Gas","Gas","Cause 44880","2017-08-16",1.2,0.873,None,10.1,None,None,"Settled","Both revenue amounts are rounded in the source.",_oc[0],_oc[1])
+D[-1].update(filed="2016-11-14",appr_rb=16.498104,fsrc=dict(date=_os,appr_roe=_os,appr_rb=("Commission periodic review form, 2023","https://www.in.gov/iurc/files/2023-Midwest-Natural-Gas-Corp.-PR-Form.pdf")))
+pr("IN","Community Natural Gas","Community Natural Gas","Gas","Cause 44768","2017-03-22",0.706,0.633,None,None,None,None,"Fully litigated","The state consumer counselor would have limited the increase to about $451,000. Amounts are rounded in the source, which gives no ROE.",_oc[0],_oc[1])
+D[-1].update(fsrc=dict(date=("Company tariff filing, Jan 2, 2020 (Cause 45214)",_iu+"99f3caa4-902d-ea11-a98d-001dd800ba25"+_it+"45214+Community+Natural+Gas+Submission+of+Redline+Compliance+Tariff+and+Revenue+Proof+01022020.pdf")))
+
+pr("FL","Sebring Gas System","Sebring Gas System","Gas","20190083-GU","2020-02-03",0.302041,0.262805,12.5,11.0,None,38.43,"Fully litigated","The equity share is of investor-supplied capital.","Florida PSC order PSC-2020-0047-PAA-GU, Feb 3, 2020","https://floridapsc.com/library/Orders/2020/00757-2020.pdf","order")
+D[-1].update(filed="2019-06-05",req_ror=7.72,appr_ror=6.81,req_cod=5.95,appr_cod=5.25,req_rb=5.044363,appr_rb=5.021353)
+
+_nc="https://www.ncuc.gov/statbook/"
+def _n(u,h,s,n,dt,rr,ar,qr,r,out,note,src,url,**k):
+    pr("NC",u,h,s,n,dt,rr,ar,qr,r,None,None,out,note,src,url,"order")
+    D[-1].update(**k)
+_n("Cardinal Pipeline","Williams (with Piedmont and PSNC)","Gas","G-39, Sub 38","2017-07-27",-1.97607,-3.76985,None,None,"Settled","A pipeline within the state that serves gas utilities. The order states no ROE.","North Carolina Utilities Commission orders, 2017","https://www.ncuc.gov/documents/orders2017.pdf",filed="2017-03-15",appr_rb=66.978628,appr_cod=4.27)
+_n("Cardinal Pipeline","Williams (with Piedmont and PSNC)","Gas","G-39, Sub 47","2022-10-14",0.91953,-0.20329,11.04,9.55,"Settled","A pipeline within the state that serves gas utilities. The company asked for an increase and settled for a cut.","North Carolina Utilities Commission statistical report, 2023",_nc+"2023report.pdf",filed="2022-03-15",req_ror=8.72,appr_ror=7.34)
+_n("New River Light and Power","Appalachian State University","Electric","E-34, Sub 54","2023-10-16",4.624748,4.288,None,None,"Settled","The university owns the utility.","North Carolina Utilities Commission statistical report, 2023",_nc+"2023report.pdf",filed="2022-12-22",bill=8.13,bill_note="1,000 kWh a month, after an offsetting cut in another charge")
+_n("New River Light and Power","Appalachian State University","Electric","E-34, Sub 46","2018-03-29",1.756454,1.743202,None,None,"Settled","The university owns the utility.","North Carolina Utilities Commission statistical report, 2019",_nc+"2019report.pdf",filed="2017-07-28")
+_n("Western Carolina University","Western Carolina University","Electric","E-35, Sub 51","2020-10-29",0.6375,0.612749,None,None,"Not stated","The university runs its own electric utility.","North Carolina Utilities Commission statistical report, 2021",_nc+"2021report.pdf",filed="2020-03-09")
+
+LABELS = {
+"Multi-year rate plan": ["A.16-07-017"],
+"Future test year": ["20190083-GU"],
+}
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

@@ -384,5 +384,19 @@
   "lo": 9.6,
   "hi": 9.9,
   "basis": "recent allowed ROE, IN electric: 9.75% (last 5 decisions)"
+ },
+ "FL|Florida City Gas|20260026-GU": {
+  "made": "2026-12-23",
+  "pred": 10.32,
+  "lo": 10.15,
+  "hi": 10.47,
+  "basis": "recent allowed ROE, FL gas: 10.25% (last 5 decisions); 11.25% asked less typical cut of 85 bp (FL gas)"
+ },
+ "IN|Anderson Municipal Light & Power|Cause 46397": {
+  "made": "2026-12-23",
+  "pred": 9.75,
+  "lo": 9.6,
+  "hi": 9.9,
+  "basis": "recent allowed ROE, IN electric: 9.75% (last 5 decisions)"
  }
 }

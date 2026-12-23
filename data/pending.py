@@ -400,6 +400,15 @@ CAL += [
 _S.update({
  "Cause 46454": dict(events=[dict(d="2027-01-01", stage="interim", what="Temporary bill credit starts", src=_im[0], url=_im[1])], sched_note="The commission has not published a decision date."),
 })
+# Pending cases batch 9, collected Dec 23, 2026. Same placement as pending-01.
+CAL += [
+ dict(state="FL", utility="Florida City Gas", holding="Chesapeake Utilities", service="Gas", docket="20260026-GU", filed="2026-04-20", req_rev=46.9, req_roe=11.25,
+      due_basis="company target", due=None, due_note="New rates planned for early 2027",
+      notes="The total is $63.3M, of which $16.4M moves from an existing pipe replacement charge into base rates. The company asks for 50.14% equity. The average home would pay $13.57 more a month (24.29%).", src="Company notice to customers", url="https://www.floridacitygas.com/wp-content/uploads/FCG26-118-Rate-Case-Notice-to-Customers_ADA2.pdf"),
+ dict(state="IN", utility="Anderson Municipal Light & Power", holding="City of Anderson", service="Electric", docket="Cause 46397", filed="2026-04-24", req_rev=12.037433, req_roe=None,
+      due_basis="no date published", due=None, due_note="Settled; final order not yet published",
+      notes="City-owned utility, so no ROE is asked. The city and the state consumer counselor settled on $10.05M (10.50%).", src="Consumer counselor settlement testimony, Aug 28, 2026", url="https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/ba4d9a93-56a5-f111-b8de-001dd80673f1/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=46397_OUCC%20Public%20Exhibit%20No%201-S_Settlement%20Testimony%20of%20OUCC%20Witness%20Thomas%20W%20Malan_08-28-2026.pdf"),
+]
 for _c in CAL:
     _k = _c["docket"] if _c["docket"] != "n/s" else "n/s|" + _c["utility"]
     _c.update(sched_checked="2026-12-22", events=[], sched_note="")
