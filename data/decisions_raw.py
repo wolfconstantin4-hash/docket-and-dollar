@@ -2753,5 +2753,71 @@ LABELS = {
 "Storm and wildfire costs": ["PUCT 51611","PUCT 57994","PUCT 57518"],
 "Low-income customers": ["25-0553-GA-AIR"],
 }
+# Batch 29 (round 26), Dec 23, 2026: 2021-26 decisions, mostly with an ROE. LABELS at the end.
+_fl="https://www.floridapsc.com/library/Orders/2025/"
+pr("FL","Peoples Gas System","Emera","Gas","20250029-GU","2025-10-07",103.6,66.7,11.1,10.3,54.7,54.7,"Settled","2026 rates. The granted amount includes $6.7M moved into base rates from the pipe replacement surcharge; another $25M follows in 2027. The date is the commission's vote; the order came out on October 31, 2025.","Florida PSC Order PSC-2025-0413-S-GU",_fl+"14879-2025.pdf","order")
+D[-1].update(filed="2025-03-31",req_ror=7.57,appr_ror=7.18,eq_basis="share of investor capital",bill=8.5,bill_note="Average home, per month, about, in 2026",fsrc=dict(bill=("Peoples Gas release, 2025","https://www.peoplesgas.com/mediacenter/2025/regulators-approve-peoples-gas_settlement-for-customer-rates/")))
+pr("FL","St. Joe Natural Gas","","Gas","20240046-GU","2025-01-30",1.043841,0.936224,11.0,10.5,82.0,60.0,"Not stated","The commission set the increase by vote on December 3, 2024, and the rates on January 7, 2025; the date is the written order.","Florida PSC Order PSC-2025-0035-PAA-GU",_fl+"00572-2025.pdf","order")
+D[-1].update(filed="2024-05-29",req_rb=3.381746,appr_rb=3.251285,req_ror=6.05,appr_ror=6.58,req_cod=8.5,appr_cod=8.36,eq_basis="share of investor capital",bill=23.27,bill_note="20 therms a month: $59.24 before interim rates to $82.51")
+_nd="https://www.psc.nd.gov/webdocs/case/20-0379/"
+_ns=("Settlement in PU-20-379",_nd+"138-010.pdf")
+pr("ND","Montana-Dakota Utilities (North Dakota gas)","MDU Resources","Gas","PU-20-379","2021-05-05",8.972496,6.886091,None,9.3,None,50.306,"Settled","The company later lowered its request to $7.71M. New rates began June 1, 2021.","ND PSC order, May 5, 2021",_nd+"145-010.pdf","order")
+D[-1].update(filed="2020-08-26",appr_rb=181.68,appr_ror=6.851,appr_cod=4.718,fsrc=dict(appr_roe=_ns,appr_eq=_ns,appr_rb=_ns,appr_ror=_ns,appr_cod=_ns))
+_av=("Settlement in UG 519","https://edocs.puc.state.or.us/efdocs/HAR/ug519har335748115.pdf")
+pr("OR","Avista Utilities (Oregon)","Avista Corp.","Gas","UG 519","2025-05-23",7.822,4.195,10.4,9.5,50.0,50.0,"Settled","New rates began September 1, 2025.","Oregon PUC Order 25-198","https://apps.puc.state.or.us/orders/2025ords/25-198.pdf","order")
+D[-1].update(filed="2024-11-01",req_rb=389.378,appr_rb=389.28,req_ror=7.67,appr_ror=7.219,appr_cod=4.938,fsrc=dict(req_rb=_av,appr_rb=_av,appr_cod=_av))
+_mi="https://www.michigan.gov/mpsc/commission/news-releases/"
+_ag=("Michigan Attorney General, Dec 20, 2024","https://www.michigan.gov/ag/news/press-releases/2024/12/20/ag-nessel-helps-reduce-nsp-electric-rate-hike")
+pr("MI","Northern States Power-Wisconsin (Michigan)","Xcel Energy","Electric","U-21097","2022-03-17",2.130513,1.7,None,9.7,None,None,"Not stated","The company also asked to recover about $0.4M of deferred costs.","Michigan PSC release, Mar 17, 2022",_mi+"2022/03/17/mpsc-approves-nsp-rate-increase","release")
+D[-1].update(appr_ror=5.89,bill=8.69,bill_note="500 kWh a month (+12.4%)")
+pr("MI","Northern States Power-Wisconsin (Michigan)","Xcel Energy","Electric","U-21565","2024-12-19",5.69,1.75,None,9.8,None,50.0,"Settled","The increase is $1.75M in 2025, and another $0.55M follows in 2026.","Michigan PSC release, Dec 19, 2024",_mi+"2024/12/19/mpsc-approves-special-renewable-energy-contracts-between-dte-electric-co","release")
+D[-1].update(filed="2024-07",bill=7.15,bill_note="500 kWh a month in 2025; another $2.88 in 2026",fsrc=dict(req_rev=_ag,filed=_ag))
+pr("MI","Northern States Power-Wisconsin (MI gas)","Xcel Energy","Gas","U-21903","2025-12-18",2.177374,0.7,None,9.8,None,50.0,"Not stated","The increase is $0.7M in 2026, and another $0.9M follows on January 1, 2027.","Michigan PSC release, Dec 18, 2025","https://michigan.gov/mpsc/commission/news-releases/2025/12/18/mpsc-authorizes-increase-in-gas-rates-for-northern-states-power-co","release")
+D[-1].update(appr_ror=6.61,bill=7.64,bill_note="80 therms a month, to $88.17")
+_mg=("Michigan Attorney General, Sep 13, 2021","https://www.michigan.gov/en/ag/News/press-releases/2021/09/13/AG-Nessel-Secures-Rate-Increase-Reduction-New-Consumer-Programs")
+pr("MI","Michigan Gas Utilities","WEC Energy Group","Gas","U-20718","2021-09-09",15.1,9.25,None,None,None,None,"Settled","The settlement adds help for low-income customers.",*_mg,"release")
+D[-1].update(filed="2021-03",fsrc=dict(date=("Michigan PSC minutes, Sep 9, 2021","https://adms.apps.lara.state.mi.us/Mpsc/ViewMeetingMinutesDocument/277")))
+_qa=("Arkansas PSC quarterly report, Sep 30, 2022","https://apsc.arkansas.gov/wp-content/uploads/QR_9-30-22.pdf")
+pr("AR","Black Hills Energy (Arkansas gas)","Black Hills Corp.","Gas","21-097-U","2022-10-10",None,8.8,10.2,9.6,None,45.0,"Settled","About $10M already collected through riders also moves into base rates, and a new safety and integrity rider begins. The date is the company's announcement of the approval.","Black Hills release, Oct 10, 2022","https://www.globenewswire.com/en/news-release/2022/10/10/2531380/10381/en/Black-Hills-Corp-Natural-Gas-Utility-Receives-Approval-for-New-Rates-in-Arkansas.html")
+D[-1].update(req_ror=6.16,bill=4.0,bill_note="54 Ccf a month, about (+4.6%)",fsrc=dict(req_roe=_qa,req_ror=_qa,bill=("Black Hills Energy, Oct 12, 2022","https://www.blackhillsenergy.com/news/arkansas-public-service-commission-approves-black-hills-energy-rate-change")))
+_g="https://gmpsnapshot.greenmountainpower.com/wp-content/uploads/"
+_g26="2025/10/2025-08-29-PUC-Order-Approving-FY26-Base-Rates.pdf"
+pr("VT","Green Mountain Power","Energir","Electric","24-1709-TF","2024-08-26",None,None,None,9.97,None,None,"Not stated","Yearly rates under its multi-year plan, for the year from October 2024. The company asked for 5.26% more. The ROE comes from a formula in the plan.","Vermont PUC order on 2026 rates, which cites this one",_g+_g26,"order")
+D[-1].update(filed="2024-05-31")
+_gl=("GMP rate testimony, Jan 16, 2026",_g+"2026/01/2026-01-16-GMP-Prefiled-Direct-Testimony-of-Julie-Lieberman.pdf")
+_gs=("GMP rate filing, Jun 1, 2023",_g+"2023/06/Schedule-A-Narrative-Overview.pdf")
+pr("VT","Green Mountain Power","Energir","Electric","23-1852-TF","2023-08-23",36.2,None,None,9.58,None,None,"Not stated","Yearly rates under its multi-year plan, for the year from October 2023. The company asked for 5.29% more. The ROE comes from a formula in the plan.","GMP filing with the Vermont PUC, Sep 29, 2023",_g+"2026/02/2023-09-29-GMP-Cover-Letter.pdf")
+D[-1].update(filed="2023-06-01",fsrc=dict(appr_roe=_gl,req_rev=_gs,filed=_gs))
+pr("VT","Green Mountain Power","Energir","Electric","25-1955-PET","2026-08-28",None,None,None,None,None,None,"Not stated","Rates for the year from October 2026 rise 5.5%, against 7.5% asked. The commission allowed about $113M of $341M in resilience spending.","Valley News, Sep 9, 2026","https://vnews.com/2026/09/09/vermont-green-mountain-power-rate-hike/")
+_w1="https://www.wpr.org/economy/wisconsin-utility-regulators-approve-electric-gas-rate-hikes-we-energies-wisconsin-public-service"
+_wo=("PSCW Final Decision on Reopening, Dec 20, 2023 (copy hosted by We Energies)","https://www.we-energies.com/payment-bill/pdf/PSC-REF-487244-Order-Docket-5-UR-110.pdf")
+for _u,_s,_d,_p in (("Wisconsin Electric Power (We Energies)","Electric","5-UR-110","8.8% for electric customers"),("Wisconsin Electric Power (gas)","Gas","5-UR-110 (gas)","9.5% for gas customers"),("Wisconsin Gas","Gas","5-UR-110 (Wisconsin Gas)","6.2%")):
+    pr("WI",_u,"WEC Energy Group",_s,_d,"2022-12-29",None,None,None,9.8,None,53.0,"Not stated","Rates for 2023 rise "+_p+" overall. The commission voted in early December 2022; the date is the written order.","Wisconsin Public Radio, Dec 2, 2022",_w1)
+    D[-1].update(filed="2022-04-28",fsrc=dict(date=_wo,filed=_wo))
+pr("WI","Wisconsin Gas","WEC Energy Group","Gas","5-UR-110 (2024 reopener, Wisconsin Gas)","2023-12-20",22.2,21.6,None,9.8,None,None,"Not stated","Reopened two-year case setting 2024 rates (+2.79%).",*_wo,"order")
+D[-1].update(filed="2023-05-15")
+pr("WI","Wisconsin Gas","WEC Energy Group","Gas","5-UR-111 (Wisconsin Gas)","2024-12-19",None,34.5,None,9.8,None,52.75,"Fully litigated","2025 rates (+4.15%); another $58.0M (+6.71%) follows in 2026. Equity is the regulatory capital structure (53% financial target).","PSCW Final Decision 5-UR-111 (copy hosted by We Energies)","https://www.we-energies.com/pdfs/etariffs/wisconsin/electric-final-order.pdf","order")
+D[-1].update(filed="2024-04-12",appr_rb=1949.1,rb_basis="average net investment, 2025, at current rates",appr_cod=4.65)
+_nv=("NV Energy customer notice, Apr 2024","https://www.nvenergy.com/publish/content/dam/nvenergy/bill_inserts/2024/4_apr/GRC-Consumer-Session-Onsert_NORTH-Gas_2024_22_30.pdf")
+pr("NV","Sierra Pacific Power (gas)","Berkshire Hathaway Energy","Gas","24-02027","2024-09-17",11.1,None,10.4,9.5,None,None,"Fully litigated","The granted dollar amount is not in the sources we could read.","This Is Reno, Sep 18, 2024","https://thisisreno.com/2024/09/puc-denies-nv-energy-bid-to-triple-service-charge-in-northern-nevada")
+D[-1].update(filed="2024-02-23",fsrc=dict(req_rev=_nv,req_roe=_nv,filed=_nv))
+_ca=("CenterPoint application, Oct 29, 2024","https://www.centerpointenergy.com/en-us/Documents/cnpohratecaseapplication.pdf")
+_cp=("CenterPoint Energy investor presentation, 2026","https://investors.centerpointenergy.com/static-files/4c723166-a13a-46ee-ae37-b62297b54d24")
+pr("OH","CenterPoint Energy Ohio (formerly Vectren Energy Delivery of Ohio)","CenterPoint Energy","Gas","24-0832-GA-AIR","2026-01-07",99.5,51.3,None,9.79,None,52.9,"Settled","The commission changed the settlement: it cut the ROE by 0.06 points and spread the recovery of deferred pipe costs over 25 years instead of 15.","Ohio News, Jan 8, 2026","https://www.ohio.news/stories/five-things-to-know-for-thursday-jan-8/")
+D[-1].update(filed="2024-10-29",req_ror=7.49,fsrc=dict(req_rev=_ca,filed=_ca,req_ror=_ca,appr_eq=_cp,date=("PUCO minutes, Jan 7, 2026","https://dam.assets.ohio.gov/image/upload/puco.ohio.gov/Commission%20minutes/2026/January_7_2026.pdf")))
+pr("KY","Blue Grass Energy Cooperative","Member-owned cooperative","Electric","2025-00103","2025-07-21",3.186466,3.182481,None,None,None,None,"Fully litigated","The return is based on 2.12 times interest payments, not an ROE. The commission changed how the increase is spread across charges.","Kentucky PSC order, Jul 21, 2025","https://psc.ky.gov/PSCSCF/2025%20cases/2025-00103/20250721_PSC_ORDER.pdf","order")
+D[-1].update(filed="2025-05-07",bill=4.24,bill_note="1,163 kWh a month: $152.62 to $156.86")
+pr("KY","Jackson Energy Cooperative","Member-owned cooperative","Electric","2024-00324","2025-03-11",5.793612,5.797581,None,None,None,None,"Fully litigated","The return is based on 1.41 times interest payments, not an ROE.","Kentucky PSC order, Mar 11, 2025","https://psc.ky.gov/order_vault/Orders_2025/202400324_03112025.pdf","order")
+D[-1].update(filed="2024-12-26",bill=10.47,bill_note="1,100 kWh a month: $136.74 to $147.21")
+
+LABELS = {
+"Multi-year rate plan": ["20250029-GU","U-21565","U-21903","5-UR-111 (Wisconsin Gas)"],
+"Future test year": ["20250029-GU","20240046-GU"],
+"Storm and wildfire costs": ["20250029-GU"],
+"Low-income customers": ["U-20718"],
+"Riders and surcharges": ["21-097-U"],
+"Formula rates and annual adjusters": ["24-1709-TF","23-1852-TF"],
+"Settlement changed by commission": ["24-0832-GA-AIR"],
+}
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
