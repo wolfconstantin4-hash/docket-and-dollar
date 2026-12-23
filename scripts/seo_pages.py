@@ -25,7 +25,7 @@ def _shell(html, title, desc, canon, nav, home, body, signup_url, root, ix):
     ebar = ('<div class="ebar" id="ebar"><div class="wrap"><p><b>Free weekly rate case email</b><span>: new decisions, filings and ROEs every Monday</span></p>'
             f'<a class="ebtn" href="{E(signup_url)}" rel="noopener">Sign up free</a></div></div>')
     foot = html[html.index("<footer>"):html.index("</footer>") + 9]
-    i = html.index("<script>(()=>{const dd=document.querySelector('.dd')"); dd = html[i:html.index("</script>", i) + 9]
+    i = html.index("<script>document.querySelectorAll('.dd')"); dd = html[i:html.index("</script>", i) + 9]
     return (head + '<body data-page="seo">\n' + ebar + "\n" + hdr + '\n<main class="seo"><section class="band"><div class="wrap">\n' + body +
             "\n</div></section></main>\n" + foot.replace("__ROOT__", root).replace("__IX__", ix) + "\n" + dd + "\n</body>\n</html>\n")
 

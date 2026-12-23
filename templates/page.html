@@ -777,7 +777,7 @@ $('#sform').addEventListener('submit',e=>{e.preventDefault();const v=$('#semail'
   if(document.getElementById('hlast'))document.getElementById('hlast').innerHTML=ls.map(r=>`<li><b>${r.ukey?`<a href="${url('utilities','u-'+r.ukey)}">${e(r.utility)}</a>`:e(r.utility)}</b><small>${e(r.state)} · ${e(r.service)} · ${fd(r.date)}${r.appr_roe!=null?` · ROE ${Number(r.appr_roe).toFixed(2)}%`:''}${r.appr_rev!=null?` · granted $${r.appr_rev}M`:''}</small></li>`).join('')}
 })();
 </script>
-<script>(()=>{const dd=document.querySelector('.dd');if(!dd)return;const b=dd.querySelector('.ddb'),m=dd.querySelector('.ddm'),its=[...m.querySelectorAll('a')];let t;document.body.appendChild(m);const inside=n=>dd.contains(n)||m.contains(n);
+<script>document.querySelectorAll('.dd').forEach(dd=>{const b=dd.querySelector('.ddb'),m=dd.querySelector('.ddm'),its=[...m.querySelectorAll('a')];let t;document.body.appendChild(m);const inside=n=>dd.contains(n)||m.contains(n);
 const place=()=>{const r=b.getBoundingClientRect(),w=Math.min(340,innerWidth-24);m.style.width=w+'px';m.style.top=(r.bottom+2)+'px';m.style.left=Math.max(12,Math.min(r.left-12,innerWidth-w-12))+'px'};
 const open=f=>{clearTimeout(t);if(m.hidden){place();m.hidden=false;b.setAttribute('aria-expanded','true')}if(f)its[0].focus()};
 const close=r=>{m.hidden=true;b.setAttribute('aria-expanded','false');if(r)b.focus()};
@@ -788,8 +788,8 @@ if(matchMedia('(hover:hover)').matches){dd.addEventListener('mouseenter',()=>ope
 dd.addEventListener('focusout',e=>{if(!inside(e.relatedTarget))close()});m.addEventListener('focusout',e=>{if(!inside(e.relatedTarget))close()});
 document.addEventListener('click',e=>{if(!inside(e.target))close()});
 its.forEach(a=>a.addEventListener('click',()=>close()));
-addEventListener('resize',()=>close());addEventListener('scroll',()=>{if(!m.hidden)place()},{passive:true});document.querySelector('nav.scroll')?.addEventListener('scroll',()=>close(),{passive:true});
-})();</script>
+addEventListener('resize',()=>close());addEventListener('scroll',()=>{if(!m.hidden)place()},{passive:true});document.querySelector('nav.scroll')?.addEventListener('scroll',()=>{if(!m.hidden)place()},{passive:true});
+});</script>
 <script>(()=>{const f=document.getElementById('rform');if(!f||!window.__D)return;const $=i=>document.getElementById(i);
 const D=window.__D.DEC,by={};for(const x of D){const k=x.ukey+'|'+x.service;(by[k]=by[k]||[]).push(x)}
 const opts=Object.entries(by).map(([k,a])=>{a.sort((p,q)=>(q.date||'').localeCompare(p.date||''));const r=a.find(x=>x.appr_roe!=null);return r?{k,name:a[0].utility+' ('+a[0].state+', '+a[0].service.toLowerCase()+')',roe:r,eq:a.find(x=>x.appr_eq!=null)}:null}).filter(Boolean).sort((p,q)=>p.name.localeCompare(q.name));
@@ -814,7 +814,7 @@ $('rout').innerHTML=h;
 $('rmath').textContent=`$${rb.toLocaleString('en-US')}M × ${eq}% × ${Math.abs(d).toFixed(2)} points ÷ (1 − ${tx}%) = ${money(rev)} a year.`}
 f.addEventListener('input',calc);f.addEventListener('submit',e=>e.preventDefault());calc();
 })();</script>
-<script>addEventListener('load',()=>{const t=location.hash&&document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),60)});</script>
+<script>addEventListener('load',()=>{const t=location.hash&&document.getElementById(location.hash.slice(1));if(!t)return;let u=0;const s=()=>{u=1};['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,s,{once:true,passive:true}));[60,400,900,1600].forEach(d=>setTimeout(()=>{if(!u)t.scrollIntoView()},d))});</script>
 <script>(()=>{if(document.body.dataset.page!=='home'||!window.__D)return;const {DEC,CAL}=window.__D,$=i=>document.getElementById(i);
 const base=p=>{const a=document.querySelector(`nav a[href*="${p}/"]`);return a?a.getAttribute('href').split('#')[0]:p+'/'};
 const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
