@@ -2152,4 +2152,21 @@ UPD += [
 UPD += [
  dict(key=("IN","Gas","Cause 44880","2017-08-16"), utility="Midwest Natural Gas (Indiana)", was={"outcome":"Settled"}, set={"outcome":"Not stated"}, fsrc={}),
 ]
+# Blanks filled while writing the summaries, Dec 23, 2026. All from commission orders, except Duke Energy Florida (commission hearing transcript).
+_p=("MD PSC Order No. 92607, Aug 28, 2026","https://psc.maryland.gov/wp-content/uploads/2026/08/Order_PepcoRateAdj-9820.pdf")
+_a=("IURC order, Jun 17, 2026","https://www.in.gov/iurc/files/ord_46258_061726.pdf")
+_c=("IURC order, Feb 3, 2025","https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/4355f179-6be2-ef11-8eea-001dd8067cf7/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_45990_020325.pdf")
+_i=("IURC order, May 8, 2024","https://www.in.gov/iurc/files/ord_45933_050824.pdf")
+_e=("MO PSC Report and Order, Dec 16, 2026","https://www.efis.psc.mo.gov/Document/Display/902824")
+_t=("FPSC Order PSC-2025-0038-FOF-EI","https://www.floridapsc.com/library/filings/2025/01328-2025/01328-2025.pdf")
+_d=("FPSC hearing transcript, Aug 21, 2024","https://www.floridapsc.com/library/filings/2024/08846-2024/08846-2024.pdf")
+UPD += [
+ dict(key=("MD","Electric","Case No. 9820","2026-08-28"),set=dict(req_roe=10.5,appr_roe=9.4,appr_eq=50.5,appr_ror=7.22),fsrc=dict(req_roe=_p,appr_roe=_p,appr_eq=_p,appr_ror=_p)),
+ dict(key=("IN","Electric","Cause 46258","2026-06-17"),set=dict(appr_roe=9.5),fsrc=dict(appr_roe=_a)),
+ dict(key=("IN","Electric","Cause 45990","2025-02-03"),set=dict(req_roe=10.4,appr_roe=9.8),fsrc=dict(req_roe=_c,appr_roe=_c)),
+ dict(key=("IN","Electric","Cause 45933","2024-05-08"),set=dict(req_roe=10.5,appr_roe=9.85),fsrc=dict(req_roe=_i,appr_roe=_i)),
+ dict(key=("MO","Electric","ER-2026-0143","2026-12-16"),set=dict(appr_eq=52.19,appr_ror=7.25),fsrc=dict(appr_eq=_e,appr_ror=_e)),
+ dict(key=("FL","Electric","20240026-EI","2024-12-03"),set=dict(appr_eq=54.0),fsrc=dict(appr_eq=_t)),
+ dict(key=("FL","Electric","20240025-EI","2024-08-21"),set=dict(appr_eq=53.0),fsrc=dict(appr_eq=_d)),
+]
 # ---- new updates go above this line ----

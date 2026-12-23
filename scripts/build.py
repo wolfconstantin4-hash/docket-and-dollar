@@ -5,6 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "data"))
 from decisions_raw import D
 from pending import CAL
+import summaries as SM
 from updates import UPD
 import terms as TM
 import commissions as CM
@@ -46,12 +47,20 @@ for i, r in enumerate(sorted(D, key=lambda r: r["date"], reverse=True)):
     r["id"] = i
     r["ukey"] = slug(re.sub(r"\s*\(.*?\)", "", r["utility"]))
     r["recs"] = next((v for (dk, pre), v in EX.REC.items() if dk == r["docket"] and r["utility"].startswith(pre)), [])
-    r["issues"] = EX.ISSUES.get(r["docket"], [])
-    r["tags"] = EX.TAGS.get(r["docket"] if r["docket"] != "n/s" else f"{r['state']}|{r['date']}", [])
+    _key = r["docket"] if r["docket"] != "n/s" else f"{r['state']}|{r['date']}"
+    r["issues"] = SM.ISSUES.get(_key) or EX.ISSUES.get(r["docket"]) or EX.ISSUES.get(_key, [])
+    if _key in SM.ROE_WHY: r["roe_why"] = SM.ROE_WHY[_key]
+    r["tags"] = EX.TAGS.get(_key, [])
     r["share"] = round(100 * r["appr_rev"] / r["req_rev"], 1) if r.get("appr_rev") is not None and (r.get("req_rev") or 0) > 0 else None
     r["months"], r["months_approx"] = months_between(r.get("filed"), r["date"])
     r["fsrc"] = {k: list(v) for k, v in r.get("fsrc", {}).items()}
+    if _key in SM.SRC and _key in SM.ROE_WHY: r["fsrc"]["roe_why"] = list(SM.SRC[_key])
     dec.append(r)
+
+_sk = {r["docket"] if r["docket"] != "n/s" else f"{r['state']}|{r['date']}" for r in dec}
+_so = sorted(k for k in set(SM.ISSUES) | set(SM.ROE_WHY) | set(SM.SRC) if k not in _sk)
+if _so:
+    sys.exit("Summaries in data/summaries/ have no matching decision (fix the key): " + ", ".join(_so))
 
 # Every topic label key must match a decision row (docket, or STATE|date when the docket is n/s)
 _keys = {r["docket"] if r["docket"] != "n/s" else f"{r['state']}|{r['date']}" for r in dec}
