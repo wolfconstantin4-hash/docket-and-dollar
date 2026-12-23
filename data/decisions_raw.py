@@ -2864,5 +2864,67 @@ LABELS = {
 "Cost of capital only": ["A.22-04-008 et al. (D.24-10-008)","A.21-08-013 et al. (D.22-11-018)"],
 "Formula rates and annual adjusters": ["A.22-04-008 et al. (D.24-10-008)","A.21-08-013 et al. (D.22-11-018)","19-0436"],
 }
+# Batch 31 (round 27, part 2), Dec 23, 2026: Tennessee, Kentucky cooperatives, Pennsylvania, Illinois, Mississippi. LABELS at the end.
+_tp="https://tpucdockets.tn.gov/archive/filings/"
+def _t(u,h,s,n,dt,rr,ar,qr,r,eq,out,note,when,f,**k):
+    pr("TN",u,h,s,n,dt,rr,ar,qr,r,None,eq,out,note,"Tennessee commission order, "+when,_tp+f,"order")
+    D[-1].update(**k)
+_no=" The ROE was carried over from an earlier case, so none is listed here."
+_t("Atmos Energy (Tennessee)","Atmos Energy","Gas","21-00019","2021-07-19",11.108072,10.467763,None,None,None,"Settled","Yearly rate review. The amount asked is the company's updated figure. The fixed monthly charge for homes rose from $15.65 to $18.00 in summer and from $17.65 to $20.00 in winter."+_no,"Jul 19, 2021","2021/2100019aa.pdf",filed="2021-02-01")
+_t("Atmos Energy (Tennessee)","Atmos Energy","Gas","19-00018","2019-06-27",0.861355,0.023824,None,None,None,"Not stated","Yearly rate review. The company lowered its request to the approved amount during the case, and no issue was left in dispute."+_no,"Jun 27, 2019","2019/1900018ae.pdf",filed="2019-02-01")
+_t("Atmos Energy (Tennessee)","Atmos Energy","Gas","18-00067","2018-12-04",-5.031996,-5.031996,None,None,None,"Not stated","Yearly rate review. Rates fell mainly because of the 2017 federal tax cut. The parties agreed that the request should be approved."+_no,"Dec 4, 2018","2018/1800067af.pdf",filed="2018-06-15")
+_t("Atmos Energy (Tennessee)","Atmos Energy","Gas","17-00091","2018-08-01",None,0.382182,None,None,None,"Partly settled","Yearly true-up for June 2016 to May 2017. The commission decided only how to treat federal income tax; the parties agreed on the rest. The order states no ROE.","Aug 1, 2018","2017/1700091az.pdf",filed="2017-08-31")
+_t("Chattanooga Gas","Southern Company","Gas","21-00048","2021-11-01",11.783474,11.545439,None,None,None,"Settled","Yearly rate review. Rates can rise by no more than $6.8M a year, so homes pay about $4.38 more a month instead of $7.36. Commission vote August 9, 2021. The order states no ROE.","Nov 1, 2021","2021/2100048al.pdf",filed="2021-04-20",appr_ror=7.12,bill=4.38,bill_note="Average home, with the yearly limit applied")
+_t("Chattanooga Gas","Southern Company","Gas","20-00049","2020-10-27",None,4.758576,None,None,None,"Settled","Yearly rate review. Rates rose about 13.9% for every customer class. Commission vote September 14, 2020. The order states no ROE.","Oct 27, 2020","2020/2000049aq.pdf",filed="2020-05-29")
+_t("Kingsport Power (AEP Appalachian Power)","American Electric Power","Electric","16-00001","2016-10-19",12.118173,8.618085,10.66,9.85,42.43,"Settled","The settlement was approved without changes. The average home bill rose 4.23%. The equity share includes debt of the parent company.","Oct 19, 2016","2016/1600001fp.pdf",filed="2016-01-04",appr_rb=82.748426,req_ror=6.69,appr_ror=6.175,appr_cod=3.94)
+
+_ks="https://psc.ky.gov/pscscf/"
+def _q(u,n,dt,rr,ar,tier,url,f,when,b=None,bn=None,x="",**k):
+    pr("KY",u,"Member-owned cooperative","Electric",n,dt,rr,ar,None,None,None,None,"Fully litigated",f"The return is based on {tier} times interest payments, not an ROE."+x,"Kentucky PSC order, "+when,url,"order")
+    D[-1].update(filed=f,**k)
+    if b: D[-1].update(bill=b,bill_note=bn)
+_q("Shelby Energy Cooperative","2024-00351","2025-07-23",2.332517,2.254119,"2.00","https://psc.ky.gov/order_vault/Orders_2025/202400351_07232025.pdf","2024-12-10","Jul 23, 2025",13.38,"1,264 kWh a month: $151.49 to $164.87")
+_q("Shelby Energy Cooperative","2016-00434","2017-07-31",1.99764,1.99691,"1.86",_ks+"2016%20Cases/2016-00434/20170731_PSC_ORDER.pdf","2017-02-07","Jul 31, 2017",7.9,"1,340 kWh a month: $128.90 to $136.80",req_rb=71.855405,appr_rb=71.472716)
+_q("Meade County Rural Electric Cooperative","2020-00131","2020-09-16",1.404525,1.224929,"2.10",_ks+"2020%20Cases/2020-00131//20200916_PSC_ORDER.pdf","2020-06-05","Sep 16, 2020")
+_q("Grayson Rural Electric Cooperative","2018-00272","2019-03-28",1.579291,1.568168,"2.00",_ks+"2018%20Cases/2018-00272/20190328_PSC_ORDER.pdf","2018-10-03","Mar 28, 2019",x=" The fixed charge for homes rose from $15.00 to $21.25 a month. The commission also ordered a management audit.",req_rb=55.584018,appr_rb=55.44026)
+_q("Jackson Purchase Energy","2021-00358","2022-04-08",7.301495,6.846816,"2.00",_ks+"2021%20Cases/2021-00358/20220408_PSC_ORDER.pdf","2021-10-15","Apr 8, 2022",20.24,"Average home: $134.92 to $155.16 a month"," The company lowered its request to $7.12M during the case.")
+_q("South Kentucky Rural Electric Cooperative","2021-00407","2022-06-30",8.685396,5.744145,"2.00",_ks+"2021%20Cases/2021-00407/20220630_PSC_ORDER.pdf","2021-12-14","Jun 30, 2022")
+_q("Fleming-Mason Energy Cooperative","2023-00223","2024-06-28",2.754137,1.827333,"2.00",_ks+"2023%20Cases/2023-00223//20240628_PSC_ORDER.pdf","2023-08-28","Jun 28, 2024",x=" The company lowered its request to $1.94M during the case. The fixed charge for homes rose from $15.57 to $19.00 a month.")
+_q("Taylor County Rural Electric Cooperative","2023-00147","2024-04-05",6.377262,6.16745,"2.00",_ks+"2023%20Cases/2023-00147//20240405_PSC_ORDER.pdf","2023-06-06","Apr 5, 2024",19.7,"1,113 kWh a month: $100.62 to $120.32")
+_q("Cumberland Valley Electric","2016-00169","2017-02-06",1.975812,1.67968,"2.00",_ks+"2016%20Cases/2016-00169//20170206_PSC_ORDER.pdf","2016-06-23","Feb 6, 2017",5.4,"1,147 kWh a month: $106.91 to $112.31"," The company asked for 2.26 times.",appr_rb=66.056925)
+_q("Big Sandy Rural Electric Cooperative","2017-00374","2018-04-26",0.927642,1.008775,"2.00",_ks+"2017%20Cases/2017-00374/20180426_PSC_ORDER.pdf","2017-10-30","Apr 26, 2018",7.42,"1,088 kWh a month: $109.10 to $116.52"," The commission granted more than the company asked.",appr_rb=34.048121)
+pr("KY","Nolin Rural Electric Cooperative","Member-owned cooperative","Electric","2016-00367","2017-06-21",5.342889,4.969492,None,None,None,None,"Fully litigated","The return is based on 1.73 times debt payments, not an ROE. The commission rejected the interest-only measure the company used.","Kentucky PSC order, Jun 21, 2017",_ks+"2016%20Cases/2016-00367/20170621_PSC_ORDER.pdf","order")
+D[-1].update(filed="2017-01-04",req_rb=74.426699,appr_rb=73.606017,bill=12.09,bill_note="1,127 kWh a month: $105.91 to $118.00")
+
+pr("PA","Peoples Natural Gas","Essential Utilities","Gas","R-2018-3006818","2019-10-03",94.9,59.5,None,None,None,None,"Settled","The settlement put the Peoples and Equitable divisions on the same rates. Homes in the Equitable division pay $9.05 more a month. The release gives no ROE.","Pennsylvania PUC release, Oct 3, 2019","https://www.puc.pa.gov/press-release/2019/puc-approves-lower-rate-increase-than-requested-by-peoples-natural-gas","release")
+D[-1].update(filed="2019-01-28",bill=5.6,bill_note="Average home, Peoples division: $74.24 to $79.84 a month")
+pr("PA","Columbia Gas of Pennsylvania","NiSource","Gas","R-2018-2647577","2018-12-06",46.9,26.0,None,None,None,None,"Settled","About $23.8M from the 2017 federal tax cut is returned to customers separately over 18 months. No ROE is reported.","Pittsburgh Tribune-Review","https://archive.triblive.com/news/regional/state-cuts-columbia-gas-rate-hike-in-half-company-to-refund-23-8-million-to-customers")
+D[-1].update(filed="2018-03-16",bill=4.11,bill_note="70 therms a month: $91.63 to $95.74",fsrc=dict(date=("The Bradford Era, Dec 7, 2018","https://bradfordera.com/2018/12/07/puc-reduces-rate-increase-by-columbia-gas")))
+pr("PA","UGI Electric","UGI Corp.","Electric","R-2017-2640058","2018-10-25",9.2,3.2,None,None,None,None,"Fully litigated","The company lowered its request to $7.7M to reflect the 2017 federal tax cut and other changes.","UGI Utilities 2018 annual report (10-K)","https://sec.gov/Archives/edgar/data/100548/000010054818000021/ugiutilitiesinc10-k2018.htm")
+D[-1].update(filed="2018-01-26")
+
+pr("IL","Nicor Gas","Southern Company Gas","Gas","17-0124","2018-01-31",208.5,137.1,None,None,None,None,"Not stated","Nicor's first rate increase in nearly a decade, approved 5-0.","NBC Chicago, Feb 1, 2018","https://www.nbcchicago.com/news/local/commission-approves-first-nicor-rate-hike-in-nearly-a-decade-472174113.html")
+_a18="https://www.effinghamradio.com/2018/11/03/icc-sets-new-electric-and-gas-rates-for-ameren/"
+_q3=("Ameren 10-Q, third quarter 2018","https://www.sec.gov/Archives/edgar/data/18654/000100291018000140/aee-2018q3.htm")
+pr("IL","Ameren Illinois","Ameren","Gas","18-0463","2018-11-01",48.5,31.7,None,9.87,None,50.0,"Settled","The commission approved an agreement among the parties.","Effingham Radio, Nov 3, 2018",_a18)
+D[-1].update(filed="2018-01-31",appr_rb=1600.0,fsrc=dict(appr_roe=_q3,appr_eq=_q3,appr_rb=_q3))
+pr("IL","Ameren Illinois","Ameren","Electric","18-0807","2018-11-01",None,71.6,None,None,None,None,"Not stated","Yearly update under the state's formula rate law, for 2019 rates.","Effingham Radio, Nov 3, 2018",_a18)
+D[-1].update(filed="2018-04-16")
+_cu="https://www.citizensutilityboard.org/blog/"
+pr("IL","Ameren Illinois","Ameren","Electric","20-0381","2020-12-09",None,-48.7,None,None,None,None,"Not stated","Yearly update under the state's formula rate law, for 2021 rates.","Citizens Utility Board, Dec 10, 2020",_cu+"2020/12/10/qa-on-the-comed-and-ameren-rate-cuts/")
+pr("IL","Ameren Illinois","Ameren","Electric","n/s (Ameren Illinois 2021 formula update)","2021-12-13",64.092,57.609,None,None,None,None,"Not stated","Yearly update under the state's formula rate law, for 2022 rates. The vote was 4-1.","Citizens Utility Board, Dec 15, 2021",_cu+"2021/12/15/cub-statement-on-amerens-57-6-million-electric-rate-hike/")
+D[-1].update(filed="2021-04")
+pr("IL","Ameren Illinois","Ameren","Electric","22-0297","2022-12-01",83.187,61.0,None,None,None,None,"Not stated","The last yearly update under the state's formula rate law, for 2023 rates. The approved amount is rounded in the source.","Citizens Utility Board, Dec 6, 2022",_cu+"2022/12/06/goodbye-formula-rates-cub-helps-cut-amerens-final-formula-hike-by-millions/")
+D[-1].update(filed="2022-04")
+
+_er=("Entergy 2023 annual report (10-K), regulatory note","https://www.sec.gov/Archives/edgar/data/7323/000006598424000012/R11.htm")
+pr("MS","Entergy Mississippi","Entergy","Electric","n/s (Entergy Mississippi 2022 plan)","2022-07-12",None,48.606128,None,None,None,None,"Not stated","Yearly formula plan. A 4% limit cut the first figure of about $70M. The state supreme court upheld the order in September 2024.","Mississippi Supreme Court opinion, 2022-UR-00803-SCT","https://caselaw.findlaw.com/court/ms-supreme-court/116588306.html")
+D[-1].update(filed="2022-03")
+pr("MS","Entergy Mississippi","Entergy","Electric","2022-UN-137 (2023 plan)","2023-06-13",None,26.5,None,None,None,None,"Settled","Yearly formula plan.",_er[0],_er[1])
+D[-1].update(fsrc=dict(date=("Entergy investor page, list of regulatory decisions","https://investors.entergy.com/investors/regulatory-and-other-information-1/regulatory-and-other-information/default.aspx")))
+
+LABELS = {
+"Formula rates and annual adjusters": ["21-00019","19-00018","18-00067","17-00091","21-00048","20-00049","18-0807","20-0381","n/s (Ameren Illinois 2021 formula update)","22-0297","n/s (Entergy Mississippi 2022 plan)","2022-UN-137 (2023 plan)"],
+}
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
