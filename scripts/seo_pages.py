@@ -1,0 +1,117 @@
+"""One static page per utility and per state, readable without scripts, for search engines.
+Called from build.py. Pages: utilities/<key>/ and states/<state-name>/."""
+import os, re, html as H, statistics, datetime
+
+def _slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+def _d(s):
+    try: d = datetime.date.fromisoformat(s); return f"{d:%b} {d.day}, {d.year}"
+    except Exception: return s or "–"
+def _ym(s):
+    m = re.match(r"^(\d{4})-(\d{2})$", s or "")
+    return datetime.date(int(m.group(1)), int(m.group(2)), 1).strftime("%b %Y") if m else s
+def _m(v): return "–" if v is None else (f"{v:,.1f}" if v < 100 else f"{v:,.0f}")
+def _p(v): return "–" if v is None else f"{v:.2f}%"
+def _avg(xs): xs = [x for x in xs if x is not None]; return sum(xs) / len(xs) if xs else None
+def _med(xs): xs = [x for x in xs if x is not None]; return statistics.median(xs) if xs else None
+E = H.escape
+
+def _shell(html, title, desc, canon, nav, home, body, signup_url, root, ix):
+    head = html[:html.index("</head>")]
+    head = (head.replace("__TITLE__", E(title)).replace("__DESC__", E(desc)).replace("__CANON__", canon)
+                .replace("__PAGECSS__", "main#none").replace("__ROOT__", root).replace("__IX__", ix))
+    head += "<style>.seo h1{margin:6px 0 4px}.seo .sub{color:var(--mute);margin:0 0 18px}.seo h2{margin-top:40px}.seo td small{display:block;color:var(--mute)}.seo .crumb{font-size:14px;margin:0 0 6px}.seo .crumb a{color:var(--mute)}.seo ul.cols{columns:3 220px;padding-left:18px}</style>\n</head>\n"
+    hdr = html[html.index('<header class="top">'):html.index("</header>") + 9].replace("__NAV__", nav).replace("__HOME__", home)
+    ebar = ('<div class="ebar" id="ebar"><div class="wrap"><p><b>Free weekly rate case email</b><span>: new decisions, filings and ROEs every Monday</span></p>'
+            f'<a class="ebtn" href="{E(signup_url)}" rel="noopener">Sign up free</a></div></div>')
+    foot = html[html.index("<footer>"):html.index("</footer>") + 9]
+    i = html.index("<script>(()=>{const dd=document.querySelector('.dd')"); dd = html[i:html.index("</script>", i) + 9]
+    return (head + '<body data-page="seo">\n' + ebar + "\n" + hdr + '\n<main class="seo"><section class="band"><div class="wrap">\n' + body +
+            "\n</div></section></main>\n" + foot.replace("__ROOT__", root).replace("__IX__", ix) + "\n" + dd + "\n</body>\n</html>\n")
+
+def _dec_table(rows, root, ix, show_utility=True, show_state=True):
+    hd = "<th>Date</th>" + ("<th>Utility</th>" if show_utility else "") + ("<th>State</th>" if show_state else "") + \
+         '<th>Service</th><th class="n">Asked $M</th><th class="n">Granted $M</th><th class="n">ROE asked / allowed</th><th class="n">Equity</th><th>Outcome</th><th>Docket and source</th>'
+    out = []
+    for r in sorted(rows, key=lambda r: r["date"], reverse=True):
+        roe = f'{_p(r["req_roe"]) if r["req_roe"] is not None else "–"} / {_p(r["appr_roe"]) if r["appr_roe"] is not None else "–"}'
+        eq = _p(r["appr_eq"]).replace(".00%", "%") if r.get("appr_eq") is not None else "–"
+        src = f'<a href="{E(r["url"])}" rel="noopener">{E(r["src"])}</a>' if r.get("url") else E(r.get("src") or "–")
+        ver = " <small>Not yet checked against the order</small>" if r.get("src_type") == "press" else ""
+        out.append("<tr><td>" + _d(r["date"]) + "</td>" +
+                   (f'<td><a href="{root}utilities/{r["ukey"]}/{ix}">{E(r["utility"])}</a></td>' if show_utility else "") +
+                   (f'<td><a href="{root}states/{_slug(r["_sn"])}/{ix}">{E(r["_sn"])}</a></td>' if show_state else "") +
+                   f'<td>{E(r["service"])}</td><td class="n">{_m(r["req_rev"])}</td><td class="n">{_m(r["appr_rev"])}</td><td class="n">{roe}</td><td class="n">{eq}</td>'
+                   f'<td>{E(r["outcome"] or "–")}</td><td>{E(r["docket"] or "–")}<small>{src}{ver}</small></td></tr>')
+    return f'<div class="scroll"><table class="stack"><thead><tr>{hd}</tr></thead><tbody>{"".join(out)}</tbody></table></div>'
+
+def _pend(cal, root, ix):
+    if not cal: return ""
+    li = "".join(f'<li><b>{E(c["utility"])}</b> ({E(c["service"])}, {E(c["state"])}): '
+                 f'{"$" + _m(c["req_rev"]) + "M a year requested" if c.get("req_rev") is not None else "amount not stated"}'
+                 f'{", ROE " + _p(c["req_roe"]) + " requested" if c.get("req_roe") is not None else ""}; filed {_d(c.get("filed"))}. {E(c.get("due_note") or "")}</li>' for c in cal)
+    return f'<h2>Pending rate cases</h2><ul>{li}</ul><p><a href="{root}calendar/{ix}">Full rate case calendar &rarr;</a></p>'
+
+def _figs(rows):
+    roe = _avg([r["appr_roe"] for r in rows]); sh = _med([r.get("share") for r in rows])
+    return (f'<div class="figs" style="max-width:720px"><div><span class="big">{_p(roe) if roe is not None else "–"}</span><small>average allowed ROE</small></div>'
+            f'<div><span class="big">{str(round(sh)) + "%" if sh is not None else "–"}</span><small>of requested revenue granted (median)</small></div>'
+            f'<div><span class="big">{len(rows)}</span><small>decisions tracked</small></div></div>'), roe
+
+def _seat(p):
+    if p["name"] == "Vacant": return "Seat vacant"
+    b = p.get("by") or ""
+    if not b: return f'Elected, {p["party"]}' if p["party"] in ("Republican", "Democrat") else "–"
+    if b.startswith("Elected by "): return b
+    if re.fullmatch(r"(SC|Virginia) General Assembly", b): return "Elected by the " + b
+    t = b if b.startswith("Appointed") else ("Appointed " + b[0].lower() + b[1:] if b.startswith("Jointly") else "Appointed by " + b)
+    return t + (f' ({p["by_party"]})' if p.get("by_party") else "")
+
+def build(html, docs, dec, cal, coms, make_nav, site_url, signup_url, ix):
+    sn = {c["code"]: c["state"] for c in coms}
+    for r in dec: r["_sn"] = sn.get(r["state"], r["state"])
+    root = "../../"; home = root + ix; urls = []
+    # utilities
+    U = {}
+    for r in dec: U.setdefault(r["ukey"], []).append(r)
+    for k, rows in U.items():
+        rows = sorted(rows, key=lambda r: r["date"], reverse=True); name = re.sub(r"\s*\(.*?\)", "", rows[0]["utility"]).strip(); hold = rows[0]["holding"]
+        states = sorted({r["_sn"] for r in rows}); first = min(r["date"] for r in rows)[:4]
+        figs, roe = _figs(rows); last = rows[0]
+        lastt = (f'Latest decision: {_d(last["date"])}, {last["service"].lower()}, {last["_sn"]}'
+                 + (f', allowed ROE {_p(last["appr_roe"])}' if last["appr_roe"] is not None else "")
+                 + (f', ${_m(last["appr_rev"])}M granted' if last["appr_rev"] is not None else "")
+                 + (f' of ${_m(last["req_rev"])}M asked' if last["appr_rev"] is not None and last["req_rev"] is not None else "") + ".")
+        title = f"{name} rate cases: allowed ROE and decisions | Docket & Dollar"
+        desc = (f"{name} rate case history: {len(rows)} decision{'s' if len(rows) > 1 else ''} since {first}"
+                + (f", average allowed ROE {_p(roe)}" if roe is not None else "") + f". {lastt} Free, with links to each order.")
+        pc = [c for c in cal if _slug(re.sub(r"\s*\(.*?\)", "", c["utility"])) == k]
+        body = (f'<p class="crumb"><a href="{root}utilities/{ix}">Utilities</a></p><h1>{E(name)}</h1>'
+                f'<p class="sub">{E(hold)} · {", ".join(f"<a href=\"{root}states/{_slug(s)}/{ix}\">{E(s)}</a>" for s in states)}</p>{figs}<p>{E(lastt)}</p>'
+                f'<h2>Rate case decisions</h2>{_dec_table(rows, root, ix, show_utility=len({r["utility"] for r in rows}) > 1, show_state=len(states) > 1)}{_pend(pc, root, ix)}'
+                f'<p style="margin-top:28px"><a href="{root}utilities/{ix}#u-{k}">Open {E(name)} in the interactive database, with credit ratings &rarr;</a></p>')
+        canon = f"{site_url}utilities/{k}/"
+        d_ = os.path.join(docs, "utilities", k); os.makedirs(d_, exist_ok=True)
+        open(os.path.join(d_, "index.html"), "w", encoding="utf-8").write(_shell(html, title, desc, canon, make_nav(root, "utilities"), home, body, signup_url, root, ix))
+        urls.append(canon)
+    # states
+    for c in coms:
+        code, st = c["code"], c["state"]; rows = [r for r in dec if r["state"] == code]; s = _slug(st)
+        figs, roe = _figs(rows) if rows else ("", None)
+        ut = sorted({(re.sub(r"\s*\(.*?\)", "", r["utility"]).strip(), r["ukey"]) for r in rows})
+        title = f"{st} utility rate cases, allowed ROE and commissioners | Docket & Dollar"
+        desc = (f"{st} electric and gas rate cases: {len(rows)} decisions tracked"
+                + (f", average allowed ROE {_p(roe)}" if roe is not None else "") + f", pending cases and the commissioners of the {c['name']}. Free, with links to each order.")
+        ppl = "".join(f'<tr><td>{E(p["name"])}{" (chair)" if p["chair"] else ""}</td><td>{E(_seat(p))}</td><td>{E(("Term ends " + _d(p["end"])) if p.get("end") and re.match(r"^\d{4}-\d{2}-\d{2}$", p["end"]) else (("Term ends " + _ym(p["end"]) + (" (est.)" if p.get("end_est") else "")) if p.get("end") else "–"))}</td></tr>' for p in c["people"])
+        body = (f'<p class="crumb"><a href="{root}states/{ix}">States</a></p><h1>{E(st)} utility rate cases</h1>'
+                f'<p class="sub">{E(c["name"])} · {E(c["sel"])} · {c["seats"]} seats · <a href="{E(c["web"])}" rel="noopener">commission website</a></p>'
+                + (figs + f'<h2>Rate case decisions</h2>{_dec_table(rows, root, ix, show_state=False)}' if rows else "<p>No decisions in our database yet for this state.</p>")
+                + _pend([k for k in cal if k["state"] == code], root, ix)
+                + (f'<h2>Utilities</h2><ul class="cols">{"".join(f"<li><a href=\"{root}utilities/{k}/{ix}\">{E(n)}</a></li>" for n, k in ut)}</ul>' if ut else "")
+                + f'<h2>Commissioners</h2><div class="scroll"><table class="stack"><thead><tr><th>Commissioner</th><th>How they got the seat</th><th>Term</th></tr></thead><tbody>{ppl}</tbody></table></div>'
+                + f'<p style="margin-top:28px"><a href="{root}states/{ix}#s-{code}">Open the {E(st)} scorecard in the interactive database &rarr;</a></p>')
+        canon = f"{site_url}states/{s}/"
+        d_ = os.path.join(docs, "states", s); os.makedirs(d_, exist_ok=True)
+        open(os.path.join(d_, "index.html"), "w", encoding="utf-8").write(_shell(html, title, desc, canon, make_nav(root, "states"), home, body, signup_url, root, ix))
+        urls.append(canon)
+    for r in dec: r.pop("_sn", None)
+    return urls

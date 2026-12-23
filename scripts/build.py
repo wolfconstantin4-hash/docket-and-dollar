@@ -48,7 +48,7 @@ for i, r in enumerate(sorted(D, key=lambda r: r["date"], reverse=True)):
     r["recs"] = next((v for (dk, pre), v in EX.REC.items() if dk == r["docket"] and r["utility"].startswith(pre)), [])
     r["issues"] = EX.ISSUES.get(r["docket"], [])
     r["tags"] = EX.TAGS.get(r["docket"] if r["docket"] != "n/s" else f"{r['state']}|{r['date']}", [])
-    r["share"] = round(100 * r["appr_rev"] / r["req_rev"], 1) if r.get("appr_rev") and r.get("req_rev") else None
+    r["share"] = round(100 * r["appr_rev"] / r["req_rev"], 1) if r.get("appr_rev") is not None and (r.get("req_rev") or 0) > 0 else None
     r["months"], r["months_approx"] = months_between(r.get("filed"), r["date"])
     r["fsrc"] = {k: list(v) for k, v in r.get("fsrc", {}).items()}
     dec.append(r)
@@ -185,6 +185,7 @@ import html as _h
 TOOLS = [
     ("calc", "Rate case planner", "What a commission is likely to allow: share granted, ROE range, peers"),
     ("roecalc", "ROE impact calculator", "What a change in allowed ROE is worth a year and per customer"),
+    ("billcalc", "Bill impact calculator", "What an increase means per customer for homes, businesses and industry"),
     ("exhibit", "Exhibit builder", "Allowed ROE peer table to copy or download as Excel"),
 ]
 def tools_menu(root, on):
@@ -194,7 +195,15 @@ def tools_menu(root, on):
     cls = ' on" aria-current="page' if on else ''
     return (f'<span class="dd"><a class="ddb{cls}" href="{base}" aria-haspopup="true" aria-expanded="false" aria-controls="ddm">Tools<i aria-hidden="true"></i></a>'
             f'<span class="ddm" id="ddm" role="menu" aria-label="Tools" hidden>{items}</span></span>')
+_sl = lambda x: re.sub(r"[^a-z0-9]+", "-", x.lower()).strip("-")
+_uu = sorted({(re.sub(r"\s*\(.*?\)", "", r["utility"]).strip(), r["ukey"]) for r in dec}, key=lambda t: t[0].lower())
+html = html.replace("__SEO_UL__", "".join(f'<li><a href="__ROOT__utilities/{k}/{IX}">{_h.escape(n)}</a></li>' for n, k in _uu))
+html = html.replace("__SEO_SL__", "".join(f'<li><a href="__ROOT__states/{_sl(c["state"])}/{IX}">{_h.escape(c["state"])}</a></li>' for c in sorted(coms, key=lambda c: c["state"])))
 pages_out = []
+def make_nav(root, slug):
+    on = ' class="on" aria-current="page"'
+    n = "".join(tools_menu(root, s2 == slug) if s2 == "tools" else '<a href="' + root + s2 + '/' + IX + '"' + (on if s2 == slug else "") + '>' + l2 + '</a>' for s2, l2, *_ in PAGES if s2 != "home")
+    return n + '<a href="#contact">Contact</a>'
 for slug, label, title, desc in PAGES:
     root = "" if slug == "home" else "../"
     home = (root + IX) if (root or IX) else "./"
@@ -219,6 +228,9 @@ from settings import SITE_NAME
 import excel
 excel.write(os.path.join(docs, "downloads", "docket-and-dollar-database.xlsx"), dec, sorted(CAL, key=lambda c: c["due"] or "9999"), coms, UPDATED, SITE_NAME)
 
+# One static page per utility and per state (search engines read these without scripts).
+import seo_pages
+pages_out += seo_pages.build(html, docs, dec, CAL, coms, make_nav, SITE_URL, SIGNUP_PAGE_URL, IX)
 # Custom domain for GitHub Pages, plus robots and sitemap.
 from urllib.parse import urlparse
 open(os.path.join(docs, "CNAME"), "w").write(urlparse(SITE_URL).netloc + "\n")

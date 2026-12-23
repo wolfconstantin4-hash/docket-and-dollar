@@ -258,6 +258,17 @@ PEOPLE = {
  ("KS", "Andrew French"): dict(by="Gov. Laura Kelly", by_party="Democrat", by_src="https://kcc.ks.gov/news-06-24-20"),
  ("KS", "Dwight Keen"): dict(by="Gov. Laura Kelly (2026 term; first appointed by Gov. Jeff Colyer, R, 2018)", by_party="Democrat", by_src="https://kcc.ks.gov/about-us/meet-the-commissioners"),
  ("KS", "Annie Kuether"): dict(role="Former Democratic state representative (ranking member, House utilities committee)", role_src="https://www.kcc.ks.gov/annie-kuether", by="Gov. Laura Kelly", by_party="Democrat", by_src="https://kcc.ks.gov/about-us/meet-the-commissioners"),
+ # Data update 18 (Dec 23, 2026)
+ ("NY", "Uchenna Bright"): dict(by="Gov. Kathy Hochul (Senate confirmed Jun 2024)", by_party="Democrat", by_src="https://www.governor.ny.gov/news/governor-hochul-announces-confirmation-administration-appointees-senate-1"),
+ ("NY", "Denise Sheehan"): dict(by="Gov. Kathy Hochul (Senate confirmed Jun 2024)", by_party="Democrat", by_src="https://www.governor.ny.gov/news/governor-hochul-announces-confirmation-administration-appointees-senate-1"),
+ ("NY", "Radina Valova"): dict(by="Gov. Kathy Hochul (Senate confirmed Jun 2024)", by_party="Democrat", by_src="https://www.governor.ny.gov/news/governor-hochul-announces-confirmation-administration-appointees-senate-1"),
+ ("NJ", "Christine Guhl-Sadovy"): dict(by="Gov. Phil Murphy", by_party="Democrat", by_src="https://www.nj.gov/bpu/about/commissioners/cguhlsadovy.html"),
+ ("NJ", "Michael Bange"): dict(by="Gov. Phil Murphy", by_party="Democrat", by_src="https://nj.gov/bpu/about/commissioners/bange.html"),
+ ("NJ", "Joseph Coviello"): dict(by="Gov. Phil Murphy", by_party="Democrat", by_src="https://www.nj.gov/bpu/newsroom/2026/approved/20260213.html"),
+ ("NJ", "Emma Rebhorn"): dict(by="Gov. Phil Murphy", by_party="Democrat", by_src="https://www.nj.gov/bpu/newsroom/2026/approved/20260213.html"),
+ ("HI", "Colin Yost"): dict(by="Gov. Josh Green (2023; renominated 2024)", by_party="Democrat", by_src="https://data.capitol.hawaii.gov/sessions/session2023/Bills/GM593_.PDF"),
+ ("DE", "Harold Gray"): dict(by="Gov. Matt Meyer (reappointed May 2025; first appointed 2014)", by_party="Democrat", by_src="https://news.delaware.gov/?p=241385"),
+ ("NC", "Buck Newton"): dict(by="State Treasurer Brad Briner", by_party="Republican", by_src="https://www.nctreasurer.gov/news/press-releases/2026/12/16/treasurer-briner-appoints-former-senator-buck-newton-nc-utilities-commission"),
 }
 
 # Past party roles from official legislative records (his choice, Dec 22, 2026): shown under Party, never as current party.

@@ -233,4 +233,13 @@ T = {
  ("AL", "Cynthia Almond"): ("2025-06", "", "https://governor.alabama.gov/newsroom/2026/06/governor-ivey-announces-public-service-commission-appointments/", "president since June 2025; under House Bill 475 four more governor-appointed commissioners join on Jan 18, 2027"),
  ("NJ", "Christine Guhl-Sadovy"): ("2023-05", "2029", "https://www.nj.gov/bpu/about/commissioners/cguhlsadovy.html", "board president Sep 2023 to Jun 2026", "https://www.nj.gov/bpu/about/commissioners"),
  ("MO", "Kayla Hahn"): ("2024-01-02", "2030-01", "https://psc.mo.gov/CMSInternetData/Annual%20Reports/PSC%20Annual%20Reports/2025%20PSC%20Annual%20Report.pdf", "new six-year term from Jan 2, 2024; first appointed Jun 1, 2023", "https://psc.mo.gov/CMSInternetData/Annual%20Reports/PSC%20Annual%20Reports/2025%20PSC%20Annual%20Report.pdf"),
+ # Data update 18 (Dec 23, 2026): official sources only.
+ ("DE", "Regina A. Iorii"): ("2026-05", "", "https://news.delaware.gov/?p=241385", "confirmed by the Senate May 19, 2026; end not published"),
+ ("DE", "Michael T. Richard"): ("2026-05", "", "https://news.delaware.gov/?p=241385", "confirmed by the Senate May 19, 2026; end not published"),
+ ("DE", "Robert C. Wheatley"): ("2026-05", "", "https://news.delaware.gov/?p=241385", "confirmed by the Senate May 19, 2026; end not published"),
+ ("DE", "Anthony J. DePrima"): ("2026-05", "", "https://news.delaware.gov/?p=241385", "confirmed by the Senate May 19, 2026; end not published"),
+ ("DE", "Harold Gray"): ("2025-05", "", "https://news.delaware.gov/?p=241385", "on the commission since 2014; reappointed May 2025 and named chair; end not published"),
+ ("NV", "Tammy Cordova"): ("2024", "", "https://puc.nv.gov/layouts/Page_Style_1.aspx?id=309359", "reappointed 2024; first appointed 2020; end not published"),
+ ("NC", "Buck Newton"): ("2026-12-17", "2031-06-30", "https://www.nctreasurer.gov/news/press-releases/2026/12/16/treasurer-briner-appoints-former-senator-buck-newton-nc-utilities-commission", "fills the rest of Donald van der Vaart's term"),
+ ("AL", "Cynthia Almond"): ("2025-06", "", "https://governor.alabama.gov/newsroom/2026/06/governor-ivey-announces-public-service-commission-appointments/", "president since June 2025; under House Bill 475 four governor-appointed commissioners (Ron Burgess, Fred Johnson, Demarcus Joiner, Quinton T. Ross Jr.) join on Jan 18, 2027"),
 }

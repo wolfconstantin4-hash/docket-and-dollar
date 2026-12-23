@@ -31,7 +31,7 @@ d(state='CA', utility='Pacific Gas and Electric', holding='PG&E Corp.', service=
 d(state='CA', utility='Southern California Edison', holding='Edison International', service='Electric', docket='A.22-04-008 et al. (D.22-12-031)', date='2022-12-15', req_rev=None, appr_rev=None, req_roe=10.53, appr_roe=10.05, req_eq=52.0, appr_eq=52.0, outcome='Fully litigated', note='Cost of capital decision for 2023-25 (not a revenue case).', src_type='order', src='CPUC Decision 22-12-031', url='https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M500/K015/500015851.PDF')
 d(state='CA', utility='San Diego Gas & Electric', holding='Sempra', service='Electric', docket='A.22-04-008 et al. (D.22-12-031)', date='2022-12-15', req_rev=None, appr_rev=None, req_roe=10.55, appr_roe=9.95, req_eq=54.0, appr_eq=52.0, outcome='Fully litigated', note='Cost of capital decision for 2023-25 (not a revenue case).', src_type='order', src='CPUC Decision 22-12-031', url='https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M500/K015/500015851.PDF')
 d(state='CA', utility='Southern California Gas', holding='Sempra', service='Gas', docket='A.22-04-008 et al. (D.22-12-031)', date='2022-12-15', req_rev=None, appr_rev=None, req_roe=10.75, appr_roe=9.8, req_eq=54.0, appr_eq=52.0, outcome='Fully litigated', note='Cost of capital decision for 2023-25 (not a revenue case).', src_type='order', src='CPUC Decision 22-12-031', url='https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M500/K015/500015851.PDF')
-d(state='GA', utility='Georgia Power', holding='Southern Company', service='Electric', docket='44280', date='2022-12-20', req_rev=2900.0, appr_rev=1800.0, req_roe=None, appr_roe=None, req_eq=None, appr_eq=None, outcome='Partly settled', note='3-year total; 4-1 vote; Commission modified the staff stipulation. ROE to verify against the order.', src_type='press', src='WABE / GPB report, Dec 20, 2022', url='https://www.wabe.org/state-regulators-approve-1-8b-georgia-power-rate-increase/')
+d(state='GA', utility='Georgia Power', holding='Southern Company', service='Electric', docket='44280', date='2022-12-20', req_rev=2900.0, appr_rev=1800.0, req_roe=None, appr_roe=None, req_eq=None, appr_eq=None, outcome='Partly settled', note='3-year total; 4-1 vote; Commission modified the staff stipulation.', src_type='press', src='WABE / GPB report, Dec 20, 2022', url='https://www.wabe.org/state-regulators-approve-1-8b-georgia-power-rate-increase/')
 d(state='MI', utility='Northern States Power-Wisconsin (MI gas)', holding='Xcel Energy', service='Gas', docket='U-21226', date='2022-12-21', req_rev=0.989, appr_rev=0.733, req_roe=None, appr_roe=9.8, req_eq=None, appr_eq=None, outcome='Settled', note='Plus $120k/yr in 2024 and 2025.', src_type='release', src='MPSC news release, 2022-12-21', url='https://www.michigan.gov/mpsc/commission/news-releases/2022/12/21/commission-approves-settlement-agreement-for-northern-states-power-company')
 d(state='MO', utility='Evergy Missouri Metro', holding='Evergy', service='Electric', docket='ER-2022-0129 (to verify)', date='2023-01-04', req_rev=47.0, appr_rev=25.0, req_roe=None, appr_roe=None, req_eq=None, appr_eq=None, outcome='Partly settled', note='Several partial agreements; rates effective Jan 9, 2023 (date shown is the tariff approval release).', src_type='release', src='MO PSC press release PR-23-111', url='https://psc.mo.gov/Electric/PSC_Approves_Tariffs_in_Evergy_Electric_Rate_Cases--pr-23-111', bill=3.75, bill_note='about 1,000 kWh/month residential')
 d(state='MO', utility='Evergy Missouri West', holding='Evergy', service='Electric', docket='ER-2022-0130 (to verify)', date='2023-01-04', req_rev=59.8, appr_rev=30.0, req_roe=None, appr_roe=None, req_eq=None, appr_eq=None, outcome='Partly settled', note='Several partial agreements; rates effective Jan 9, 2023 (date shown is the tariff approval release).', src_type='release', src='MO PSC press release PR-23-111', url='https://psc.mo.gov/Electric/PSC_Approves_Tariffs_in_Evergy_Electric_Rate_Cases--pr-23-111', bill=4.5, bill_note='about 1,000 kWh/month residential')
@@ -526,5 +526,1902 @@ pr("CO", "Public Service Co. of Colorado", "Xcel Energy", "Gas", "24AL-0049G", "
    "Colorado PUC press release", "https://puc.colorado.gov/press-release/colorado-public-utilities-commission-concludes-deliberations-on-xcel-energys-gas-rate", "release")
 D[-1].update(filed="2024-01", bill=4.57, bill_note="residential, per month", fsrc=dict(filed=("PSCo 10-K, 2024", "https://s202.q4cdn.com/586283047/files/doc_downloads/2025/03/PSCo-12-31-24-10-K-As-Filed-2-27-25.pdf")))
 
+# Batch 6, collected Dec 22, 2026. Paste above the "new rows go above this line" marker.
+_S = "https://www.sec.gov/Archives/edgar/data/"
+_k19 = ("Exelon 10-K rate case table, 2019", _S + "8192/000110935720000053/R10.htm")
+_k18 = ("Exelon 10-K rate case table, 2018", _S + "8192/000162828019001107/R11.htm")
+_k20 = ("Exelon 10-K rate case table, 2020", "https://sec.gov/Archives/edgar/data/79732/000110935721000022/R35.htm")
+_n17 = ("Exelon presentation, Nov 2, 2017", _S + "1168165/000162828017010601/exc20171102992.htm")
+_f18 = ("Exelon presentation, Feb 7, 2018", _S + "8192/000162828018001163/exc20180207992.htm")
+_n18 = ("Exelon presentation, Nov 1, 2018", _S + "78100/000162828018013229/exc20181101992.htm")
+_f19 = ("Exelon presentation, Feb 8, 2019", _S + "8192/000162828019001096/exc20190208992.htm")
+_m19 = ("Exelon presentation, May 2, 2019", _S + "8192/000162828019005619/exc20190502992.htm")
+_f20 = ("Exelon presentation, Feb 11, 2020", _S + "1109357/000110935720000050/exc20200211992.htm")
+_m20 = ("Exelon presentation, May 8, 2020", _S + "1109357/000110935720000106/exc20200508992.htm")
+_a20 = ("Exelon presentation, Aug 4, 2020", _S + "1109357/000110935720000161/exc20200804992.htm")
+def _u(req=None, app=None, **kw):
+    """Set the extra fields on the last row; req/app = source for the asked/allowed deck figures."""
+    fs = kw.pop("fsrc", {})
+    for k in ("req_roe", "req_eq", "req_rb", "req_ror"):
+        if req and (kw.get(k) is not None or D[-1].get(k) is not None): fs.setdefault(k, req)
+    for k in ("appr_eq", "appr_rb", "appr_ror"):
+        if app and (kw.get(k) is not None or D[-1].get(k) is not None): fs.setdefault(k, app)
+    D[-1].update(kw)
+    if fs: D[-1]["fsrc"] = fs
+
+# --- Exelon utilities, 2017-2022
+pr("DC", "Potomac Electric Power (Pepco DC)", "Exelon", "Electric", "FC 1139", "2017-07-25", 77.5, 36.9, 10.6, 9.5, 49.14, 49.14, "Not stated", "", *_n17)
+_u(filed="2016-06-30", req_rb=1700, appr_rb=1600, rb_basis="rounded", req_ror=8.00, appr_ror=7.46)
+pr("NJ", "Atlantic City Electric", "Exelon", "Electric", "ER17030308", "2017-09-22", 72.6, 43.0, 10.1, 9.6, 50.14, 50.47, "Settled", "", *_n17)
+_u(filed="2017-03-30", req_rb=1400, appr_rb=1300, rb_basis="rounded", req_ror=7.83, appr_ror=7.60)
+pr("MD", "Potomac Electric Power (Pepco)", "Exelon", "Electric", "Case 9443", "2017-10-20", 67.0, 32.4, 10.1, 9.5, 50.15, 50.15, "Not stated", "", *_n17)
+_u(filed="2017-03-24", req_rb=1700, appr_rb=1600, rb_basis="rounded", req_ror=7.74, appr_ror=7.43)
+_form = "Yearly formula rate update: the ROE follows a set formula tied to Treasury yields, so it is not argued case by case."
+pr("IL", "Commonwealth Edison (ComEd)", "Exelon", "Electric", "17-0196", "2017-12-06", 95.6, 95.6, None, 8.40, None, 45.89, "Not stated", _form, *_f18)
+_u(filed="2017-04-13", appr_rb=9700, rb_basis="rounded", appr_ror=6.50)
+pr("MD", "Delmarva Power & Light (MD)", "Exelon", "Electric", "Case 9455", "2018-02-09", 19.0, 13.0, 10.1, 9.5, 50.68, None, "Settled",
+   "The settlement sets the 9.5% ROE only for construction financing and carrying costs.", *_k18)
+_u(_f18, filed="2017-07-14", req_rb=741, req_ror=7.05)
+pr("MD", "Potomac Electric Power (Pepco)", "Exelon", "Electric", "Case 9472", "2018-05-31", 3.0, -15.0, 10.1, 9.5, 50.28, None, "Not stated",
+   "The ask was $10.7M in early 2018 and was later lowered; the final figure is shown.", *_k18)
+_u(_f18, filed="2018-01-02", req_rb=1800, rb_basis="rounded, as of the February 2018 update", req_ror=7.74)
+pr("DC", "Potomac Electric Power (Pepco DC)", "Exelon", "Electric", "FC 1150", "2018-08-09", 66.0, -24.0, 10.1, 9.525, 50.28, 50.44, "Settled",
+   "The settlement did not state a rate base.", *_k18)
+_u(_f18, _n18, filed="2017-12-19", req_rb=1900, rb_basis="rounded", req_ror=7.74, appr_ror=7.45)
+pr("DE", "Delmarva Power & Light (Delaware)", "Exelon", "Electric", "17-0977", "2018-08-21", 12.0, -7.0, 10.1, 9.7, 50.52, 50.52, "Settled",
+   "The request was first $31.2M and was later lowered to $12M. The settlement did not state a rate base.", *_k18)
+_u(_f18, _n18, filed="2017-08-17", req_rb=805, rb_basis="as first requested", req_ror=6.98, appr_ror=6.78)
+pr("DE", "Delmarva Power & Light (Delaware gas)", "Exelon", "Gas", "17-0978", "2018-11-08", 4.0, -4.0, 10.1, 9.7, 50.52, 50.52, "Settled",
+   "The request was $11.0M in early 2018 and was later lowered to $4M. The settlement did not state a rate base.", *_k18)
+_u(_f18, _f19, filed="2017-08-17", req_rb=345, rb_basis="as of the February 2018 update", req_ror=6.98, appr_ror=6.78)
+pr("IL", "Commonwealth Edison (ComEd)", "Exelon", "Electric", "18-0808", "2018-12-04", -23.0, -24.0, None, 8.69, None, 47.11, "Not stated", _form, *_k18)
+_u(None, _f19, filed="2018-04-16", appr_rb=10675, appr_ror=6.52)
+pr("PA", "PECO Energy", "Exelon", "Electric", "R-2018-3000164", "2018-12-20", 82.0, 25.0, None, None, None, None, "Settled",
+   "Both figures are net of 2019 savings from the 2017 federal tax cut; before those, $153M was asked and $96M approved. The settlement stated no ROE, equity share or rate base.", *_k18)
+_u(filed="2018-03-29")
+pr("MD", "Baltimore Gas and Electric (gas)", "Exelon", "Gas", "Case 9484", "2019-01-04", 61.0, 43.0, 10.5, 9.8, 52.85, 52.85, "Not stated",
+   "Excludes $21.7M already collected through a pipe replacement charge that moved into base rates.", *_k19)
+_u(_n18, _f19, filed="2018-06-08", req_rb=1700, appr_rb=1600, rb_basis="rounded", req_ror=7.46, appr_ror=7.09)
+pr("NJ", "Atlantic City Electric", "Exelon", "Electric", "ER18080925", "2019-03-13", 122.0, 70.0, 10.1, 9.6, 50.22, 49.94, "Settled", "", *_k19)
+_u(_f19, _m19, filed="2018-08-21", req_rb=1600, appr_rb=1500, rb_basis="rounded", req_ror=7.35, appr_ror=7.08)
+pr("MD", "Potomac Electric Power (Pepco)", "Exelon", "Electric", "Case 9602", "2019-08-12", 27.0, 10.0, 10.3, 9.6, 50.46, None, "Not stated", "", *_k19)
+_u(_m19, filed="2019-01-15", req_rb=2000, rb_basis="rounded", req_ror=7.81)
+pr("IL", "Commonwealth Edison (ComEd)", "Exelon", "Electric", "19-0387", "2019-12-04", -6.0, -17.0, None, 8.91, None, 47.97, "Not stated", _form, *_k19)
+_u(None, _f20, filed="2019-04-08", appr_rb=11355, appr_ror=6.51)
+_bg = "The settlement states the ROE only for construction financing and certain carrying costs."
+pr("MD", "Baltimore Gas and Electric (electric)", "Exelon", "Electric", "Case 9610", "2019-12-17", 74.0, 18.0, None, 9.7, None, None, "Settled", _bg, *_k19)
+_u(None, _f20, filed="2019-05-24", appr_ror=6.94)
+pr("MD", "Baltimore Gas and Electric (gas)", "Exelon", "Gas", "Case 9610 (gas)", "2019-12-17", 59.0, 45.0, None, 9.75, None, None, "Settled", _bg, *_k19)
+_u(None, _f20, filed="2019-05-24", appr_ror=6.97)
+pr("MD", "Delmarva Power & Light (MD)", "Exelon", "Electric", "Case 9630", "2020-07-14", 17.0, 12.0, 10.3, 9.6, 50.53, 50.53, "Not stated",
+   "A law judge's proposed order, adopted by the commission.", *_k20)
+_u(_m20, _a20, filed="2019-12-05", req_rb=852.6, appr_rb=844.6, req_ror=7.19, appr_ror=6.84)
+pr("IL", "Commonwealth Edison (ComEd)", "Exelon", "Electric", "20-0393", "2020-12-09", -11.0, -14.0, None, 8.38, 48.61, None, "Not stated", _form, *_k20)
+_u(_a20, filed="2020-04-16", req_rb=12051, req_ror=6.28)
+pr("IL", "Commonwealth Edison (ComEd)", "Exelon", "Electric", "n/s (ComEd 2022 formula update)", "2022-11-17", 199.0, 199.0, None, 7.85, None, None, "Not stated", _form,
+   "Exelon 10-K rate case table, 2023", "https://sec.gov/Archives/edgar/data/22606/000110935724000053/R77.htm")
+
+# --- New York
+_cr = ("NY PSC release, Jan 16, 2020", "https://cdn.shopify.com/s/files/1/0326/2837/files/PSC_Con_Ed_rate_2020_approval.pdf?716")
+_cf = ("Con Edison summary of its January 2019 filing", "https://conedison.gcs-web.com/static-files/25556f87-c7a2-439f-8720-5c5752e6b608")
+_ce = ("Consolidated Edison presentation, Q1 2020", _S + "23632/000104786220000104/ed-20200331ex992.htm")
+for _nm, _sv, _d, _q, _a, _rq, _ra, _b, _bn, _nt in (
+    ("electric", "Electric", "19-E-0065", 485.0, 113.3, 22203, 21660, 5.46, "600 kWh/month home, +4.2%", "First-year change, then $370.3M and $326.4M."),
+    ("gas", "Gas", "19-G-0066", 210.0, 47.2, 7096, 7171, 11.37, "100 therms/month home, +7.5%", "First-year change as smoothed for bills, then $176.3M and $170.3M. Before smoothing: $84M, $122M and $167M.")):
+    pr("NY", "Consolidated Edison (%s)" % _nm, "Consolidated Edison", _sv, _d, "2020-01-16", _q, _a, 9.75, 8.8, 50.0, 48.0, "Settled", _nt, *_cr, t="release")
+    D[-1].update(filed="2019-01-31", req_rb=_rq, appr_rb=_ra, rb_basis="2020 average", bill=_b, bill_note=_bn,
+                 fsrc=dict(req_roe=_cf, req_eq=_cf, req_rb=_cf, appr_roe=_ce, appr_eq=_ce, appr_rb=_ce))
+_ag = ("Avangrid 10-K regulatory note, 2023", "https://sec.gov/Archives/edgar/data/1634997/000163499724000031/R15.htm")
+_ud = ("Utility Dive report on the PSC decision, Oct 2023", "https://www.utilitydive.com/news/new-york-psc-approves-big-rate-increases-avangrid-utilities/696523/")
+for _nm, _sv, _d, _q, _a, _nt in (
+    ("New York State Electric & Gas (NYSEG)", "Electric", "22-E-0317", 274.0, 137.3, "then $160.7M and $200.6M"),
+    ("New York State Electric & Gas (NYSEG gas)", "Gas", "n/s (NYSEG 2022 gas case)", 43.4, 11.7, "then $12.4M and $12.9M"),
+    ("Rochester Gas and Electric (RG&E)", "Electric", "22-E-0319", 93.8, 50.9, "then $56.6M and $65.3M")):
+    pr("NY", _nm, "Avangrid (Iberdrola)", _sv, _d, "2023-10-12", _q, _a, None, 9.2, None, 48.0, "Settled", "First-year change, %s." % _nt, *_ud)
+    D[-1].update(filed="2022-05-26", fsrc=dict(appr_roe=_ag, appr_eq=_ag, filed=_ag))
+_ch = ("NY PSC release, Jul 18, 2024", "https://publicnow.com/view/6EAB946384C932C8B4E356059AC97190D751D5C1")
+for _nm, _sv, _d, _q, _a, _net, _b, _bn in (
+    ("electric", "Electric", "23-E-0418", 139.5, 74.418, "58.1", 12.65, "average home, +7.85%"),
+    ("gas", "Gas", "23-G-0419", 41.5, 27.307, "21.2", 12.25, "average home, +9.19%")):
+    pr("NY", "Central Hudson Gas & Electric", "Fortis", _sv, _d, "2024-07-18", _q, _a, 9.8, None, 50.0, None, "Fully litigated",
+       "One-year order. Credits owed to customers cut the rise to $%sM." % _net, *_ch, t="release")
+    D[-1].update(filed="2023-07-31", bill=_b, bill_note=_bn)
+pr("NY", "Liberty Utilities (St. Lawrence Gas)", "Algonquin Power & Utilities", "Gas", "n/s (Liberty St. Lawrence 2024 gas case)", "2026-01-22", 2.17, 1.06, None, 9.3, None, None, "Not stated", "",
+   "NY DPS release, Jan 2026", "https://dps.ny.gov/news/psc-cuts-liberty-gas-rate-request", "release")
+
+# --- Duke Energy
+_dk = ("Duke Energy 10-Q regulatory note, Q2 2019", _S + "37637/000132616019000189/R11.htm")
+_d21 = ("Duke Energy 10-Q regulatory note, 2021", _S + "17797/000132616021000216/R11.htm")
+pr("NC", "Duke Energy Progress", "Duke Energy", "Electric", "E-2, Sub 1142", "2018-02-23", 477.0, 151.0, 10.75, 9.9, 53.0, 52.0, "Not stated",
+   "Approved figure is the company's estimate on the day of the order for the first four years; $193M a year after that.",
+   "Duke Energy 8-K order summary, Feb 2018", _S + "0001326160/000110465918011899/a18-7072_1ex99d1.htm")
+D[-1].update(filed="2017-06-01", req_rb=8100, appr_rb=8148, rb_basis="NC retail, company's preliminary figure", req_ror=7.66, fsrc=dict(filed=_d21))
+pr("NC", "Duke Energy Carolinas", "Duke Energy", "Electric", "E-7, Sub 1146", "2018-06-22", 647.0, None, 10.75, 9.9, 53.0, 52.0, "Not stated",
+   "The company estimated a net cut of $4M a year for four years, then a $56M rise, before the commission's review of the figures.",
+   "Duke Energy 8-K order summary, June 2018", _S + "1326160/000110465918041915/a18-16012_1ex99d1.htm")
+D[-1].update(filed="2017-08-25", req_rb=13800, appr_rb=14100, rb_basis="NC retail, company's preliminary figure", req_ror=7.93)
+pr("OH", "Duke Energy Ohio", "Duke Energy", "Electric", "n/s (Duke Ohio 2017 electric case)", "2018-12-19", 15.0, -19.0, 10.4, 9.84, None, None, "Settled",
+   "The settlement kept the ROE at its earlier level.", *_dk)
+D[-1].update(filed="2017-03")
+pr("KY", "Duke Energy Kentucky (gas)", "Duke Energy", "Gas", "n/s (Duke Kentucky 2018 gas case)", "2019-03-27", 11.0, 7.0, None, 9.7, None, None, "Settled", "", *_dk)
+D[-1].update(filed="2018-08-31")
+pr("SC", "Duke Energy Carolinas", "Duke Energy", "Electric", "2018-319-E", "2019-05-21", 168.0, None, 10.5, 9.5, None, 53.0, "Not stated",
+   "The commission voted on May 1, 2019. It refused about $470M of coal ash costs it tied to a North Carolina law.", *_dk)
+D[-1].update(filed="2018-11-08", fsrc=dict(req_roe=("SC PSC release, May 2, 2019", "https://psc.sc.gov/sites/psc/files/Documents/Press%20Release--Commission%20Directive%202018-319-E.pdf")))
+pr("SC", "Duke Energy Progress", "Duke Energy", "Electric", "2018-318-E", "2019-05-21", 59.0, None, None, 9.5, None, 53.0, "Not stated",
+   "The commission voted on May 8, 2019. It refused about $333M of coal ash costs.", *_dk)
+D[-1].update(filed="2018-11-08")
+pr("FL", "Duke Energy Florida", "Duke Energy", "Electric", "n/s (Duke Florida 2021 settlement)", "2021-05-04", None, 67.0, None, 9.85, None, 53.0, "Settled",
+   "First-year change (2022), then $49M and $79M. The ROE is the midpoint of an allowed range of 8.85% to 10.85%.", *_d21)
+D[-1].update(filed="2021-01-14")
+pr("TN", "Piedmont Natural Gas (Tennessee)", "Duke Energy", "Gas", "n/s (Piedmont Tennessee 2020 case)", "2021-05-06", 30.0, 16.0, None, 9.8, None, None, "Not stated",
+   "The ask was later lowered to about $26M.", *_d21)
+D[-1].update(filed="2020-07-02")
+
+# --- Xcel Energy and AEP
+pr("NM", "Southwestern Public Service (New Mexico)", "Xcel Energy", "Electric", "n/s (SPS New Mexico 2019 case)", "2020-05-20", 51.0, 31.0, 10.35, 9.45, 54.77, 54.77, "Settled",
+   "The ask was later lowered to $47M with a 10.10% ROE.",
+   "Xcel Energy filing on the settlement, 2020", "https://sec.gov/Archives/edgar/data/92521/000007290320000003/spsnewmexicoelectricra.htm")
+D[-1].update(filed="2019-07", req_rb=1300, rb_basis="rounded")
+pr("CO", "Public Service Co. of Colorado", "Xcel Energy", "Electric", "n/s (PSCo 2021 electric case)", "2022-03-16", 343.0, 177.0, 10.0, 9.3, 55.64, 55.69, "Settled",
+   "Net of costs moved from separate charges. Date is the commission's decision as reported by the company.",
+   "Xcel Energy 8-K, Mar 16, 2022", _S + "72903/000007290322000014/xel-20220316.htm")
+D[-1].update(filed="2021-07", req_rb=10300, rb_basis="rounded")
+pr("TX", "Southwestern Public Service (Xcel)", "Xcel Energy", "Electric", "n/s (SPS Texas 2021 case)", "2022-05-12", 140.0, 89.0, 10.35, 9.35, 54.60, None, "Settled",
+   "The settlement gives no breakdown; the 9.35% ROE applies only to construction financing.",
+   "Xcel Energy 8-K, May 12, 2022", _S + "72903/000007290322000029/xel-20220512.htm")
+D[-1].update(filed="2021-02", req_rb=3300, rb_basis="rounded")
+_aep = ("AEP 10-K rate matters note, 2022", _S + "1702494/000000490423000011/R10.htm")
+pr("LA", "Southwestern Electric Power (Louisiana)", "American Electric Power", "Electric", "U-35441", "2023-01-18", 134.0, 27.0, 10.35, 9.5, None, None, "Settled",
+   "The ask was later lowered to $95M. The commission accepted an uncontested partial settlement unanimously.", *_aep)
+D[-1].update(filed="2020-12", fsrc=dict(date=("Louisiana PSC minutes, Jan 18, 2023", "https://lpsc.louisiana.gov/docs/minutes/January%2018%202023%20BE%20Minutes.pdf")))
+
+# Batch 7, collected Dec 22, 2026. Paste above the "new rows go above this line" marker.
+_S = "https://www.sec.gov/Archives/edgar/data/"
+
+# --- Alaska
+pr("AK", "ENSTAR Natural Gas", "TriSummit Utilities", "Gas", "n/s (ENSTAR 2016 case)", "2017-09-26", None, None, 12.55, 11.875, None, None, "Not stated",
+   "The commission also adjusted the capital structure and the cost of debt.", "Petroleum News report on the RCA order", "https://www.petroleumnews.com/pnarchpop/354266940.shtml")
+D[-1].update(filed="2016-06")
+pr("AK", "Alaska Electric Light and Power", "Avista Corp.", "Electric", "n/s (AEL&P 2016 case)", "2017-11-15", None, None, 13.8, 11.95, None, None, "Settled",
+   "The commission signed off on an agreement that made a temporary rise permanent. The report calls the figure an allowable rate of return.",
+   "KTOO report, Nov 16, 2017", "https://www.ktoo.org/2017/11/16/alaska-regulators-make-permanent-aelps-temporary-rate-hike/")
+
+# --- Wyoming
+_bh = ("Black Hills 8-K, Feb 2024", _S + "1130464/000095017024012259/bkh-ex99.htm")
+pr("WY", "Black Hills Energy (Cheyenne Light, Fuel and Power)", "Black Hills Corp.", "Electric", "n/s (Cheyenne Light 2022 case)", "2023-01-26", None, 8.7, None, 9.75, None, 52.0, "Settled", "", *_bh)
+pr("WY", "Black Hills Energy (Wyoming gas)", "Black Hills Corp.", "Gas", "n/s (Black Hills Wyoming Gas 2023 case)", "2024-01-17", 19.3, 13.9, 10.49, 9.85, 52.0, 51.0, "Settled", "", *_bh)
+_bq = ("Black Hills 8-K, Aug 2023", _S + "1130464/000095017023037221/bkh-ex99.htm")
+D[-1].update(filed="2023-05-18", fsrc={k: _bq for k in ("req_rev", "req_roe", "req_eq", "filed")})
+pr("WY", "Rocky Mountain Power (Wyoming)", "PacifiCorp (Berkshire Hathaway Energy)", "Electric", "n/s (Rocky Mountain Power 2023 Wyoming case)", "2023-11-28", 140.2, None, 10.3, 9.35, None, None, "Fully litigated",
+   "Date is the commission's vote; the increase was still being calculated. In Dec 2026 a federal appeals court ruled the commission was wrong to leave out $23.5M of reserve costs.",
+   "WyoFile report, Nov 29, 2023", "https://wyofile.com/state-slashes-rocky-mountain-powers-controversial-rate-hike/")
+_rm = ("Rocky Mountain Power application, May 2026", "https://wyofile.com/wp-content/uploads/RMP-rate-hike-request-to-WyPSC-May-2026.pdf")
+pr("WY", "Rocky Mountain Power (Wyoming)", "PacifiCorp (Berkshire Hathaway Energy)", "Electric", "20000-671-ER-24", "2025-04-15", 123.5, 85.5, None, 9.5, None, None, "Settled",
+   "The ROE is the one the company says is now in force.",
+   "Cowboy State Daily report, Apr 16, 2025", "https://cowboystatedaily.com/2025/04/16/another-double-digit-rocky-mountain-power-rate-hike-approved-more-likely-ahead")
+D[-1].update(appr_ror=7.269, bill=14.0, bill_note="average home, approximate, +10.2%", fsrc={k: _rm for k in ("req_rev", "appr_roe", "appr_ror")})
+
+# --- Hawaii
+_he = ("Hawaiian Electric Industries 10-Q regulatory note, Q3 2020", _S + "46207/000035470720000122/R12.htm")
+pr("HI", "Hawaii Electric Light", "Hawaiian Electric Industries", "Electric", "2018-0368", "2020-07-28", None, 0.0, None, 9.5, None, 58.0, "Partly settled", "No change in rates.", *_he)
+D[-1].update(appr_rb=534, rb_basis="2019 average, from the interim decision", appr_ror=7.52)
+pr("HI", "Hawaiian Electric (Oahu)", "Hawaiian Electric Industries", "Electric", "n/s (Hawaiian Electric 2020 case)", "2020-10-22", None, 0.0, None, 9.5, None, 58.0, "Settled",
+   "The settlement kept revenue at the level set in the 2017 case.", *_he)
+D[-1].update(appr_ror=7.37)
+
+# --- Utah
+pr("UT", "Rocky Mountain Power (Utah)", "PacifiCorp (Berkshire Hathaway Energy)", "Electric", "20-035-04", "2020-12-30", 95.8, 31.41, 10.2, 9.65, 53.67, 52.5, "Fully litigated",
+   "In rebuttal the ask fell to $72.05M and a 9.8% ROE.",
+   "Utah PSC order, Dec 30, 2020", "https://pscdocs.utah.gov/electric/20docs/2003504/3168662003504ro12-30-2020.pdf", "order")
+D[-1].update(filed="2020-05-08", req_ror=7.70, appr_ror=7.34, req_cod=4.79, appr_cod=4.79, bill=1.45, bill_note="700 kWh/month single-family home, +1.92% in 2021, then +$1.33 in 2022",
+             roe_why="Started from the 9.8% set in 2014. Lower Treasury yields supported a cut, but it kept the cut small because of the pandemic's effect on markets.")
+pr("UT", "Enbridge Gas Utah (formerly Dominion Energy Utah)", "Dominion Energy", "Gas", "22-057-03", "2022-12-23", 70.5, 47.756, 10.3, 9.6, 53.21, 51.0, "Fully litigated",
+   "The ask was revised to $67.3M at hearing.",
+   "Utah PSC order, Dec 23, 2022", "https://pscdocs.utah.gov/gas/22docs/2205703/3264942205703o12-23-2022.pdf", "order")
+D[-1].update(filed="2022-05-02", appr_ror=6.856, appr_cod=4.0,
+             roe_why="Raised the ROE slightly from 9.5% because inflation and interest rates had gone up. It called the company's 15.06% market return assumption unreasonably high.")
+pr("UT", "Enbridge Gas Utah", "Enbridge", "Gas", "25-057-06", "2025-12-24", 114.76, 60.2, 10.6, None, None, None, "Partly settled",
+   "The revenue settlement states no ROE. Cost allocation and rate design were litigated.",
+   "Utah PSC order, Dec 24, 2025", "https://pscdocs.utah.gov/gas/25docs/2505706/3431682505706o12-24-2025.pdf", "order")
+D[-1].update(filed="2025-05-01")
+
+# --- Nebraska, New Hampshire, Maine, Connecticut
+pr("NE", "Black Hills Energy (Nebraska gas)", "Black Hills Corp.", "Gas", "NG-109", "2021-01-26", 17.3, 10.688, 10.0, 9.5, None, 50.0, "Settled",
+   "Part of the rise was already being collected; the state's Public Advocate put the effect on customers at about $6.55M.",
+   "Nebraska PSC order, Jan 26, 2021", "https://www.nebraska.gov/psc/orders/natgas/2021-01-26%20NG-109%20Order%20Approving%20Stipulation%20And%20Settlement%20Agreement.pdf", "order")
+D[-1].update(filed="2020-06-01", req_ror=7.06, appr_ror=6.71, appr_cod=3.91)
+pr("NH", "Liberty Utilities (EnergyNorth Natural Gas)", "Algonquin Power & Utilities", "Gas", "DG 20-105", "2021-07-30", 13.497, 6.294, None, 9.3, None, 52.0, "Settled",
+   "The company also asked for a $5.7M follow-up step, which was not approved in this order.",
+   "NH PUC Order No. 26,505", "https://www.puc.nh.gov/Regulatory/Orders/2021Orders/26-505.pdf", "order")
+D[-1].update(filed="2020-07-31", appr_cod=4.42)
+pr("NH", "Unitil Energy Systems", "Unitil Corp.", "Electric", "DE 21-030", "2022-05-03", 11.99, 6.326, None, 9.2, None, 52.0, "Settled",
+   "The commission approved the settlement in part and rejected its electric vehicle and arrears programs.",
+   "NH PUC Order No. 26,623", "https://www.puc.nh.gov/regulatory/Orders/2022orders/Documents/26-623.pdf", "order")
+D[-1].update(appr_rb=223.633, appr_ror=7.42, appr_cod=5.49, bill=5.0, bill_note="typical home, about +4.1%, including earlier temporary rates")
+pr("ME", "Central Maine Power", "Avangrid (Iberdrola)", "Electric", "n/s (CMP 2018 case)", "2020-02-19", None, 17.0, None, 9.25, None, 50.0, "Not stated", "",
+   "Avangrid 10-K regulatory note, 2023", "https://sec.gov/Archives/edgar/data/1634997/000163499724000031/R15.htm")
+pr("CT", "Connecticut Light & Power (Eversource)", "Eversource Energy", "Electric", "17-10-46", "2018-04-18", 336.8, 124.661, None, 9.25, None, 53.0, "Settled",
+   "Both figures are totals over three years, 2018 to 2020.",
+   "Connecticut PURA decision, Apr 18, 2018", "https://psc.ky.gov/pscecf/2020-00174/fitzkrc@aol.com/11022020095204/Attachment_3.10_to_PSC_DR_1_2018-ct-final-decision.pdf", "order")
+D[-1].update(filed="2017-11-22", appr_ror=7.15, appr_cod=4.80)
+
+# --- Southeast
+pr("AL", "Spire Alabama", "Spire Inc.", "Gas", "n/s (Spire Alabama 2026 RSE review)", "2026-09-01", None, None, 10.5, 9.4, None, None, "Not stated",
+   "Resets the yearly rate plan rather than a dollar increase: the ROE target drops from 9.7% to 9.4%, inside a 9.2% to 9.6% band. The fixed monthly charge rises $2.50 in Oct 2026 and again in Oct 2027.",
+   "ABC 33/40 report, Sep 2026", "https://abc3340.com/news/local/ala-regulators-reject-spires-bid-for-higher-profits-change-how-customers-pay-gas-bills")
+_mp = ("Mississippi Power 8-K, Mar 2020", _S + "66904/000006690420000004/ms8-kpscapprovalrateca.htm")
+pr("MS", "Mississippi Power", "Southern Company", "Electric", "n/s (Mississippi Power 2019 case)", "2020-03-17", None, -16.7, None, None, None, 53.0, "Settled",
+   "A 1.85% cut. The settlement states a 7.57% return on investment, not an ROE.", *_mp)
+D[-1].update(filed="2019-11-26", fsrc=dict(filed=("Mississippi Power 8-K, Feb 2020", _S + "66904/000006690420000002/ms8-ksettlementagreeme.htm")))
+pr("MS", "Mississippi Power", "Southern Company", "Electric", "2019-UN-219 (2025 plan)", "2025-06-17", None, 41.0, None, None, None, None, "Settled",
+   "Yearly performance-based rate plan, about +4.0%.",
+   "Southern Company 10-K regulatory note, 2025", _S + "3153/000009212226000006/R53.htm")
+D[-1].update(bill=6.57, bill_note="1,000 kWh/month home", fsrc=dict(bill=("Mississippi Public Utilities Staff report, 2025", "https://www.psc.ms.gov/sites/default/files/Documents/MPUS-2025-Annual-Report.pdf")))
+pr("MS", "Atmos Energy (Mississippi)", "Atmos Energy", "Gas", "n/s (Atmos Mississippi 2025 case)", "2025-11-04", None, None, None, 9.4, None, 50.0, "Fully litigated",
+   "The commission sided with its staff on most issues, including a historic test year and a cap on pipe replacement spending.",
+   "Mississippi PSC press release, Nov 2025", "https://www.psc.ms.gov/sites/default/files/2025-11/PressRelease_MPSCIssuesFinalOrderAtmosEnergyRateCase.pdf", "release")
+D[-1].update(filed="2025-06-02")
+pr("LA", "Entergy Louisiana", "Entergy", "Electric", "U-36959", "2024-08-14", None, 120.0, None, 9.7, None, None, "Settled",
+   "Extends the yearly rate plan. The ROE target rises from 9.5% to 9.7%, with a band of 0.4 points either side, and later increases are capped at $140M in total for 2024 and 2025.",
+   "Entergy 10-K rate note, 2025", _S + "7323/000006598426000174/R11.htm")
+D[-1].update(filed="2023-08", fsrc=dict(date=("Louisiana PSC minutes, Aug 14, 2024", "https://lpsc.louisiana.gov/docs/minutes/August%2014%202024%20Minutes.pdf")))
+pr("TN", "Chattanooga Gas", "Southern Company", "Gas", "23-00029", "2023-10-06", None, 11.937, None, None, None, None, "Settled",
+   "Yearly rate review. Recovery is capped at $6.8M a year.",
+   "Tennessee PUC order, Oct 6, 2023", "https://tpucdockets.tn.gov/archive/filings/2023/2300029am.pdf", "order")
+D[-1].update(appr_ror=7.12)
+pr("TN", "Piedmont Natural Gas (Tennessee)", "Duke Energy", "Gas", "24-00036", "2024-12-04", 25.374, 20.329, None, 9.8, None, None, "Settled",
+   "Yearly rate review; includes $14.9M to make up for the past year.",
+   "Tennessee PUC order, Dec 4, 2024", "https://tpucdockets.tn.gov/archive/filings/2024/2400036af.pdf", "order")
+D[-1].update(appr_rb=1167.428, rb_basis="13-month average, past year", appr_ror=7.04)
+pr("TN", "Chattanooga Gas", "Southern Company", "Gas", "25-00028", "2025-09-29", None, 3.835, None, None, None, None, "Settled",
+   "Yearly rate review, about +5.7% on base rates.",
+   "Tennessee PUC order, Sep 29, 2025", "https://tpucdockets.tn.gov/archive/filings/2025/2500028aa.pdf", "order")
+D[-1].update(appr_ror=7.12)
+pr("WV", "Mon Power / Potomac Edison (West Virginia)", "FirstEnergy", "Electric", "n/s (Mon Power 2023 case)", "2024-03-26", 207.5, 105.0, None, None, None, None, "Settled", "",
+   "WV MetroNews report, Mar 27, 2024", "https://wvmetronews.com/2024/03/27/psc-approves-settlements-involving-mon-power-net-metering-cases/")
+D[-1].update(filed="2023-05", bill=9.94, bill_note="average home, +7.9%")
+
+# --- Kansas, Oklahoma, Indiana, Pennsylvania, Colorado
+_k20r = ("Kansas Corporation Commission report to the legislature, 2020", "https://kcc.ks.gov/images/PDFs/legislative-reports/2020%20Utilities%20&%20Common%20Carriers%20Report.pdf")
+pr("KS", "Empire District Electric (Liberty, Kansas)", "Algonquin Power & Utilities", "Electric", "19-EPDE-223-RTS", "2019-07-30", 2.506, 0.0, None, None, None, None, "Settled", "No change in base rates.", *_k20r, t="release")
+pr("KS", "Atmos Energy (Kansas)", "Atmos Energy", "Gas", "19-ATMG-525-RTS", "2020-02-24", 7.2, -0.224, 10.25, 9.1, None, None, "Fully litigated",
+   "The commission also turned down the company's pipe replacement program as proposed.",
+   "Kansas Corporation Commission release, Feb 24, 2020", "https://kcc.ks.gov/news-2-24-20", "release")
+D[-1].update(fsrc=dict(docket=_k20r))
+pr("KS", "Black Hills Energy (Kansas gas)", "Black Hills Corp.", "Gas", "25-BHCG-298-RTS", "2025-07-24", 17.2, 10.8, None, None, None, None, "Settled", "Net of amounts already collected through a surcharge.",
+   "Kansas Corporation Commission release, Jul 24, 2025", "https://www.kcc.ks.gov/news-7-24-25", "release")
+D[-1].update(filed="2025-02-03", bill=5.96, bill_note="53.6 therms/month home",
+             fsrc=dict(filed=("Kansas Corporation Commission report to the legislature, 2026", "https://www.kcc.ks.gov/images/PDFs/legislative-reports/2026%20Utilities%20%20Common%20Carriers%20Report.pdf")))
+_ogs = ("OG&E settlement agreement, June 2024", _S + "0001021635/000095017024072718/oge-ex99_01.htm")
+pr("OK", "Oklahoma Gas and Electric", "OGE Energy", "Electric", "PUD 2023-000087", "2025-03-27", 332.54, 126.66, None, 9.5, None, None, "Settled",
+   "Final order, 2-1, confirming rates first allowed on an interim basis in Nov 2024.",
+   "OK Energy Today report, Mar 2025", "https://www.okenergytoday.com/2025/03/regulators-affirm-interim-oge-rates-adopted-last-summer")
+D[-1].update(filed="2023-12", fsrc=dict(appr_roe=_ogs, docket=_ogs))
+pr("IN", "Indiana Michigan Power", "American Electric Power", "Electric", "Cause 45933", "2024-05-08", 116.4, 56.9, None, None, None, None, "Settled",
+   "With revenue moved in from surcharges, both the net ask and the total approved are given as $61.8M.",
+   "Indiana OUCC case page", "https://www.in.gov/oucc/featured-topics/indiana-michigan-power-i-and-m-rates/indiana-michigan-power-2023-rate-case/", "release")
+pr("PA", "Columbia Gas of Pennsylvania", "NiSource", "Gas", "R-2020-3018835", "2021-02-19", 100.4, 63.5, None, None, None, None, "Not stated", "ROE not stated in the release. The $16.75 customer charge was kept; the company asked for $23.",
+   "PA PUC press release, Feb 19, 2021", "https://www.puc.pa.gov/press-release/2021/puc-approves-smaller-than-requested-rate-increase-for-columbia-gas-of-pennsylvania", "release")
+pr("PA", "PECO Energy", "Exelon", "Gas", "R-2020-3018929", "2021-06-17", 68.7, 29.118, None, None, None, None, "Not stated", "Approved 4-0. ROE not stated in the release.",
+   "PA PUC press release, Jun 22, 2021", "https://www.puc.pa.gov/press-release/2021/puc-approves-substantially-smaller-rate-increase-for-peco-natural-gas-distribution-services", "release")
+pr("CO", "Rocky Mountain Natural Gas (Black Hills)", "Black Hills Corp.", "Gas", "n/s (Rocky Mountain Natural Gas 2022 case)", "2023-07-12", 12.3, 8.2, None, None, None, None, "Settled",
+   "The settlement gives ranges: ROE 9.5% to 9.7%, equity share 50% to 52%. The ask was $10.3M on a historic test year.", *_bq)
+D[-1].update(filed="2022-10-07")
+
+# --- Southwest: Southwest Gas history and Sierra Pacific
+_sw = ("Southwest Gas statistical report, 2023", _S + "92416/000169211524000084/a202310-yearstatisticalrep.htm")
+_ed = "Date shown is when new rates took effect."
+for _st, _nm, _dk, _dt, _fl, _rq, _ap, _re, _eq, _rr in (
+    ("AZ", "Southwest Gas (Arizona)", "G-01551A-19-0055", "2021-01-01", "2019-05-01", 80.7, 36.8, 9.1, 51.1, 7.03),
+    ("AZ", "Southwest Gas (Arizona)", "G-01551A-21-0368", "2023-02-01", "2021-12-03", 90.7, 54.3, 9.3, 50.0, 6.73),
+    ("CA", "Southwest Gas (Southern California)", "A.19-08-015", "2021-04-01", "2019-08-30", 6.8, 3.0, 10.0, 52.0, 7.11),
+    ("CA", "Southwest Gas (Northern California and South Lake Tahoe)", "A.19-08-015 (north)", "2021-04-01", "2019-08-30", 6.0, 3.4, 10.0, 52.0, 7.44),
+    ("NV", "Southwest Gas (Southern Nevada)", "23-09012", "2024-04-15", "2023-09-11", 63.5, 50.4, 9.5, 50.0, 7.00),
+    ("NV", "Southwest Gas (Northern Nevada)", "23-09012 (north)", "2024-04-15", "2023-09-11", 10.5, 8.7, 9.5, 50.0, 7.01)):
+    pr(_st, _nm, "Southwest Gas Holdings", "Gas", _dk, _dt, _rq, _ap, None, _re, None, _eq, "Not stated", _ed, *_sw)
+    D[-1].update(filed=_fl, appr_ror=_rr)
+pr("NV", "Sierra Pacific Power (NV Energy)", "Berkshire Hathaway Energy", "Electric", "24-02026", "2024-09-17", None, None, 10.4, 9.65, None, None, "Fully litigated",
+   "Up from 9.5%. The commission refused a jump in the monthly service charge from $16.50 to $45.30 and allowed about $2.",
+   "Nevada Independent report, Sep 18, 2024", "https://thenevadaindependent.com/article/utility-regulators-shoot-down-nv-energys-proposed-rate-change-for-northern-nevada")
+pr("IN", "AES Indiana", "AES Corp.", "Electric", "Cause 46258", "2026-06-17", 192.9, 71.0, None, None, None, None, "Partly settled",
+   "The commission cut a $90.7M settlement, 3-1. In Sep 2026 it agreed to reconsider the case; new hearings start in Mar 2027.",
+   "AES Indiana press release, Jun 17, 2026", "https://www.aesindiana.com/press-release/aes-indiana-receives-iurc-approval-adjust-base-rates-enable-continued-investment")
+_oc = ("Indiana OUCC case page", "https://www.in.gov/oucc/electric/key-cases-by-utility/ipl-rates/aes-2025-rate-case")
+D[-1].update(filed="2025-06-03", fsrc=dict(req_rev=_oc, filed=_oc))
+
+# Batch 8, collected Dec 22, 2026. Paste above the "new rows go above this line" marker.
+_S = "https://www.sec.gov/Archives/edgar/data/"
+
+# --- Top-50 utilities that had no decision, or an older one
+pr("AL", "Alabama Power", "Southern Company", "Electric", "n/s (Alabama Power 2026 rate review)", "2026-12-01", None, -160.0, None, None, None, None, "Not stated",
+   "Yearly rate plan. Base rates fall for 2027 and stay at or below that level through Dec 2028. The plan uses a weighted return of 5.75% to 6.15%, which is not comparable to an ROE, so none is shown.",
+   "Company news on the PSC action, Dec 2026", "https://finviz.com/news/428751/alabama-power-rates-fall-in-january-as-psc-extends-freeze-on-other-charges-through-2028")
+D[-1].update(filed="2026-11-20", fsrc=dict(filed=("States Newsroom report, Dec 9, 2026", "https://www.newsfromthestates.com/node/441668")))
+_ds = ("Atmos Energy analyst update, Sep 2026", "https://s201.q4cdn.com/158157484/files/doc_presentations/2026/Sep/11/Sep26-Analyst-Update.pdf")
+pr("TX", "Atmos Energy (Mid-Tex)", "Atmos Energy", "Gas", "n/s (Atmos Cities 2025 rate review)", "2025-10-01", 245.2, 205.6, None, 9.8, None, 58.0, "Settled",
+   "Yearly rate review settled with a group of cities rather than decided by the state. Figures are system-wide. Date is when the new rates began.",
+   "City of Bellmead ordinance, 2025", "https://bellmeadtx.gov/DocumentCenter/View/2022/Ordinance-2025-009---Atmos-Steering")
+D[-1].update(appr_rb=8300, bill=7.83, bill_note="average home, +9.27%", fsrc={k: _ds for k in ("appr_roe", "appr_eq", "appr_rb")})
+pr("TX", "Atmos Energy (Mid-Tex)", "Atmos Energy", "Gas", "n/s (Atmos Cities 2026 rate review)", "2026-10-01", 291.0, 260.5, None, None, None, None, "Settled",
+   "Yearly rate review settled with a group of cities rather than decided by the state. Figures are system-wide. Date is when the new rates began.",
+   "KERA News report, Aug 20, 2026", "https://www.keranews.org/news/2026-08-20/denton-residents-will-see-atmos-gas-rates-increase-on-oct-1")
+D[-1].update(filed="2026-04-01", bill=13.37, bill_note="average home, +14.15%", fsrc=dict(filed=_ds))
+pr("OH", "Columbia Gas of Ohio", "NiSource", "Gas", "21-637-GA-AIR", "2023-01-26", 221.4, 68.19, None, None, None, None, "Settled",
+   "Homes were expected to pay about $3 to $4 more a month at first. The state supreme court upheld the order on Jun 25, 2026.",
+   "PUCO bulletin, Jan 31, 2023", "https://content.govdelivery.com/accounts/OHPUC/bulletins/3449cdf", "release")
+pr("TX", "AEP Texas", "American Electric Power", "Electric", "PUCT 56165", "2024-10-03", 164.0, 70.0, 10.6, 9.76, 45.0, 42.5, "Settled",
+   "Unanimous settlement. New rates applied from Oct 1, 2024.",
+   "AEP presentation, Q3 2024", "https://docs.aep.com/docs/newsroom/resources/earnings/2024-11/3Q24EarningsReleasePresentation.pdf")
+D[-1].update(filed="2024-02-29", req_rb=9300)
+pr("CA", "Southern California Edison", "Edison International", "Electric", "A.23-05-010 (2025 GRC)", "2025-09-18", None, 1082.0, None, None, None, None, "Not stated",
+   "2025 general rate case: $9.664B revenue requirement approved vs $10.483B asked ($8.582B in 2024). Grant shown as the increase over 2024. ROE is set in the separate cost-of-capital case.",
+   "CPUC fact sheet, Sep 18, 2025", "https://webproda.cpuc.ca.gov/-/media/cpuc-website/divisions/energy-division/documents/general-rate-cases/sce/fact-sheet-sce-grc-091825.pdf", "release")
+D[-1].update(filed="2023-05-12", bill=15.52, bill_note="500 kWh/month home, +9.1%")
+pr("NV", "Nevada Power (NV Energy)", "Berkshire Hathaway Energy", "Electric", "n/s (Nevada Power 2017 case)", "2017-12-29", None, None, 10.0, 9.4, None, None, "Not stated",
+   "ROE cut from 9.8%. The order lowered what the company collects through usage charges by $30M; earnings above a set level are shared with customers.",
+   "Nevada Independent report, Jan 8, 2018", "https://thenevadaindependent.com/article/about-last-week-nv-energy-likely-wont-protest-puc-rate-ruling-marijuana-food-drive-fosters-a-whole-lot-of-goodwill")
+D[-1].update(fsrc=dict(req_roe=("Nevada Independent report, Dec 29, 2017", "https://thenevadaindependent.com/article/energy-regulators-propose-electric-rate-decrease-lower-profits-for-nv-energy")))
+
+# --- States still gray on the map
+_ev = ("Evergy 10-Q, Q3 2018", _S + "54476/000171126918000022/evrg-09302018x10q.htm")
+pr("KS", "Evergy Kansas Central", "Evergy", "Electric", "18-WSEE-328-RTS", "2018-09-27", None, -66.0, 9.85, 9.3, 51.6, 51.46, "Settled",
+   "Then called Westar Energy. It had asked for a cut of about $2M in 2018, then a rise of about $54M in Feb 2019. The cut is before property tax changes.", *_ev)
+D[-1].update(filed="2018-02")
+pr("KS", "Evergy Kansas Metro", "Evergy", "Electric", "18-KCPE-480-RTS", "2018-12-13", 26.2, -10.7, 9.85, 9.3, 49.8, 49.09, "Settled",
+   "Then called KCP&L. Customers also got a one-time $36.9M bill credit. Figures are before property tax changes.", *_ev)
+D[-1].update(filed="2018-05", bill=-0.40, bill_note="average home, approximate",
+             fsrc=dict(bill=("Salina Post report, Dec 13, 2018", "https://archive.salinapost.com/2018/12/13/kcc-approves-settlement-agreement-lowering-rates-for-kcpl-customers/")))
+pr("MO", "Spire Missouri", "Spire Inc.", "Gas", "GR-2021-0108", "2021-11-12", 111.0, 72.0, None, 9.37, None, 49.86, "Not stated",
+   "Date is the amended order. The grant includes $47M already collected through a pipe replacement charge.",
+   "Spire 8-K, Nov 19, 2021", _S + "1126956/000156459021057724/sr-8k_20211119.htm")
+D[-1].update(appr_rb=2900, appr_ror=6.37, eq_basis="also 41.99% long-term and 8.15% short-term debt")
+pr("WV", "Mon Power / Potomac Edison (West Virginia)", "FirstEnergy", "Electric", "26-0508-E-42T", "2026-07-31", 188.0, 76.0, 10.85, 9.8, 54.5, 49.6, "Not stated",
+   "The state approved a smaller inflation-based rise in place of a full rate case: $38M in Aug 2026 and $38M in Jun 2027. ROE and equity share carry over from the 2024 case. No new rate case before Apr 2028.",
+   "FirstEnergy fact sheet, Jul 31, 2026", "https://s27.q4cdn.com/655807321/files/doc_downloads/2026/07/31/WV-2026-Rate-Filing_7-31-26-Update.pdf")
+_wv = ("FirstEnergy filing summary, May 2026", "https://s27.q4cdn.com/655807321/files/doc_downloads/2026/05/18/WV-2026-BRC-Final.pdf")
+D[-1].update(filed="2026-05-15", appr_rb=4300, fsrc={k: _wv for k in ("req_rev", "req_roe", "req_eq")})
+pr("MS", "Atmos Energy (Mississippi)", "Atmos Energy", "Gas", "n/s (Atmos Mississippi 2023 yearly review)", "2023-12-01", None, None, None, 10.34, None, 61.0, "Not stated",
+   "Yearly rate plan review. Date is when the new rates began.", "Atmos Energy 10-K, fiscal 2024", _S + "731802/000073180224000030/ato-20240930.htm")
+D[-1].update(appr_rb=591.882, appr_ror=7.82)
+pr("AL", "Spire Alabama", "Spire Inc.", "Gas", "n/s (Spire Alabama 2022 RSE review)", "2022-10-01", None, None, None, 9.7, None, None, "Not stated",
+   "Resets the yearly rate plan: a 9.7% ROE target inside a 9.5% to 9.9% band, with equity capped at 55.5%. Date is when the band took effect.",
+   "Spire regulatory note, fiscal 2025", _S + "57183/000119312525282583/R27.htm")
+
+# --- South Dakota and Kentucky
+pr("SD", "Otter Tail Power (South Dakota)", "Otter Tail Corp.", "Electric", "EL18-021", "2019-05-30", 5.98, None, 10.0, 8.75, None, None, "Partly settled",
+   "Most issues were settled; the ROE was decided on May 14, 2019. Commission staff had recommended 8.25%.",
+   "SD PUC news release, May 14, 2019", "https://puc.sd.gov/News/2019/051419.aspx", "release")
+D[-1].update(filed="2018-04-20", fsrc=dict(filed=("SD PUC docket EL18-021", "https://puc.sd.gov/Dockets/Electric/2018/el18-021.aspx")),
+             roe_why="Set as a balance between customers and investors, citing the company's coming expansion and its service record.")
+pr("SD", "Otter Tail Power (South Dakota)", "Otter Tail Corp.", "Electric", "EL25-022", "2026-03-10", 5.7, 3.33, None, None, None, None, "Settled",
+   "ROE not stated.", "SD PUC 2025 highlights", "https://puc.sd.gov/Highlights/2025highlights.aspx", "release")
+_ot = ("Otter Tail Power rate case page", "https://www.otpco.com/pricing/south-dakota/south-dakota-rate-case/")
+D[-1].update(filed="2025-06-04", bill=8.97, bill_note="typical home", fsrc=dict(appr_rev=_ot, filed=_ot))
+pr("KY", "Atmos Energy (Kentucky)", "Atmos Energy", "Gas", "2024-00276", "2025-08-11", 33.001, 15.728, 10.95, 9.75, 60.88, 53.5, "Not stated",
+   "ROE is 9.65% for riders. The commission refused to reopen the case on Sep 18, 2025.",
+   "KY PSC order, Aug 11, 2025", "https://psc.ky.gov/pscscf/2024%20Cases/2024-00276//20250811_PSC_ORDER.pdf", "order")
+D[-1].update(filed="2024-09-27", req_rb=628.233, appr_rb=610.96, rb_basis="13-month average", appr_ror=7.15, req_cod=4.11, appr_cod=4.11, bill=6.38, bill_note="5.2 Mcf/month home, +23.34%",
+             fsrc=dict(appr_rev=("KY PSC press release, Aug 11, 2025", "https://psc.ky.gov/agencies/psc/press/082025/0811_r02.pdf")),
+             roe_why="Gave most weight to cash flow and risk models run on similar regulated companies. Rejected add-ons for size, stock-issue costs and financial risk.")
+
+# Batch 9, collected Dec 22, 2026. Paste above the "new rows go above this line" marker.
+_S = "https://www.sec.gov/Archives/edgar/data/"
+_il = "https://www.illinois.gov/content/dam/soi/en/web/illinois/iisnewsattachments/"
+_cn = ("Capitol News Illinois report, Dec 19, 2025", "https://capitolnewsillinois.com/news/regulators-strike-millions-from-ameren-comed-electric-rate-hike-requests/")
+_rc = "Yearly true-up of 2024 costs under the multi-year rate plan, not a full rate case. "
+pr("IL", "Commonwealth Edison (ComEd)", "Exelon", "Electric", "25-0383", "2025-12-18", 268.5, 243.0, None, None, None, None, "Not stated",
+   _rc + "The commission cut $25.4M.", "Citizens Utility Board statement, Dec 18, 2025", "https://www.citizensutilityboard.org/blog/2025/12/18/cub-statement-on-comeds-243m-reconciliation-rate-hike/")
+D[-1].update(bill=3.10, bill_note="typical home, approximate", fsrc=dict(req_rev=("ICC news release, Dec 18, 2025", _il + "32031-121825-12.18.25-comed-reconciliation.pdf.pdf"), bill=_cn))
+pr("IL", "Ameren Illinois", "Ameren", "Electric", "25-0382", "2025-12-18", 59.6, None, None, None, None, None, "Not stated",
+   _rc + "The commission cut $11.2M; its release does not state the amount granted.", "ICC news release, Dec 18, 2025", _il + "32032-121825-12.18.25-ameren-reconciliation.pdf.pdf", "release")
+pr("IL", "North Shore Gas", "WEC Energy Group", "Gas", "26-0066", "2026-11-19", 8.7, 1.9, 10.1, None, None, None, "Fully litigated",
+   "Granted amount is approximate.", "WTTW News report, Nov 19, 2026", "https://news.wttw.com/2026/11/19/regulators-strike-103m-peoples-gas-rate-hike-request")
+D[-1].update(filed="2026-01", fsrc={k: ("Citizens Utility Board release, Jul 2026", "https://www.citizensutilityboard.org/wp-content/uploads/2026/07/North-Shore-Gas-News-Release_Final.pdf") for k in ("req_roe", "filed")})
+pr("UT", "Rocky Mountain Power (Utah)", "Berkshire Hathaway Energy", "Electric", "24-035-04 (2026 settlement)", "2026-07-31", None, 93.0, None, None, None, None, "Settled",
+   "Settles the appeal of the Apr 2025 order: 4.2% more on general rates, on top of the 4.7% granted then. The company agreed to seek no more increases through 2028.",
+   "KSL report, Jul 6, 2026; Utah PSC list of 2026 orders", "https://www.ksl.com/article/51594549/rocky-mountain-power-proposes-settlement-in-utah-rate-conflict")
+D[-1].update(bill=3.44, bill_note="average home, general rates only")
+pr("AR", "Black Hills Energy (Arkansas gas)", "Black Hills Corp.", "Gas", "25-064-U", "2026-10-12", 29.35, 17.9, None, 9.8, None, 47.5, "Not stated",
+   "Date is when the new rates began.", "Black Hills news release, Oct 13, 2026", "https://finviz.com/news/402064/black-hills-corp-gas-utility-receives-approval-for-new-rates-in-arkansas")
+_qr = ("Arkansas PSC quarterly report, Q4 2025", "https://media.ark.org/psc/QR_12-31-25.pdf")
+D[-1].update(bill=6.0, bill_note="49 Ccf/month home, +8%", fsrc=dict(req_rev=_qr, bill=("Talk Business & Politics report, Oct 2026", "https://talkbusiness.net/2026/10/black-hills-energy-rates-rise-8-for-arkansas-customers/")))
+pr("AR", "Entergy Arkansas", "Entergy", "Electric", "16-036-FR (2025 FRP)", "2025-12-12", 117.7, 93.9, None, None, None, None, "Not stated",
+   "Yearly formula rate plan review (Order No. 74). Target return under the plan is 9.65%, not a rate-case ROE, so it is left out.", *_qr, t="order")
+D[-1].update(fsrc=dict(appr_rev=("Entergy 10-K regulatory note, 2025", _S + "7323/000006598426000174/R11.htm")))
+_md = ("SD PUC news release, Aug 13, 2024", "https://puc.sd.gov/News/2024/08132024.aspx")
+for _u, _sv, _d, _q, _a, _b, _bn in [("Montana-Dakota Utilities (South Dakota)", "Electric", "EL23-020", 2.98, 1.29, 8.26, "900 kWh/month home"),
+                                 ("Montana-Dakota Utilities (South Dakota gas)", "Gas", "NG23-014", 7.42, 5.37, 4.45, "66.3 dekatherms/year home")]:
+    pr("SD", _u, "MDU Resources", _sv, _d, "2024-08-13", _q, _a, 10.5, None, 50.392, None, "Settled", "ROE not stated.", *_md, t="release")
+    _m = ("SD PUC staff memo", "https://puc.sd.gov/commission/dockets/%s/Staff/StaffMemo.pdf" % ("electric/2023/el23-020" if _sv == "Electric" else "naturalgas/2023/NG23-014"))
+    D[-1].update(filed="2023-08-15", bill=_b, bill_note=_bn, fsrc=dict(req_roe=_m, req_eq=_m))
+    if _sv == "Electric": D[-1].update(req_ror=7.60); D[-1]["fsrc"]["req_ror"] = _m
+    else: D[-1].update(appr_ror=7.01); D[-1]["fsrc"]["appr_ror"] = _m
+pr("SD", "NorthWestern Energy (South Dakota gas)", "NorthWestern Energy Group", "Gas", "NG24-005", "2024-12-17", 6.0, 4.599, None, None, None, None, "Settled",
+   "Asked amount is approximate. ROE not stated. First gas increase in 13 years.", "SD PUC news release, Dec 17, 2024", "https://puc.sd.gov/News/2024/12172024.aspx", "release")
+D[-1].update(filed="2024-06-21", bill=6.47, bill_note="100 therms/month home")
+
+pr("IL", "Commonwealth Edison (ComEd)", "Exelon", "Electric", "26-0215", "2026-11-05", None, 204.8, None, None, None, None, "Settled",
+   "Yearly true-up of 2025 costs under the multi-year rate plan, not a full rate case. ComEd had asked for more than $230M.", "Citizens Utility Board report, Nov 13, 2026", "https://www.citizensutilityboard.org/blog/2026/11/13/comed-receives-204-8-million-reconciliation-rate-hike/")
+for _u, _d in [("Brooklyn Union Gas (KEDNY, National Grid)", "23-G-0225 (2026 rate freeze)"), ("KeySpan Gas East (KEDLI, National Grid)", "23-G-0226 (2026 rate freeze)")]:
+    pr("NY", _u, "National Grid", "Gas", _d, "2026-11-19", None, 0.0, None, None, None, None, "Not stated",
+       "Extends the 2024 plan's rates for a year, to Mar 31, 2028. A bill surcharge of 2% to 3% is planned after that.", "States Newsroom report, Nov 20, 2026", "https://www.newsfromthestates.com/node/439375")
+    D[-1].update(filed="2026-05-29", fsrc=dict(filed=("National Grid news release, May 29, 2026", "https://www.nationalgrid.com/news/national-grid-seeks-freeze-gas-delivery-rates-customers-new-york-city-and-long-island")))
+_xd = ("Exelon presentation, Q3 2026", "https://investors.exeloncorp.com/static-files/88efb612-4b9f-411f-a70f-2cf3506493ac")
+_xn = "Date is when the new rates began."
+pr("DE", "Delmarva Power & Light (Delaware)", "Exelon", "Electric", "22-0897", "2024-04-24", None, 27.8, None, 9.6, None, 50.5, "Not stated", _xn, *_xd)
+pr("DE", "Delmarva Power & Light (Delaware gas)", "Exelon", "Gas", "24-1044", "2026-01-01", None, 21.5, None, 9.6, None, 50.51, "Not stated", _xn, *_xd)
+
+# Batch 10, collected Dec 23, 2026: Texas, North Carolina, California and New York decisions, all read from the commission orders themselves.
+_px = "https://interchange.puc.texas.gov/Documents/"
+def _tx(u, h, k, date, q, a, rr, ar, re_, ae, note, doc, filed, dt, outcome="Settled", **kw):
+    pr("TX", u, h, "Electric", "PUCT " + k, date, q, a, rr, ar, re_, ae, outcome, note, "PUCT order, Docket %s, %s" % (k, dt), _px + doc, "order")
+    D[-1].update(filed=filed, **kw)
+_af = "% ROE was agreed only for the allowance on funds used during construction, so it is not shown as the allowed ROE."
+_tx("Oncor Electric Delivery", "Sempra", "46957", "2017-10-13", 317.0, None, None, 9.8, None, 42.5,
+    "New rates set revenues at $4.332B, about 3.4% more, and $198.8M less than Oncor's original request. Asked amount is approximate. The order was tied to a swap of assets with Sharyland Utilities.",
+    "46957_452_957944.PDF", "2017-03-17", "Oct 13, 2017", appr_ror=7.44, appr_cod=5.7, appr_rb=10991.993, rb_basis="with the Sharyland assets")
+_tx("Southwestern Electric Power (Texas)", "American Electric Power", "46449", "2018-03-19", 69.0, 50.001, None, 9.6, 48.46, 48.46,
+    "Date and figures are from the order on rehearing; the first order was signed Jan 11, 2018. The case was mainly about paying for environmental upgrades at coal plants.",
+    "46449_825_973078.PDF", "2016-12-16", "Mar 19, 2018 (rehearing)", "Fully litigated", appr_ror=7.18, req_cod=4.90, appr_cod=4.90,
+    roe_why="The commission said its cash flow and risk premium results supported 9.60% and that this fit the company's business and regulatory risk.")
+_tx("El Paso Electric (Texas)", "El Paso Electric", "46831", "2017-12-18", 42.547, 14.5, None, 9.65, None, 48.348, None,
+    "46831_839_964694.PDF", "2017-02-13", "Dec 18, 2017", appr_ror=7.725, appr_cod=5.922)
+_tx("El Paso Electric (Texas)", "El Paso Electric", "44941", "2016-08-25", 71.484, 37.0, None, None, None, None,
+    "A further $3.7M a year was granted for the company's share of the Four Corners power plant. A 9.7" + _af,
+    "44941_766_908135.PDF", "2015-08-10", "Aug 25, 2016")
+_tx("Southwestern Public Service (Xcel)", "Xcel Energy", "45524", "2017-01-26", 71.9, 35.25, None, None, None, None,
+    "The ask was later lowered to $61.5M. A 9.6" + _af, "45524_542_927175.PDF", "2016-02-16", "Jan 26, 2017")
+_tx("Southwestern Public Service (Xcel)", "Xcel Energy", "47527", "2018-12-10", 80.95, 0.0, None, None, None, None,
+    "The settlement left base rates unchanged. The ask fell to $69.2M after an update, then to $37.5M after the 2017 federal tax cut and $32.0M on rebuttal. A 9.5" + _af,
+    "47527_719_1001583.PDF", "2017-08-21", "Dec 10, 2018")
+_tx("Southwestern Public Service (Xcel)", "Xcel Energy", "49831", "2020-08-27", 141.285, 88.0, None, None, None, 54.62,
+    "The net increase is $73.2M once a transmission charge is reset to zero. A 9.45" + _af,
+    "49831_799_1082982.PDF", "2019-08-08", "Aug 27, 2020", appr_ror=7.13)
+_tx("Texas-New Mexico Power", "PNM Resources", "48401", "2018-12-20", 31.3, 10.0, None, 9.65, None, 45.0, None,
+    "48401_368_1002914.PDF", "2018-05-30", "Dec 20, 2018", appr_ror=7.89, appr_cod=6.44)
+_tx("Texas-New Mexico Power", "TXNM Energy", "58964", "2026-07-30", 34.0, 4.5, 10.4, 9.65, 47.54, 45.0,
+    "Asked and granted amounts are approximate.", "58964_621_1669787.PDF", "2025-11-14", "Jul 30, 2026", appr_ror=7.40, appr_cod=5.56)
+_tx("Entergy Texas", "Entergy", "48371", "2018-12-20", 117.5, 53.2, 10.65, 9.65, 50.9, 50.9,
+    "The increase takes in amounts already collected through two riders, which reset to zero. Customers also got back $185.2M through a separate tax credit rider after the 2017 federal tax cut.",
+    "48371_439_1002938.PDF", "2018-05-15", "Dec 20, 2018", req_ror=8.23, appr_ror=7.73, req_cod=5.73, appr_cod=5.73)
+
+_nc = "https://www.ncuc.gov/documents/orders%d.pdf"
+pr("NC", "Dominion Energy North Carolina", "Dominion Energy", "Electric", "E-22, Sub 532", "2016-12-22", 51.073, 25.79, 10.5, 9.9, 53.36, 51.75, "Settled",
+   "Net of a cut in fuel rates: $34.7M more in base rates, $8.9M less for fuel.", "NCUC orders and decisions, 2016 (page 298)", _nc % 2016, "order")
+D[-1].update(filed="2016-03-31", req_ror=7.88, appr_ror=7.367, req_cod=4.889, appr_rb=1040.035, rb_basis="North Carolina retail, original cost")
+pr("NC", "Dominion Energy North Carolina", "Dominion Energy", "Electric", "E-22, Sub 562", "2020-02-24", 26.958, None, 10.75, 9.75, 53.01, 52.0, "Partly settled",
+   "The ask was later lowered to $24.9M. The order decided coal ash costs that the settlement left open.", "NCUC orders and decisions, 2020 (page 382)", _nc % 2020, "order")
+D[-1].update(filed="2019-03-29", req_ror=7.79, appr_ror=7.20, req_cod=4.451, appr_cod=4.442)
+pr("NC", "Public Service Co. of North Carolina", "SCANA", "Gas", "G-5, Sub 565", "2016-10-28", 41.583, 19.054, 10.6, 9.7, 53.5, 52.0, "Settled",
+   None, "NCUC orders and decisions, 2016 (page 622)", _nc % 2016, "order")
+D[-1].update(filed="2016-03-31", req_ror=8.14, appr_ror=7.53, appr_cod=5.52)
+
+_cp = "https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/"
+_c20 = [("Pacific Gas and Electric", "PG&E Corp.", "Electric", 12.0, 10.25, 52.0, 7.81, 5.16, "9.65% to 10.45%", 1),
+        ("Southern California Edison", "Edison International", "Electric", 11.45, 10.3, 52.0, 7.68, 4.74, "9.8% to 10.6%", 1),
+        ("San Diego Gas & Electric", "Sempra", "Electric", 12.38, 10.2, 56.0, 7.55, 4.59, "9.60% to 10.40%", 1),
+        ("Southern California Gas", "Sempra", "Gas", 10.7, 10.05, 56.0, 7.30, 4.23, "9.40% to 10.30%", 0)]
+for _u, _h, _s, _q, _a, _e, _r, _d, _rg, _w in _c20:
+    pr("CA", _u, _h, _s, "A.19-04-014 et al. (D.19-12-056)", "2019-12-19", None, None, _q, _a, _e, 52.0, "Fully litigated",
+       "Cost of capital decision for test year 2020 (not a revenue case).",
+       "CPUC Decision 19-12-056", _cp + "M322/K633/322633896.PDF", "order")
+    D[-1].update(filed="2019-04-22", appr_ror=_r, req_cod=_d, appr_cod=_d,
+       roe_why="Set at the upper end of the commission's reasonable range of %s." % _rg + (" It refused a separate wildfire premium because a 2019 state law, AB 1054, had eased that risk." if _w else ""))
+for _u, _h, _s, _a, _was in [("Pacific Gas and Electric", "PG&E Corp.", "Electric", 10.25, "10.40%"), ("Southern California Edison", "Edison International", "Electric", 10.3, "10.45%"),
+                       ("San Diego Gas & Electric", "Sempra", "Electric", 10.2, "10.30%"), ("Southern California Gas", "Sempra", "Gas", 10.05, "10.10%")]:
+    pr("CA", _u, _h, _s, "A.12-04-015 et al. (D.17-07-005)", "2017-07-13", None, None, None, _a, None, None, "Settled",
+       "Cost of capital decision (not a revenue case). ROE cut from %s for 2018, as the utilities and consumer advocates jointly asked, in return for putting off the next full review by two years." % _was,
+       "CPUC Decision 17-07-005", _cp + "M192/K079/192079690.PDF", "order")
+    D[-1].update(filed="2017-02-07")
+_sc = "ROE is set in the separate cost of capital case."
+def _ca(u, h, s, k, date, q, a, rr, ar, re_, ae, outcome, note, dn, doc, filed, **kw):
+    pr("CA", u, h, s, k, date, q, a, rr, ar, re_, ae, outcome, note, "CPUC Decision " + dn, _cp + doc, "order"); D[-1].update(filed=filed, **kw)
+_ca("Pacific Gas and Electric", "PG&E Corp.", "Electric", "A.18-12-009 (2020 GRC)", "2020-12-03", 1058.0, 584.0, None, None, None, None, "Settled",
+    "Electric and gas combined, test year 2020: $9.102B approved. The commission changed parts of the settlement. Further increases of $316M in 2021 and $364M in 2022. " + _sc,
+    "20-12-005", "M354/K486/354486687.PDF", "2018-12-13", bill=13.44, bill_note="average home, electric and gas, from March 2021, including the 2021 increase and back-billing")
+_ca("Pacific Gas and Electric", "PG&E Corp.", "Electric", "A.15-09-001 (2017 GRC)", "2017-05-11", 457.0, 88.0, None, None, None, None, "Settled",
+    "Electric and gas combined, test year 2017. The ask was later lowered to $319M. Further increases of $444M in 2018 and $361M in 2019. " + _sc, "17-05-013", "M186/K836/186836115.pdf", "2015-09-01")
+_ca("Pacific Gas and Electric (gas transmission)", "PG&E Corp.", "Gas", "A.17-11-009", "2019-09-12", None, None, None, None, None, None, "Fully litigated",
+    "Gas transmission and storage only: $1.332B for 2019 against $1.48B asked and $1.3B then in effect. " + _sc, "19-09-025", "M314/K894/314894934.pdf", "2017-11-17", bill=0.68, bill_note="residential gas bill, 2019")
+_ca("Southern California Edison", "Edison International", "Electric", "A.16-09-001 (2018 GRC)", "2019-05-16", 221.0, None, None, None, None, None, "Fully litigated",
+    "Test year 2018: $5.117B approved. After the 2017 federal tax cut the final ask was $5.534B, a $22M cut from rates then in effect. Further increases of $335M in 2019 and $410M in 2020. " + _sc,
+    "19-05-020", "M293/K008/293008003.PDF", "2016-09-01")
+_sm = ("19-09-051", "M316/K704/316704666.PDF", "2017-10-06")
+_ca("San Diego Gas & Electric", "Sempra", "Electric", "A.17-10-007 (2019 GRC)", "2019-09-26", 218.0, 107.378, None, None, None, None, "Fully litigated",
+    "Electric and gas combined, test year 2019: $1.990B approved ($1.590B electric, $0.400B gas). Further increases of $134.2M in 2020 and $102.5M in 2021. " + _sc, *_sm,
+    bill=1.10, bill_note="typical inland home, 500 kWh/month, electric only")
+_ca("Southern California Gas", "Sempra", "Gas", "A.17-10-008 (2019 GRC)", "2019-09-26", 480.0, 314.356, None, None, None, None, "Fully litigated",
+    "Test year 2019: $2.770B approved. Further increases of $219.5M in 2020 and $149.6M in 2021. " + _sc, *_sm, bill=3.98, bill_note="average home, 35 therms/month")
+_s6 = ("16-06-054", "M164/K606/164606603.pdf", "2014-11-14")
+_ca("San Diego Gas & Electric", "Sempra", "Electric", "A.14-11-003 (2016 GRC)", "2016-06-23", None, 50.0, None, None, None, None, "Settled",
+    "Electric and gas combined, test year 2016: $1.791B approved against $1.895B in the final ask. Granted amount is the rise in base margin. " + _sc, *_s6)
+_ca("Southern California Gas", "Sempra", "Gas", "A.14-11-004 (2016 GRC)", "2016-06-23", None, 138.801, None, None, None, None, "Settled",
+    "Test year 2016: $2.204B approved against $2.331B in the final ask. Granted amount is the rise in base margin. " + _sc, *_s6)
+_ca("Pacific Power (California)", "Berkshire Hathaway Energy", "Electric", "A.22-05-006", "2023-12-14", 27.9, 18.99, 10.5, 10.0, 52.25, 52.25, "Fully litigated",
+    "The ask was later lowered to $21.9M.", "23-12-016", "M521/K538/521538754.PDF", "2022-05-05", req_ror=7.59, appr_ror=7.34, req_cod=4.41, appr_cod=4.41, bill=26.09, bill_note="average home, 850 kWh/month")
+_ca("Pacific Power (California)", "Berkshire Hathaway Energy", "Electric", "A.18-04-002", "2020-02-06", 0.8, None, 10.6, 10.0, 51.96, 51.96, "Fully litigated",
+    "Test year 2019: $71.95M approved, $6.6M less than asked.", "20-02-025", "M327/K565/327565618.PDF", "2018-04-12", req_cod=5.05, appr_cod=5.05)
+_ca("Liberty Utilities (CalPeco Electric)", "Algonquin Power & Utilities", "Electric", "A.21-05-017", "2023-04-27", 35.681, None, 10.5, 10.0, 54.0, 52.5, "Partly settled",
+    "Test year 2022: $136.8M approved against $151.1M asked. ROE was the one point left for the commission.", "23-04-043", "M507/K581/507581365.PDF", "2021-05-28", req_ror=7.42, bill=28.10, bill_note="average home, 669 kWh/month")
+_ca("Liberty Utilities (CalPeco Electric)", "Algonquin Power & Utilities", "Electric", "A.18-12-001", "2020-08-27", 6.718, 1.89, 14.6, 10.0, 52.5, 52.5, "Fully litigated",
+    "Test year 2019. The company first asked for a 10.3% ROE, then added 4.3 points for wildfire risk.", "20-08-030", "M346/K225/346225663.PDF", "2018-12-03", req_ror=10.05, appr_ror=7.63)
+_ca("Bear Valley Electric Service", "American States Water", "Electric", "A.22-08-010", "2025-01-16", 10.5, None, 11.25, 10.0, 61.8, 57.0, "Settled",
+    "Test year 2023: $45.3M agreed against $50.3M asked and $39.75M in 2022. Asked amount is approximate.", "25-01-007", "M555/K442/555442117.PDF", "2022-08-30", req_ror=9.05, appr_ror=8.07, req_cod=5.51, appr_cod=5.51)
+_ca("Bear Valley Electric Service", "American States Water", "Electric", "A.17-05-004", "2019-08-15", None, -2.075, 11.0, 9.6, 57.0, 57.0, "Settled",
+    "Test year 2018. Total revenues fell because supply costs dropped; base revenues rose from $20.9M to $22.5M.", "19-08-027", "M311/K496/311496182.PDF", "2017-05-01", appr_ror=8.31, appr_rb=47.227)
+pr("NY", "Rochester Gas and Electric (RG&E gas)", "Avangrid", "Gas", "22-G-0320", "2023-10-12", 33.1, 18.2, None, 9.2, None, 48.0, "Settled",
+   "Three-year plan: $18.2M, then $20.1M and $22.4M, smoothed over the three years.", "NY PSC order, Cases 22-E-0317 et al. (copy filed at the Texas PUC)", _px + "56211_263_1399022.PDF", "order")
+D[-1].update(bill=5.29, bill_note="typical home, year 1, +4.6%")
+
+# Batch 11, collected Dec 23, 2026. Florida, Indiana, Maryland and Georgia history plus Southwest Gas Nevada 2026. All rows rest on commission orders, releases or annual reports unless marked press.
+_fl = "https://floridapsc.com/library/Orders/"
+def _f(u, h, s, k, date, q, a, rr, ar, re_, ae, oc, note, no, path, filed, **kw):
+    pr("FL", u, h, s, k, date, q, a, rr, ar, re_, ae, oc, note, "Florida PSC Order " + no, path if path.startswith("http") else _fl + path, "order")
+    D[-1].update(filed=filed, **kw)
+_inv = "share of investor capital"
+_f("Peoples Gas System", "Emera", "Gas", "20230023-GU", "2023-12-27", 139.3, 117.84, 11.0, 10.15, 54.7, 54.7, "Fully litigated",
+   "Granted amount includes $11.2M moved into base rates from the pipe replacement surcharge.", "PSC-2023-0388-FOF-GU", "2023/06755-2023.pdf", "2023-04-04",
+   req_ror=7.42, appr_ror=7.02, req_cod=5.54, appr_cod=5.54, appr_rb=2357.328, eq_basis=_inv,
+   roe_why="The commission lowered the ROE because the company carries more equity, and so less financial risk, than its peers, but weighed that against rising interest rates.")
+_f("Florida City Gas", "NextEra Energy", "Gas", "20220069-GU", "2023-06-09", 29.0, 23.308, 10.75, 9.5, 59.6, 59.6, "Fully litigated",
+   "The ask was later lowered to $28.3M. New money is $14.1M; the rest was already approved or moved in from a surcharge.", "PSC-2023-0177-FOF-GU", "2023/03568-2023.pdf", "2022-05-31",
+   req_ror=7.09, req_cod=4.28, appr_cod=4.28, appr_rb=487.258, eq_basis=_inv,
+   roe_why="The commission called 9.5% a middle ground between the models and recommendations of the company and the consumer side.")
+_f("Florida City Gas", "Southern Company", "Gas", "20170179-GU", "2018-04-20", 19.3, 11.5, None, 10.19, None, 48.0, "Settled",
+   "A further $3.8M was allowed once a liquefied natural gas facility was finished.", "PSC-2018-0190-FOF-GU", "2018/03112-2018.pdf", "2017-10-23")
+_f("Florida Public Utilities (gas)", "Chesapeake Utilities", "Gas", "20220067-GU", "2023-03-15", 43.8, 36.909, 11.25, 10.25, 55.1, 55.1, "Fully litigated",
+   "Four gas utilities merged into one. New money is $17.3M; the rest was moved into base rates from a pipe replacement surcharge. The ask was later lowered to $42.1M.", "PSC-2023-0103-FOF-GU",
+   "https://floridapsc.com/library/filings/2023/02233-2023/02233-2023.pdf", "2022-05-24", appr_ror=5.97, req_cod=3.48, appr_cod=3.48, appr_rb=455.512, eq_basis=_inv,
+   roe_why="The company's models ran high and the consumer advocate's ran low, so the commission chose a figure between their 11.25% and 9.25%.")
+_f("Florida Public Utilities (electric)", "Chesapeake Utilities", "Electric", "20240099-EI", "2025-07-24", 12.593, 8.4, 11.3, 10.2, 50.04, 50.04, "Settled",
+   "$7.4M from March 20, 2025, rising to $8.4M a year later. The settlement replaced a proposed order that consumers and local governments had contested.", "PSC-2025-0287-AS-EI", "2025/06830-2025.pdf", "2024-08-22")
+_f("Tampa Electric", "Emera", "Electric", "20210034-EI", "2021-10-21", None, 191.0, None, 9.95, None, 54.0, "Settled",
+   "Granted amount is for 2022: $123M in base rates and $68M in a new charge for retiring plants. Further increases of $90M in 2023 and $21M in 2024.", "PSC-2021-0423-S-EI",
+   "https://www.psc.state.fl.us/library/filings/2021/12617-2021/12617-2021.pdf", "2021-04-09", eq_basis=_inv,
+   fsrc={k: ("Tampa Electric 10-Q, third quarter 2021", "https://www.sec.gov/Archives/edgar/data/96271/000156459021055844/ck96271-10q_20210930.htm") for k in ("appr_rev", "appr_eq")})
+_f("Tampa Electric", "Emera", "Electric", "20170210-EI", "2017-11-27", None, None, None, 10.25, None, 54.0, "Settled",
+   "Extended the 2013 settlement through 2021. Base rates were frozen except for step increases tied to new solar plants.", "PSC-2017-0456-S-EI", "2017/10089-2017.pdf", "2017-09-27",
+   eq_basis="used for the solar step increases")
+_f("Gulf Power", "Southern Company", "Electric", "160186-EI", "2017-05-16", 106.8, 61.99, 11.0, 10.25, None, 52.5, "Settled",
+   "Net increase of about $54.3M after a $7.7M credit on another part of the bill. Gulf Power has since become part of Florida Power & Light.", "PSC-17-0178-S-EI", "2017/04873-2017.pdf", "2016-10-12",
+   eq_basis="maximum", fsrc={k: ("Florida PSC Order PSC-17-0099-PHO-EI", _fl + "2017/03543-2017.pdf") for k in ("req_rev", "req_roe")})
+_f("Duke Energy Florida", "Duke Energy", "Electric", "20170183-EI", "2017-11-20", None, 67.0, None, 10.5, None, None, "Settled",
+   "Granted amount is for 2019, with $67M more in each of 2020 and 2021. Separate step increases for a new gas plant and solar.", "PSC-2017-0451-AS-EU", "2017/09951-2017.pdf", None)
+
+_ip = "https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/%s/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=%s"
+_all = "share of all capital, including zero-cost items"
+def _i(u, h, s, c, date, q, a, rr, ar, ae, oc, note, url, filed, **kw):
+    pr("IN", u, h, s, "Cause " + c, date, q, a, rr, ar, None, ae, oc, note, "IURC order, Cause " + c, url, "order")
+    D[-1].update(filed=filed, **kw)
+    if ae: D[-1].update(eq_basis=_all)
+_i("AES Indiana", "AES Corp.", "Electric", "45029", "2018-10-31", 124.491, 43.877, 10.32, 9.99, 39.67, "Settled",
+   "Then called Indianapolis Power & Light. The ask was lowered to $96.7M after the 2017 federal tax cut.", _ip % ("f29e360c-3fdd-e811-8145-1458d04e2938", "45029_ord_20181031142623112.pdf"),
+   "2017-12-21", appr_ror=6.59, appr_cod=5.03, appr_rb=3339.565, bill=5.18, bill_note="average residential customer, per company testimony",
+   fsrc={"bill": ("IURC press release, Oct 31, 2018", "https://www.in.gov/iurc/files/10312018_IURC-Issues-Order-in-IPL-Rate-Case.pdf")})
+_r9 = ("IURC press release, Dec 4, 2019", "https://www.in.gov/iurc/files/IURC-Issues-Order-in-NIPSCO-Electric-Rate-Case-12.4.19.pdf")
+_i("NIPSCO", "NiSource", "Electric", "45159", "2019-12-04", 111.4, 42.7, 10.8, 9.75, 47.85, "Settled",
+   "The commission cut the settlement's 9.90% ROE, lowering its $46.6M increase by about $3.9M.", _ip % ("ac4c36e7-ae16-ea11-a997-001dd800b582", "45159%20ORDER%2020191204101716836.pdf"),
+   "2018-10-31", appr_cod=4.97, appr_rb=4115.502, fsrc={"req_rev": _r9, "appr_rev": _r9},
+   roe_why="A companion settlement tied the largest industrial customers to firm load. The commission said that made the company less risky and cut the agreed ROE by 0.15 points.")
+_i("Indiana Michigan Power", "American Electric Power", "Electric", "45235", "2020-03-11", 172.0, 84.138, 10.5, 9.7, 37.55, "Fully litigated",
+   "Amounts include changes in surcharges. The granted figure is before a phase-in credit.", _ip % ("4ed746b1-a863-ea11-a99f-001dd800951b", "45235_ORD_031120.pdf"),
+   "2019-05-14", appr_ror=5.61, appr_cod=4.54, appr_rb=4896.42, rb_basis="Indiana share, original cost",
+   roe_why="The commission's range was 9.50% to 10.00%. It went a little below the midpoint because a surcharge for regional grid costs lowers the company's risk.")
+rel("IN", "Indiana Michigan Power", "American Electric Power", "Electric", "Cause 44967", "2018-05-30", 263.2, 96.8, None, None, None, None, "Settled",
+    "The ask was lowered to $191.5M in January 2018 after the federal tax cut. ROE not stated in the release.", "IURC press release, May 30, 2018", "https://www.in.gov/iurc/files/IURC-Issues-Order-in-IM-Rate-Case-Release.pdf")
+_i("NIPSCO (gas)", "NiSource", "Gas", "45621", "2022-07-27", 109.7, 71.8, 10.5, 9.85, 49.47, "Settled", "Two steps.",
+   _ip % ("d6df5e2b-bc0d-ed11-82e3-001dd8041beb", "ord_45621_072722.pdf"), "2021-09-29", req_ror=6.87, appr_ror=6.55, appr_cod=4.52, appr_rb=2418.669)
+_i("CenterPoint Energy Indiana North (gas)", "CenterPoint Energy", "Gas", "45468", "2021-11-17", 20.8, -5.967, 10.15, 9.8, 46.21, "Settled",
+   "Formerly Vectren North. The company asked for an increase; the settlement cut rates.", "https://www.in.gov/iurc/files/ord_45468_111721.pdf", "2020-12-18", appr_ror=6.16, appr_cod=4.36, appr_rb=1610.799)
+_i("CenterPoint Energy Indiana South (gas)", "CenterPoint Energy", "Gas", "45447", "2021-10-06", 28.5, 20.49, 10.15, 9.7, 45.74, "Settled",
+   "Formerly Vectren South. Two steps.", _ip % ("3b6f518e-a426-ec11-b6e6-001dd802dae5", "ord_45447_100621.pdf"), "2020-10-30", appr_ror=5.78, appr_cod=3.59, appr_rb=469.328)
+
+_md = "https://psc.maryland.gov/wp-content/uploads/"
+def _m(u, h, s, k, date, q, a, rr, ar, re_, ae, oc, note, no, path, filed, **kw):
+    pr("MD", u, h, s, "Case " + k, date, q, a, rr, ar, re_, ae, oc, note, no, _md + path, "order")
+    D[-1].update(filed=filed, **kw)
+_bp = ("MD PSC press release, Jun 3, 2016", _md + "BGE-9406-Order-Press-Release1_06032016.pdf")
+_bo = ("MD PSC Order 87591", "Order-No.-87591-Case-No.-9406-BGE-Rate-Case.pdf", "2015-11-06")
+_m("Baltimore Gas and Electric (electric)", "Exelon", "Electric", "9406", "2016-06-03", 115.6, 41.762, 10.6, 9.75, 51.9, 51.9, "Fully litigated",
+   "The commission refused a separate surcharge for higher Baltimore City conduit fees. A July 2016 rehearing order added $2.4M.", *_bo, req_ror=7.74, appr_ror=7.28, req_cod=4.95, appr_rb=2915.925,
+   bill=2.67, bill_note="average residential customer", fsrc={"bill": _bp})
+_m("Baltimore Gas and Electric (gas)", "Exelon", "Gas", "9406 (gas)", "2016-06-03", 78.2, 47.776, 10.5, 9.65, 51.9, 51.9, "Fully litigated",
+   "A July 2016 rehearing order added $0.1M.", *_bo, req_ror=7.69, appr_ror=7.23, req_cod=4.95, appr_rb=1225.25,
+   bill=4.86, bill_note="average residential customer", fsrc={"bill": _bp})
+_m("Potomac Electric Power (Pepco)", "Exelon", "Electric", "9418", "2016-11-15", 126.8, 52.535, 10.6, 9.55, 49.55, 49.55, "Fully litigated",
+   "The ask was later lowered to $102.8M.", "MD PSC Order 87884", "Order-No.-87884-Case-No.-9418-Pepco-Rate-Case.pdf", "2016-04-19",
+   req_ror=8.01, appr_ror=7.49, req_cod=5.48, appr_cod=5.48, appr_rb=1636.944, bill=6.96, bill_note="average residential customer, +4.76%",
+   fsrc={k: ("MD PSC press release, Nov 15, 2016", _md + "Pepco-9418-Order-Press-Release_11152016-1.pdf") for k in ("req_rev", "bill")},
+   roe_why="The commission cut the ROE because interest rates and the economy had improved since 2014 and the merger with Exelon made the company less risky.")
+D[-1]["fsrc"]["roe_why"] = D[-1]["fsrc"]["req_rev"]
+_m("Delmarva Power & Light (MD)", "Exelon", "Electric", "9424", "2017-02-15", 66.0, 38.268, 10.6, 9.6, None, None, "Fully litigated",
+   "The ask was later lowered to about $57M. Changed a judge's proposed order.", "MD PSC Order 88033", "Order-No.-88033-Case-No.-9424-Delmarva-Power-Rate-Case.pdf", "2016-07-20",
+   bill=10.84, bill_note="average residential customer, +7.36%",
+   fsrc=dict({k: ("MD PSC press release, Feb 15, 2017", _md + "Delmarva-Power-9424-Order-release_02152017.pdf") for k in ("req_rev", "bill")}, filed=("MD PSC 2016 annual report", _md + "2016-MD-PSC-Annual-Report.pdf")),
+   roe_why="The judge had proposed 9.48%. The commission agreed the ROE should fall from 9.81% but wanted a more gradual cut.")
+_m("Potomac Edison (Maryland)", "FirstEnergy", "Electric", "9490", "2019-03-22", 19.691, 6.199, 10.8, 9.65, 52.82, 52.82, "Fully litigated",
+   "The company's first rate case in 25 years. Its first filing asked for $19.2M.", "MD PSC Order 89072", "Order-No.-89072-Case-No.-9490-Potomac-Edison-Rate-Case-2.pdf", "2018-08-24",
+   req_ror=7.75, appr_ror=7.15, req_cod=4.335, appr_cod=4.335, appr_rb=461.681, bill=2.13, bill_note="average residential customer")
+_m("Washington Gas Light (Maryland)", "AltaGas", "Gas", "9481", "2018-12-11", 56.3, 28.602, 10.3, 9.7, None, None, "Fully litigated", None,
+   "MD PSC Order 88944", "Order-No.-88944-Case-No.-9481-WGL-Rate-Case-1.pdf", "2018-05-15", req_ror=7.6, appr_ror=7.3, bill=4.08, bill_note="average residential customer, +5.69%")
+def _ma(u, h, k, date, q, a, rr, ar, oc, note, yr, filed, **kw):
+    _m(u, h, "Gas", k, date, q, a, rr, ar, None, None, oc, note, "MD PSC %s annual report" % yr, yr + "-MD-PSC-Annual-Report.pdf", filed, **kw)
+_ma("Washington Gas Light (Maryland)", "AltaGas", "9605", "2019-09-30", 35.9, 27.0, 10.4, 9.7, "Settled", "Judge's proposed order approving the settlement; no one appealed and it became Order 89303.", "2019", "2019-04-22", req_ror=7.85)
+_m("Washington Gas Light (Maryland)", "AltaGas", "Gas", "9651", "2021-04-09", 28.4, None, None, 9.7, None, None, "Fully litigated",
+   "Affirmed in part and denied in part a judge's proposed order. In February 2022 a Baltimore court sent the decision back to the commission. Amount granted not stated in the order on appeal.",
+   "MD PSC Order 89799", "Order-No.-89799-Case-No.-9651-WGL-Rate-Case-Order-on-Appeal.pdf", "2020-08-28",
+   fsrc={k: ("MD PSC 2021 annual report", _md + "2021-MD-PSC-Annual-Report.pdf") for k in ("req_rev", "filed")})
+_ma("Columbia Gas of Maryland", "NiSource", "9609", "2019-12-19", 3.65, None, 10.95, 9.6, "Fully litigated",
+    "A judge proposed $1.8M; the commission then changed one part of that order, and the final amount is not stated.", "2019", "2019-05-22")
+_ma("Columbia Gas of Maryland", "NiSource", "9480", "2018-11-21", 6.0, 3.7, 10.9, None, "Partly settled",
+    "Settled except for environmental cleanup costs, which the commission allowed. ROE not stated.", "2018", "2018-04-13")
+_ma("Columbia Gas of Maryland", "NiSource", "9644", "2020-10-07", 6.534, 3.3, 10.95, None, "Settled",
+    "Judge's proposed order approving the settlement; no one appealed and it became Order 89665. ROE not stated.", "2020", "2020-05-15", req_ror=7.867)
+
+_ga = "https://services.psc.ga.gov/api/v1/External/Public/Get/Document/DownloadFile/"
+_gr = ("Georgia PSC 2019 annual report", "https://psc.ga.gov/site/downloads/annual_reports/2019_GAPSC_Annual_Report.pdf")
+pr("GA", "Georgia Power", "Southern Company", "Electric", "42516", "2019-12-17", 2200.0, 1770.0, 10.9, 10.5, 56.0, 56.0, "Partly settled",
+   "Three-year totals for 2020 to 2022. The company and several customer groups settled most points; the commission set the ROE and equity share. Earnings band 9.5% to 12.0%.",
+   "Georgia PSC order, Docket 42516", _ga + "179856/62308", "order")
+D[-1].update(filed="2019-06-28", fsrc={"req_rev": _gr, "appr_rev": _gr},
+   roe_why="Commission staff backed 9.2% and the company 10.9%. The commission said 10.5% would keep borrowing costs competitive while the company builds and meets environmental rules.")
+pr("GA", "Atlanta Gas Light", "Southern Company", "Gas", "42315", "2019-12-19", 96.3, 65.3, 10.75, 10.25, 55.0, 56.0, "Not stated",
+   "The ask was later lowered to $90.3M. Commission staff had argued for a $42M cut and a 9.0% ROE.", *_gr, "release")
+_gn = ("Georgia PSC news release, Dec 19, 2019", "https://psc.ga.gov/site/assets/files/5058/news_release_agl_rate_case_vote_12-19-19.pdf")
+D[-1].update(filed="2019-06-03", bill=2.54, bill_note="typical bill, company estimate", fsrc={"bill": _gn})
+
+_sw = ("Southwest Gas Nevada rate page", "https://www.swgas.com/en/nevada-grc")
+_se = ("Southwest Gas Holdings third-quarter 2026 release", "https://www.sec.gov/Archives/edgar/data/1692115/000169211526000119/swx110426-earningsrelease.htm")
+pr("NV", "Southwest Gas (Nevada)", "Southwest Gas Holdings", "Gas", "26-03021", "2026-10-14", None, 47.8, 10.0, 9.5, None, 51.35, "Fully litigated",
+   "Southern and northern Nevada together. Overall return is 7.02% on $1,781M of rate base in the south and 7.01% on $227M in the north. The company has asked the commission to reconsider about $50M of plant it left out.",
+   "PUCN order, Docket 26-03021 (copy hosted by Southwest Gas)", "https://www.swgas.com/1409226881544/PUCN-Order-in-Southwest-Gas-Docket-No.-26-03021-.pdf", "order")
+D[-1].update(filed="2026-03", bill=5.84, bill_note="average home, southern Nevada; $2.56 in northern Nevada", fsrc={"appr_rev": _sw, "bill": _sw, "note": _se},
+   roe_why="The commission found its staff's 9.50% best supported and said the company's risk-based model results were inflated.")
+
+# Batch 12, collected Dec 23, 2026. New Hampshire, Maine, DC, North Carolina, Florida, Indiana and Ohio, 2016-2025. Rows rest on commission orders or releases unless marked press.
+_nh = "https://www.puc.nh.gov/regulatory/Orders/"
+def _h(u, h, s, k, date, q, a, rr, ar, re_, ae, oc, note, no, path, filed, **kw):
+    pr("NH", u, h, s, k, date, q, a, rr, ar, re_, ae, oc, note, "NH PUC Order " + no, _nh + path, "order")
+    D[-1].update(filed=filed, **kw)
+_h("Public Service Co. of New Hampshire (Eversource)", "Eversource Energy", "Electric", "DE 19-057", "2020-12-15", 69.254, 44.987, 10.4, 9.3, 54.85, 54.4, "Settled",
+   "Up to three later step increases, capped at $11M, $18M and $9.3M. The commission took rate case costs out of the settled amount.", "26,433", "2020Orders/26433e.pdf", "2019-05-28",
+   req_ror=7.62, appr_ror=6.87, req_cod=4.37, bill=1.82, bill_note="residential customer using 600 kWh, +1.6%",
+   roe_why="The commission said 9.3% was within the range of returns it had recently approved and reflected a compromise among many parties.")
+_gs = "Liberty Utilities (Granite State Electric)"
+_h(_gs, "Algonquin Power & Utilities", "Electric", "DE 19-064", "2020-06-30", 5.683, 4.15, 10.0, 9.1, 55.0, 52.0, "Settled",
+   "Later step increases were approved separately.", "26,376", "2020Orders/26376e.pdf", "2019-04-30", req_ror=8.19, req_cod=5.97)
+_h(_gs, "Algonquin Power & Utilities", "Electric", "DE 16-383", "2017-04-12", 5.329, 3.75, 10.3, 9.4, 55.0, 50.0, "Settled",
+   "A $2.5M step increase took effect the same day, with two more steps in 2018 and 2019.", "26,005", "2017orders/26005e.pdf", "2016-04-29",
+   req_ror=8.32, appr_ror=7.64, req_cod=5.88, bill=5.41, bill_note="typical residential customer, +5.31%")
+_h("Unitil Energy Systems", "Unitil Corp.", "Electric", "DE 16-384", "2017-04-20", 6.26, 4.109, 10.3, 9.5, None, 50.97, "Settled",
+   "A $0.9M step increase took effect the same day, with two more steps in 2018 and 2019.", "26,007", "2017orders/26007e.pdf", "2016-04-29",
+   appr_ror=8.34, appr_cod=7.15)
+_h("Northern Utilities (New Hampshire)", "Unitil Corp.", "Gas", "DG 17-070", "2018-05-02", 4.728, 2.603, 10.3, 9.5, None, None, "Settled",
+   "After savings from the 2017 federal tax cut, the net increase was $0.9M. A $2.3M step increase took effect May 1, 2018.", "26,129", "2018orders/26129g.pdf", "2017-06-05", req_ror=8.3)
+_h("Northern Utilities (New Hampshire)", "Unitil Corp.", "Gas", "DG 21-104", "2022-07-20", 7.783, 6.091, 10.3, 9.3, 52.47, 52.0, "Settled",
+   "The commission approved the settlement in part and voiced concern about its ROE, equity share and debt cost.", "26,650", "2022orders/Documents/26-650.pdf", "2021-08-02",
+   req_ror=7.75, appr_ror=7.2, appr_cod=4.93)
+_h("Liberty Utilities (EnergyNorth Natural Gas)", "Algonquin Power & Utilities", "Gas", "DG 17-048", "2018-04-27", 13.749, 8.06, 10.3, 9.3, 50.0, None, "Fully litigated",
+   "The commission rejected a settlement and set its own figures. A step increase of about $4.7M and a $2.4M tax cut credit took effect the same day.", "26,122", "2018orders/26122g.pdf", "2017-04-28",
+   req_ror=7.36, appr_ror=6.8,
+   roe_why="The commission trimmed the settlement's 9.4% by 0.1 point because separating revenue from sales volumes shields the company from weather swings.")
+pr("NH", _gs, "Algonquin Power & Utilities", "Electric", "DE 23-039", "2025-04-24", 15.487, None, 10.35, 9.1, 55.0, 52.0, "Settled",
+   "Approved in Order 28,135, which we could not open; figures are from the settlement it approved. The settlement sets $53.4M in yearly base revenue but gives no dollar increase.",
+   "Settlement agreement, DE 23-039", "https://puc.nh.gov/Regulatory/Docketbk/2023/23-039/LETTERS-MEMOS-TARIFFS/23-039-2024-11-18-GSEC-SETTLEMENT-AGREEMENT.PDF")
+D[-1].update(filed="2023-05-05", appr_ror=7.708, appr_cod=6.199, appr_rb=182.1, fsrc={"date": ("NH PUC Order 28,162", "https://new-hampshire.libertyutilities.com/uploads/25-039-2025-06-27-nhpuc-order-28162%20.pdf")})
+
+# Maine
+_nm = "Northern Utilities (Maine)"
+pr("ME", _nm, "Unitil Corp.", "Gas", "2017-00065", "2018-02-28", 5.981, -0.087, 10.3, 9.5, 51.7, 50.0, "Fully litigated",
+   "The commission found that savings from the 2017 federal tax cut outweighed the increase. The ask had been lowered to $3.5M for the same reason.", "Maine PUC order, Feb 28, 2018 (SEC copy)",
+   "https://www.sec.gov/Archives/edgar/data/755001/000119312518072247/d547378dex991.htm", "order")
+D[-1].update(filed="2017-05-31", appr_ror=7.53, req_cod=6.16, appr_cod=5.55)
+_n8 = ("Unitil 8-K, Apr 7, 2020", "https://www.sec.gov/Archives/edgar/data/755001/000119312520100003/d913633d8k.htm")
+pr("ME", _nm, "Unitil Corp.", "Gas", "2019-00092", "2020-03-26", 7.033, 3.605, None, 9.5, None, 50.0, "Fully litigated",
+   "Issued in two parts, on March 26 and April 1, 2020.", "Maine PUC order, Part II (SEC copy)", "https://sec.gov/Archives/edgar/data/755001/000119312520100003/d913633dex992.htm", "order")
+D[-1].update(req_ror=8.15, fsrc={k: _n8 for k in ("appr_roe", "appr_eq", "date")})
+_op = ("Maine Public Advocate annual report, 2022-2023", "https://www.maine.gov/meopa/sites/maine.gov.meopa/files/inline-files/OPA%20Annual%20Report_2022-2023_0.pdf")
+pr("ME", _nm, "Unitil Corp.", "Gas", "2023-00051", "2023-09-20", 11.757, 7.6, None, 9.35, None, 52.01, "Settled", "",
+   "Unitil 10-K, regulatory note", "https://app.edgar.tools/companies/UTL/disclosures/commitments-contingencies")
+D[-1].update(filed="2023-05-01", appr_ror=7.22, fsrc={"req_rev": _op, "filed": _op})
+pr("ME", "Versant Power", "Enmax", "Electric", "2022-00255", "2023-05-31", 33.5, 15.1, 9.35, None, None, None, "Settled",
+   "Granted amount is the first step, on July 1, 2023. A second step of the same size followed in January 2024.", _op[0], _op[1], "release")
+D[-1].update(filed="2022-10-03", bill=5.0, bill_note="residential customer using 500 kWh, first step",
+   fsrc={"date": ("Maine Public, May 31, 2023", "https://www.mainepublic.org/business-and-economy/2023-05-31/maine-utilities-commission-approves-versant-rate-hike")})
+pr("ME", "Versant Power (formerly Emera Maine)", "Emera", "Electric", "2017-00198", "2018-06-28", 10.0, 4.5, None, 9.35, None, None, "Fully litigated", "",
+   "Maine PUC 2018 annual report", "https://www.maine.gov/mpuc/sites/maine.gov.mpuc/files/inline-files/2018AnnualReportFinalReport4-Submitted-February2019.pdf", "release")
+D[-1].update(filed="2017-10-02")
+_em = ("Emera 2016 annual filing (40-F)", "https://www.sec.gov/Archives/edgar/data/0001127248/000119312517076922/d360590dex992.htm")
+pr("ME", "Versant Power (formerly Emera Maine)", "Emera", "Electric", "2015-00360", "2016-12-21", 7.0, 3.0, None, 9.0, None, 49.0, "Fully litigated",
+   "Dollar figures are rounded in the source. The date is when new rates began.", "Maine Public, Dec 15, 2016", "https://www.mainepublic.org/business-and-economy/2016-12-15/puc-slashes-emeras-proposed-electricity-rate-increase")
+_e6 = ("Maine PUC 2016 annual report", "https://www.maine.gov/mpuc/sites/maine.gov.mpuc/files/inline-files/2016AnnualReportFinalJanuary192017-Submitted-February2017.pdf")
+D[-1].update(filed="2016-03-21", bill=1.10, bill_note="typical monthly bill, company estimate",
+   roe_why="The commission set a lower ROE partly because of management shortcomings.",
+   fsrc={"date": _em, "appr_roe": _em, "appr_eq": _em, "filed": _e6, "docket": _e6, "roe_why": _e6})
+
+# Washington, DC
+_wg = "Washington Gas Light (DC)"
+pr("DC", _wg, "WGL Holdings", "Gas", "FC 1137", "2017-03-01", 17.408, 8.51, 10.25, 9.25, None, None, "Fully litigated",
+   "Order 18712. The return rests on an adjusted capital structure.", "DC PSC open meeting script, Mar 1, 2017", "https://dcpsc.org/getmedia/ae13fde7-1e9e-4bae-af97-46b48e077997/OpenMeetingScriptcl_01Mar17.aspx", "release")
+D[-1].update(filed="2016-02-26", req_ror=8.23, appr_ror=7.57, appr_rb=255.674)
+pr("DC", _wg, "AltaGas", "Gas", "FC 1162", "2021-02-24", 35.2, 19.5, None, 9.25, None, 52.1, "Settled",
+   "The ask included $9.1M already collected through a pipe replacement surcharge.", "DC PSC Order 20705",
+   "https://edocket.dcpsc.org/apis/api/filing/download?attachId=112475&guidFileName=34453791-4d22-42cf-bf68-4a18004c6ba4.pdf", "order")
+D[-1].update(appr_ror=7.05, appr_cod=4.66, bill=5.25, bill_note="average residential heating customer",
+   fsrc={k: ("DC PSC release, Feb 25, 2021", "https://dcpsc.org/Newsroom/Press-Releases/DCPSC-Approves-Settlement-Agreement-Limiting-Rate.aspx") for k in ("bill",)})
+_ag = ("AltaGas 2023 results, Mar 8, 2024", "https://boereport.com/2024/03/08/altagas-reports-fourth-quarter-and-full-year-2023-results")
+_o9 = ("DC PSC Order 21942", "https://edocket.dcpsc.org/apis/api/Filing/download?attachId=198365&guidFileName=05a44819-296c-47d4-a783-e11ff430bd78.pdf")
+pr("DC", _wg, "AltaGas", "Gas", "FC 1169", "2023-12-22", 53.0, 24.6, None, 9.65, None, 52.0, "Fully litigated",
+   "Order 21939. Includes $4.7M moved into base rates from a pipe replacement surcharge.", "DC PSC case page", "https://dcpsc.org/Newsroom/HotTopics/Rate-Case-Applications/FC1169.aspx", "release")
+D[-1].update(filed="2022-04-04", bill=7.63, bill_note="average residential heating customer, +7.9%", fsrc={"date": _o9, "filed": _o9, "appr_roe": _ag, "appr_eq": _ag})
+
+# North Carolina
+_ps = ("NC Public Staff 2019 annual report", "https://publicstaff.nc.gov/media/305/open")
+pr("NC", "Piedmont Natural Gas (North Carolina)", "Duke Energy", "Gas", "G-9, Sub 743", "2019-10-31", 83.0, 82.82, 10.6, 9.7, None, 52.0, "Settled",
+   "Phased in: $28.1M in the first year, $64.8M in the second, then $82.8M. The net figures reflect credits for federal and state tax cuts.", _ps[0], _ps[1], "release")
+D[-1].update(filed="2019-04-01", appr_cod=4.41)
+_rr = ("NC Public Staff table of approved returns", "https://publicstaff.nc.gov/economic-research/approved-rate-return")
+_p1 = ("NC Public Staff 2021 annual report", "https://publicstaff.nc.gov/public-staffs-2021-annual-reportpdf/open")
+pr("NC", "Piedmont Natural Gas (North Carolina)", "Duke Energy", "Gas", "G-9, Sub 781", "2022-01-06", 109.0, 67.0, 10.25, 9.6, None, 51.6, "Settled",
+   "The ask was later lowered to $97M. Part of the increase depended on finishing a gas storage plant and a pipeline project.", _p1[0], _p1[1], "release")
+D[-1].update(filed="2021-03-22", appr_ror=6.9, appr_cod=4.08, fsrc=dict({k: _rr for k in ("appr_eq", "appr_ror", "appr_cod")},
+   appr_rev=("Duke Energy 10-Q, third quarter 2021", "https://sec.gov/Archives/edgar/data/78460/000132616021000231/R11.htm")))
+pr("NC", "Public Service Co. of North Carolina", "Dominion Energy", "Gas", "G-5, Sub 632", "2022-01-21", 53.145, 29.464, None, 9.6, None, 51.6, "Settled", "", _p1[0], _p1[1], "release")
+D[-1].update(filed="2021-04-01", appr_ror=7.07, appr_cod=4.48)
+
+# Florida
+_fs = ("Settlement text (SEC copy)", "https://www.sec.gov/Archives/edgar/data/37634/000075330816000426/stipulationandsettlement.htm")
+pr("FL", "Florida Power & Light", "NextEra Energy", "Electric", "160021-EI", "2016-12-15", 866.0, 400.0, None, 10.55, None, None, "Settled",
+   "Both figures are for 2017. The company also won $211M more in 2018 and $200M when a new gas plant opened. It had asked for $262M and $209M.", "Florida PSC Order PSC-16-0560-AS-EI",
+   "https://www.floridapsc.com/library/FILINGS/2017/00538-2017/00538-2017.pdf", "order")
+D[-1].update(filed="2016-03-15", fsrc={"req_rev": _fs})
+_ph = ("Florida PSC Order PSC-2020-0394-PHO-GU", "https://www.floridapsc.com/library/Orders/2020/11383-2020.pdf")
+pr("FL", "Peoples Gas System", "Emera", "Gas", "20200051-GU", "2020-12-10", 61.7, 58.0, 10.75, 9.9, 54.7, None, "Settled",
+   "First base rate increase in 12 years. The ask is net of $23.6M moved in from a pipe replacement surcharge; the source for the $58M does not say whether that is included.", "Florida PSC Order PSC-2023-0388-FOF-GU",
+   "https://floridapsc.com/library/Orders/2023/06755-2023.pdf", "order")
+D[-1].update(filed="2020-06-08", bill=2.48, bill_note="residential customer using 100 to 249 therms a year",
+   fsrc={"req_rev": _ph, "req_roe": _ph, "req_eq": _ph, "filed": _ph,
+         "date": ("Florida PSC Order PSC-2020-0507-TRF-GU", "https://floridapsc.com/library/Orders/2020/13625-2020.pdf"),
+         "bill": ("Peoples Gas release, 2020", "https://peoplesgas.com/mediacenter/2020/Regulators-approve-TECO-Peoples-Gas-settlement-for-customer-rates")})
+
+# Indiana
+pr("IN", "AES Indiana", "AES Corp.", "Electric", "Cause 44576", "2016-03-16", 67.8, 29.6, None, 9.85, None, None, "Fully litigated",
+   "Then called Indianapolis Power & Light. A correction a week later put the increase at nearly $31M. Decided with a review of its downtown network.", "IURC press release, Mar 16, 2016",
+   "https://www.in.gov/iurc/files/IPL_Release_Final_3_16_161.pdf", "release")
+D[-1].update(fsrc={"appr_roe": ("IURC order, Cause 45253", "https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/7b316e6f-1bba-ea11-a812-001dd8018831/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=45253%20ORDER%20062920.pdf")},
+   roe_why="Later commission orders say this ROE included a cut meant to push the company to improve its management.")
+_n4 = ("IURC order, Cause 45621", "https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/d6df5e2b-bc0d-ed11-82e3-001dd8041beb/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_45621_072722.pdf")
+pr("IN", "NIPSCO (gas)", "NiSource", "Gas", "Cause 44988", "2018-09-19", None, 107.3, 10.7, 9.85, None, None, "Settled",
+   "Phased in over three steps to January 2020. The settlement took $48.9M off the original ask.", "Indiana consumer counselor release, Sep 20, 2018", "https://events.in.gov/event/nipsco-gas-rate-settlement-approved", "release")
+D[-1].update(filed="2017-09-27", fsrc={"date": _n4, "filed": _n4, "appr_rev": ("NiSource 2018 results", "https://www.sec.gov/Archives/edgar/data/1111711/000111171119000006/ni-ex991_20181231.htm")})
+
+# Ohio
+_eo = ("East Ohio Gas financial statements, second quarter 2025", "https://www.enbridge.com/~/media/Enb/Documents/Investor-Relations/Enbridge-Ohio-Gas/EOG_2025_Q2_financials.pdf?rev=070c4f1b5f734079bb4c80ea6dad18d1&hash=5C1BEECB89AA07A1E9BF01B809303D8B")
+pr("OH", "Enbridge Gas Ohio", "Enbridge", "Gas", "23-894-GA-AIR", "2025-06-26", 212.0, -26.3, 10.4, 9.79, None, None, "Fully litigated",
+   "Formerly Dominion Energy Ohio. On rehearing in August 2025 the cut was reduced to $14.3M. A new case is pending.", "PUCO release, Jun 26, 2025", "https://content.govdelivery.com/accounts/OHPUC/bulletins/3e6d116", "release")
+D[-1].update(filed="2023-10-31", appr_ror=6.6, fsrc={k: _eo for k in ("req_rev", "req_roe", "appr_roe")})
+
+# Batch 13, collected Dec 23, 2026. Washington, Oregon, Idaho, Arizona, Utah and Wisconsin, 2016-2026. Rows rest on commission orders or releases unless marked press.
+_tx = "https://interchange.puc.texas.gov/Documents/56211_263_%s.PDF"
+_wu = "https://apiproxy.utc.wa.gov/cases/GetDocument?docID=%s&year=%s&docketNumber=%s"
+_id = "https://puc.idaho.gov/Fileroom/PublicFiles/"
+_oo = "https://apps.puc.state.or.us/orders/%sords/%s.pdf"
+
+# Arizona
+pr("AZ", "UNS Electric", "Fortis", "Electric", "E-04204A-22-0251", "2024-01-30", 15.7, 9.764, 10.25, 9.75, 53.72, 53.72, "Fully litigated",
+   "Non-fuel revenue; the ask was later cut to $12.4M. No extra return on the fair value increment.", "ACC Decision 79277 (copy filed at the Texas PUC)", _tx % "1398999", "order")
+D[-1].update(filed="2022-11-18", appr_ror=7.18, req_cod=4.19, appr_cod=4.19, appr_rb=388.2, rb_basis="original cost; fair value is $568.8M",
+   fsrc={k: ("ACC Decision 79277, first part (copy filed at the Texas PUC)", _tx % "1398998") for k in ("req_rev", "req_roe", "filed")},
+   roe_why="The commission set 9.75% because its new system reliability charge lowers the company's risk and its credit rating is already higher than those of similar utilities.")
+
+# Idaho
+_ai = "Avista Utilities (Idaho)"; _ag = "Avista Utilities (Idaho gas)"
+_rm = "Rocky Mountain Power (Idaho)"
+pr("ID", _rm, "Berkshire Hathaway Energy", "Electric", "PAC-E-21-07", "2021-12-30", 19.0, 8.0, 10.2, None, None, None, "Settled",
+   "The settlement did not set a specific ROE. Base rates rose 2.9%.", "Idaho PUC Order 35277 (copy filed at the Texas PUC)", _tx % "1399001", "order")
+D[-1].update(filed="2021-05-27")
+pr("ID", _rm, "Berkshire Hathaway Energy", "Electric", "PAC-E-24-04", "2025-01-31", 92.4, 57.94, 10.3, None, None, None, "Settled",
+   "The settlement did not set a specific ROE. A lower power cost charge cut the net increase to $25.4M (7.4%).", "Idaho PUC Order 36452", _id + "ELEC/PAC/PACE2404/OrdNotc/20250131Final_Order_No_36452.pdf", "order")
+D[-1].update(filed="2024-05-31", appr_ror=7.25)
+_o23 = ("Idaho PUC Order 35909", _id + "GAS/AVU/AVUG2301/OrdNotc/20230831Final_Order_35909.pdf")
+pr("ID", _ai, "Avista Corp.", "Electric", "AVU-E-23-01", "2023-08-31", 37.5, 22.134, 10.25, 9.4, None, 50.0, "Settled",
+   "First of two steps. The second, $4.3M, took effect on Sept 1, 2024; the company had asked for $13.2M.", *_o23, "order")
+D[-1].update(filed="2023-02-01", appr_ror=7.19, appr_cod=4.97)
+pr("ID", _ag, "Avista Corp.", "Gas", "AVU-G-23-01", "2023-08-31", 2.8, 1.252, 10.25, 9.4, None, 50.0, "Settled",
+   "First of two steps. The second, on Sept 1, 2024, was only $3,000.", *_o23, "order")
+D[-1].update(filed="2023-02-01", appr_ror=7.19, appr_cod=4.97)
+_s21 = ("Settlement approved by Idaho PUC Order 35156", _id + "ELEC/AVU/AVUE2101/Company/20210614Stipulation and Settlement.pdf".replace(" ", "%20"))
+_d21 = ("Idaho PUC Order 35169", _id + "ELEC/AVU/AVUE2101/OrdNotc/20210920Final_Order_No_35169.pdf")
+for _u1, _sv, _dk, _q, _a, _n in [(_ai, "Electric", "AVU-E-21-01", 24.8, 10.6, "First of two steps. The second, $8.0M, took effect on Sept 1, 2022."),
+                                  (_ag, "Gas", "AVU-G-21-01", 0.052, -1.6, "First of two steps. The second, a $0.9M increase, took effect on Sept 1, 2022.")]:
+    pr("ID", _u1, "Avista Corp.", _sv, _dk, "2021-09-01", _q, _a, None, 9.4, None, 50.0, "Settled", _n, *_s21, "order")
+    D[-1].update(filed="2021-01-29", appr_ror=7.05, appr_cod=4.7, fsrc={"date": _d21, "outcome": _d21},
+                 bill=0.49 if _sv == "Electric" else -2.30, bill_note="residential customer using %s, first step" % ("892 kWh" if _sv == "Electric" else "63 therms"))
+    D[-1]["fsrc"]["bill"] = ("Idaho PUC news release, Sept 8, 2021", _id + "GAS/AVU/AVUG2101/Staff/20210908News%20Release.pdf")
+_r19 = ("Idaho PUC news release, Nov 29, 2019", "https://puc.webstg.idaho.gov/Fileroom/PublicFiles/Press/191129PUC%20Approves%20Settlement.pdf")
+pr("ID", _ai, "Avista Corp.", "Electric", "AVU-E-19-04", "2019-11-29", 5.255, -7.188, 9.9, 9.5, None, 50.0, "Settled", "Electric rates only; no gas change was requested.",
+   "Settlement approved by Idaho PUC Order 34499", _id + "ELEC/AVU/AVUE1904/Company/20191015Stipulation%20and%20Settlement.pdf", "order")
+D[-1].update(filed="2019-06-10", appr_ror=7.35, appr_cod=5.2, bill=-0.86, bill_note="residential customer using 900 kWh", fsrc={"req_roe": _r19, "bill": _r19,
+   "date": ("Idaho PUC Order 34507", _id + "ELEC/AVU/AVUE1904/OrdNotc/20191216final_order_no_34507.pdf")})
+_o17 = ("Idaho PUC Order 33953", _id + "GAS/AVU/AVUG1701/OrdNotc/20171228final_order_no_33953.pdf")
+pr("ID", _ai, "Avista Corp.", "Electric", "AVU-E-17-01", "2017-12-28", 18.6, 12.9, 9.9, 9.5, None, 50.0, "Settled",
+   "First of two steps. The second, $4.5M, took effect on Jan 1, 2019; the company had asked for $9.9M.", *_o17, "order")
+D[-1].update(filed="2017-06-09", appr_ror=7.61, appr_cod=5.72)
+pr("ID", _ag, "Avista Corp.", "Gas", "AVU-G-17-01", "2017-12-28", 3.5, 1.2, 9.9, 9.5, None, 50.0, "Settled",
+   "First of two steps. The second, $1.1M, took effect on Jan 1, 2019; the company had asked for $2.1M.", *_o17, "order")
+D[-1].update(filed="2017-06-09", appr_ror=7.61, appr_cod=5.72)
+_ig = "Intermountain Gas"
+pr("ID", _ig, "MDU Resources", "Gas", "INT-G-16-02", "2017-04-28", 10.2, 4.119, 9.9, 9.5, None, 50.0, "Fully litigated", "The ask was lowered to about $9.4M at the hearing.",
+   "Idaho PUC Order 33757", "https://puc.idaho.gov/fileroom/PublicFiles/gas/INT/INTG1602/ordnotc/20170428FINAL_ORDER_NO_33757.PDF", "order")
+D[-1].update(filed="2016-08-12", req_ror=7.42, appr_ror=7.3, appr_cod=4.94, req_rb=236.926, appr_rb=235.527,
+   roe_why="The commission found 9.0% to 9.9% supported by the evidence and chose 9.5% to protect credit ratings while balancing customer costs.")
+pr("ID", _ig, "MDU Resources", "Gas", "INT-G-22-07", "2023-06-30", 11.3, 3.05, 10.3, 9.5, None, None, "Settled", "",
+   "Idaho PUC Order 35836", _id + "GAS/INT/INTG2207/OrdNotc/20230630Final_Order_No_35836.pdf", "order")
+D[-1].update(filed="2022-12-01", req_ror=7.37, appr_rb=385.289)
+_n25 = ("Idaho PUC Order 36824 (settlement terms)", _id + "GAS/INT/INTG2502/OrdNotc/20251030Notice_of_Proposed_Settlement_Order_No_36824.pdf")
+_i25 = ("Idaho PUC Order 36639", _id + "GAS/INT/INTG2502/OrdNotc/20250613Notice_of_Application_Order_No_36639.pdf")
+rel("ID", _ig, "MDU Resources", "Gas", "INT-G-25-02", "2025-12-30", 26.5, 13.0, None, 9.5, None, 50.0, "Settled", "Approved in Order 36889; dollar and return figures are from the settlement it approved.",
+   "Idaho PUC news release, Dec 31, 2025", _id + "Press/20251231Intermountain%20Gas%201231%20Release.pdf.pdf")
+D[-1].update(filed="2025-05-30", req_ror=7.86, appr_ror=7.23, appr_cod=4.956, appr_rb=524.773, bill=2.45, bill_note="average residential customer, +6.02%",
+   fsrc={**{k: _n25 for k in ("appr_rev", "appr_roe", "appr_eq", "appr_ror", "appr_cod", "appr_rb")}, **{k: _i25 for k in ("req_rev", "req_ror", "filed")}})
+pr("ID", "Idaho Power", "IDACORP", "Electric", "IPC-E-24-07", "2024-12-31", 99.293, 50.605, None, None, None, None, "Fully litigated", "A limited case covering mainly new plant and labor costs; it did not reset the ROE.",
+   "Idaho PUC Order 36438", _id + "ELEC/IPC/IPCE2407/OrdNotc/20241231Final_Order_No_36438.pdf", "order")
+D[-1].update(filed="2024-05-31")
+
+# Washington
+_ps = ("WA UTC Order 08, Docket UE-190529", _wu % (5926, 2019, 190529))
+_pn = "A correction order on July 31, 2020 raised the granted amount slightly. Most of the increase was offset at first to ease the effect of COVID-19."
+_pw = "The commission found 8.9% to 9.5% reasonable and moved down gradually from 9.5%, noting that other Washington utilities had recently received 9.4%."
+for _sv, _dk, _q, _a in [("Electric", "UE-190529", 140.0, 29.5), ("Gas", "UG-190530", 65.5, 36.5)]:
+    pr("WA", "Puget Sound Energy", "Puget Energy", _sv, _dk, "2020-07-08", _q, _a, 9.8, 9.4, 48.5, 48.5, "Fully litigated", _pn, *_ps, "order")
+    D[-1].update(filed="2019-06-20", req_ror=7.62, appr_ror=7.39, appr_cod=5.51, roe_why=_pw)
+_p7 = ("WA UTC Order 08, Docket UE-170033", "https://earthjustice.org/wp-content/uploads/ue-170033_ug-170034-final-order-08.pdf")
+for _sv, _dk, _q, _a in [("Electric", "UE-170033", 86.694, 20.0), ("Gas", "UG-170034", -22.323, -35.0)]:
+    pr("WA", "Puget Sound Energy", "Puget Energy", _sv, _dk, "2017-12-05", _q, _a, 9.8, 9.5, 48.5, 48.5, "Partly settled",
+       "Granted amount is rounded in the order. " + ("The ask was later lowered to $57.9M." if _sv == "Electric" else "The company later proposed a larger cut of $29.4M."), *_p7, "order")
+    D[-1].update(filed="2017-01-13", req_ror=7.74, appr_ror=7.6)
+_a1 = ("WA UTC news release, Sept 27, 2021", "https://utc.wa.gov/news/2021/state-regulators-maintain-current-rates-avista-customers")
+_a1c = ("Avista news release, Sept 28, 2021", "https://investor.avistacorp.com/node/25586")
+for _sv, _dk, _q, _a in [("Electric", "UE-200900", 44.2, 13.6), ("Gas", "UG-200901", 12.8, 8.1)]:
+    rel("WA", "Avista Utilities", "Avista Corp.", _sv, _dk, "2021-09-27", _q, _a, None, 9.4, None, 48.5, "Partly settled", "Tax credits offset the increase, so bills did not rise.", *_a1)
+    D[-1].update(appr_ror=7.12, fsrc={k: _a1c for k in ("appr_roe", "appr_eq", "appr_ror")})
+_a0 = ("WA UTC news release, Mar 25, 2020", "https://utc.wa.gov/news/2020/state-regulators-fast-track-51-million-refunds-keep-avista-customer-rates-steady")
+_a0c = ("Avista news release on the settlement, Nov 21, 2019", "https://investor.avistacorp.com/node/22011")
+for _sv, _dk, _a in [("Electric", "UE-190334", 28.5), ("Gas", "UG-190335", 8.0)]:
+    rel("WA", "Avista Utilities", "Avista Corp.", _sv, _dk, "2020-03-25", None, _a, None, 9.4, None, 48.5, "Partly settled",
+        "Refunds kept electric rates flat in the first year." if _sv == "Electric" else "Refunds offset more than half of the increase.", *_a0)
+    D[-1].update(appr_ror=7.21, fsrc={k: _a0c for k in ("appr_roe", "appr_eq", "appr_ror")})
+_a7 = ("WA UTC Order 07, Docket UE-170485", _wu % (1814, 2017, 170485))
+for _sv, _dk, _q, _a, _t in [("Electric", "UE-170485", 61.4, 10.8, 81.8), ("Gas", "UG-170486", 8.3, -2.1, 14.2)]:
+    pr("WA", "Avista Utilities", "Avista Corp.", _sv, _dk, "2018-04-26", _q, _a, 9.9, 9.5, 50.0, 48.5, "Partly settled",
+       "The commission rejected a three-year rate plan that would have raised $%.1fM in total; the ask shown is the first year." % _t, *_a7, "order")
+    D[-1].update(filed="2017-05-26", req_ror=7.76, appr_ror=7.5, req_cod=5.62, appr_cod=5.62)
+_cg = "Cascade Natural Gas"
+pr("WA", _cg, "MDU Resources", "Gas", "UG-210755", "2022-08-23", 13.7, 7.2, 9.4, 9.4, None, 47.0, "Settled",
+   "The parties had settled at $10.7M. The commission cut the equity share and other costs before approving it.", "WA UTC Order 09, Docket UG-210755", _wu % (685, 2021, 210755), "order")
+D[-1].update(filed="2021-09-30", appr_ror=6.85, appr_cod=4.59, bill=1.51, bill_note="residential customer using 54 therms",
+   fsrc={"bill": ("WA UTC news release, Aug 23, 2022", "https://utc.wa.gov/news/2022/state-regulators-conditionally-approve-cascade-natural-gas-settlement-revenue-increase")})
+pr("WA", _cg, "MDU Resources", "Gas", "UG-200568", "2021-05-18", 13.8, -0.39, 10.3, 9.4, 50.4, 49.1, "Fully litigated", "The ask was lowered to $7.4M and a 9.8% ROE in rebuttal.",
+   "WA UTC Order 05, Docket UG-200568", _wu % (1072, 2020, 200568), "order")
+D[-1].update(filed="2020-06-19", appr_ror=6.95, req_cod=4.745, bill=-0.08, bill_note="residential customer using 58 therms",
+   roe_why="The commission leaned on the discounted cash flow results and set aside another model whose results varied too widely.",
+   fsrc={"bill": ("WA UTC news release, May 18, 2021", "https://utc.wa.gov/news/2021/utc-orders-slight-rate-decrease-cascade-natural-gas-customers")})
+rel("WA", _cg, "MDU Resources", "Gas", "UG-190210", "2020-02-03", 12.7, 6.5, None, None, None, None, "Settled", "ROE not stated in the release.",
+   "WA UTC news release, Feb 3, 2020", "https://utc.wa.gov/news/2020/utc-approves-new-rates-cascade-natural-gas-customers")
+D[-1].update(filed="2019-03-29", req_ror=7.7, appr_ror=7.2, bill=1.45, bill_note="residential customer using 57 therms",
+   fsrc={"filed": ("WA UTC docket UG-190210", "https://utc.wa.gov/casedocket/2019/190210")})
+_nw = "NW Natural (Washington)"
+pr("WA", _nw, "NW Natural Holdings", "Gas", "UG-250610", "2026-07-29", 25.6, 20.1, 10.1, 9.5, 51.0, 50.0, "Settled",
+   "First year of three. Two more increases follow in Aug 2027 and Aug 2028. The commission took a pilot heating project out of rates.", "WA UTC Order 05, Docket UG-250610", _wu % (1497, 2025, 250610), "order")
+D[-1].update(filed="2025-08-29", req_ror=7.505, appr_ror=7.15, req_cod=4.79, appr_cod=4.806, appr_rb=328.0, bill=12.81, bill_note="residential customer using 54 therms, first year",
+   fsrc={"appr_rb": ("NW Natural Holdings second quarter 2026 release", "https://www.businesswire.com/news/home/20260805536560/en/"),
+         "bill": ("WA UTC news release, July 29, 2026", "https://www.utc.wa.gov/news/2026/state-regulators-approve-nw-natural-gas-multi-year-rate-plan-conditions")})
+pr("WA", _nw, "NW Natural Holdings", "Gas", "UG-200994", "2021-10-21", 6.3, 5.0, 9.4, None, 49.0, None, "Settled",
+   "First of two steps; the second was capped at $3.0M. The settlement did not disclose an ROE.", "WA UTC Order 05, Docket UG-200994", _wu % (582, 2020, 200994), "order")
+D[-1].update(filed="2020-12-18", req_ror=6.913, appr_ror=6.814, bill=2.89, bill_note="residential customer using 57 therms, first step",
+   fsrc={"bill": ("WA UTC news release, Oct 21, 2021", "https://utc.wa.gov/news/2021/northwest-natural-customer-rates-increasing-nov-1")})
+rel("WA", "Pacific Power (PacifiCorp)", "Berkshire Hathaway Energy", "Electric", "UE-191024", "2020-12-14", 11.0, -4.15, None, 9.5, None, None, "Settled", "Savings from the 2017 federal tax cut account for part of the decrease.",
+   "WA UTC news release, Dec 14, 2020", "https://utc.wa.gov/news/2020/pacificorp-settlements-decrease-customer-rates")
+D[-1].update(bill=-0.55, bill_note="residential customer using 1,200 kWh",
+   fsrc={"appr_roe": ("WA UTC Order 08, Docket UE-230172 (copy filed at the Texas PUC)", _tx % "1399029")})
+
+# Oregon
+_no = "NW Natural"; _nh8 = "https://www.sec.gov/Archives/edgar/data/"
+pr("OR", _no, "NW Natural Holdings", "Gas", "UG 344", "2018-10-26", 40.38, 23.4, 10.0, 9.4, 50.0, 50.0, "Partly settled", "Granted amount is rounded in the order.", "Oregon PUC Order 18-419", _oo % ("2018", "18-419"), "order")
+D[-1].update(filed="2017-12-29", req_ror=7.62, appr_ror=7.317, req_cod=5.233, appr_cod=5.233)
+pr("OR", _no, "NW Natural Holdings", "Gas", "UG 388", "2020-10-16", 71.4, 45.8, 10.0, 9.4, None, 50.0, "Settled", "A further $3.15M covers a new state business tax.", "Oregon PUC Order 20-364", _oo % ("2020", "20-364"), "order")
+D[-1].update(filed="2019-12-30", appr_ror=6.965, appr_cod=4.529)
+pr("OR", _no, "NW Natural Holdings", "Gas", "UG 435", "2022-10-24", None, 62.65, None, 9.4, None, 50.0, "Settled", "",
+   "NW Natural Holdings 8-K, Oct 24, 2022", _nh8 + "1733998/000173399822000042/nwn-20221024.htm")
+_r22 = ("Oregon PUC news release, Oct 27, 2022", "https://www.oregon.gov/puc/news-events/Documents/PR-202222.pdf")
+D[-1].update(filed="2021-12-17", appr_ror=6.836, appr_rb=1770, rb_basis="average, rounded", fsrc={"docket": _r22})
+pr("OR", _no, "NW Natural Holdings", "Gas", "UG 490", "2024-10-25", 154.9, 93.3, None, 9.4, None, 50.0, "Partly settled", "The ask included $34.0M for updated depreciation.",
+   "NW Natural Holdings 8-K, Oct 25, 2024", _nh8 + "0000073020/000173399824000118/nwn-20241025.htm")
+D[-1].update(filed="2023-12-29", appr_ror=7.056, appr_cod=4.712, appr_rb=2090, rb_basis="average, rounded",
+   fsrc={"docket": ("Oregon PUC news release, Oct 30, 2024", "https://oregon.gov/puc/news-events/Documents/PR-202422.pdf")})
+_r25 = ("Oregon PUC news release, Oct 29, 2025", "https://www.oregon.gov/puc/news-events/Documents/PR-202514.pdf")
+_q25 = ("NW Natural Holdings third quarter 2025 release", _nh8 + "1733998/000173399825000174/a2025q3ex991pressreleasedo.htm")
+rel("OR", _no, "NW Natural Holdings", "Gas", "UG 520", "2025-10-24", 59.4, 24.74, None, 9.5, None, 50.0, "Settled", "The company reported the same decision as $20.7M over current rates.", *_r25)
+D[-1].update(appr_ror=7.12, appr_rb=2300, rb_basis="rounded", bill=4.38, bill_note="typical residential customer, including gas costs and other filings",
+   fsrc={k: _q25 for k in ("date", "appr_roe", "appr_eq", "appr_ror", "appr_rb")})
+_pg = "Portland General Electric"
+pr("OR", _pg, "Portland General Electric", "Electric", "UE 335", "2018-12-14", 85.9, 8.96, None, 9.5, None, 50.0, "Partly settled",
+   "The commission first estimated $32.7M; an updated sales forecast brought it down to $8.96M.", "Oregon PUC Order 18-464", _oo % ("2018", "18-464"), "order")
+D[-1].update(filed="2018-02-15", appr_cod=5.1)
+pr("OR", _pg, "Portland General Electric", "Electric", "UE 319", "2017-12-18", 99.9, 15.9, 9.75, 9.5, 50.0, 50.0, "Settled", "", "Oregon PUC Order 17-511", _oo % ("2017", "17-511"), "order")
+D[-1].update(filed="2017-02-28", req_cod=5.17)
+_pc = "Pacific Power (PacifiCorp)"
+rel("OR", _pc, "Berkshire Hathaway Energy", "Electric", "UE 374", "2020-12-18", 78.0, -20.9, 10.2, 9.5, None, None, "Fully litigated", "The ask was later lowered to $46.3M. Power costs were cut separately.",
+   "Oregon PUC news release, Dec 18, 2020", "https://www.oregon.gov/puc/news-events/Documents/PR-202025.pdf")
+_bl = ("Energy News Digest, Dec 23, 2020", "https://energynewsdigest.blogspot.com/2020/12/oregon-regulators-turn-pacificorp-rate.html")
+D[-1].update(fsrc={"req_roe": _bl, "appr_roe": _bl})
+rel("OR", _pc, "Berkshire Hathaway Energy", "Electric", "UE 399", "2022-12-29", 84.4, 46.7, None, None, None, None, "Not stated", "Date is that of the release. ROE not stated in it. Higher power costs were added separately.",
+   "Oregon PUC news release, Dec 29, 2022", "https://oregon.gov/puc/news-events/Documents/PR-202226.pdf")
+_ao = "Avista Utilities (Oregon)"
+def _av(dk, date, q, a, rr, ar, no, y, filed, oc="Settled", note="", **kw):
+    pr("OR", _ao, "Avista Corp.", "Gas", dk, date, q, a, rr, ar, 50.0, 50.0, oc, note, "Oregon PUC Order " + no, _oo % (y, no), "order")
+    D[-1].update(filed=filed, **kw)
+_av("UG 461", "2023-10-26", 10.991, 6.944, 10.25, 9.5, "23-384", "2023", "2023-03-01", req_ror=7.59, appr_ror=7.235, req_cod=4.92, appr_cod=4.969, appr_rb=340.336, note="Granted amount is the increase in billed revenue.")
+_av("UG 433", "2022-08-02", 3.774, 1.6, 9.9, 9.4, "22-291", "2022", "2021-10-22", req_ror=7.35, appr_ror=7.05, req_cod=4.8, appr_cod=4.7, appr_rb=315.957, note="After tax credits, bills fell 1.1% overall.")
+_av("UG 366", "2019-10-08", 6.677, 3.616, 9.9, 9.4, "19-331", "2019", "2019-03-15", req_ror=7.55, appr_ror=7.24, req_cod=5.2, appr_cod=5.07, req_rb=287.338, appr_rb=283.14)
+_av("UG 288", "2016-02-29", 8.557, 4.46, 9.9, 9.4, "16-109", "2016", "2015-05-01", oc="Partly settled", req_ror=7.72, appr_ror=7.46, req_cod=5.53, appr_cod=5.515, note="Decided in Order 16-076; the March 15, 2016 order linked here gives the reasons.")
+_av("UG 325", "2017-09-13", 8.539, 3.5, 9.9, 9.4, "17-344", "2017", "2016-11-30", req_ror=7.83, appr_ror=7.35, req_cod=5.75, appr_cod=5.3, req_rb=243.424, appr_rb=229.932,
+    note="Took effect in two steps, $2.6M in October and $0.9M in November 2017.", fsrc={"note": ("Avista news release, Sept 22, 2017", "https://investor.avistacorp.com/node/19941")})
+pr("OR", "Cascade Natural Gas (Oregon)", "MDU Resources", "Gas", "UG 390", "2021-01-06", 4.508, 3.23, 9.4, 9.4, 50.0, 50.0, "Settled", "", "Oregon PUC Order 21-001", _oo % ("2021", "21-001"), "order")
+D[-1].update(filed="2020-03-31", req_ror=7.075, appr_ror=7.071, req_cod=4.75, appr_cod=4.741, req_rb=132.614, appr_rb=130.095)
+
+# Utah
+pr("UT", "Enbridge Gas Utah (formerly Dominion Energy Utah)", "Enbridge", "Gas", "19-057-02", "2020-02-25", 19.25, 2.68, 10.5, 9.5, 55.0, 55.0, "Fully litigated", "The ask was lowered to $17.2M by the hearing.",
+   "Utah PSC Report and Order, Feb 25, 2020", "https://pscdocs.utah.gov/gas/19docs/1905702/3122301905702rao2-25-2020.pdf", "order")
+D[-1].update(filed="2019-07-01", appr_ror=7.178, req_cod=4.34, appr_cod=4.34,
+   roe_why="The commission lowered the prior 9.85% by 0.35 point, weighing the federal tax cut and approval of a gas storage plant that reduces the company's risk.")
+
+# Wisconsin
+_w1 = ("PSC of Wisconsin final decision on reopening, Dec 20, 2023", "https://accel.wisconsinpublicservice.com/company/wi_tariffs/wpsc-electric-final-order.pdf")
+pr("WI", "Wisconsin Public Service", "WEC Energy Group", "Electric", "6690-UR-127 (2024 reopener)", "2023-12-20", None, -32.8, None, 9.8, None, None, "Fully litigated",
+   "Wisconsin retail share; the total company cut was $36.7M, driven by lower fuel costs. The company had proposed a total company cut of $28.3M.", *_w1, "order")
+D[-1].update(filed="2023-05-15", appr_ror=7.55)
+_w2 = ("Wisconsin Public Service 10-K, 2022", "https://sec.gov/Archives/edgar/data/107833/000010781523000104/wps-20221231.htm")
+for _u1, _sv, _dk in [("Wisconsin Public Service", "Electric", "6690-UR-127"), ("Wisconsin Public Service (gas)", "Gas", "6690-UR-127 (gas)")]:
+    pr("WI", _u1, "WEC Energy Group", _sv, _dk, "2022-12-22", None, None, None, 9.8, None, 53.0, "Not stated", "Set 2023 rates. The dollar increase is not given in the sources we could open.", *_w2)
+    D[-1].update(filed="2022-04-28", fsrc={k: _w1 for k in ("date", "docket", "filed")})
+pr("WI", "Wisconsin Electric Power (We Energies)", "WEC Energy Group", "Electric", "5-UR-109", "2019-12-19", None, None, None, 10.0, None, 52.5, "Settled", "Set 2020 and 2021 rates. The dollar increase is not given in the sources we could open.",
+   "PSC of Wisconsin financing order 6630-ET-101 (SEC copy)", "https://www.sec.gov/Archives/edgar/data/107815/000110465921005731/tm213205d2_ex99-1.htm", "order")
+D[-1].update(filed="2019-03", appr_cod=4.49, fsrc={k: ("WEC Energy Group 8-K, Aug 26, 2019", "https://www.sec.gov/Archives/edgar/data/783325/000010781519000272/form8-k8262019.htm") for k in ("appr_eq", "filed")})
+
+# Batch 14, collected Dec 23, 2026. Michigan and Minnesota, 2016-2026. Rows rest on commission orders, releases or reports unless marked press.
+_mp = "https://www.michigan.gov/mpsc/commission/news-releases/"
+_lo = "https://adms.apps.lara.state.mi.us/Mpsc/ViewCommissionOrderDocument/%s"
+_mm = "https://adms.apps.lara.state.mi.us/Mpsc/ViewMeetingMinutesDocument/%s"
+_ar17 = ("MPSC 2017 annual report", "https://www.michigan.gov/documents/mpsc/MPSC_Annual_Report_with_Cover_Letter_2017_Final_616391_7.pdf")
+_dt = "https://www.sec.gov/Archives/edgar/data/936340/"
+_ce17 = ("Consumers Energy 2017 annual report (10-K note)", "https://www.sec.gov/Archives/edgar/data/201533/000110465918009493/R11.htm")
+_ce18 = ("Consumers Energy 2018 annual report (10-K note)", "https://www.sec.gov/Archives/edgar/data/201533/000081115619000003/R11.htm")
+_ce20 = ("Consumers Energy 2020 annual report (10-K note)", "https://www.sec.gov/Archives/edgar/data/201533/000081115621000016/R11.htm")
+_all = lambda s, *k: {x: s for x in k}
+
+# Michigan: DTE
+_s = ("DTE summary of the MPSC order, Case U-18014 (8-K exhibit)", "https://www.sec.gov/Archives/edgar/data/28385/000093634017000028/ratecaseu18014draftsummary.htm")
+pr("MI", "DTE Electric", "DTE Energy", "Electric", "U-18014", "2017-01-31", 344.0, 184.336, 10.5, 10.1, 50.0, 50.0, "Fully litigated",
+   "The company had put a $245M increase into effect in August 2016. Its request was $325M by the end of the case.", *_ar17, "release")
+D[-1].update(req_rb=14482.0, appr_rb=14244.0, rb_basis="excludes renewable energy plants", fsrc=_all(_s, "req_roe", "appr_roe", "req_eq", "appr_eq", "req_rb", "appr_rb"))
+pr("MI", "DTE Electric", "DTE Energy", "Electric", "U-18255", "2018-04-18", 231.0, 65.0, 10.5, 10.0, 51.0, 50.0, "Fully litigated",
+   "The request was $212M by the end of the case.", "DTE summary of the MPSC order, Case U-18255 (8-K exhibit)", _dt + "000093634018000117/ratecaseu-18255ordersummar.htm")
+D[-1].update(req_rb=15391.0, appr_rb=15259.0)
+_s = ("DTE summary of the MPSC order, Case U-20162 (8-K exhibit)", _dt + "000093634019000145/u-20162ratecaseirordersumm.htm")
+pr("MI", "DTE Electric", "DTE Energy", "Electric", "U-20162", "2019-05-02", 328.0, 125.097, 10.5, 10.0, 51.0, 50.0, "Fully litigated",
+   "A $148M tax credit to customers ended at the same time. The request was $249M by the end of the case.", "MPSC order of July 2, 2019, Case U-20162 (rehearing)", _lo % "25131", "order")
+D[-1].update(filed="2018-07-06", req_rb=17200.0, appr_rb=17000.0, rb_basis="rounded by the company", fsrc=_all(_s, "req_roe", "appr_roe", "req_eq", "appr_eq", "req_rb", "appr_rb"))
+_s = ("DTE investor presentation, 2020 (8-K exhibit)", _dt + "000093634020000156/ubseuropendrpresentation.htm")
+pr("MI", "DTE Electric", "DTE Energy", "Electric", "U-20561", "2020-05-08", 351.0, 188.285, 10.5, 9.9, 50.0, 50.0, "Fully litigated",
+   "", "MPSC news release, May 8, 2020, reprinted by Michigan Environmental News", "https://mi-environmental-news.blogspot.com/2020/05/mpsc-decision-on-dtes-rate-case.html")
+D[-1].update(filed="2019-07", appr_ror=5.46, bill=3.93, bill_note="residential customer using 500 kWh, +4.7%", fsrc=dict(_all(_s, "req_roe", "req_eq", "filed"),
+   date=("DTE Electric 8-K, May 2020", _dt + "000093634020000186/a8-kelectricrateorder2.htm")))
+pr("MI", "DTE Gas", "DTE Energy", "Gas", "U-17999", "2016-12-09", 183.0, 122.3, 10.75, 10.1, None, 52.0, "Fully litigated",
+   "$41M of the increase replaced an existing surcharge, so customers paid about $81M more.", "DTE summary of the MPSC order, Case U-17999 (8-K exhibit)", _dt + "000093634016000444/ratecaseu17999finalsummary.htm")
+D[-1].update(appr_rb=3715.0)
+pr("MI", "DTE Gas", "DTE Energy", "Gas", "U-18999", "2018-09-13", 85.0, 9.0, 10.5, 10.0, None, 52.0, "Fully litigated",
+   "The 2017 federal tax cut lowered the request to $38M during the case.", "DTE summary of the MPSC order, Case U-18999 (8-K exhibit)", _dt + "000093634018000213/u-18999gasratecaseirorders.htm")
+D[-1].update(appr_rb=4200.0, rb_basis="rounded by the company")
+_s = ("DTE summary of its filing, Case U-20642 (8-K exhibit)", _dt + "000093634019000279/u-20642gasratecaseinit.htm")
+pr("MI", "DTE Gas", "DTE Energy", "Gas", "U-20642", "2020-08-20", 204.0, 110.0, 10.5, 9.9, 52.0, None, "Settled",
+   "An existing surcharge moved into base rates, so customers paid $51M more.", "DTE Gas quarterly report, Sept 30, 2020 (8-K exhibit)", _dt + "000093634020000264/dtegas-exhibit991x93020.htm")
+_n = ("WWJ Newsradio, Aug 20, 2020", "https://www.audacy.com/wwjnewsradio/articles/news/rate-hike-for-dte-gas-customers-takes-effect-oct-1")
+D[-1].update(filed="2019-11-25", req_rb=5100.0, rb_basis="rounded by the company", bill=2.97, bill_note="residential customer using 100 ccf, +3.9%",
+   fsrc=dict(_all(_s, "req_eq", "req_rb"), date=_n, bill=_n))
+
+# Michigan: Consumers Energy
+_s = ("MPSC release on Case U-17990, reprinted by RealEstateRama", "https://michigan.realestaterama.com/mpsc-authorizes-consumers-energy-to-increase-rates-ID01887.html")
+pr("MI", "Consumers Energy", "CMS Energy", "Electric", "U-17990", "2017-02-28", 225.0, 113.277, 10.7, 10.1, None, 52.87, "Fully litigated",
+   "The company had put a $170M increase into effect in September 2016 and refunded the difference.", *_ar17, "release")
+D[-1].update(filed="2016-03", appr_ror=5.94, eq_basis="share of permanent capital", fsrc=dict(_all(_s, "appr_roe", "appr_eq", "appr_ror"), **_all(_ce17, "req_roe", "filed")))
+pr("MI", "Consumers Energy", "CMS Energy", "Gas", "U-18124", "2017-07-31", 90.483, 29.211, 10.6, 10.1, None, None, "Fully litigated",
+   "Plus $18M a year in 2018 and 2019 for pipeline investment.", *_ar17, "release")
+D[-1].update(filed="2016-08", fsrc=_all(_ce17, "req_roe", "appr_roe", "filed"))
+pr("MI", "Consumers Energy", "CMS Energy", "Electric", "U-18322", "2018-03-29", 173.0, 66.0, 10.5, 10.0, None, None, "Fully litigated",
+   "Raised to $72M on rehearing in June 2018. The request was cut to $148M during the case.", *_ce18)
+D[-1].update(filed="2017-03", fsrc=dict(date=("MPSC proposal for decision, Case U-20697", "https://adms.apps.lara.state.mi.us/Mpsc/ViewProposalForDecisionsDocument/283")))
+pr("MI", "Consumers Energy", "CMS Energy", "Gas", "U-18424", "2018-08-28", 178.0, 11.0, 10.5, 10.0, None, None, "Settled",
+   "The 2017 federal tax cut lowered the request to $60M during the case. A $49M tax credit ended at the same time.", *_ce18)
+D[-1].update(filed="2017-10", fsrc=dict(date=("MPSC meeting minutes, Aug 28, 2018", _mm % "211")))
+pr("MI", "Consumers Energy", "CMS Energy", "Electric", "U-20134", "2019-01-09", 58.0, -24.0, 10.75, 10.0, None, None, "Settled",
+   "A $113M tax credit ended at the same time, so customers paid $89M more.", *_ce18)
+D[-1].update(filed="2018-05-14", fsrc=_all(("MPSC order of May 19, 2020, Case U-20134", _lo % "25533"), "date", "filed"))
+pr("MI", "Consumers Energy", "CMS Energy", "Gas", "U-20322", "2019-09-26", 229.0, 143.531, 10.75, 9.9, None, None, "Fully litigated",
+   "The request was cut to $204M during the case.", "MPSC corrected order, Case U-20322", _lo % "25295", "order")
+D[-1].update(filed="2018-11", fsrc=_all(("Consumers Energy management report for 2019, on MarketScreener", "https://www.marketscreener.com/CMS-ENERGY-CORPORATION-12117/news/CMS-Energy-CONSUMERS-ENERGY-CO-Management-s-Discussion-and-Analysis-of-Financial-Condition-and-Res-29952508/"), "req_rev", "req_roe", "appr_roe", "filed"))
+pr("MI", "Consumers Energy", "CMS Energy", "Gas", "U-20650", "2020-09-10", 245.0, 144.0, 10.5, 9.9, None, None, "Settled",
+   "The request was cut to $229M during the case.", "MPSC order, Case U-20650", _lo % "25627", "order")
+D[-1].update(filed="2019-12-16", fsrc=_all(_ce20, "req_roe", "appr_roe"))
+pr("MI", "Consumers Energy", "CMS Energy", "Electric", "U-20697", "2020-12-17", 244.0, 90.0, 10.5, 9.9, None, None, "Fully litigated",
+   "After a $36M tax refund to customers. The request was cut to $230M during the case.", *_ce20)
+D[-1].update(filed="2020-02-27", fsrc=dict(date=("MPSC meeting minutes, Dec 17, 2020", _mm % "261"),
+   filed=("MPSC proposal for decision, Case U-20697", "https://adms.apps.lara.state.mi.us/Mpsc/ViewProposalForDecisionsDocument/283")))
+
+# Michigan: others
+_a18 = ("AEP 2018 annual report (10-K note)", "https://www.sec.gov/Archives/edgar/data/6879/000000490419000009/R12.htm")
+pr("MI", "Indiana Michigan Power", "American Electric Power", "Electric", "U-18370", "2018-04-12", 61.4, 49.118, 10.6, 9.9, None, None, "Fully litigated",
+   "AEP's annual report puts the request at $52M.", "Renewable Energy World, Apr 12, 2018", "https://www.renewableenergyworld.com/?p=8079813000")
+D[-1].update(filed="2017-05-15", fsrc=_all(_a18, "req_roe", "appr_roe"))
+pr("MI", "Indiana Michigan Power", "American Electric Power", "Electric", "U-20359", "2020-01-23", None, 36.4, None, 9.86, None, None, "Settled",
+   "", "AEP 2019 annual report", "https://docs.aep.com/docs/investors/AnnualReportsProxies/docs/19annrep/2019AnnualReportAppendixAtoProxy.pdf")
+D[-1].update(filed="2019-06", fsrc=dict(date=("MPSC meeting minutes, Jan 23, 2020", _mm % "242"), filed=("Daily Energy Insider, Jan 27, 2020", "https://dailyenergyinsider.com/?p=23981"),
+   outcome=("Daily Energy Insider, Jan 27, 2020", "https://dailyenergyinsider.com/?p=23981")))
+_up = "Upper Peninsula Power"
+pr("MI", _up, "Axium Infrastructure", "Electric", "U-17895", "2016-09-08", 6.681312, 4.647975, None, 10.0, None, 55.3, "Not stated",
+   "", "MPSC release, reprinted by RealEstateRama, Sept 19, 2016", "https://michigan.realestaterama.com/mpsc-approves-upper-peninsula-power-company-electric-rate-increase-customers-to-see-refund-ID01711.html")
+D[-1].update(appr_ror=7.47)
+pr("MI", _up, "Axium Infrastructure", "Electric", "U-20276", "2019-05-23", 10.0, 1.8, None, None, None, None, "Settled",
+   "The request was \"nearly $10 million.\" Residential base rates fell 4.5%.", "Michigan Attorney General release, May 23, 2019",
+   "https://www.michigan.gov/ag/news/press-releases/2019/05/23/ag-nessel-reverses-rate-increase-trend-for-michigan-utility-customers")
+D[-1].update(filed="2018-09", fsrc=dict(date=("MPSC meeting minutes, May 23, 2019", _mm % "229")))
+_r = ("MPSC news release, Sept 26, 2024", _mp + "2024/09/26/commission-approves-rate-case-settlement-agreements-for-upper-peninsula-power-co")
+pr("MI", _up, "Axium Infrastructure", "Electric", "U-21555", "2024-09-26", 16.9, 9.0, None, 9.86, None, 50.0, "Settled", "", *_r, "release")
+D[-1].update(filed="2024-03-21", appr_rb=372.1, bill=7.52, bill_note="residential customer using 500 kWh",
+   fsrc=_all(("MPSC order, Case U-21555", "https://www.uppco.com/wp-content/uploads/2024/09/U-21555_09.26.24.pdf"), "filed", "appr_rb"))
+pr("MI", "Michigan Gas Utilities", "WEC Energy Group", "Gas", "U-21540", "2024-09-26", 17.575013, 7.0, None, 9.86, None, 50.0, "Settled", "", *_r, "release")
+D[-1].update(bill=0.59, bill_note="residential customer using 100 ccf")
+pr("MI", "Upper Michigan Energy Resources", "WEC Energy Group", "Electric", "U-21541", "2024-10-10", 11.162357, 6.6, None, 9.86, None, 50.0, "Settled",
+   "Former Wisconsin Public Service customers pay $10.48 more a month.", "MPSC news release, Oct 10, 2024", _mp + "2024/10/10/mpsc-oks-settlement-agreement-approving-6-6m-rate-increase-for-umerc", "release")
+D[-1].update(bill=10.51, bill_note="residential customer using 500 kWh in the former Wisconsin Electric area")
+pr("MI", "SEMCO Energy Gas", "AltaGas", "Gas", "U-20479", "2019-12-06", 38.0, 19.9, 10.5, 9.87, None, None, "Settled",
+   "", "Michigan Attorney General release, Dec 13, 2019", "https://www.michigan.gov/ag/news/press-releases/2019/12/13/ag-nessel-instrumental-in-helping-cut-semco-energy-gas")
+D[-1].update(fsrc=_all(("The Mining Journal, December 2019", "https://www.miningjournal.net/news/front-page-news/2019/12/semco-reaches-rate-hike-settlement-with-state"), "appr_rev", "date"))
+pr("MI", "SEMCO Energy Gas", "AltaGas", "Gas", "U-22002", "2026-10-15", 61.251, 33.0, 10.75, 9.85, None, 50.0, "Not stated",
+   "", "MPSC news release, Oct 15, 2026", _mp + "2026/10/15/mpsc-approves-continued-pipeline-upgrades-infrastructure-investments-for-semco-energy-gas-co", "release")
+D[-1].update(bill=2.80, bill_note="residential customer using 10 dekatherms, +3.16%, from Jan 1, 2027")
+pr("MI", "Northern States Power-Wisconsin (MI gas)", "Xcel Energy", "Gas", "U-18140", "2017-03-28", 0.346762, 0.26, None, None, None, None, "Not stated", "", *_ar17, "release")
+pr("MI", "Alpena Power", "Alpena Power", "Electric", "U-18324", "2017-11-21", 1.930057, 1.35, None, None, None, None, "Not stated", "", *_ar17, "release")
+
+# Minnesota
+_ln = "https://content.govdelivery.com/accounts/MNPUBUC/bulletins/"
+_lg = lambda y, u: ("Minnesota Commerce Department report to the legislature, " + y, "https://www.lrl.mn.gov/docs/" + u)
+_c21 = _lg("2021", "2021/Mandated/210387.pdf"); _c19 = _lg("2019", "2019/mandated/190367.pdf")
+_bk = ("Testimony citing the Minnesota PUC order (copy filed at the Texas PUC)", "https://interchange.puc.texas.gov/Documents/56211_263_1399012.PDF")
+_ot = "Otter Tail Power (Minnesota)"
+pr("MN", _ot, "Otter Tail Corp.", "Electric", "E-017/GR-15-1033", "2017-05-01", 14.6, 10.471, None, 9.41, None, 52.5, "Fully litigated",
+   "The request is the company's lowered one.", "Otter Tail 2017 annual report (10-K)", "https://www.sec.gov/Archives/edgar/data/0001466593/000143774918002843/ottr20171231_10k.htm")
+D[-1].update(appr_ror=7.5056, appr_rb=471.0, fsrc=dict(req_rev=("Otter Tail Power news release, March 2017", "https://otpco.com/newsroom/posts/minnesota-public-utilities-commission-approves-increase-in-otter-tail-power-company-rates")))
+_s = ("Otter Tail first quarter 2022 results (8-K exhibit)", "https://sec.gov/Archives/edgar/data/1466593/000146659322000027/q12022earningsreleaseex991.htm")
+pr("MN", _ot, "Otter Tail Corp.", "Electric", "E-017/GR-20-719", "2022-02-01", 14.5, 0.1, None, 9.48, None, 52.5, "Fully litigated",
+   "The commission decided the case in November 2021 and issued the order in February 2022.", "Daily Energy Insider, Nov 9, 2021", "https://dailyenergyinsider.com/news/32644-minnesota-puc-approves-significantly-reduced-annual-otter-tail-power-rate-increase-of-100000/")
+D[-1].update(filed="2020-11-02", bill=0.04, bill_note="average residential customer", fsrc=dict(_all(_s, "date", "appr_roe", "appr_eq"), filed=_c21))
+_me = "Minnesota Energy Resources"
+_s = ("MERC 2018 annual report", "https://s22.q4cdn.com/994559668/files/doc_financials/subsidiary_financial_statements/2018/q4/2018-MERC-Annual-Report.pdf")
+pr("MN", _me, "WEC Energy Group", "Gas", "G-011/GR-15-736", "2016-10-31", None, 6.8, None, 9.11, None, 50.32, "Fully litigated", "", *_s)
+D[-1].update(filed="2015-09", fsrc=dict(date=_c19, outcome=_bk))
+pr("MN", _me, "WEC Energy Group", "Gas", "G-011/GR-17-563", "2018-12-26", None, 3.1, None, 9.7, None, 50.9, "Fully litigated",
+   "The Attorney General asked the commission to reconsider the ROE; it declined in February 2019.", *_s)
+D[-1].update(filed="2017-10", fsrc=dict(date=_c21, outcome=_bk))
+_s = ("MERC 2023 annual report", "https://s22.q4cdn.com/994559668/files/doc_financials/2023/q4/2023-MERC-Annual-Report.pdf")
+_f = ("MERC rate case testimony, Nov 1, 2022", "https://www.minnesotaenergyresources.com/company/rate-case/2022_12.pdf")
+pr("MN", _me, "WEC Energy Group", "Gas", "G-011/GR-22-504", "2023-10-26", 32.76, 21.24, 10.3, 9.65, None, 53.0, "Settled",
+   "Excludes charges moved into base rates; with them, the company reports a $28.8M increase.", "Minnesota PUC news release, Oct 26, 2023", _ln + "377ce25", "release")
+D[-1].update(filed="2022-11-01", fsrc=dict(_all(_s, "appr_roe", "appr_eq"), **_all(_f, "req_roe", "filed")))
+pr("MN", "Great Plains Natural Gas (Minnesota)", "MDU Resources", "Gas", "G-004/GR-19-511", "2020-10-26", None, 2.6, None, None, None, None, "Fully litigated",
+   "", "MDU Resources third quarter 2020 results (8-K exhibit)", "https://www.sec.gov/Archives/edgar/data/67716/000006771620000051/a2020q3ex99.htm")
+D[-1].update(fsrc=dict(outcome=_bk))
+_mpw = "Minnesota Power (ALLETE)"
+_n = ("Star Tribune, Feb 1, 2018", "https://www.startribune.com/state-regulators-approve-13-million-rate-hike-for-minnesota-power/472023713")
+pr("MN", _mpw, "ALLETE", "Electric", "E-015/GR-16-664", "2018-03-12", 55.0, 13.0, 10.25, 9.25, 53.81, 53.81, "Fully litigated",
+   "The company cut its request to $39M and then $32M during the case.", "ALLETE 2018 annual report (10-K)", "https://www.sec.gov/Archives/edgar/data/66756/000006675619000023/ale12312018-10k.htm")
+D[-1].update(filed="2016-11", fsrc=dict(req_rev=_n, outcome=_bk))
+pr("MN", _mpw, "ALLETE", "Electric", "E-015/GR-21-335", "2023-01-23", 108.3, 58.0, None, 9.65, None, None, "Fully litigated",
+   "", "Minnesota PUC news release, Jan 24, 2023", _ln + "34497a0", "release")
+D[-1].update(filed="2021-11", fsrc=dict(outcome=_bk, filed=("Minnesota Power news release, Jan 24, 2023", "https://www.businesswire.com/news/home/20230124006070/en")))
+_s = ("Xcel Energy 8-K, Aug 16, 2016", "https://www.sec.gov/Archives/edgar/data/1123852/000007290316000161/nspm8-kmnratecase.htm")
+pr("MN", "Northern States Power-Minnesota", "Xcel Energy", "Electric", "E-002/GR-15-826", "2017-05-11", None, 244.72, 10.0, 9.2, 52.5, 52.5, "Settled",
+   "Total over four years, 2016 to 2019. The request covered three years: $194.6M, $52.1M and $50.4M.", "Xcel Energy 8-K, May 2017", "https://sec.gov/Archives/edgar/data/81018/000007290317000022/nspm2016ratecasetcrfsettle.htm")
+D[-1].update(filed="2015-11", fsrc=_all(_s, "req_roe", "req_eq", "filed", "note"))
+_cp = "CenterPoint Energy Minnesota Gas"
+pr("MN", _cp, "CenterPoint Energy", "Gas", "G-008/GR-15-424", "2016-06-03", 54.1, 27.5, None, None, None, None, "Fully litigated",
+   "", "Star Tribune, June 2016", "https://m.startribune.com/centerpoint-energy-gets-3-5-percent-rate-increase/381829041/")
+D[-1].update(filed="2015-08", fsrc=_all(_bk, "date", "outcome"))
+pr("MN", _cp, "CenterPoint Energy", "Gas", "G-008/GR-17-285", "2018-07-20", 56.5, 3.9, None, None, None, None, "Settled",
+   "", "Star Tribune, May 11, 2018", "https://www.startribune.com/regulators-approve-centerpoint-rate-hike/482305891")
+D[-1].update(bill=0.27, bill_note="average residential customer", fsrc=dict(date=_c19))
+pr("MN", _cp, "CenterPoint Energy", "Gas", "G-008/GR-19-524", "2021-03-01", 62.0, 38.5, None, None, None, None, "Settled",
+   "", "Star Tribune, Jan 15, 2021", "https://www.startribune.com/centerpoint-energy-residential-customers-in-minnesota-will-see-5-rate-hike/600010581")
+D[-1].update(filed="2019-10", bill=2.70, bill_note="typical residential customer, +5.1%", fsrc=dict(date=_c21))
+pr("MN", _cp, "CenterPoint Energy", "Gas", "G-008/GR-23-173", "2025-05-29", 84.6, 60.8, None, None, None, None, "Settled",
+   "First of two years. The second year adds $42.7M; the company asked for $51.8M.", "Minnesota PUC news release, May 30, 2025", _ln + "3e2cc90", "release")
+D[-1].update(filed="2023-11", fsrc=dict(filed=("CenterPoint Energy news release", "https://www.centerpointenergy.com/en-us/corporate/about-us/news/1907")))
+
+# Batch 15, collected Dec 23, 2026. Wisconsin, North Dakota, New Mexico, Nevada and Colorado, 2016-2025. Rows resting on company or press sources are marked press.
+_x = "https://www.sec.gov/Archives/edgar/data/72903/"
+_nd = "https://www.psc.nd.gov/webdocs/case/"
+
+# Wisconsin: Northern States Power-Wisconsin (Xcel)
+_u = ("NSP-Wisconsin 8-K, Dec 2017", _x + "000007290317000074/nspw2018ratecase-pscwdecis.htm")
+_n = "Set rates for 2018. The commission's order was issued Dec 21, 2017."
+pr("WI", "Northern States Power-Wisconsin", "Xcel Energy", "Electric", "n/s (NSPW 2018 rates)", "2017-12-21", 24.7, 9.4, 10.0, 9.8, 52.53, 51.45, "Not stated", _n, *_u)
+D[-1].update(filed="2017-05", req_rb=1200.0, rb_basis="rounded by the company")
+pr("WI", "Northern States Power-Wisconsin", "Xcel Energy", "Gas", "n/s (NSPW 2018 gas rates)", "2017-12-21", 12.0, 9.9, 10.0, 9.8, 52.53, 51.45, "Not stated", _n, *_u)
+D[-1].update(filed="2017-05", req_rb=138.4)
+_u = ("Xcel Energy 8-K, Nov 18, 2021", "https://www.sec.gov/Archives/edgar/data/72909/000007290321000090/xel-20211118.htm")
+_n = "Settlement for 2022 and 2023, filed July 2, 2021 and approved without changes. The ROE rises to 10.0%% in 2023, with a further $%dM increase that year."
+pr("WI", "Northern States Power-Wisconsin", "Xcel Energy", "Electric", "n/s (NSPW 2022-23 rates)", "2021-11-18", None, 35.0, None, 9.8, None, 52.5, "Settled", _n % 18, *_u)
+D[-1].update(filed="2021-07-02")
+pr("WI", "Northern States Power-Wisconsin", "Xcel Energy", "Gas", "n/s (NSPW 2022-23 gas rates)", "2021-11-18", None, 10.0, None, 9.8, None, 52.5, "Settled", _n % 3, *_u)
+D[-1].update(filed="2021-07-02")
+_u = ("Xcel Energy 8-K, Nov 9, 2023", _x + "000007290323000168/xel-20231109.htm")
+_n = "Date of the commission's vote; the written order followed in December 2023. The request shown is the revised one. Commission staff had proposed a 9.7% ROE."
+pr("WI", "Northern States Power-Wisconsin", "Xcel Energy", "Electric", "n/s (NSPW 2024 rates)", "2023-11-09", 25.0, 1.0, 10.25, 9.8, 52.5, 52.5, "Not stated", _n, *_u)
+D[-1].update(filed="2023-04-28")
+pr("WI", "Northern States Power-Wisconsin", "Xcel Energy", "Gas", "n/s (NSPW 2024 gas rates)", "2023-11-09", 7.0, 5.0, 10.25, 9.8, 52.5, 52.5, "Not stated", _n, *_u)
+D[-1].update(filed="2023-04-28")
+_u = ("Xcel Energy 8-K, Nov 6, 2025", _x + "000007290325000259/xel-20251106.htm")
+_n = "Date of the commission's vote. The increase shown is for 2026, with $%dM more in 2027. The company had asked for $%dM over the two years and got $%dM."
+pr("WI", "Northern States Power-Wisconsin", "Xcel Energy", "Electric", "n/s (NSPW 2026-27 rates)", "2025-11-06", None, 68.0, 10.0, 9.8, 53.5, 52.5, "Not stated", _n % (58, 151, 126), *_u)
+D[-1].update(filed="2025-03")
+pr("WI", "Northern States Power-Wisconsin", "Xcel Energy", "Gas", "n/s (NSPW 2026-27 gas rates)", "2025-11-06", None, 18.0, 10.0, 9.8, 53.5, 52.5, "Not stated", _n % (4, 24, 22), *_u)
+D[-1].update(filed="2025-03")
+
+# Wisconsin: Madison Gas and Electric
+_u = ("MGE Energy 2016 annual report (10-K)", "https://www.sec.gov/Archives/edgar/data/61339/000116172817000004/f10k_2016.htm")
+_f = ("MGE Energy quarterly report, Sept 30, 2016 (10-Q)", "https://www.sec.gov/Archives/edgar/data/61339/000116172816000042/f10q_20160930.htm")
+pr("WI", "Madison Gas and Electric", "MGE Energy", "Electric", "n/s (MGE 2017 rates)", "2016-12-15", None, -3.3, None, 9.8, None, 57.2, "Not stated",
+   "Rates for 2017 fell 0.8%, reflecting lower fuel and purchased power costs. The company had asked for a 1.7% increase.", *_u)
+D[-1].update(filed="2016-04", fsrc=dict(filed=_f, note=_f))
+pr("WI", "Madison Gas and Electric", "MGE Energy", "Gas", "n/s (MGE 2017 gas rates)", "2016-12-15", None, 3.1, None, 9.8, None, 57.2, "Not stated",
+   "Rates for 2017 rose 1.9% to pay for gas system work. The company had asked for a 3.7% increase.", *_u)
+D[-1].update(filed="2016-04", fsrc=dict(filed=_f, note=_f))
+pr("WI", "Madison Gas and Electric", "MGE Energy", "Electric", "n/s (MGE 2024-25 rates)", "2023-11-03", None, None, 9.8, 9.7, None, None, "Not stated",
+   "Date of the commission's vote. Electric rates rise 5.7% over 2024 and 2025; the company asked for 7.3%. The dollar amount is not in the source.",
+   "Wisconsin Examiner, Nov 5, 2023", "https://wisconsinexaminer.com/2023/11/05/psc-reduces-mge-electric-rate-increase-wont-change-how-home-solar-users-are-compensated/")
+
+_u = ("News report on the decision, Nov 2025 (AOL)", "https://www.aol.com/articles/31-3m-electical-rate-increases-150000419.html")
+_m = ("MGE page on its 2026 and 2027 rates", "https://www.mge.com/my-account/rates/mge-rate-requests-for-2026-and-2027")
+_n = "Settlement for 2026 and 2027. The two-year increase is $%sM; the 2026 part in dollars is not in the source. Overall %s rates rise %s in 2026."
+pr("WI", "Madison Gas and Electric", "MGE Energy", "Electric", "3270-UR-126", "2025-11-20", None, None, None, None, None, None, "Settled", _n % ("19.2", "electric", "0.04%"), *_u)
+D[-1].update(filed="2025-04", fsrc=dict(filed=_m, note=_m))
+pr("WI", "Madison Gas and Electric", "MGE Energy", "Gas", "3270-UR-126 (gas)", "2025-11-20", None, None, None, None, None, None, "Settled", _n % ("12.1", "gas", "2.77%"), *_u)
+D[-1].update(filed="2025-04", fsrc=dict(filed=_m, note=_m))
+
+# North Dakota: Xcel, company compliance filings posted by the commission
+pr("ND", "Northern States Power-Minnesota (North Dakota)", "Xcel Energy", "Electric", "PU-20-441", "2021-08-18", 22.2, 7.069, 10.2, 9.5, 52.5, 52.5, "Settled",
+   "Settlement. The company had lowered its request to $19.2M during the case. Earnings above a 9.75% ROE are shared with customers.",
+   "Xcel compliance filing on the order, Case PU-20-441", _nd + "20-0441/185-010.pdf")
+D[-1].update(filed="2020-11-06", req_rb=676.917, appr_rb=664.269, appr_ror=6.97, appr_cod=4.22,
+   fsrc=dict(note=("Xcel testimony on the settlement, Case PU-20-441", _nd + "20-0441/125-010.pdf")))
+pr("ND", "Northern States Power-Minnesota (North Dakota)", "Xcel Energy", "Gas", "PU-21-381", "2022-10-27", 7.059, 5.074, 10.5, 9.8, 52.54, 52.54, "Settled",
+   "Settlement. The company had lowered its request to $5.993M during the case.",
+   "Xcel compliance filing on the order, Case PU-21-381", _nd + "21-0381/147-010.pdf")
+_p = ("Proposed order, Case PU-21-381", _nd + "21-0381/143-010.pdf")
+D[-1].update(filed="2021-09-02", req_rb=124.2, appr_rb=115.4, req_ror=7.45, appr_ror=7.08, appr_cod=4.10, fsrc=dict(filed=_p, note=_p))
+
+# New Mexico: Southwestern Public Service (Xcel)
+_h = "Xcel Energy"
+_v = ("SPS 8-K, Feb 15, 2019", _x + "000007290319000006/sps-newmexicoratecasefeb20.htm")
+pr("NM", "Southwestern Public Service (New Mexico)", _h, "Electric", "n/s (SPS New Mexico 2017 case)", "2018-09-05", 43.0, 8.0, 10.25, 9.1, 53.97, 51.0, "Fully litigated",
+   "The company lowered its request to $27M during the case and appealed the order. In February 2019 it agreed with the commission to seek a revised order at a 9.56% ROE and 53.97% equity.",
+   "Xcel Energy earnings release, third quarter 2018", "https://www.sec.gov/Archives/edgar/data/0000072903/000007290318000053/xcelearningsreleaseq32018.htm")
+D[-1].update(filed="2017-10", req_rb=885.0, rb_basis="rounded by the company", fsrc=dict(note=_v))
+_q = ("Xcel Energy earnings release, third quarter 2021", _x + "000007290321000081/xcelearningsreleaseq32021.htm")
+pr("NM", "Southwestern Public Service (New Mexico)", _h, "Electric", "n/s (SPS New Mexico 2021 case)", "2022-02-16", 84.0, 62.0, 10.35, None, 54.72, 54.72, "Settled",
+   "The commission voted 3-2 to approve the settlement unchanged, after first voting to modify it. The settlement states a 9.35% ROE for certain purposes only, so no allowed ROE is shown.",
+   "SPS 2021 annual report (10-K)", "https://www.sec.gov/Archives/edgar/data/92521/000009252122000003/sps-20211231.htm")
+D[-1].update(filed="2021-01", req_rb=1900.0, rb_basis="rounded by the company", fsrc=dict(req_roe=_q, req_eq=_q, req_rb=_q, note=_q))
+
+# Colorado: Public Service Co. of Colorado (Xcel)
+_c = ("Colorado Politics, Oct 26, 2022", "https://www.coloradopolitics.com/2022/10/26/xcel-energys-natural-gas-rate-hike-proposal-slashed-by-regulators-saving-customers-millions-1abe9190-e42b-532f-90dc-1affd91cb8d8")
+pr("CO", "Public Service Co. of Colorado", "Xcel Energy", "Gas", "n/s (PSCo 2022 gas case)", "2022-10-25", 107.0, 64.0, 10.25, None, 55.66, None, "Fully litigated",
+   "Net of costs moved from a pipeline surcharge. The commission set an overall return of 6.7% and gave ranges, not single figures: ROE 9.2% to 9.5%, equity 52% to 55%. It denied further step increases for 2023 and 2024.",
+   "Xcel Energy earnings release, third quarter 2022", _x + "000007290322000060/xcelearningsreleaseq32022.htm")
+D[-1].update(filed="2022-01-24", req_rb=3600.0, rb_basis="rounded by the company", appr_ror=6.7, bill=2.09, bill_note="average residential customer, +2.9%",
+   fsrc=dict(date=_c, bill=_c, filed=("Xcel Energy earnings release, fourth quarter 2021", _x + "000007290322000007/xcelearningsreleaseq42021.htm")))
+
+# Nevada
+_b = ("PUCN 2021 biennial report", "https://puc.nv.gov/uploadedFiles/pucnvgov/Content/About/BiennialReportPUCN2021.pdf")
+_i = ("The Nevada Independent, Oct 7, 2020", "https://thenevadaindependent.com/article/nv-energy-plan-to-issue-120-million-bill-credit-lower-rates-approved-by-utility-regulators")
+pr("NV", "Nevada Power (NV Energy)", "Berkshire Hathaway Energy", "Electric", "20-06003", "2020-10-07", None, None, None, 9.4, None, None, "Settled",
+   "Customers received a $120M one-time bill credit in October 2020, and rates went down. The report does not state the yearly change in base rates. A final order followed in December 2020.", *_b, "release")
+D[-1].update(filed="2020-06", appr_ror=7.14, fsrc=dict(filed=_i, appr_ror=_i))
+for _d, _k, _r in (("Southern Nevada", "20-02023", 35.2), ("Northern Nevada", "20-02023 (north)", 3.1)):
+    pr("NV", "Southwest Gas (%s)" % _d, "Southwest Gas Holdings", "Gas", _k, "2020-09-25", _r, None, 10.0, 9.25, None, None, "Fully litigated",
+       "Granted in part and denied in part. The report does not state the amount granted.", *_b, "release")
+
+# Batch 16, collected Dec 23, 2026. States with few decisions so far: CT, MA, RI, HI, IA, OK, LA, TN, WY, VT, SD; plus Upper Peninsula Power, Dec 2026.
+_u = "https://portal.ct.gov/-/media/occ/"
+
+# Michigan
+pr("MI", "Upper Peninsula Power", "Axium Infrastructure", "Electric", "U-22032", "2026-12-17", 17.3, 10.0, None, 9.85, None, 50.0, "Settled",
+   "The company agreed not to file another rate case for 36 months. New rates start Jan 1, 2027, with a $12 fixed monthly charge.",
+   "MPSC news release, Dec 17, 2026", "https://www.michigan.gov/mpsc/commission/news-releases/2026/12/17/mpsc-rejects-consumers-energy-bid-to-sell-hydroelectric-dams", "release")
+D[-1].update(bill=13.93, bill_note="residential customer using 500 kWh, +9.82%")
+
+# South Dakota
+pr("SD", "Montana-Dakota Utilities (South Dakota)", "MDU Resources", "Electric", "EL15-024", "2016-06-15", 2.7, 1.376, 10.0, None, 49.515, None, "Settled",
+   "The amount granted includes riders and a tax credit; base rates alone rose $0.63M. The settlement ROE is confidential.",
+   "SD PUC staff memo on the settlement, Docket EL15-024", "https://puc.sd.gov/commission/dockets/electric/2015/el15-024/memo.pdf", "release")
+D[-1].update(filed="2015-06-30", appr_rb=33.493, req_ror=7.588, appr_ror=7.216, appr_cod=5.949,
+   fsrc={k: ("SD PUC docket page, EL15-024", "https://puc.sd.gov/Dockets/Electric/2015/EL15-024.aspx") for k in ("filed", "date")})
+
+# Connecticut
+_e18 = ("Eversource 2018 annual report (10-K)", "https://www.sec.gov/Archives/edgar/data/72741/000007274119000017/a201810kdocument.htm")
+_hb = ("Hartford Business Journal, Dec 2018", "https://hartfordbusiness.com/article/regulator-trims-eversource-gas-rate-request/")
+pr("CT", "Yankee Gas (Eversource)", "Eversource Energy", "Gas", "18-05-10", "2018-12-12", 49.0, 1.4, None, 9.3, None, None, "Settled",
+   "Three-year settlement. The amounts are for the first year; increases of $15.8M and $13M follow in years two and three.", *_hb)
+D[-1].update(fsrc=dict(appr_roe=_e18, docket=("PURA list of rate cases", "https://portal.ct.gov/PURA/Industries/Rates")))
+pr("CT", "Southern Connecticut Gas", "Avangrid", "Gas", "17-05-42", "2017-12-13", 8.139, 1.931, 9.95, 9.25, None, None, "Settled",
+   "Three-year settlement. The amounts are for 2018; increases of $4.826M and $4.941M follow in 2019 and 2020.",
+   "Connecticut Consumer Counsel summary of the settlement, Sept 2017", _u + "scgratecasesettlementblurbrespdf.pdf", "release")
+_a17 = ("Avangrid 2017 annual report (10-K)", "https://www.sec.gov/Archives/edgar/data/1634997/000156459018006767/agr-10k_20171231.htm")
+D[-1].update(filed="2017-06-30", fsrc=dict(filed=_a17, date=_a17, req_roe=_a17))
+pr("CT", "United Illuminating", "Avangrid", "Electric", "16-06-04", "2016-12-14", None, 43.0, None, 9.1, None, 50.0, "Not stated",
+   "Three-year plan. The amount is for 2017 and is rounded; about $11.5M and $2.9M follow in 2018 and 2019. The company asked for $98M in all. The ROE was 9.15% before.",
+   "Environment + Energy Leader, Dec 16, 2016", "https://www.environmentenergyleader.com/articles/18399-pura-issues-final-ruling-on-ui-rate-request")
+D[-1].update(fsrc=dict(appr_eq=_a17))
+pr("CT", "United Illuminating", "Avangrid", "Electric", "22-08-08", "2023-08-25", None, 22.957, 10.2, 9.1, None, None, "Fully litigated",
+   "The regulator cut the 9.1% ROE by 0.47 points for performance and management problems, to 8.63%. The company asked for $131M over three years.",
+   "PURA summary of the final decision, Docket 22-08-08", "https://portal.ct.gov/-/media/pura/22-08-08-decision-summary.pdf", "release")
+D[-1].update(filed="2022-09-09")
+
+# Massachusetts
+pr("MA", "NSTAR Electric (Eversource)", "Eversource Energy", "Electric", "D.P.U. 17-05", "2017-11-30", None, 37.0, None, 10.0, None, None, "Fully litigated",
+   "New rates started Feb 1, 2018.", "Eversource 2017 annual report (10-K)", "https://www.sec.gov/Archives/edgar/data/13372/000007274118000028/a201710kdocument.htm")
+D[-1].update(fsrc=dict(docket=("Massachusetts DPU, D.P.U. 17-05-B", "https://www.mass.gov/doc/dpu-17-05-b/download")))
+pr("MA", "Massachusetts Electric (National Grid)", "National Grid", "Electric", "D.P.U. 18-150", "2019-09-30", 132.2, None, None, None, None, None, "Fully litigated",
+   "The regulator cut the request by about $41.8M. The release does not state the amount granted or the ROE.",
+   "Massachusetts DPU news release, Oct 2019", "https://www.mass.gov/news/department-of-public-utilities-announces-final-order-for-energy-rates", "release")
+_fh = ("Foley Hoag summary of the order, Oct 8, 2019", "https://foleyhoag.com/news-and-insights/blogs/energy-and-climate-counsel/2019/october/highlights-from-the-massachusetts-department-of-public-utilities-order-in-the-national-grid-rate-cas/")
+D[-1].update(filed="2018-11", fsrc=dict(date=_fh, docket=_fh, filed=_fh))
+
+# Rhode Island
+_o = ("Rhode Island PUC Order 23823, Docket 4770", "https://ripuc.ri.gov/sites/g/files/xkgbur841/files/eventsactions/docket/4770-4780-NGrid-Ord23823-%285-5-20%29.pdf")
+_n = "Three-year settlement, approved at the Aug 24, 2018 meeting. The amount is for the first year; increases of $%sM and $%sM follow. The request was later cut to $%sM. The utility was then owned by National Grid."
+pr("RI", "Rhode Island Energy (formerly Narragansett Electric)", "PPL Corp.", "Electric", "4770", "2018-08-24", 41.295, 12.0, None, 9.275, None, 51.0, "Settled", _n % ("3.9", "2.5", "18.878"), *_o, "order")
+D[-1].update(filed="2017-11-27", fsrc=dict(appr_eq=("Settlement agreement, Docket 4770, June 6, 2018", "https://ripuc.ri.gov/sites/g/files/xkgbur841/files/eventsactions/docket/4770-4780-NGrid-SettlementAgreement-Signed(6-6-18).pdf")))
+pr("RI", "Rhode Island Energy (gas)", "PPL Corp.", "Gas", "4770 (gas)", "2018-08-24", 30.323, 5.8, None, 9.275, None, None, "Settled", _n % ("5.7", "3.4", "15.451"), *_o, "order")
+D[-1].update(filed="2017-11-27")
+
+# Hawaii
+pr("HI", "Hawaiian Electric (Oahu)", "Hawaiian Electric Industries", "Electric", "2016-0328", "2018-06-22", 106.383, -0.603, None, None, None, None, "Not stated",
+   "The release does not state the ROE.", "Hawaii PUC news release, June 22, 2018", "https://puc.hawaii.gov/wp-content/uploads/2018/06/2016-0328.Press-Release.mk_.06-22-2018.Final_.pdf", "release")
+
+# Iowa
+_w = ("Associated Press, Jan 10, 2020", "https://m.washingtontimes.com/news/2020/jan/10/iowa-board-oks-lower-rate-increase-for-alliant-ene/")
+pr("IA", "Interstate Power and Light", "Alliant Energy", "Electric", "n/s (IPL 2019 case)", "2020-01-09", 203.6, 127.0, None, 9.5, None, None, "Settled",
+   "Customers got about $7.5M back because interim rates were higher.", *_w)
+D[-1].update(filed="2019-03", fsrc=dict(appr_roe=("KJAN, Jan 2020", "https://kjan.com/index.php/2020/01/final-electric-rate-increase-approved-by-iub")))
+pr("IA", "MidAmerican Energy (gas)", "Berkshire Hathaway Energy", "Gas", "RPU-2023-0001", "2024-03-29", 39.351, 29.645, None, None, None, None, "Settled",
+   "The release does not state the ROE.", "Iowa Utilities Board news release, Apr 1, 2024", "https://iuc.iowa.gov/press-release/2024-04-01/iub-approves-settlement-gas-case", "release")
+D[-1].update(bill=1.86, bill_note="average residential customer, +2.4%")
+
+# Oklahoma
+pr("OK", "Oklahoma Gas and Electric", "OGE Energy", "Electric", "n/s (OG&E 2015 case)", "2017-03-20", 92.5, 8.9, None, 9.5, None, None, "Fully litigated",
+   "The ROE was 10.2% before.", "Daily Energy Insider, Mar 23, 2017", "https://dailyenergyinsider.com/news/3851-oklahoma-commission-issues-final-order-gas-electric-rate-case/")
+_g = ("OG&E news release, Mar 20, 2017", "https://www.streetinsider.com/Press+Releases/OG%26amp%3BE+disappointed+by+Oklahoma+rate+case+order/12688689.html")
+D[-1].update(bill=0.71, bill_note="residential customer", fsrc=dict(date=_g, bill=_g))
+pr("OK", "Oklahoma Gas and Electric", "OGE Energy", "Electric", "n/s (OG&E 2018 case)", "2018-06-19", None, -64.0, None, None, None, None, "Settled",
+   "A rate cut after the 2017 federal tax cut, with an $18.5M refund as well.", "News On 6, June 19, 2018", "https://newson6.com/story/38456984/oge-settlement-goes-to-oklahoma-corporation-commission-vote")
+D[-1].update(bill=-4.40, bill_note="average residential customer")
+
+# Louisiana
+pr("LA", "Cleco Power", "Cleco", "Electric", "n/s (Cleco 2021 rate plan)", "2021-06-16", None, 49.0, None, 9.5, None, 52.0, "Settled",
+   "Target ROE of a yearly rate plan. Customers get 60% of earnings between 10% and 10.5%, and everything above that.",
+   "Cleco 8-K, June 16, 2021", "https://www.sec.gov/Archives/edgar/data/18672/000108981921000020/cnl-20210616.htm")
+_r = ("New Orleans City Council Resolution R-19-457, Nov 7, 2019 (copy posted by the Alliance for Affordable Energy)", "https://www.all4energy.org:443/uploads/1/0/5/6/105637723/2019_11_07_cno_r-19-457_res.___order_on_eno_rate_case.pdf")
+_n = "Decided by the New Orleans City Council, which regulates this utility. Equity is set at 50% or the actual share, whichever is lower. The dollar change granted is not shown in the part of the order we could read."
+pr("LA", "Entergy New Orleans", "Entergy", "Electric", "UD-18-07", "2019-11-07", -20.0, None, 10.75, 9.35, 52.2, 50.0, "Fully litigated", _n, *_r, "order")
+pr("LA", "Entergy New Orleans (gas)", "Entergy", "Gas", "UD-18-07 (gas)", "2019-11-07", -0.142, None, 10.75, 9.35, 52.2, 50.0, "Fully litigated", _n, *_r, "order")
+
+# Tennessee
+_t = ("Tennessee commission amended order, Jan 15, 2019, Docket 18-00017", "https://tpucdockets.tn.gov/archive/filings/2018/1800017dp.pdf")
+pr("TN", "Chattanooga Gas", "Southern Company", "Gas", "18-00017", "2018-10-15", 6.1, 1.4, None, None, None, None, "Fully litigated",
+   "The company first asked for $6.995M. A written order followed in January 2019.",
+   "Tennessee Public Utility Commission news release, Oct 17, 2018", "https://tn.gov/tpuc/news/2018/10/17/tpuc-rules-on-chattanooga-gas-co--rate-increase-request.html", "release")
+D[-1].update(filed="2018-02-15", req_rb=157.8, appr_rb=149.74, req_ror=7.83, bill=1.0, bill_note="residential customer", fsrc=dict(req_rb=_t, appr_rb=_t, req_ror=_t, docket=_t, note=_t))
+
+# Wyoming
+pr("WY", "Black Hills Energy (Wyoming gas)", "Black Hills Corp.", "Gas", "n/s (Black Hills Wyoming Gas 2019 case)", "2019-12-11", None, 13.3, None, 9.4, None, 50.23, "Settled",
+   "New rates started Mar 1, 2020. The date is that of the company's announcement.", "Black Hills Energy news release, Dec 11, 2019", "https://www.blackhillsenergy.com/node/1424")
+
+# Vermont
+pr("VT", "Green Mountain Power", "Energir", "Electric", "n/s (Green Mountain Power 2018 rates)", "2017-12-21", None, 29.8, None, 9.1, None, None, "Settled",
+   "Rates rose 5.02% for 2018. The agreement raises the ROE to 9.3% for 2019.", "Vermont Business Magazine, Dec 21, 2017", "https://vermontbiz.com/node/177072")
+D[-1].update(bill=5.0, bill_note="average homeowner, from $97 to $102")
+pr("VT", "Green Mountain Power", "Energir", "Electric", "21-1963-TF", "2021-08-31", None, None, None, 8.57, None, None, "Not stated",
+   "Base rates rose 4.69%. The order does not state the dollar amount.", "Vermont PUC order, Aug 31, 2021, Case 21-1963-TF", "https://gmppreview.greenmountainpower.com/wp-content/uploads/2021/09/PUC-rate-order.pdf", "order")
+
+# Batch 17, collected Dec 23, 2026. History 2016-2022 for NY, IL, MO, KS, AR, OK, VA; plus Delaware and Nebraska gas, 2025.
+# New York
+_ce = ("NY PSC order, Jan 25, 2017", "https://conedison.gcs-web.com/static-files/96346027-4c4d-4393-a1fe-d8d1d29dd450")
+_ck = ("Con Edison 2021 annual report (10-K), rate plan tables", "https://www.sec.gov/Archives/edgar/data/23632/000104786222000039/R24.htm")
+def _k(src, *f): return {x: src for x in f}
+pr("NY", "Consolidated Edison (electric)", "Consolidated Edison", "Electric", "16-E-0060", "2017-01-25", 482.0, 195.0, 9.75, 9.0, None, 48.0, "Settled",
+   "Three-year plan; first-year amount, then $155M and $155M. An expiring $47.8M customer credit comes on top in the first year. The ask was later updated to $498.2M.", *_ce, "order")
+D[-1].update(filed="2016-01", appr_rb=18902, rb_basis="2017 average", appr_ror=6.82, appr_cod=4.93, fsrc=_k(_ck, "appr_rev", "appr_rb", "appr_ror", "appr_cod"))
+pr("NY", "Consolidated Edison (gas)", "Consolidated Edison", "Gas", "16-G-0061", "2017-01-25", 154.0, -5.4, 9.75, 9.0, None, 48.0, "Settled",
+   "Three-year plan; first-year amount, then $92M and $90M. Customers still paid about $35.5M more in the first year because a $40.86M credit expired. The ask was later updated to $124.6M.", *_ce, "order")
+D[-1].update(filed="2016-01", appr_rb=4841, rb_basis="2017 average", appr_ror=6.82, appr_cod=4.93, fsrc=_k(_ck, "appr_rb", "appr_ror", "appr_cod"))
+_or = ("NY PSC news release, Mar 14, 2019", "https://cdn.shopify.com/s/files/1/0326/2837/files/2019_03_14_PSC_press_release.pdf?17")
+pr("NY", "Orange and Rockland Utilities (electric)", "Consolidated Edison", "Electric", "18-E-0067", "2019-03-14", 30.0, 8.6, None, 9.0, None, 48.0, "Settled",
+   "Three-year plan; first-year amount, then $12.1M and $12.2M. The company's annual report shows base rates alone rising $13.4M, $8.0M and $5.8M.", *_or, "release")
+D[-1].update(appr_rb=878, rb_basis="2019 average", appr_ror=6.97, appr_cod=5.17, bill=2.90, bill_note="typical residential customer, +2.4% in the first year", fsrc=_k(_ck, "appr_roe", "appr_eq", "appr_rb", "appr_ror", "appr_cod"))
+pr("NY", "Orange and Rockland Utilities (gas)", "Consolidated Edison", "Gas", "18-G-0068", "2019-03-14", 2.2, -5.9, None, 9.0, None, 48.0, "Settled",
+   "Three-year plan; first-year amount, then increases of $1M and $1M. The company's annual report shows base rates alone changing by -$7.5M, $3.6M and $0.7M.", *_or, "release")
+D[-1].update(appr_rb=454, rb_basis="2019 average", appr_ror=6.97, appr_cod=5.17, bill=-1.99, bill_note="average heating customer, -1.5% in the first year", fsrc=_k(_ck, "appr_roe", "appr_eq", "appr_rb", "appr_ror", "appr_cod"))
+_ct = ("New York appeals court decision, 2019", "https://caselaw.findlaw.com/court/ny-supreme-court/1983453.html")
+pr("NY", "National Fuel Gas Distribution (New York)", "National Fuel Gas", "Gas", "n/s (National Fuel 2016 New York case)", "2017-04-20", 41.7, 5.9, None, 8.7, None, 42.9, "Fully litigated",
+   "The company challenged the order in court, arguing that it should have been allowed a 48% equity share like other New York utilities.",
+   "National Fuel statement, Apr 20, 2017", "https://wellsvilleregionalnews.blogspot.com/2017/04/rate-hike-approved-for-national-fuel-gas.html")
+D[-1].update(filed="2016-04", fsrc=_k(_ct, "req_rev", "appr_eq", "filed"))
+_nm = ("National Grid summary of the joint proposal, Oct 2021", "https://www.nationalgridus.com/media/pdfs/ny/2021-october-uny-joint-proposal-summary.pdf")
+_nr = ("National Grid news release, Jan 20, 2022", "https://www.publicnow.com/view/7B01F22C4B319BB1D011DFBC58042FB9D7DB9CD2")
+pr("NY", "Niagara Mohawk (National Grid)", "National Grid", "Electric", "20-E-0380", "2022-01-20", None, 22.546, None, 9.0, None, 48.0, "Settled",
+   "Three-year plan; first-year amount as smoothed for bills and before customer credits, then $62.3M and $63.3M. The company's investor summary shows $49M, $96M and $110M.", *_nm)
+D[-1].update(bill=1.88, bill_note="600 kWh/month home, first year", fsrc=_k(_nr, "date", "bill"))
+pr("NY", "Niagara Mohawk (National Grid)", "National Grid", "Gas", "n/s (Niagara Mohawk 2020 gas case)", "2022-01-20", None, 8.954, None, 9.0, None, 48.0, "Settled",
+   "Three-year plan; first-year amount as smoothed for bills and before customer credits, then $15.7M and $16.3M. The company's investor summary shows $13M, $29M and $33M.", *_nm)
+D[-1].update(bill=1.51, bill_note="82 therms/month home, first year", fsrc=_k(_nr, "date", "bill"))
+
+# Illinois
+_cb = "https://www.citizensutilityboard.org/"
+_c1 = ("Citizens Utility Board, Jan 15, 2021", _cb + "blog/2021/01/15/breaking-rate-hike-news-nicors-record-request-amerens-rate-hike-north-shore-gas-wants-one-too/")
+pr("IL", "Nicor Gas", "Southern Company Gas", "Gas", "n/s (Nicor 2021 case)", "2021-11-18", 293.4, 240.2, 10.35, 9.75, None, None, "Not stated", "",
+   "Citizens Utility Board, Nov 19, 2021", _cb + "blog/2021/11/19/cub-executive-director-david-kolatas-statement-on-nicor-rate-hike/")
+D[-1].update(filed="2021-01-14", fsrc=_k(_c1, "req_roe", "filed"))
+pr("IL", "North Shore Gas", "WEC Energy Group", "Gas", "20-0810", "2021-09-08", 10.6, 4.084, 10.0, 9.67, None, None, "Not stated",
+   "The company lowered its ask to $6M during the case.", "Citizens Utility Board, Sept 2021", _cb + "wp-content/uploads/2021/03/20210915_NorthShoreGasStatement.pdf")
+pr("IL", "Ameren Illinois", "Ameren", "Gas", "n/s (Ameren Illinois 2020 gas case)", "2021-01-13", 102.031, 76.129, None, 9.67, None, None, "Not stated",
+   "The Citizens Utility Board argued for an ROE of about 9.3%.", *_c1)
+D[-1].update(filed="2020-02")
+pr("IL", "Ameren Illinois", "Ameren", "Electric", "17-0197", "2017-12-06", -16.338, -17.339, None, 8.399, None, 50.0, "Not stated",
+   "Yearly formula rate update. The ROE comes from a formula set in state law, not from a contested finding.",
+   "ICC final order, Docket 17-0197", "https://psc.ky.gov/pscecf/2017-00179/rateintervention@ky.gov/12222017030524/ICC_17-0197_Final_Order_(Ameren)_w_Appendices.pdf", "order")
+D[-1].update(filed="2017-04-13", appr_rb=2738.545, appr_ror=7.04, appr_cod=5.619)
+
+# Missouri
+_mu = "https://psc.mo.gov/CMSInternetData/Annual%20Reports/PSC%20Annual%20Reports"
+_m18 = ("Missouri PSC annual report 2018", _mu + "%20-%20By%20Decade/Annual%20Reports%202010-2019/2018%20PSC%20Annual%20Report.pdf")
+_m19 = ("Missouri PSC annual report 2019", _mu + "%20-%20By%20Decade/Annual%20Reports%202010-2019/2019%20PSC%20Annual%20Report.pdf")
+_m20 = ("Missouri PSC annual report 2020", _mu + "/2020%20PSC%20Annual%20Report.pdf")
+pr("MO", "Spire Missouri East", "Spire Inc.", "Gas", "GR-2017-0215", "2018-03-22", 58.1, 18.0, None, None, None, None, "Not stated",
+   "Customers saw a net cut of about $14.6M, because a pipe replacement charge was reset to zero.", *_m18, "release")
+pr("MO", "Spire Missouri West", "Spire Inc.", "Gas", "GR-2017-0216", "2018-03-22", 50.4, 15.2, None, None, None, None, "Not stated",
+   "Customers saw a net cut of about $1.2M, because a pipe replacement charge was reset to zero.", *_m18, "release")
+pr("MO", "Liberty Utilities (Midstates, Missouri gas)", "Algonquin Power & Utilities", "Gas", "GR-2018-0013", "2018-06-06", 7.5, 4.6, None, None, None, None, "Settled",
+   "New rates took effect Jul 1, 2018.", *_m18, "release")
+D[-1].update(filed="2017-09-29")
+pr("MO", "Evergy Missouri Metro (formerly Kansas City Power & Light)", "Evergy", "Electric", "ER-2018-0145", "2018-11-26", 16.4, -21.0, None, None, None, None, "Settled",
+   "The date is the tariff approval. New rates took effect Dec 6, 2018.", *_m19, "release")
+D[-1].update(filed="2018-01-30", fsrc=_k(_m18, "filed"))
+pr("MO", "Evergy Missouri West (formerly KCP&L Greater Missouri Operations)", "Evergy", "Electric", "ER-2018-0146", "2018-11-26", 19.3, -24.0, None, None, None, None, "Settled",
+   "The date is the tariff approval. New rates took effect Dec 6, 2018.", *_m19, "release")
+D[-1].update(filed="2018-01-30", fsrc=_k(_m18, "filed"))
+pr("MO", "Ameren Missouri (gas)", "Ameren", "Gas", "GR-2019-0077", "2019-08-21", 4.26, 0.94, None, None, None, None, "Settled",
+   "The increase is measured from a lower interim rate set in January 2019. Compared with rates before the filing, it is a $1M cut.", *_m19, "release")
+pr("MO", "Ameren Missouri", "Ameren", "Electric", "ER-2019-0335", "2020-03-18", -0.8, -32.0, None, None, None, None, "Not stated",
+   "New rates took effect Apr 1, 2020.", *_m20, "release")
+D[-1].update(filed="2019-07", fsrc=_k(_m19, "filed"))
+pr("MO", "Empire District Electric (Liberty, Missouri)", "Algonquin Power & Utilities", "Electric", "ER-2019-0374", "2020-07-23", 26.5, 0.9924, None, None, None, None, "Not stated",
+   "The date is the amended order.", *_m20, "release")
+D[-1].update(filed="2019-08", fsrc=_k(_m19, "filed"))
+
+# Kansas
+pr("KS", "Kansas Gas Service", "ONE Gas", "Gas", "n/s (Kansas Gas Service 2018 case)", "2019-02-05", 45.6, 21.5, None, None, None, None, "Partly settled", "",
+   "KCC news release, Feb 5, 2019", "https://www.kcc.ks.gov/news-2-5-19", "release")
+D[-1].update(bill=2.40, bill_note="average residential customer, +4.23%")
+pr("KS", "Kansas Gas Service", "ONE Gas", "Gas", "24-KGSG-610-RTS", "2024-10-03", 58.1, 35.0, None, None, None, None, "Not stated",
+   "The date is the commission's news release.", "KCC news release, Oct 3, 2024", "https://www.kcc.ks.gov/news-10-3-24", "release")
+D[-1].update(bill=3.83, bill_note="residential customer with average use", fsrc=dict(docket=("Kansas consumer counsel list of gas cases", "https://curb.kansas.gov/cases_gas.php")))
+
+# Arkansas
+pr("AR", "Black Hills Energy (Arkansas gas)", "Black Hills Corp.", "Gas", "17-071-U", "2018-10-05", None, None, 10.2, 9.61, None, None, "Settled",
+   "The source gives total yearly revenue, not the increase: $121.0M asked and $105.3M approved. Arkansas returns include some zero-cost items.",
+   "Arkansas PSC quarterly report, Dec 2018", "https://apsc.arkansas.gov/wp-content/uploads/QR_12-31-2018.pdf", "release")
+D[-1].update(filed="2017-12-15", req_ror=6.1756, appr_ror=5.6153)
+
+# Oklahoma
+pr("OK", "Oklahoma Natural Gas", "ONE Gas", "Gas", "n/s (Oklahoma Natural Gas 2015 case)", "2016-01-06", None, 29.995, None, 9.5, None, None, "Not stated",
+   "The 9.5% is the middle of an allowed range of 9.0% to 10.0%.", "ONE Gas filing (8-K), Jan 6, 2016", "https://www.sec.gov/Archives/edgar/data/1587732/000158773216000074/a8-kogsokratecaseapproval.htm")
+
+# Virginia
+pr("VA", "Dominion Energy Virginia", "Dominion Energy", "Electric", "PUR-2019-00050", "2019-11-21", None, None, 10.75, 9.2, None, None, "Not stated",
+   "A case to set the ROE only, so there is no base rate change.", "Virginia SCC final order, Nov 21, 2019", "https://scc.virginia.gov/docketsearch/DOCS/4jx901!.PDF", "order")
+
+# Delaware
+pr("DE", "Chesapeake Utilities (Delaware)", "Chesapeake Utilities", "Gas", "24-0906", "2025-06-18", 12.1, 6.1, None, None, None, None, "Not stated",
+   "The ask was later raised to $12.8M. Order No. 10753.", "Delaware state news release, 2025", "https://news.delaware.gov/?p=227740", "release")
+D[-1].update(filed="2024-08-12", bill=5.37, bill_note="typical heating customer, about +6%",
+   fsrc=_k(("Public notice, Docket 24-0906", "https://www.chpkgas.com/wp-content/uploads/2025/10/25-Oct_DocketNo24-0906_PublicNoticeHearing.pdf"), "filed", "req_rev", "docket"))
+
+# Nebraska
+pr("NE", "NorthWestern Energy (Nebraska gas)", "NorthWestern Energy Group", "Gas", "NG-122", "2025-06-24", 3.561, 2.436, 10.7, 9.55, 53.13, None, "Settled", "",
+   "Settlement agreement, NG-122", "https://psc.nebraska.gov/sites/default/files/doc/NG-122%20Executed%20Settlement%20Agreement%20and%20Exhibits%204-28-25.pdf", "order")
+D[-1].update(filed="2024-06-06", req_ror=7.75, fsrc=dict(date=("Nebraska PSC minutes, Jun 24, 2025", "https://psc.nebraska.gov/sites/default/files/doc/administration/Minutes/2025_Minutes/2025-06-24.pdf")))
+
+# Batch 18, collected Dec 23, 2026. History 2016-2024: NJ 10, NY 6, HI 2, AK, AR, OH, OK.
+# New Jersey: all from Board of Public Utilities orders
+_b = "https://www.nj.gov/bpu/pdf/boardorders/"
+def _nj(u, h, s, dk, dt, rq, ap, rr, ar, ae, nt, f, **k):
+    pr("NJ", u, h, s, dk, dt, rq, ap, rr, ar, None, ae, "Settled", nt, "NJ BPU order, " + dk, _b + f, "order")
+    D[-1].update(**k)
+_nj("New Jersey Natural Gas", "New Jersey Resources", "Gas", "GR15111304", "2016-09-23", 147.6, 45.0, None, 9.75, 52.5, "The ask was later lowered to about $112.9M.",
+    "2016/20160923/9-23-16-2A.pdf", filed="2015-11-13", appr_ror=6.90, appr_cod=3.89, appr_rb=1374, bill=7.11, bill_note="home heating customer using 100 therms in a winter month, +7.4%")
+_nj("New Jersey Natural Gas", "New Jersey Resources", "Gas", "GR19030420", "2019-11-13", 128.224, 62.2, 10.875, 9.6, 54.0, "The ask was later raised to $134.3M.",
+    "2019/20191113/11-13-19-2D.pdf", filed="2019-03-29", appr_ror=6.95, appr_cod=3.83, appr_rb=1765, bill=10.04, bill_note="100 therms/month home, +9.6%")
+_nj("Elizabethtown Gas", "South Jersey Industries", "Gas", "GR16090826", "2017-06-30", 19.0, 13.3, None, 9.6, 46.0, "The ask was later raised to about $20.1M. The company belonged to Southern Company Gas at the time.",
+    "2017/20170630/6-30-17-2E.pdf", filed="2016-09-01", appr_ror=6.707, appr_cod=4.59, appr_rb=720, bill=5.65, bill_note="100 therms/month home heating customer, +6.9%")
+_nj("Elizabethtown Gas", "South Jersey Industries", "Gas", "GR19040486", "2019-11-13", 65.03, 34.0, 10.4, 9.6, 51.5, "",
+    "2019/20191113/11-13-19-2C.pdf", filed="2019-04-18", appr_ror=7.131, appr_cod=4.51, appr_rb=988.31, bill=9.38, bill_note="100 therms/month home, +9.8%")
+_nj("South Jersey Gas", "South Jersey Industries", "Gas", "GR17010071", "2017-10-20", 74.9, 39.5, None, 9.6, 52.5, "The ask was later raised to about $86.7M.",
+    "2017/20171020/10-20-17-2E.pdf", filed="2017-01-27", appr_ror=6.7975, appr_cod=3.70, appr_rb=1612.091, bill=14.73, bill_note="home using 100 therms in a winter month, +11.9%")
+_nj("South Jersey Gas", "South Jersey Industries", "Gas", "GR20030243", "2020-09-23", 75.3, 39.5, 10.4, 9.6, 54.0, "The ask was later lowered to about $73.3M.",
+    "2020/20200923/2K%20-%20ORDER%20South%20Jersey%20Gas%202020%20BRC.pdf", filed="2020-03-13", appr_ror=6.90, appr_cod=3.731, appr_rb=2133.631, bill=10.70, bill_note="100 therms/month home, +7.5% after a credit")
+_nj("Jersey Central Power & Light", "FirstEnergy", "Electric", "ER16040383", "2016-12-12", 142.1, 80.0, 10.2, 9.6, 45.0, "The equity share is a set figure for rates, not the company's actual one. The ask was later raised to $146.6M.",
+    "2016/20161212/12-12-16-2E.pdf", filed="2016-04-28", appr_ror=7.47, appr_cod=5.732, appr_rb=2217.125, bill=3.98, bill_note="768 kWh/month home, +3.6%")
+_nj("Atlantic City Electric", "Exelon", "Electric", "ER16030252", "2016-08-24", 79.395, 45.0, 10.6, 9.75, 49.48, "The ask is the May 2016 update, before sales tax.",
+    "2016/20160824/8-24-16-LSA.pdf", filed="2016-03-22", appr_ror=7.64, appr_cod=5.58, appr_rb=1205.956, bill=7.05, bill_note="1,000 kWh/month home, +3.89%")
+_nj("Rockland Electric", "Consolidated Edison", "Electric", "ER16050428", "2017-02-22", 9.6, 1.7, None, 9.6, 49.7, "The ask was later lowered to $8.76M.",
+    "2017/20170222/2-22-17-2B.pdf", filed="2016-05-13", req_rb=190.117, req_ror=7.79, appr_ror=7.47, appr_cod=5.37, appr_rb=178.727, bill=2.10, bill_note="925 kWh/month home, +1.2%")
+_nj("Rockland Electric", "Consolidated Edison", "Electric", "ER19050552", "2020-01-22", 19.9, 12.0, 10.4, 9.5, 48.32, "The ask was later raised to $20.3M.",
+    "2020/20200122/1-22-20-2D.pdf", filed="2019-05-03", req_rb=253.3, req_ror=7.37, appr_ror=7.11, appr_cod=4.88, appr_rb=229.875, bill=10.08, bill_note="925 kWh/month home, +6.1%")
+
+# New York
+def _k(src, *f): return {x: src for x in f}
+_ch = ("Hudson Valley Press, June 20, 2018", "https://hudsonvalleypress.com/2018/06/20/psc-dramatically-lowers-central-hudsons-rate-request/")
+_cr = ("P.U.R. summary of the order, 2018", "https://www.purinc.com/blogs/news/north-carolina-and-new-york-rate-rulings")
+for _s, _d, _q, _a, _b1, _n in (("Electric", "17-E-0459", 63.4, 13.7, 1.46, "625 kWh/month home, +1.3% in the first year"), ("Gas", "17-G-0460", 22.2, 3.2, 2.54, "typical home heating customer, +2.1% in the first year")):
+    pr("NY", "Central Hudson Gas & Electric", "Fortis", _s, _d, "2018-06-14", _q, _a, 9.5, 8.8, None, 48.0, "Settled",
+       "Three-year plan; first-year amount. The equity share rises to 50% by the third year. Commission staff had suggested an 8.3% ROE.", *_ch)
+    D[-1].update(bill=_b1, bill_note=_n, fsrc=_k(_cr, "date", "req_roe", "appr_roe", "appr_eq"))
+_n18 = ("Niagara Mohawk financial statements, July 2018", "https://nationalgrid.com/document/139896/download")
+for _s, _t in (("Electric", "$240.8M"), ("Gas", "$60.8M")):
+    pr("NY", "Niagara Mohawk (National Grid)", "National Grid", _s, "n/s (Niagara Mohawk 2017 %s case)" % _s.lower(), "2018-03-15", None, None, None, 9.0, None, 48.0, "Settled",
+       "Three-year plan. The source gives only the total added over the three years, %s." % _t, *_n18)
+    D[-1].update(filed="2017-04-28")
+_kd = ("National Grid summary of the joint proposal, 2021", "https://nationalgrid.com/document/141696/download")
+_ko = ("National Grid filing citing the PSC order of Aug 12, 2021", "https://www.nationalgrid.com/document/558296/download")
+for _u, _d, _a, _l in (("Brooklyn Union Gas (KEDNY, National Grid)", "19-G-0309", 18.0, "$47M and $73M"), ("KeySpan Gas East (KEDLI, National Grid)", "19-G-0310", -3.0, "$29M and $26M")):
+    pr("NY", _u, "National Grid", "Gas", _d, "2021-08-12", None, _a, None, 8.8, None, 48.0, "Settled",
+       "Three-year plan; first-year amount from the joint proposal, then %s. The commission changed parts of the proposal and kept bills frozen in the first year." % _l, *_kd)
+    D[-1].update(fsrc=_k(_ko, "date", "docket"))
+
+# Hawaii
+_hr = ("Hawaii PUC yearly report to the legislature, 2019", "https://data.capitol.hawaii.gov/sessions/session2020/Bills/DC383_.pdf")
+pr("HI", "Hawaii Electric Light", "Hawaiian Electric Industries", "Electric", "2015-0170", "2018-06-29", None, -4.841, None, 9.5, None, None, "Not stated",
+   "The source gives the ask only as total yearly revenue: $314.8M, against $290.7M approved.", "Hawaii PUC news release, June 29, 2018",
+   "https://puc.hawaii.gov/wp-content/uploads/2018/06/Docket-No.-2015-0170-HELCO-Rate-Case_06.29.2018.pdf", "release")
+D[-1].update(fsrc=_k(_hr, "appr_rev", "appr_roe"))
+_mn = ("The Maui News, Mar 2019", "https://www.mauinews.com/news/local-news/2019/03/meco-to-pay-for-some-fossil-fuel-cost/")
+pr("HI", "Maui Electric", "Hawaiian Electric Industries", "Electric", "2017-0150", "2019-03-18", 30.0, 12.199, None, 9.5, None, None, "Not stated", "", *_hr, "release")
+D[-1].update(filed="2017-10", appr_ror=7.43, fsrc=_k(_mn, "date", "req_rev", "filed", "appr_ror"))
+
+# Alaska
+pr("AK", "ENSTAR Natural Gas", "TriSummit Utilities", "Gas", "U-22-081", "2024-04-08", None, None, None, 11.875, None, None, "Not stated",
+   "This order settled only the ROE. The state's consumer advocate called it the highest of any investor-owned utility in Alaska.",
+   "RCA order in Docket U-25-004, Apr 22, 2025, citing the 2024 order", "https://www.akleg.gov/basis/get_documents.asp?docid=7574", "order")
+
+# Arkansas
+pr("AR", "Oklahoma Gas and Electric (Arkansas)", "OGE Energy", "Electric", "16-052-U", "2017-05-18", 16.5, 7.1, 10.25, 9.5, None, 50.0, "Settled",
+   "The settlement also set up a yearly formula rate review.", "OGE Energy filing (8-K), May 19, 2017", "https://www.sec.gov/Archives/edgar/data/0001021635/000102163517000052/ogeenergy8-k5x19x17.htm")
+D[-1].update(filed="2016-08-25", fsrc=dict(docket=("Arkansas PSC quarterly report, June 2017", "https://apsc.arkansas.gov/wp-content/uploads/QR_06-30-2017.pdf")))
+
+# Ohio
+_oc = ("Ohio Consumers' Counsel annual report 2021", "https://www.occ.ohio.gov/Annual-Report-2021.pdf")
+pr("OH", "Ohio Power (AEP Ohio)", "American Electric Power", "Electric", "20-585-EL-AIR", "2021-11-17", 36.0, -68.1, None, 9.7, None, None, "Settled",
+   "The ask was reported as over $36M. Part of the cut came from moving costs such as tree trimming into separate charges.",
+   "AEP 2021 annual report", "https://docs.aep.com/docs/investors/AnnualReportsProxies/docs/21annrep/2022ProxyAppendixA.pdf")
+D[-1].update(fsrc=dict(req_rev=_oc, docket=_oc, date=("AEP Ohio news release, Nov 17, 2021", "https://prnewswire.com/news-releases/aep-ohio-rate-case-settlement-with-13-others-approved-by-puco-301427279.html")))
+
+# Oklahoma
+_og = ("ONE Gas 2021 results release", "https://www.sec.gov/Archives/edgar/data/1587732/000158773222000015/ogsye2021ernewsrelease.htm")
+pr("OK", "Oklahoma Natural Gas", "ONE Gas", "Gas", "PUD 202100063", "2021-11-30", 28.69, 15.25, None, 9.4, None, 58.55, "Settled",
+   "The date is when Order No. 721916 took effect. A $10.6M tax credit cut the first year's bill increase to $0.34 a month.",
+   "Oklahoma Corporation Commission bulletin, Dec 2, 2021", "https://content.govdelivery.com/accounts/OKOCC/bulletins/2fee3de", "release")
+D[-1].update(filed="2021-05", bill=1.27, bill_note="average home, before the tax credit",
+   fsrc=dict(date=("Oklahoma Natural Gas tariff", "https://www.oklahomanaturalgas.com/media/ONG/Tariffs/1001.pdf"), **_k(_og, "appr_roe", "appr_eq", "filed")))
+# Batch 19, collected Dec 23, 2026. History 2016-2025: KY 15, PA 13, MA 2, MT 2, NM 2, AZ, OK, SC.
+# Kentucky: from Kentucky PSC orders and news releases
+_ky = "https://psc.ky.gov/"
+def _k(src, *f): return {x: src for x in f}
+def _kr(u, h, s, dk, dt, rq, ap, rr, ar, ae, oc, nt, f, **k):
+    pr("KY", u, h, s, dk, dt, rq, ap, rr, ar, None, ae, oc, nt, "Kentucky PSC order, Case No. " + dk.replace(" (gas)", ""), _ky + f, "order")
+    D[-1].update(**k)
+_r17 = ("Kentucky PSC news release, June 22, 2017", _ky + "agencies/psc/press/062017%5C0622_r01.pdf")
+_r19 = ("Kentucky PSC news release, Apr 30, 2019", _ky + "agencies/psc/press/042019/0430_r01.pdf")
+_o17 = "PSCSCF/2016%20cases/2016-00371/20170629_PSC_ORDER.pdf"
+_fix = "The commission cut the 9.75% ROE in the settlement. The amount granted is the corrected figure from its June 29, 2017 order."
+_kr("Kentucky Utilities", "PPL Corp.", "Electric", "2016-00370", "2017-06-22", 103.1, 51.583, 10.23, 9.7, None, "Settled", _fix,
+    "pscscf/2016%20Cases/2016-00370/20170622_PSC_ORDER.pdf", filed="2016-11-23", bill=3.85, bill_note="typical home, from the first order",
+    fsrc=dict(appr_rev=("Kentucky PSC corrected order, June 29, 2017", _ky + "PSCSCF/2016%20cases/2016-00370/20170629_PSC_ORDER.pdf"), bill=_r17))
+_kr("Louisville Gas and Electric", "PPL Corp.", "Electric", "2016-00371", "2017-06-22", 93.6, 57.098, None, 9.7, None, "Settled", _fix,
+    _o17, filed="2016-11-23", bill=6.42, bill_note="typical home, from the first order", fsrc=_k(_r17, "req_rev", "filed", "date", "bill"))
+_kr("Louisville Gas and Electric (gas)", "PPL Corp.", "Gas", "2016-00371 (gas)", "2017-06-22", 13.8, 6.784, None, 9.7, None, "Settled", _fix,
+    _o17, filed="2016-11-23", bill=6.98, bill_note="typical home, from the first order; a lower surcharge offset nearly $5 of it", fsrc=_k(_r17, "req_rev", "filed", "date", "bill"))
+_s19 = "The commission lowered the settlement amount by taking out some retirement plan costs."
+_kr("Kentucky Utilities", "PPL Corp.", "Electric", "2018-00294", "2019-04-30", 112.46, 55.88, None, 9.725, None, "Settled", _s19,
+    "PSCSCF/2018%20cases/2018-00294/20190430_PSC_ORDER.pdf", filed="2018-09-28")
+_kr("Louisville Gas and Electric", "PPL Corp.", "Electric", "2018-00295", "2019-04-30", 34.89, 2.1, None, 9.725, None, "Settled", _s19,
+    "PSCSCF/2018%20cases/2018-00295/20190430_PSC_ORDER.pdf", filed="2018-09-28", bill=0.27, bill_note="typical home, base bill", fsrc=dict(bill=_r19))
+_kr("Louisville Gas and Electric (gas)", "PPL Corp.", "Gas", "2018-00295 (gas)", "2019-04-30", 24.92, 18.64, None, 9.725, None, "Settled", _s19,
+    "PSCSCF/2018%20cases/2018-00295/20190430_PSC_ORDER.pdf", filed="2018-09-28", bill=3.70, bill_note="typical home, base bill", fsrc=_k(_r19, "req_rev", "bill"))
+_kr("Kentucky Power", "American Electric Power", "Electric", "2017-00179", "2018-01-18", 60.4, 12.35, 10.31, 9.7, 41.68, "Partly settled",
+    "The settlement with most parties was for $31.8M and a 9.75% ROE. About $13.9M of the further cut came from the federal tax cut.",
+    "pscscf/2017%20Cases/2017-00179/20180118_PSC_ORDER.pdf", filed="2017-06", appr_rb=1194.099, appr_ror=6.44, appr_cod=4.36, bill=-6.38, bill_note="average home using about 1,300 kWh/month, -4%",
+    fsrc=_k(("Kentucky PSC news release, Jan 18, 2018", _ky + "agencies/psc/press/012018/0118_r01.pdf"), "filed", "bill"))
+_kr("Duke Energy Kentucky", "Duke Energy", "Electric", "2017-00321", "2018-04-13", 48.6, 8.429, 10.3, 9.725, 49.25, "Not stated",
+    "The ask was later lowered to $30.1M.", "Order_Vault/Orders_2018/201700321_04132018.pdf", filed="2017-09", req_eq=48.89, req_rb=700.205, appr_rb=652.005, appr_ror=6.83, appr_cod=4.24,
+    bill=2.56, bill_note="typical home, +3.2%", fsrc=_k(("Kentucky PSC news release, Apr 13, 2018", _ky + "agencies/psc/press/042018/0413_r01.pdf"), "req_rev", "filed"))
+_kr("Duke Energy Kentucky", "Duke Energy", "Electric", "2019-00271", "2020-04-27", 45.634, 24.124, 9.8, 9.25, 48.23, "Not stated",
+    "The ask was later lowered to $44.2M.", "order_vault/Orders_2020/201900271_04272020.pdf", filed="2019-09-03", req_eq=48.23, req_rb=946.428, appr_rb=881.003, appr_ror=6.41, req_cod=4.07, appr_cod=4.03)
+_kr("Duke Energy Kentucky (gas)", "Duke Energy", "Gas", "2021-00190", "2021-12-28", 15.228, 9.171, 10.3, 9.375, 51.344, "Settled",
+    "The commission changed parts of the settlement with the Attorney General. A 9.3% ROE applies to pipe replacement charges.",
+    "PSCSCF/2021%20cases/2021-00190/20211228_PSC_ORDER.pdf", filed="2021-06-01", appr_rb=466.487, appr_ror=6.541, appr_cod=3.656)
+_kr("Columbia Gas of Kentucky", "NiSource", "Gas", "2021-00183", "2021-12-28", 26.695, 18.311, 10.3, 9.35, 52.64, "Settled",
+    "The commission changed parts of the settlement. A 9.275% ROE applies to pipe replacement charges.",
+    "PSCSCF/2021%20cases/2021-00183/20211228_PSC_ORDER.pdf", filed="2021-05-28", appr_rb=431.14, appr_ror=6.89, appr_cod=4.37)
+_kr("Atmos Energy (Kentucky)", "Atmos Energy", "Gas", "2017-00349", "2018-05-03", 10.416, -1.891, 10.3, 9.7, 52.57, "Fully litigated",
+    "The company later lowered its ask to $1.8M.", "PSCSCF/2017%20cases/2017-00349/20180503_PSC_ORDER.pdf",
+    filed="2017-09-28", req_eq=52.57, req_rb=430.095, appr_rb=427.646, req_ror=7.73, appr_ror=7.41, req_cod=5.11, appr_cod=5.09)
+_kr("Atmos Energy (Kentucky)", "Atmos Energy", "Gas", "2018-00281", "2019-05-07", 14.456, 0.0, 10.4, 9.65, 58.06, "Fully litigated",
+    "No net increase. The commission accepted the company's equity share but warned that it is high next to similar utilities.", "pscscf/2018%20Cases/2018-00281//20190507_PSC_ORDER.pdf",
+    filed="2018-09-28", req_rb=496.111, appr_rb=424.929, appr_ror=7.49, appr_cod=4.56)
+_kr("Atmos Energy (Kentucky)", "Atmos Energy", "Gas", "2021-00214", "2022-05-19", 16.39, 2.613, 10.35, 9.23, 54.5, "Fully litigated",
+    "The ask was later lowered to about $15.1M. A 9.13% ROE applies to pipe replacement charges.", "order_vault/orders_2022/202100214_05192022.pdf",
+    filed="2021-06-30", req_eq=57.79, req_rb=596.13, appr_rb=568.506, req_ror=7.66, appr_ror=6.82, appr_cod=3.84)
+_kr("Delta Natural Gas", "Essential Utilities", "Gas", "2021-00185", "2022-01-03", 9.135, 5.238, 10.95, 9.25, 51.72, "Settled",
+    "The commission lowered the settlement amount of $5.6M. A 9.175% ROE applies to pipe replacement charges.", "order_vault/Orders_2022/202100185_01032022.pdf",
+    filed="2021-05-28", appr_rb=133.835, bill=5.58, bill_note="average home, about +9%",
+    fsrc=_k(("Kentucky PSC news release, Jan 4, 2022", _ky + "agencies/psc/press/012022/0104_r01.pdf"), "appr_rev", "bill"))
+
+# Pennsylvania: Public Utility Commission news releases. None states an ROE.
+_pp = "https://www.puc.pa.gov/press-release/"
+def _pa(u, h, s, dk, dt, rq, ap, oc, nt, lab, f, **k):
+    pr("PA", u, h, s, dk, dt, rq, ap, None, None, None, None, oc, nt, "Pennsylvania PUC news release, " + lab, _pp + f, "release")
+    D[-1].update(**k)
+for _u, _d, _a, _b, _n in (("Metropolitan Edison (Met-Ed)", "R-2016-2537349", 90.5, 13.91, "$139.91 to $153.82, +9.94%"), ("Pennsylvania Electric (Penelec)", "R-2016-2537352", 94.6, 17.63, "$145.86 to $163.49, +12.08%"),
+                           ("Pennsylvania Power (Penn Power)", "R-2016-2537355", 27.5, 13.51, "$141.24 to $154.75, +9.56%"), ("West Penn Power", "R-2016-2537359", 60.6, 8.09, "$113.27 to $121.36, +7.14%")):
+    _pa(_u, "FirstEnergy", "Electric", _d, "2017-01-19", None, _a, "Partly settled", "The company is now part of FirstEnergy Pennsylvania Electric.", "Jan 19, 2017",
+        "2017/puc-approves-lower-rate-increases-than-requested-by-penn-power-west-penn-power-met-ed-and-penelec", bill=_b, bill_note="1,000 kWh/month home, " + _n)
+_pa("Columbia Gas of Pennsylvania", "NiSource", "Gas", "R-2016-2529660", "2016-10-27", 55.3, 35.0, "Settled", "", "Oct 27, 2016", "2016/puc-approves-lower-rate-increase-than-requested-by-columbia-gas",
+    bill=5.72, bill_note="average home using about 70 therms/month, $77.33 to $83.05, +7.34%")
+_pa("UGI Utilities (gas)", "UGI Corp.", "Gas", "R-2015-2518438", "2016-09-01", 58.6, 27.0, "Settled", "About $2.7M of the increase pays for an energy efficiency plan.", "Sept 1, 2016",
+    "2016/puc-approves-lower-rate-increase-than-requested-by-ugi-gas", filed="2016-01-19", bill=4.34, bill_note="57.3 ccf/month home, $51.77 to $56.11, +8.4%")
+_pa("UGI Penn Natural Gas", "UGI Corp.", "Gas", "R-2016-2580030", "2017-08-31", 21.7, 11.25, "Settled", "", "Aug 31, 2017",
+    "2017/puc-approves-lower-rate-increase-than-requested-by-ugi-penn-natural-gas-inc", filed="2017-01-19", bill=4.46, bill_note="91.2 ccf/month home, +5.7%")
+_pa("Philadelphia Gas Works", "City of Philadelphia", "Gas", "R-2017-2586783", "2017-11-08", 70.0, 42.0, "Settled", "", "Nov 8, 2017",
+    "2017/puc-approves-lower-rate-increase-than-requested-by-philadelphia-gas-works", bill=5.88, bill_note="typical home, $94.06 to $99.94, +6.25%")
+_pa("Duquesne Light", "Duquesne Light Holdings", "Electric", "R-2018-3000124", "2018-12-20", 81.6, 40.5, "Partly settled", "The company also refunded $24M of federal tax savings.", "Dec 20, 2018",
+    "2018/puc-approves-settlement-with-substantially-lower-rate-increase-for-duquesne-light-utility-to-refund-24-million-in-federal-tax-savings", bill=4.36, bill_note="600 kWh/month home, $98.15 to $102.51, +4.44%")
+_pa("UGI Utilities (gas)", "UGI Corp.", "Gas", "R-2019-3015162", "2020-10-08", 74.6, 20.0, "Settled", "The increase came in three steps.", "Oct 8, 2020",
+    "2020/puc-approves-lower-rate-increase-than-requested-by-ugi-utilities-inc-gas-division", filed="2020-01-28", bill=3.13, bill_note="73.5 ccf/month home heating customer, +3.8% after all steps")
+_pa("Philadelphia Gas Works", "City of Philadelphia", "Gas", "R-2020-3017206", "2020-11-19", 70.0, 35.0, "Partly settled", "The increase came in three steps, ending Jan 1, 2022.", "Nov 19, 2020",
+    "2020/puc-approves-lower-rate-increase-than-requested-by-pgw", filed="2020-02-28", bill=5.26, bill_note="home using 75 Mcf a year, $99.52 to $104.78, +5.2% after all steps")
+_pa("UGI Electric", "UGI Corp.", "Electric", "R-2021-3023618", "2021-10-28", 8.7, 6.15, "Settled", "", "Oct 28, 2021", "2021/puc-approves-joint-settlement-in-rate-case-for-ugi-electric",
+    bill=9.51, bill_note="1,000 kWh/month home, $110.18 to $119.69, +8.6%")
+_pa("UGI Utilities (gas)", "UGI Corp.", "Gas", "R-2024-3052716", "2025-09-11", 110.4, 69.5, "Settled", "New rates took effect Oct 28, 2025.", "Sept 11, 2025", "2025/puc-approves-rate-case-settlement-with-ugi-gas-9-11-25",
+    bill=6.94, bill_note="72.9 ccf/month home, $103.57 to $110.51, +6.7%")
+
+# Massachusetts
+pr("MA", "NSTAR Gas (Eversource)", "Eversource Energy", "Gas", "D.P.U. 19-120", "2020-10-30", 38.0, None, None, None, None, None, "Fully litigated",
+   "The company later lowered its ask to $35.0M. The state says the order cut that by about $12.2M.", "Massachusetts DPU news release, Oct 30, 2020",
+   "https://www.mass.gov/news/department-of-public-utilities-announces-final-order-on-eversource-gas-rates", "release")
+D[-1].update(filed="2019-11-08", fsrc=_k(("DPU order, D.P.U. 19-120", "https://in.marketscreener.com/quote/stock/EVERSOURCE-ENERGY-20814111/news/Eversource-Energy-NSTAR-Gas-Rate-Order-October-30-31678183/"), "req_rev", "filed", "docket"))
+pr("MA", "Boston Gas (National Grid)", "National Grid", "Gas", "D.P.U. 20-120", "2021-09-30", None, 72.0, None, 9.7, None, 53.4, "Not stated",
+   "Five-year plan with yearly adjustments, starting Oct 1, 2021.", "National Grid summary of the order, Oct 2021", "https://nationalgrid.com/document/143806/download")
+D[-1].update(appr_cod=3.86, fsrc=_k(("Massachusetts list of gas rate cases", "https://www.mass.gov/info-details/rate-cases-for-natural-gas-utilities"), "docket", "date"))
+
+# Montana
+pr("MT", "NorthWestern Energy", "NorthWestern Energy Group", "Electric", "2018.02.012", "2019-12-20", 34.862, 6.5, 10.65, 9.65, None, 49.38, "Settled",
+   "The Colstrip Unit 4 power plant keeps its own 10.0% ROE.", "Montana PSC Order No. 7604u", "https://montanafreepress.org/wp-content/uploads/2023/04/Last_NorthWestern_Energy_rate_increase.pdf", "order")
+D[-1].update(filed="2018-09-28", appr_rb=2330, req_ror=7.42, appr_ror=6.92, appr_cod=4.26)
+pr("MT", "NorthWestern Energy (gas)", "NorthWestern Energy Group", "Gas", "n/s (NorthWestern 2016 gas case)", "2017-07-21", 10.9, 5.1, None, 9.55, None, None, "Settled",
+   "The date is the commission's news release.", "Montana PSC news release, July 21, 2017", "https://www.psc.mt.gov/News/Old-News/Archive/PSC-Approves-Settlement-Between-NorthWestern-Consumer-Advocates-in-Natural-Gas-Rate-Case", "release")
+
+# New Mexico
+_pn = ("PNM Resources quarterly report, 2020", "https://www.sec.gov/Archives/edgar/data/81023/000110842620000067/R20.htm")
+pr("NM", "Public Service Co. of New Mexico (PNM)", "TXNM Energy", "Electric", "n/s (PNM 2015 case)", "2016-09-28", 123.5, 61.2, 10.5, None, None, None, "Fully litigated",
+   "New Mexico's top court upheld most of the order in May 2019.", *_pn)
+D[-1].update(filed="2015-08", fsrc=dict(req_roe=("PNM Resources quarterly report, Q3 2016", "https://sec.gov/Archives/edgar/data/1108426/000110842616000210/R20.htm")))
+pr("NM", "Public Service Co. of New Mexico (PNM)", "TXNM Energy", "Electric", "n/s (PNM 2016 case)", "2018-01-10", 99.2, 10.3, 10.125, 9.575, None, None, "Partly settled",
+   "The amount granted reflects the federal tax cut. The company earns only a debt return on about $148.1M spent at the Four Corners coal plant.", *_pn)
+D[-1].update(filed="2016-12-07")
+
+# Arizona
+_t17 = ("Tucson Electric Power quarterly report, Q1 2017", "https://www.sec.gov/Archives/edgar/data/0000100122/000010012217000006/tep10q03312017.htm")
+pr("AZ", "Tucson Electric Power", "Fortis", "Electric", "n/s (Decision No. 75975)", "2017-02-24", None, 81.5, None, 9.75, None, None, "Not stated",
+   "The amount leaves out fuel costs.", "Tucson Electric Power 2016 annual report", "https://www.sec.gov/Archives/edgar/data/100122/000010012217000003/tep10k12312016.htm")
+D[-1].update(filed="2015-11", appr_ror=7.04, appr_cod=4.32, rb_basis="original cost",
+   fsrc=dict(date=("Arizona appeals court opinion, 2018", "https://www.leagle.com/decision/inazco20180405000"), **_k(_t17, "appr_roe", "appr_ror", "appr_cod")))
+
+# Oklahoma
+_sl = ("Southwest Ledger, 2021", "https://www.southwestledger.news/news/increase-pso-electric-rates-okd")
+pr("OK", "Public Service Co. of Oklahoma", "American Electric Power", "Electric", "n/s (PSO 2021 case)", "2021-12-28", None, 50.7, None, 9.4, None, None, "Partly settled",
+   "AARP and a labor union did not sign the settlement.", "PSO rate review page", "https://psoklahoma.com/company/about/rates/2021-step")
+D[-1].update(appr_ror=6.74, appr_cod=3.73, bill=5.07, bill_note="1,100 kWh/month home, under +5%", fsrc=_k(_sl, "appr_roe", "appr_ror", "appr_cod"))
+
+# South Carolina
+pr("SC", "Dominion Energy South Carolina (gas)", "Dominion Energy", "Gas", "n/s (Order No. 2023-737)", "2023-10-02", None, None, None, 9.49, None, None, "Settled",
+   "The source states only the ROE.", "South Carolina Office of Regulatory Staff ROE table, Q4 2023",
+   "https://ors.sc.gov/sites/scors/files/Documents/Regulatory/electricNaturalGas/Electricity/return-on-equity-table-q4-2023.pdf", "release")
+# Batch 20, collected Dec 23, 2026: OH, WI gas 3, VA 5, WV 3, LA 2, DE, WY, KY.
+pr("OH", "AES Ohio", "AES Corp.", "Electric", "25-0958-EL-AIR", "2026-12-16", 170.0, 123.952, None, 9.5, None, 53.37, "Settled",
+   "Three-year plan, trued up each year. Granted is the 2027 step, with $30.5M more in 2028 and $21.3M in 2029. Several separate charges move into base rates, so bills rise far less. The equity share falls to 50.5% by 2029. The ask is described as nearly $170M.",
+   "DPL Inc. 8-K, Dec 16, 2026", "https://www.sec.gov/Archives/edgar/data/27430/000078725026000065/dpl-20261216.htm")
+_st = ("Settlement filed July 21, 2026, approved unchanged (SEC copy)", "https://www.sec.gov/Archives/edgar/data/787250/000078725026000033/exhibit101stipulationandre.htm")
+D[-1].update(filed="2025-11-10", appr_rb=1801.832, appr_ror=7.30, appr_cod=4.79, bill=2.43, bill_note="typical home, +1.17% in 2027, then +1.49% and +0.96%",
+   fsrc=dict(filed=_st, appr_rev=_st, appr_ror=_st, req_rev=("Peak of Ohio report on the PUCO hearings, 2026", "https://www.peakofohio.com/local-news/puco-schedules-public-hearings-on-proposed-aes-ohio-rate-increase/"),
+             bill=("AES Ohio page on its three-year plan", "https://aes-ohio.com/multi-year-reliability-plan-2025")))
+
+_wec = ("WEC Energy Group investor update, Dec 2026", "https://www.sec.gov/Archives/edgar/data/783325/000078332526000117/a122026decemberupdatedfi.htm")
+_wps = ("Wisconsin Public Service customer notice, 2026", "https://fox11online.com/resources/pdf/3563917a-2539-4f51-9a44-afdca7f037de-viewdoc.aspx.pdf")
+_we = ("We Energies customer notice, May 2026", "https://www.we-energies.com/olb/26/2026-05-we-rr.pdf")
+_psc = ("PSC of Wisconsin news release, Nov 6, 2026", "https://psc.wi.gov/Documents/PressReleases/11.06.2026PressRelease.PDF")
+for _u, _d, _a, _g, _n, _f in (
+    ("Wisconsin Electric Power (gas)", "5-UR-112 (gas)", 2.0, -4.1, "Granted is for 2027. Rates then rise $156.4M in 2028, about 80% of it paid by power plants that burn gas.", _we),
+    ("Wisconsin Gas", "5-UR-112 (Wisconsin Gas)", 59.4, 45.2, "Granted is for 2027, with $34.1M more in 2028.", _we),
+    ("Wisconsin Public Service (gas)", "6690-UR-129 (gas)", 21.7, 7.2, "Granted is for 2027, with $3.8M more in 2028.", _wps)):
+    pr("WI", _u, "WEC Energy Group", "Gas", _d, "2026-11-05", _a, _g, None, 9.5, None, 53.0, "Fully litigated", _n + " Date is the commission's vote.", *_wec)
+    D[-1].update(filed="2026-04-01", fsrc=dict(req_rev=_f, filed=_f, date=_psc))
+
+# Virginia
+pr("VA", "Columbia Gas of Virginia", "NiSource", "Gas", "n/s (Columbia Gas of Virginia 2016 case)", "2017-03-17", 37.0, 28.5, 11.25, 9.5, None, None, "Settled", "",
+   "GreeneHurlocker law firm summary, 2017", "https://greenehurlocker.com/virginia-commission-approves-settlement-in-columbia-gas-rate-case/")
+pr("VA", "Columbia Gas of Virginia", "NiSource", "Gas", "PUR-2022-00036", "2023-05-15", 58.0, 40.0, None, 9.7, None, None, "Settled", "The amount granted is approximate.",
+   "ReisingerGooch law firm update, June 2023", "https://reisingergooch.com/virginia-energy-regulatory-updates-june-2023/")
+D[-1].update(filed="2022-04-29")
+pr("VA", "Washington Gas Light (Virginia)", "AltaGas", "Gas", "n/s (Washington Gas 2018 Virginia case)", "2019-12-20", 38.0, 13.0, 10.6, 9.2, None, None, "Not stated",
+   "The ROE is the middle of an allowed range of 8.7% to 9.7%. The ask included $15M already collected through a pipe replacement charge. Customers also got $26M back from the federal tax cut.",
+   "AltaGas yearly filing, 2021", "https://www.sec.gov/Archives/edgar/data/1695519/000169551922000007/altagasaif-2021.htm")
+D[-1].update(filed="2018-07-31")
+pr("VA", "Washington Gas Light (Virginia)", "AltaGas", "Gas", "n/s (Washington Gas 2022 Virginia case)", "2023-08-29", None, 41.0, None, 9.65, None, None, "Not stated",
+   "Another $32M already collected through a pipe replacement charge also moved into rates. The ask is not in the source we could read.",
+   "AltaGas third quarter 2023 results", "https://www.altagas.ca/sites/default/files/2023-11/AltaGas_Q3%202023%20Press%20Release%20and%20MD&A.pdf")
+_od = ("ReisingerGooch law firm update, Dec 2019", "https://reisingergooch.com/virginia-energy-regulatory-update-december-2019/")
+pr("VA", "Kentucky Utilities (Old Dominion Power, Virginia)", "PPL Corp.", "Electric", "PUR-2019-00060", "2020-04-06", 12.7, 9.0, 10.5, None, None, None, "Not stated", "",
+   "Virginia Mercury, Apr 16, 2020", "https://virginiamercury.com/2020/04/16/regulators-approve-electric-rate-increase-for-old-dominion-power/")
+D[-1].update(bill=21.40, bill_note="average home using about 1,250 kWh/month, +15.4%", fsrc=dict(req_roe=_od, docket=_od))
+
+# West Virginia
+pr("WV", "Appalachian Power / Wheeling Power", "American Electric Power", "Electric", "n/s (Appalachian Power 2018 West Virginia case)", "2019-02-28", 114.0, 44.0, None, None, None, None, "Settled",
+   "Date is the news report. The ask is described as upwards of $114M.", "WV MetroNews, Feb 28, 2019", "https://wvmetronews.com/2019/02/28/psc-approves-base-rate-hikes-for-appalachian-power-wheeling-power/")
+D[-1].update(filed="2018-05", bill=4.47, bill_note="average home, about +4%")
+pr("WV", "Hope Gas", "Hope Utilities", "Gas", "n/s (Hope Gas 2025 case)", "2026-02-25", 79.6, 41.2, None, None, None, None, "Settled",
+   "Date is when new rates began.", "Charleston Gazette-Mail, 2026",
+   "https://www.wvgazettemail.com/news/energy_and_environment/psc-oks-hope-gas-multimillion-dollar-rate-hike-gets-mountaineer-gas-request-for-one/article_571b55be-7363-411e-8fb9-fe0435a0f62a.html")
+D[-1].update(filed="2025-04-30", bill=18.22, bill_note="average home in the original Hope area, about +20%",
+   fsrc=dict(filed=("The Dominion Post, Dec 15, 2025", "https://www.dominionpost.com/2025/12/15/hope-gas-reaches-rate-case-agreement-seeks-psc-approval/")))
+pr("WV", "Mountaineer Gas", "UGI Corp.", "Gas", "n/s (Mountaineer Gas 2026 case)", "2026-11-06", 26.8, 17.3, None, None, None, None, "Settled",
+   "Date is the first news report. The company agreed not to file again before Feb 1, 2028.", "Charleston Gazette-Mail, Nov 11, 2026",
+   "https://www.wvgazettemail.com/news/energy_and_environment/psc-approves-17-3-million-annual-base-rate-revenue-increase-for-mountaineer-gas/article_6ebb0617-0ff8-4eb6-9a9d-9e9b38029e7b.html")
+D[-1].update(filed="2026-02", bill=5.35, bill_note="average home, +5.82%",
+   fsrc=dict(date=("WDTV, Nov 6, 2026", "https://www.wdtv.com/2026/11/06/mountaineer-gas-rate-increase-approved-set-take-effect-dec-1/")))
+
+# Louisiana
+_lp = "https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId="
+pr("LA", "Entergy Louisiana", "Entergy", "Electric", "U-35565", "2021-05-19", None, 63.0, None, 9.5, None, None, "Settled",
+   "Extends the yearly rate plan. The ROE target fell from 9.8%, with a band of 0.5 points either side. Later increases were capped at $70M in total for 2021 and 2022. Date is the vote.",
+   "Louisiana PSC Order U-35565, June 4, 2021", _lp + "s5YNChT4KlA%3D", "order")
+D[-1].update(filed="2020-05-29")
+pr("LA", "Cleco Power", "Cleco", "Electric", "U-36923", "2024-06-19", None, None, None, 9.7, None, 52.0, "Settled",
+   "Target ROE of a yearly rate plan. Customers get 60% of earnings above 10.3% and all of them above 10.9%. The order gives total revenues, not the change. Date is the vote.",
+   "Louisiana PSC Order U-36923, July 17, 2024", _lp + "otFANS9o6Js%3D", "order")
+D[-1].update(filed="2023-06-30")
+
+# Delaware, Wyoming, Kentucky
+_dp = ("Exelon presentation, May 5, 2021", "https://www.sec.gov/Archives/edgar/data/1109357/000110935721000047/exc-20210505992.htm")
+pr("DE", "Delmarva Power & Light (Delaware)", "Exelon", "Electric", "20-0149", "2021-09-15", 22.9, 14.0, 10.3, 9.6, 50.37, None, "Not stated",
+   "The ask leaves out $3.4M moved from a separate charge.", "Exelon third quarter 2021 results", "https://www.sec.gov/Archives/edgar/data/1109357/000110935721000104/exc-20211103991.htm")
+D[-1].update(filed="2020-03-06", fsrc={x: _dp for x in ("req_rev", "req_roe", "req_eq", "filed", "docket")})
+pr("WY", "Rocky Mountain Power (Wyoming)", "PacifiCorp (Berkshire Hathaway Energy)", "Electric", "20000-578-ER-20", "2021-07-15", 7.1, None, None, None, None, None, "Not stated",
+   "The sources we could read do not clearly state the amount granted or the ROE.", "Rocky Mountain Power application, Mar 2023", "https://wyofile.com/wp-content/uploads/2023/07/Rocky-Mountain-Power-general-rate-case-2023.pdf")
+D[-1].update(appr_ror=7.192, fsrc=dict(req_rev=("Wyoming PSC suspension order, Apr 12, 2021", "https://wyomingdigitalcollections.ptfs.com/aw-server/rest/product/purl/WSL/s/edc30307-ec51-41b5-bf51-6da4780f422e")))
+pr("KY", "Columbia Gas of Kentucky", "NiSource", "Gas", "2016-00162", "2016-12-22", 25.408, 13.086, 11.0, None, None, None, "Settled",
+   "The commission lowered the settlement amount of $13.4M. It set a 9.5% ROE only for pipe replacement charges and construction financing.",
+   "Kentucky PSC order, Case No. 2016-00162", "https://psc.ky.gov/pscscf/2016%20Cases/2016-00162//20161222_PSC_ORDER.pdf", "order")
+D[-1].update(filed="2016-05-27")
+# Batch 21, collected Dec 23, 2026: MA gas and electric 6, CO 4, NC 3, AR 2, SC, WV.
+_o = "order"
+pr("MA", "Boston Gas (National Grid)", "National Grid", "Gas", "n/s (National Grid 2017 gas case)", "2018-10-01", 87.0, 12.0, None, 9.5, None, 53.0, "Not stated",
+   "Covers Boston Gas and Colonial Gas. The state granted $56M, then took off $44M, mostly for the federal tax cut. Date is when new rates began.",
+   "National Grid announcement, Oct 2, 2018", "https://www.lse.co.uk/rns/national-grid-ma-gas-2018-rate-case-order-g5m3yeptzxzv1y8.html")
+pr("MA", "Fitchburg Gas and Electric (Unitil gas)", "Unitil", "Gas", "D.P.U. 19-131", "2020-02-28", 7.3, 3.677, None, 9.7, None, 52.45, "Settled",
+   "Another $0.9M followed in March 2021. The ask included $3.4M moved from a pipe replacement charge.", "Massachusetts DPU order, D.P.U. 19-131 (SEC copy)",
+   "https://www.sec.gov/Archives/edgar/data/755001/000119312520058812/d872681dex991.htm", _o)
+D[-1].update(filed="2019-12-17", appr_ror=7.99, appr_cod=6.09)
+pr("MA", "Fitchburg Gas and Electric (Unitil)", "Unitil", "Electric", "D.P.U. 19-130", "2020-04-17", 2.7, 1.067, None, 9.7, None, 52.45, "Settled",
+   "New rates began Nov 1, 2020.", "Massachusetts DPU order, D.P.U. 19-130 (SEC copy)", "https://www.sec.gov/Archives/edgar/data/755001/000119312520112979/d928023dex991.htm", _o)
+D[-1].update(filed="2019-12-17", appr_ror=7.99, appr_cod=6.09)
+_ag = ("Massachusetts Attorney General news release, Dec 5, 2018", "https://www.mass.gov/news/ag-healey-secures-rate-reduction-for-berkshire-gas-customers")
+pr("MA", "Berkshire Gas", "Avangrid", "Gas", "n/s (Berkshire Gas 2018 case)", "2019-01-18", 3.1, 1.4, None, 9.7, None, 54.0, "Settled",
+   "Amounts are from the settlement the state approved, and the grant is approximate.", "Berkshire Gas audited financial statements", "https://www.avangrid.com/documents/5400118/a7d414ea-efac-1916-385a-9c5c5e3cfa30")
+D[-1].update(fsrc=dict(req_rev=_ag, appr_rev=_ag))
+_be = ("The Berkshire Eagle, Nov 3, 2022", "https://www.berkshireeagle.com/news/local/ags-office-approves-lower-rate-increase-for-berkshire-gas-company/article_a5e6827c-5af3-11ed-89b0-e75241007386.html")
+pr("MA", "Berkshire Gas", "Avangrid", "Gas", "D.P.U. 22-20", "2022-10-27", 7.4, 5.7, None, 9.7, None, 54.0, "Settled",
+   "The amount granted is spread over two years, starting Jan 1, 2023.", "Berkshire Gas financial statements", "https://www.avangrid.com/documents/5400118/ec8619f2-fc8b-7570-4464-0129b96f4068")
+D[-1].update(bill=6.99, bill_note="average home in winter months, and $1.32 in other months",
+   fsrc=dict(req_rev=_be, appr_rev=_be, bill=_be, docket=("Massachusetts list of gas rate cases", "https://www.mass.gov/info-details/rate-cases-for-natural-gas-utilities")))
+pr("MA", "Liberty Utilities (New England Natural Gas)", "Algonquin Power & Utilities", "Gas", "D.P.U. 15-75", "2016-02-10", 11.779, 7.8, None, 9.6, None, 50.0, "Settled",
+   "Up to $0.5M more could follow in March 2017 if staffing goals were met.", "Massachusetts DPU order, D.P.U. 15-75", "https://www.mass.gov/files/documents/2017/08/30/15-75.pdf", _o)
+D[-1].update(filed="2015-07-15", appr_cod=6.38)
+
+# Colorado
+pr("CO", "Black Hills Colorado Electric", "Black Hills Corp.", "Electric", "16AL-0326E", "2017-01-01", None, None, None, 9.37, None, 52.4, "Not stated",
+   "The source shows only that these terms took effect in January 2017. A gas power plant recovered through a separate rider has its own capital structure, with 32.7% equity.",
+   "Black Hills 2017 annual report (10-K)", "https://www.sec.gov/Archives/edgar/data/1130464/000113046418000014/bkh10k122017.htm")
+D[-1].update(appr_ror=7.43, appr_rb=539.6, fsrc=dict(docket=("Conservation Colorado report on utility profits, 2026", "https://conservationco.org/wp-content/uploads/2026/05/The_Growth_of_Utility_Profits_for_Colorado_Electric_Investor_Owned_Utilities.pdf")))
+pr("CO", "Black Hills Energy (Colorado gas)", "Black Hills Corp.", "Gas", "21AL-0236G", "2022-01-01", None, 6.49, None, 9.2, None, 50.3, "Settled",
+   "Amounts are from the settlement, and the grant is an estimate. Date is when new rates were due to begin.", "Black Hills news release, Oct 5, 2021",
+   "https://finance.yahoo.com/news/black-hills-corp-colorado-gas-215700204.html?_guc_consent_skip=1633475280")
+D[-1].update(fsrc=dict(docket=("Colorado consumer advocate report to the legislature, fiscal 2021", "https://content.leg.colorado.gov/sites/default/files/images/fy21_uca_smart_act_report_0.pdf")))
+pr("CO", "Black Hills Energy (Colorado gas)", "Black Hills Corp.", "Gas", "n/s (Black Hills Colorado gas 2023 case)", "2024-02-13", None, 20.2, None, 9.3, None, 50.87, "Settled",
+   "Date is when new rates began.", "Black Hills news release on the settlement", "https://ir.blackhillscorp.com/static-files/f76534e4-e38c-4218-98e6-19ce03bf7ac5")
+D[-1].update(filed="2023-05", fsrc=dict(outcome=("Black Hills 2024 results, Feb 5, 2025", "https://ir.blackhillscorp.com/node/26296/pdf")))
+_cp = ("Colorado PUC newsletter, March 2026", "https://content.govdelivery.com/accounts/CODORA/bulletins/40e1e0f")
+pr("CO", "Atmos Energy (Colorado)", "Atmos Energy", "Gas", "25AL-0499G", "2026-07-01", 17.56, 10.8, None, None, None, None, "Settled",
+   "The settlement gives ranges: ROE 9.25% to 9.45%, equity share 53% to 55%. Date is when new rates began.", "Atmos Energy analyst update, July 2026",
+   "https://s201.q4cdn.com/158157484/files/doc_presentations/2026/Jul/02/Jul26-Analyst-Update.pdf")
+_cn = ("Colorado PUC newsletter, May 2026", "https://content.govdelivery.com/accounts/CODORA/bulletins/419089d")
+D[-1].update(filed="2025-11-25", appr_rb=319.6, fsrc=dict(req_rev=_cp, docket=_cp, filed=_cn, outcome=_cn))
+
+# North Carolina
+_nc = ("North Carolina Utilities Commission overview, 2026", "https://www.ncuc.gov/documents/overview.pdf")
+_n1 = ("North Carolina Public Staff report to the legislature", "https://webservices.ncleg.gov/ViewDocSiteFile/100750")
+_n2 = ("North Carolina Public Staff report to the legislature, 2026", "https://webservices.ncleg.gov/ViewDocSiteFile/120376")
+_pd = ("Duke Energy news release, Sept 16, 2024", "https://news.duke-energy.com/releases/piedmont-natural-gas-reaches-rate-case-agreement-with-key-consumer-and-industrial-groups-in-north-carolina")
+pr("NC", "Piedmont Natural Gas (North Carolina)", "Duke Energy", "Gas", "G-9, Sub 837", "2025-01-07", 149.0, 88.0, 10.5, 9.8, None, None, "Settled",
+   "The amount granted is from the settlement the commission approved. Both amounts are approximate.", *_n1, "release")
+D[-1].update(filed="2024-04", fsrc=dict(appr_rev=_pd, filed=_pd))
+pr("NC", "Dominion Energy North Carolina", "Dominion Energy", "Electric", "E-22, Sub 694", "2025-01-14", None, None, 10.6, None, 53.85, None, "Settled",
+   "The commission granted part of the increase. The source does not state the amount or the ROE it set. The state's consumer advocate had recommended a 9.6% ROE.", *_n1, "release")
+pr("NC", "Public Service Co. of North Carolina", "Enbridge", "Gas", "G-5, Sub 686", "2025-12-09", 84.944, None, 10.6, 9.65, None, None, "Settled",
+   "The commission approved part of the settlement, then a corrected version on Jan 15, 2026. The source does not state the amount granted.", *_n2, "release")
+D[-1].update(filed="2025-04-01")
+
+# South Carolina, Arkansas, West Virginia
+pr("SC", "Piedmont Natural Gas (South Carolina)", "Duke Energy", "Gas", "2026-61-G", "2026-09-30", 16.0, 6.0, 10.8, 9.8, 55.09, 53.0, "Not stated",
+   "Date is the end of the quarter in the company's report, which does not give the day of the order.", "Duke Energy quarterly report, Q3 2026", "https://www.sec.gov/Archives/edgar/data/1326160/000132616026000051/R92.htm")
+D[-1].update(filed="2026-04-01", fsrc=dict(docket=("South Carolina PSC docket page", "https://dms.psc.sc.gov/Web/Dockets/Detail/119642"),
+   filed=("The Post and Courier, Apr 9, 2026", "https://www.postandcourier.com/greenville/news/piedmont-natural-gas-rates-greenville/article_2dfe8a8d-1e43-4400-b21c-73e76d9d25a4.html")))
+_ar = ("Arkansas PSC rate case report, Q1 2024", "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FAssembly%2FMeeting+Attachments%2F000%2F26476%2FExhibit+H.16.a+-+PSC+-+1Q24+Rate+Case+Report.pdf")
+pr("AR", "Black Hills Energy (Arkansas gas)", "Black Hills Corp.", "Gas", "23-074-U", "2024-10-01", None, 25.0, None, 9.85, None, 46.0, "Settled",
+   "Date is when new rates began.", "Black Hills 2024 results, Feb 5, 2025", "https://ir.blackhillscorp.com/node/26296/pdf")
+D[-1].update(filed="2023-12-04", fsrc=dict(docket=_ar, filed=_ar))
+pr("AR", "Oklahoma Gas and Electric (Arkansas)", "OGE Energy", "Electric", "18-046-FR (2023 filing)", "2024-03-07", 4.738, None, None, None, None, None, "Settled",
+   "Yearly formula rate plan review (Order No. 27). The report does not state the amount granted.", *_ar, "order")
+D[-1].update(filed="2023-10-02", bill=1.89, bill_note="1,000 kWh/month home, about +1.40%")
+pr("WV", "Mountaineer Gas", "UGI Corp.", "Gas", "n/s (Mountaineer Gas 2023 case)", "2023-12-21", 19.7, 13.9, None, None, None, None, "Settled",
+   "New rates began Jan 1, 2024.", "WCHS-TV, Dec 21, 2023",
+   "https://wchstv.com/news/local/wva-psc-approves-settlement-agreement-with-mountaineer-gas-to-raise-general-rates-net-revenue-increase-hike-regulation-public-service-commission-consumer-advocate-division-interstate-supply-oil-association-west-virginia")
+D[-1].update(filed="2023-03-06", bill=4.20, bill_note="average home, +5.09%", fsrc=dict(filed=("WV MetroNews, Dec 21, 2023", "https://wvmetronews.com/2023/12/21/general-rate-increases-approved-for-mountaineer-gas-customers/")))
+# Batch 22, collected Dec 23, 2026: TX gas 9, NY 4, GA 5, VA 4, NM 3, CA, KS, CO. 2021 to 2026 comes first from this batch on.
+_o = "order"
+# Texas gas (Railroad Commission of Texas)
+_ogs = ("ONE Gas 2022 results, Feb 2023", "https://www.onegas.com/news/press-release-details/2023/ONE-Gas-Announces-Fourth-Quarter-and-Full-Year-2022-Financial-Results/default.aspx")
+pr("TX", "Texas Gas Service (West-North)", "ONE Gas", "Gas", "OS-22-00009896", "2023-01-18", 13.0, 8.8, None, 9.6, 59.74, 59.74, "Fully litigated",
+   "Merged the West Texas, North Texas and Borger-Skellytown areas into one. The return and equity share are from the order; the dollar amounts are the company's.",
+   "Railroad Commission of Texas final order (copy filed in PUCT 56211)", "https://interchange.puc.texas.gov/Documents/56211_13_1372832.PDF", _o)
+D[-1].update(filed="2022-06-30", appr_ror=7.38, appr_cod=4.09, fsrc=dict(req_rev=_ogs, appr_rev=_ogs))
+_rgv = ("ONE Gas 2023 results, Feb 2024", "https://www.onegas.com/news/press-release-details/2024/ONE-Gas-Announces-Fourth-Quarter-and-Full-Year-2023-Financial-Results/default.aspx")
+pr("TX", "Texas Gas Service (Rio Grande Valley)", "ONE Gas", "Gas", "OS-23-00014399", "2024-01-30", None, 5.9, None, 9.7, None, 59.07, "Settled",
+   "The Railroad Commission approved a settlement filed in November 2023.", "Texas Gas Service filing with the Railroad Commission, 2025", "https://www.texasgasservice.com/media/TGS/Tariffs/RGV/2025%20RGVSA%20OS%20GRIP%20TYE%202024.pdf")
+D[-1].update(filed="2023-06", appr_ror=7.42, appr_cod=4.14, fsrc=dict(appr_rev=_rgv, filed=_rgv))
+_cg = ("ONE Gas third-quarter 2024 results", "https://www.onegas.com/news/press-release-details/2024/ONE-Gas-Announces-Third-Quarter-2024-Financial-Results-Increases-2024-Financial-Guidance/default.aspx")
+pr("TX", "Texas Gas Service (Central-Gulf)", "ONE Gas", "Gas", "OS-24-00017471", "2024-11-19", 25.8, 19.3, None, 9.7, None, 59.58, "Settled",
+   "The $19.3M is the amount in the settlement filed on Sep 27, 2024.", "Texas Gas Service filing with the Railroad Commission, 2025", "https://texasgasservice.com/media/TGS/RateNotices/CGSA_GRIP/2025-CGSA-GRIP-Env.pdf")
+D[-1].update(filed="2024-06", appr_ror=7.55, appr_cod=4.39, fsrc=dict(req_rev=_cg, appr_rev=_cg, filed=_cg))
+pr("TX", "SiEnergy", "NW Natural Holdings", "Gas", "OS-26-00031317", "2026-11-17", 12.0, 8.6, None, 9.8, None, 59.75, "Settled",
+   "Merged SiEnergy Gas, Pines Gas and Pines Gas Development into one set of rates. New rates began the day of the order.", "TipRanks summary of the company's SEC filing, Nov 2026",
+   "https://www.tipranks.com/news/company-announcements/northwest-gas-texas-regulators-approve-consolidated-gas-rate-settlement")
+D[-1].update(appr_rb=343.0, appr_ror=8.0, fsrc=dict(docket=("Railroad Commission of Texas bulletin 1281", "https://www.rrc.state.tx.us/media/jn3jkigs/1281bu.pdf")))
+_cpf = ("CenterPoint Energy questions and answers on Texas gas rates, 2025", "https://www.centerpointenergy.com/en-us/Documents/2025-TX-Grip-Filing/FAQs_Texas_GRIP_Filing.pdf")
+pr("TX", "CenterPoint Energy Texas Gas", "CenterPoint Energy", "Gas", "OS-23-00015513", "2024-06-25", None, None, None, None, None, None, "Not stated",
+   "Covers Houston, Texas Coast, South Texas and Beaumont/East Texas. The commission's bulletin confirms the final order but gives no figures.",
+   "Railroad Commission of Texas bulletin 1230", "https://www.rrc.texas.gov/media/csffuyuk/1230bu.pdf", _o)
+D[-1].update(filed="2023-10-30", appr_ror=7.82, fsrc=dict(filed=_cpf, appr_ror=("CenterPoint Energy 2025 earnings report to the Railroad Commission", "https://www.centerpointenergy.com/en-us/Documents/2025-TX-Grip-Filing/2025_Earnings_Monitoring_Report.pdf")))
+_at = ("Atmos Energy 2025 annual report", "https://s201.q4cdn.com/158157484/files/doc_financials/2025/ar/2025-Annual-Report.pdf")
+_at3 = ("Atmos Energy 2023 annual report (10-K)", "https://atmosenergy.com/static/142f792d07021286793599a2372f39e4/Atmos%20Energy%2010-K%202023.pdf")
+_oi = "The amount granted is the company's figure for added yearly operating income"
+pr("TX", "Atmos Pipeline-Texas", "Atmos Energy", "Gas", "OS-23-00013758", "2023-12-13", 107.4, 27.024, None, 11.45, None, 60.0, "Not stated",
+   _oi + ". A pipeline that serves gas utilities, not homes. Date is when new rates began.", *_at)
+D[-1].update(filed="2023-05-19", fsrc=dict(req_rev=_at3, filed=_at3, docket=("Railroad Commission of Texas list of rate cases", "https://rrc.texas.gov/hearings/dockets/gas-utility-dockets/oversight-safety-rrc-cases-dockets/")))
+pr("TX", "Atmos Energy (West Texas)", "Atmos Energy", "Gas", "OS-24-00018879", "2025-06-01", None, 30.615, None, 9.8, None, 61.0, "Not stated",
+   _oi + ". Date is when new rates began.", *_at)
+D[-1].update(appr_rb=1231.651, fsrc=dict(docket=("Railroad Commission of Texas list of rate cases", "https://rrc.texas.gov/hearings/dockets/gas-utility-dockets/oversight-safety-rrc-cases-dockets/")))
+pr("TX", "Atmos Energy (Mid-Tex)", "Atmos Energy", "Gas", "n/s (Atmos Cities 2022 rate review)", "2022-10-01", None, 81.402, None, 9.8, None, 58.0, "Not stated",
+   "Yearly rate review agreed with a group of cities, not decided by the state. " + _oi + ". Date is when new rates began.", *_at3)
+D[-1].update(appr_rb=5234.981, appr_ror=7.28)
+pr("TX", "Atmos Energy (Mid-Tex)", "Atmos Energy", "Gas", "n/s (Atmos Cities 2024 rate review)", "2024-10-01", None, 112.144, None, 9.8, None, 58.0, "Not stated",
+   "Yearly rate review agreed with a group of cities, not decided by the state. " + _oi + ". Date is when new rates began.", *_at)
+D[-1].update(appr_rb=7146.843)
+
+# Virginia
+pr("VA", "Atmos Energy (Virginia)", "Atmos Energy", "Gas", "n/s (Atmos Virginia 2023 case)", "2023-12-01", None, 2.434, None, 9.9, None, 61.0, "Not stated",
+   _oi + ". Date is when new rates began.", *_at)
+D[-1].update(appr_rb=71.45)
+pr("VA", "Roanoke Gas", "RGC Resources", "Gas", "n/s (Roanoke Gas 2018 case)", "2020-01-24", None, 7.25, None, 9.44, None, None, "Not stated",
+   "The increase is a gross figure, as the company states it.", "RGC Resources news release, Jan 28, 2020", "https://www.roanokegas.com/2020/01/28/rgc-resources-subsidiary-roanoke-gas-receives-rate-case-final-order/")
+pr("VA", "Roanoke Gas", "RGC Resources", "Gas", "n/s (Roanoke Gas 2022 case)", "2023-12-19", 8.55, 7.45, None, None, None, None, "Settled",
+   "Of the amount asked, $4.05M was already collected through a pipe replacement charge.", "RGC Resources 10-Q, Feb 2024", "https://sec.gov/Archives/edgar/data/1069533/000143774924003248/rgco20231231_10q.htm")
+D[-1].update(filed="2022-12-02")
+pr("VA", "Roanoke Gas", "RGC Resources", "Gas", "n/s (Roanoke Gas 2024 case)", "2025-04-10", 4.33, 4.08, 10.35, 9.9, None, None, "Settled",
+   "The commission approved the settlement with its staff in full.", "RGC Resources 10-Q, May 2025", "https://www.sec.gov/Archives/edgar/data/1069533/000143774925015081/rgco20250331_10q.htm")
+D[-1].update(filed="2024-02-02", bill=4.02, bill_note="average home", fsrc=dict(bill=("Cardinal News, Dec 10, 2024", "https://cardinalnews.org/?p=113424")))
+
+# New Mexico
+pr("NM", "New Mexico Gas Company", "Emera", "Gas", "21-00267-UT", "2022-11-30", 40.7, 19.3, 10.1, 9.375, 53.0, 52.0, "Settled",
+   "The settlement was unopposed. The company dropped a proposed charge for pipeline safety work.", "New Mexico PRC order, Nov 30, 2022",
+   "https://www.nmgco.com/userfiles/files/121222%20Order%20Adopting%20and%20Approving%20Certification%20of%20Stipulation.pdf", _o)
+D[-1].update(filed="2021-12", req_ror=6.89, appr_ror=6.44, req_cod=3.27, appr_cod=3.27, bill=2.67, bill_note="average home using 53 therms")
+pr("NM", "New Mexico Gas Company", "Emera", "Gas", "23-00255-UT", "2024-07-25", 48.97, 30.0, 10.5, 9.375, 53.0, 52.0, "Settled",
+   "All parties joined the settlement. The company later lowered its ask to $48.43M.", "New Mexico PRC final order, Jul 25, 2024",
+   "https://prod.nmgco.com/userfiles/files/23-00255-UT%20-%202024-07-25%20-%20Final%20Order.pdf", _o)
+D[-1].update(filed="2023-09-14", req_ror=7.38, appr_ror=6.79, req_cod=3.86, appr_cod=3.99, bill=4.21, bill_note="average home using 53 therms")
+pr("NM", "El Paso Electric (New Mexico)", "Infrastructure Investments Fund", "Electric", "20-00104-UT", "2021-06-23", None, None, None, 9.0, None, None, "Not stated",
+   "The company said it would appeal to the New Mexico Supreme Court.", "Expert testimony citing the order (PUCT 52195)", "https://interchange.puc.texas.gov/Documents/52195_286_1161408.PDF")
+
+# New York
+_ch = ("CH Energy Group third-quarter 2021 report", "https://chenergygroup.com/financial%20information/CHEnergyGroup_2021_Q3.pdf")
+_mh = ("MidHudson News, Nov 2021", "https://midhudsonnews.com/?p=111198")
+for _s, _d, _r, _a, _b, _n in (("Electric", "20-E-0428", 32.8, -1.1, -0.33, "3-year plan: -$1.1M, +$8.0M, +$8.7M."), ("Gas", "20-G-0429", 14.4, 3.9, 1.64, "3-year plan: +$3.9M, +$3.9M, +$4.0M.")):
+    pr("NY", "Central Hudson Gas & Electric", "Fortis", _s, _d, "2021-11-18", _r, _a, None, 9.0, None, 50.0, "Settled",
+       _n + " ROE and equity share are from the settlement the commission approved; the equity share falls to 49%, then 48%.", *_mh)
+    D[-1].update(filed="2020-08-27", bill=_b, bill_note="typical home, first year", fsrc=dict(appr_roe=_ch, appr_eq=_ch, filed=_ch, docket=_ch))
+pr("NY", "Corning Natural Gas", "Corning Natural Gas Holding", "Gas", "20-G-0101", "2021-05-19", None, None, None, 8.8, None, None, "Not stated",
+   "The company sued over four cuts that the commission made because of the pandemic.", "Corning Natural Gas 8-K, July 2021", "https://www.sec.gov/Archives/edgar/data/1582244/000117494721000673/form8k-26440_cng.htm")
+pr("NY", "Corning Natural Gas", "Corning Natural Gas Holding", "Gas", "24-G-0447", "2025-06-12", None, 2.279, 10.6, 9.5, None, None, "Settled",
+   "4-year plan: +$2.279M, +$2.441M, +$2.615M, +$2.802M.", "New York DPS summary of the order, Jun 13, 2025", "https://dps.ny.gov/system/files/documents/2025/06/corning-gas-post-rate-order-memo-june-13-2025.pdf", "release")
+D[-1].update(filed="2024-07-31", bill=6.91, bill_note="home using 80 therms, first year")
+
+# Georgia
+_gs = "https://services.psc.ga.gov/api/v1/External/Public/Get/Document/DownloadFile/"
+pr("GA", "Liberty Utilities (Peach State Natural Gas)", "Algonquin Power & Utilities", "Gas", "42959 (2022 review)", "2022-01-27", 5.241, 4.598, None, None, None, None, "Settled",
+   "Yearly formula review. It uses a 10.20% target ROE that was not reset here, so no ROE is shown.", "Georgia PSC order, Jan 27, 2022", _gs + "188466/70276", _o)
+D[-1].update(filed="2021-10-01", bill=4.96, bill_note="average home")
+pr("GA", "Liberty Utilities (Peach State Natural Gas)", "Algonquin Power & Utilities", "Gas", "42959 (2026 review)", "2025-12-16", None, 3.767, None, None, None, None, "Not stated",
+   "Yearly formula review, with no new ROE set. The rest of a new $120M transmission line is recovered through a separate charge.", "Georgia PSC order, Dec 16, 2025", _gs + "224884/106097", _o)
+D[-1].update(filed="2025-11-03", bill=3.38, bill_note="average home")
+pr("GA", "Atlanta Gas Light", "Southern Company", "Gas", "42315 (2024 review)", "2023-12-19", None, 52.9, None, None, None, None, "Not stated",
+   "Yearly formula review, with no new ROE set.", "Atlanta Gas Light news release, Dec 19, 2023", "https://atlantagaslight.com/company/press-room/georgia-public-service-commission-approves-atlanta-gas-lights-annual-gram-filing.html")
+D[-1].update(bill=2.22, bill_note="typical home")
+pr("GA", "Atlanta Gas Light", "Southern Company", "Gas", "42315 (2025-2027 review)", "2024-12-12", None, None, None, None, None, None, "Settled",
+   "Sets yearly steps for 2025 to 2027 and caps how much home bills can rise each year. The 2026 step was $65.2M. No new ROE was set; the formula uses 10.25%.", "Georgia PSC order, Dec 12, 2024", _gs + "220673/101845", _o)
+D[-1].update(filed="2024-07-31", bill=2.99, bill_note="home in a peaking pool, 2025 step", fsrc=dict(bill=("Georgia PSC staff report, Dec 16, 2025", _gs + "224900/106129")))
+
+# California
+pr("CA", "Liberty Utilities (CalPeco Electric)", "Algonquin Power & Utilities", "Electric", "A.24-09-010", "2026-03-19", 39.773, None, 11.0, 9.75, 52.5, 52.5, "Partly settled",
+   "Test year 2025: $231.9M approved, up 11.4% from $208.1M. The parties settled the revenue; the commission decided the ROE.", "CPUC decision D.26-03-017", "https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M603/K838/603838660.PDF", _o)
+D[-1].update(filed="2024-09-20", req_rb=247.92, req_ror=8.568, appr_ror=7.91, req_cod=5.87, appr_cod=5.87,
+   roe_why="The commission preferred the consumer advocate's evidence and rejected an extra 0.4 points for the company's small size and wildfire risk.")
+
+# Kansas, Colorado
+pr("KS", "Atmos Energy (Kansas)", "Atmos Energy", "Gas", "n/s (Atmos Kansas 2022 case)", "2023-05-09", None, 2.027, None, None, None, None, "Not stated",
+   _oi + ". Date is when new rates began.", *_at3)
+D[-1].update(appr_rb=295.07)
+pr("CO", "Atmos Energy (Colorado)", "Atmos Energy", "Gas", "n/s (Atmos Colorado 2022 case)", "2023-05-14", None, 0.913, None, None, None, None, "Not stated",
+   _oi + ". The company gives ranges only: ROE 9.3% to 9.6%, equity share 55% to 58%. Date is when new rates began.", *_at3)
+D[-1].update(appr_rb=229.565, appr_ror=7.0)
+# Batch 23, collected Dec 23, 2026: South Dakota, for the launch (second public allowed ROE in the state).
+_sm = ("South Dakota PUC staff memo on the settlement, Docket NG17-009", "https://puc.sd.gov/commission/dockets/naturalgas/2017/NG17-009/stipulation/memo.pdf")
+pr("SD", "South Dakota Intrastate Pipeline", "South Dakota Intrastate Pipeline", "Gas", "NG17-009", "2018-06-26", 1.8, -0.279, 10.0, 10.0, None, 49.7, "Settled",
+   "A small pipeline with one main customer, Montana-Dakota Utilities, so not a typical utility. The commission approved the settlement 3-0. The company cut its ask to $0.25M in November 2017.",
+   "South Dakota PUC 2018 highlights; staff memo", "https://puc.sd.gov/Highlights/2018highlights.aspx", "release")
+D[-1].update(filed="2017-06-01", req_ror=8.91, appr_ror=7.22, req_cod=3.9, appr_cod=4.47, appr_rb=0.319,
+   roe_why="Commission staff accepted the company's figure because it barely changed the rates. It also matched a level used for small telephone companies.",
+   fsrc={k: _sm for k in ("req_rev", "req_roe", "appr_roe", "appr_eq", "req_ror", "appr_ror", "req_cod", "appr_cod", "appr_rb", "filed", "docket")})
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

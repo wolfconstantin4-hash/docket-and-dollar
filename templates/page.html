@@ -130,7 +130,7 @@ footer{background:var(--ink);color:var(--bg);font-size:14px}footer .wrap{padding
 footer h3{font-size:20px;margin-bottom:8px}footer p{opacity:.85}
 @media(max-width:720px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
-</style>
+.seol{margin:24px 0}.seol summary{cursor:pointer;font-weight:600}ul.cols{columns:3 220px;padding-left:18px;margin-top:10px}ul.cols li{break-inside:avoid;margin:2px 0}a.ebtn{text-decoration:none}</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>main#home>section[data-pg]{display:none}__PAGECSS__{display:block}.lead .htxt h1{margin:0}.hline{margin:10px 0 0;color:var(--mute);font-size:16px;line-height:1.45;max-width:36em}.hline b{color:var(--ink);font-weight:700}
 body[data-page="home"] .lead .htxt{grid-column:1}
@@ -152,6 +152,17 @@ body[data-page="home"] #hsign{order:7}.hsign{background:#f4f1ec}.hsign .wrap{dis
 .mtip.t{pointer-events:auto}.mtip h3{margin:0 0 6px;font:800 19px "Sofia Sans Condensed",sans-serif}.mtip div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}.mtip div span{color:var(--mute)}.mtip p{margin:0 0 4px;color:var(--mute)}.mtip small{display:block;margin-top:6px;color:var(--mute)}.mtip a{display:block;margin-top:8px;font-weight:700;color:var(--red)}
 @media(max-width:900px){.hc2{grid-template-columns:1fr}.hsign .wrap{flex-direction:column;align-items:flex-start}}
 @media(max-width:520px){.ar{grid-template-columns:1fr}.ar .ar-t,.ar .ar-b,.ar .ar-v{grid-column:1;grid-row:auto}}
+.btab{width:100%;border-collapse:collapse;margin:4px 0 16px}.btab th,.btab td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.btab .n{text-align:right}.btab input{width:110px;text-align:right;font:inherit;padding:6px 8px;border:1px solid var(--ink);background:#fff;color:var(--ink)}.btab tfoot td{font-weight:700;border-bottom:0}.btab .bad{color:var(--red)}.xstats .warn b{color:var(--red);font-size:18px}@media(max-width:600px){.btab input{width:84px}.btab th,.btab td{padding:6px}}
+.cite{margin-top:16px;padding:14px 16px;border-left:4px solid var(--red);background:#faf8f5}.cite h4{margin:0 0 6px}.ctext{font-size:14px;margin:0 0 10px;user-select:all;overflow-wrap:anywhere}.cbtn{background:var(--ink);color:#fff;border:0;font:700 14px "Instrument Sans",sans-serif;padding:8px 14px;cursor:pointer}.cbtn:hover{background:var(--red)}.cmsg{margin-left:10px;font-size:13px;font-weight:600;color:var(--red)}.cite small{display:block;margin-top:8px;color:var(--mute);font-size:12.5px}
+
+.cmpctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin:18px 0 12px}.cmpctl label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px}
+.cmpctl select{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);background:#fff;color:inherit}
+table.cmp th button{all:unset;cursor:pointer;font-weight:600;display:inline-flex;gap:4px;align-items:center}table.cmp th button:focus-visible{outline:2px solid currentColor}
+table.cmp th[aria-sort] button::after{content:"\2195";opacity:.35;font-size:.85em}table.cmp th[aria-sort=ascending] button::after{content:"\2191";opacity:1}table.cmp th[aria-sort=descending] button::after{content:"\2193";opacity:1}
+table.cmp td.n small{display:block;color:var(--mute);font-size:12px}table.cmp td.rk{color:var(--mute);width:2.5em}
+.cmpbar{display:block;height:4px;background:#d9d9d9;margin-top:4px}.cmpbar i{display:block;height:4px;background:#6b6b6b}
+.cmpsep th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding-top:18px}body[data-page=states] .cmplink{display:none}.cmplink{margin:10px 0 0;font-weight:600}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:18px 0}.tot div{border-top:3px solid var(--ink,#111);padding-top:10px}.tot b{display:block;font-size:30px;line-height:1.15;font-family:var(--hfont,inherit)}.tot small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
 </style>
 </head>
 <body data-page="__PAGE__">
@@ -211,7 +222,7 @@ body[data-page="home"] #hsign{order:7}.hsign{background:#f4f1ec}.hsign .wrap{dis
 
 <section class="band" id="news" data-pg="home"><div class="wrap">
  <div class="nhead"><h2>Rate case news</h2><p class="lede">New filings and decisions, in our own words, each with a link to the source.</p></div>
- <ol class="nlist"><li><time datetime="2026-12-18">Dec 18</time><span class="nk fil">New filing</span><p><a href="__ROOT__calendar/__IX__">Consumers Energy files a new Michigan natural gas rate case asking for $216M a year.</a></p><a class="ns" href="https://www.michigan.gov/ag/news/press-releases/2026/12/18/consumers-energy-files-yet-another-natural-gas-rate-hike-request" target="_blank" rel="noopener">Michigan Attorney General &#8599;</a></li><li><time datetime="2026-12-17">Dec 17</time><span class="nk dec">Decision</span><p><a href="__ROOT__utilities/__IX__#u-ugi-electric">Pennsylvania PUC rejects a settlement and grants UGI Electric $13.2M of the $17.3M it asked for.</a></p><a class="ns" href="https://www.puc.pa.gov/pcdocs/1965014.pdf" target="_blank" rel="noopener">PA PUC order &#8599;</a></li><li><time datetime="2026-12-16">Dec 16</time><span class="nk dec">Decision</span><p><a href="__ROOT__utilities/__IX__#u-evergy-missouri-metro">Missouri PSC sets Evergy Missouri Metro&#x27;s ROE at 9.73%, against the 10.5% the company asked for.</a></p><a class="ns" href="https://www.efis.psc.mo.gov/Document/Display/902824" target="_blank" rel="noopener">MO PSC Report and Order &#8599;</a></li><li><time datetime="2026-12-15">Dec 15</time><span class="nk dec">Decision</span><p><a href="__ROOT__utilities/__IX__#u-avista-utilities">Washington UTC approves two years of Avista&#x27;s four-year plan: $84.8M of $111.0M for electric, ROE cut to 9.55%.</a></p><a class="ns" href="https://www.utc.wa.gov/avista-corporation-tariff-revisions-ue-260007-and-ug-260008-consolidated" target="_blank" rel="noopener">Washington UTC final order &#8599;</a></li><li><time datetime="2026-12-03">Dec 3</time><span class="nk dec">Decision</span><p><a href="__ROOT__utilities/__IX__#u-peoples-natural-gas">Pennsylvania PUC grants Peoples Natural Gas $85.0M of a $164.0M request, with a 9.95% ROE.</a></p><a class="ns" href="https://www.puc.pa.gov/press-release/2026/puc-approves-peoples-gas-rate-changes-significantly-smaller-than-companys-original-request-12032026" target="_blank" rel="noopener">PA PUC press release &#8599;</a></li><li><time datetime="2026-11-30">Nov 30</time><span class="nk fil">New filing</span><p><a href="__ROOT__calendar/__IX__">Duke Energy Indiana asks for $431.3M in four steps to 2030, with a 10.2% ROE.</a></p><a class="ns" href="https://indianacapitalchronicle.com/wp-content/uploads/2026/11/NEW-CAUSE_DEI_Verified-Petition_113026.pdf" target="_blank" rel="noopener">Duke Energy Indiana petition &#8599;</a></li></ol>
+ <ol class="nlist"><li><time datetime="2026-12-18">Dec 18</time><span class="nk fil">New filing</span><p><a href="__ROOT__calendar/__IX__">Consumers Energy files a new Michigan natural gas rate case asking for $216M a year.</a></p><a class="ns" href="https://www.michigan.gov/ag/news/press-releases/2026/12/18/consumers-energy-files-yet-another-natural-gas-rate-hike-request" target="_blank" rel="noopener">Michigan Attorney General &#8599;</a></li><li><time datetime="2026-12-17">Dec 17</time><span class="nk dec">Decision</span><p><a href="__ROOT__utilities/__IX__#u-ugi-electric">Pennsylvania PUC rejects a settlement and grants UGI Electric $13.2M of the $17.3M it asked for.</a></p><a class="ns" href="https://www.puc.pa.gov/pcdocs/1965014.pdf" target="_blank" rel="noopener">PA PUC order &#8599;</a></li><li><time datetime="2026-12-16">Dec 16</time><span class="nk dec">Decision</span><p><a href="__ROOT__utilities/__IX__#u-aes-ohio">Ohio PUC approves AES Ohio&#x27;s three-year plan: about $124M in 2027 against a nearly $170M ask, with a 9.5% ROE.</a></p><a class="ns" href="https://www.sec.gov/Archives/edgar/data/27430/000078725026000065/dpl-20261216.htm" target="_blank" rel="noopener">DPL Inc. 8-K &#8599;</a></li><li><time datetime="2026-12-16">Dec 16</time><span class="nk dec">Decision</span><p><a href="__ROOT__utilities/__IX__#u-evergy-missouri-metro">Missouri PSC sets Evergy Missouri Metro&#x27;s ROE at 9.73%, against the 10.5% the company asked for.</a></p><a class="ns" href="https://www.efis.psc.mo.gov/Document/Display/902824" target="_blank" rel="noopener">MO PSC Report and Order &#8599;</a></li><li><time datetime="2026-12-15">Dec 15</time><span class="nk dec">Decision</span><p><a href="__ROOT__utilities/__IX__#u-avista-utilities">Washington UTC approves two years of Avista&#x27;s four-year plan: $84.8M of $111.0M for electric, ROE cut to 9.55%.</a></p><a class="ns" href="https://www.utc.wa.gov/avista-corporation-tariff-revisions-ue-260007-and-ug-260008-consolidated" target="_blank" rel="noopener">Washington UTC final order &#8599;</a></li><li><time datetime="2026-12-03">Dec 3</time><span class="nk dec">Decision</span><p><a href="__ROOT__utilities/__IX__#u-peoples-natural-gas">Pennsylvania PUC grants Peoples Natural Gas $85.0M of a $164.0M request, with a 9.95% ROE.</a></p><a class="ns" href="https://www.puc.pa.gov/press-release/2026/puc-approves-peoples-gas-rate-changes-significantly-smaller-than-companys-original-request-12032026" target="_blank" rel="noopener">PA PUC press release &#8599;</a></li></ol>
 </div></section>
 <section class="band" id="next" data-pg="home"><div class="wrap">
  <div class="hcols hc2">
@@ -228,9 +239,16 @@ body[data-page="home"] #hsign{order:7}.hsign{background:#f4f1ec}.hsign .wrap{dis
   <a class="fcard" id="fc3" data-tool="exhibit"><b>Exhibit builder</b><span>A peer table of allowed ROEs, ready for testimony.</span><div class="fx" id="fx3"></div><em>Build an exhibit &rarr;</em></a>
  </div>
 </div></section>
+<section class="band" id="totals" data-pg="decisions"><div class="wrap">
+ <h2>National totals</h2>
+ <p class="lede">Money asked for and granted in the cases we track. These cover only our database, not every rate case in the country.</p>
+ <div class="tot" id="tot"></div>
+ <div class="scroll"><table id="toty"></table></div>
+ <p style="font-size:14px;color:var(--mute)" id="totn"></p>
+</div></section>
 <section class="band" id="decisions" data-pg="decisions"><div class="wrap">
  <h2>Decisions</h2>
- <p class="lede">Final orders from 2021 to 2026, largest utilities first. Money in $ millions per year (first year for multi-year plans). Home bill is the monthly change for a typical household where the source states it. Rows marked <span class="tag press">verify</span> rely on a news report or company summary and still need checking against the order. Gray tags mark hot topics the order deals with; click one to filter.</p>
+ <p class="lede">Final orders from 2016 to 2026, largest utilities first. Money in $ millions per year (first year for multi-year plans). Home bill is the monthly change for a typical household where the source states it. Rows marked <span class="tag press">verify</span> rely on a news report or company summary and still need checking against the order. Gray tags mark hot topics the order deals with; click one to filter.</p>
  <div class="filters">
   <input type="search" id="q" placeholder="Search utility, state, docket" aria-label="Search decisions">
   <select id="fs" aria-label="Service"><option value="">All services</option><option>Electric</option><option>Gas</option></select>
@@ -294,6 +312,30 @@ body[data-page="home"] #hsign{order:7}.hsign{background:#f4f1ec}.hsign .wrap{dis
   <li>The tax rate starts at the 21% federal rate. Enter a combined federal and state rate if the case uses one. Rate base is filled in only where a decision we hold states it, with its date; customer numbers never are. Otherwise take them from the utility's filing.</li>
  </ul>
 </div></section>
+<section class="band" id="billcalc" data-pg="tools"><div class="wrap">
+ <h2>Bill impact calculator: what an increase means per customer</h2>
+ <p class="lede">Turn a rate increase into a change per customer for homes, businesses and industry, based on how the increase is split between them. Pick a case to start from the amount the commission granted, or the amount asked in a pending case, or type your own figures.</p>
+ <form id="bform" class="xform rform" novalidate>
+  <label class="wide">Start from a case (optional)<select id="but"><option value="">None, I'll type my own figures</option></select></label>
+  <label>Increase ($ millions a year)<input id="binc" type="number" inputmode="decimal" step="any" value="100"></label>
+  <label>Typical home bill now ($ a month, optional)<input id="bbill" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 150"></label>
+ </form>
+ <p class="count" id="bsrc"></p>
+ <div class="scroll"><table class="btab" id="btab"><thead><tr><th>Customer class</th><th class="n">Share of increase (%)</th><th class="n">Customers</th><th class="n">$M a year</th><th class="n">Per customer a month</th><th class="n">Per customer a year</th></tr></thead><tbody>
+  <tr data-c="res"><td>Residential</td><td class="n"><input id="bs_res" type="number" inputmode="decimal" min="0" max="100" step="any" value="45" aria-label="Residential share of increase, percent"></td><td class="n"><input id="bc_res" type="number" inputmode="numeric" min="0" step="1" value="1000000" aria-label="Residential customers"></td><td class="n" id="bm_res"></td><td class="n" id="bpm_res"></td><td class="n" id="bpy_res"></td></tr>
+  <tr data-c="com"><td>Commercial</td><td class="n"><input id="bs_com" type="number" inputmode="decimal" min="0" max="100" step="any" value="35" aria-label="Commercial share of increase, percent"></td><td class="n"><input id="bc_com" type="number" inputmode="numeric" min="0" step="1" value="120000" aria-label="Commercial customers"></td><td class="n" id="bm_com"></td><td class="n" id="bpm_com"></td><td class="n" id="bpy_com"></td></tr>
+  <tr data-c="ind"><td>Industrial</td><td class="n"><input id="bs_ind" type="number" inputmode="decimal" min="0" max="100" step="any" value="20" aria-label="Industrial share of increase, percent"></td><td class="n"><input id="bc_ind" type="number" inputmode="numeric" min="0" step="1" value="2000" aria-label="Industrial customers"></td><td class="n" id="bm_ind"></td><td class="n" id="bpm_ind"></td><td class="n" id="bpy_ind"></td></tr>
+ </tbody><tfoot><tr><td>Total</td><td class="n" id="bs_tot"></td><td class="n" id="bc_tot"></td><td class="n" id="bm_tot"></td><td class="n" colspan="2">–</td></tr></tfoot></table></div>
+ <div class="xstats" id="bout" role="status" aria-live="polite"></div>
+ <p class="count" id="bmath"></p>
+ <ul class="method rassume">
+  <li>Each class's increase = total increase × its share. Per customer = the class's increase ÷ its number of customers, then ÷ 12 for a month.</li>
+  <li>The shares and customer numbers filled in at the start are only an example. Replace them with the case's own cost allocation (often in the rate design or revenue allocation testimony) and the customer counts in the filing.</li>
+  <li>The result is an average per customer in each class. Real bills depend on how much each customer uses and on rate design, for example how much goes on the fixed monthly charge. Large industrial customers vary most.</li>
+  <li>The increase is the base rate change for one year. Riders, fuel or gas cost charges and taxes on the bill are not included. For multi-year plans, enter each year's step separately.</li>
+  <li>Where the commission's order or release states a typical home bill change, we show it next to your result, with its source. We never estimate one ourselves.</li>
+ </ul>
+</div></section>
 <section class="band" id="exhibit" data-pg="tools"><div class="wrap">
  <h2>Exhibit builder: allowed ROE peer table</h2>
  <p class="lede">Build a peer group of decided cases and download it as a finished table with a citation for every row. Pick the states, service and years you want. Rows not yet checked against the commission's own order are left out unless you include them, and they are then marked †.</p>
@@ -325,19 +367,38 @@ body[data-page="home"] #hsign{order:7}.hsign{background:#f4f1ec}.hsign .wrap{dis
    <div class="minfo" id="minfo" aria-live="polite"><small>Hover over or tap a state.</small></div>
   </div>
  </div>
+ <p class="cmplink"><a href="__ROOT__states/__IX__#compare">See how all commissions compare &rarr;</a></p>
  <div class="grid" id="sc"></div>
 </div></section>
 
+<section class="band" id="compare" data-pg="states"><div class="wrap">
+ <h2>How commissions compare</h2>
+ <p class="lede">Plain figures for every state from the decisions we track, side by side. Click a column to sort. There is no overall score: a higher or lower number is not better or worse, and each figure can be read from either side.</p>
+ <div class="cmpctl"><label for="cpy">Decisions from<select id="cpy"><option value="2022">2022 to 2026</option><option value="2016">2016 to 2026</option></select></label><label for="cps">Service<select id="cps"><option value="">Electric and gas</option><option value="Electric">Electric</option><option value="Gas">Gas</option></select></label></div>
+ <div class="scroll"><table class="cmp" id="cmpt"></table></div>
+ <p id="cmpfew" style="font-size:14px;color:var(--mute)"></p>
+ <details class="cmpm"><summary>How we work these out, and what they can't show</summary><ul style="font-size:15px">
+  <li>A state is compared only when it has at least five decisions in the period and service chosen; the others are listed below with their count. The number of decisions is shown, and a small number under a figure means fewer decisions stated that figure.</li>
+  <li><b>Average allowed ROE</b> is the simple average of the allowed return on equity across decisions that state one.</li>
+  <li><b>ROE cut from the ask</b> is the average gap, in percentage points, between the ROE the utility asked for and the ROE allowed, where both are stated.</li>
+  <li><b>Share of ask granted</b> is the median of granted revenue divided by requested revenue.</li>
+  <li><b>Months to decide</b> is the median time from filing to decision, where we have the filing date.</li>
+  <li><b>Cases settled</b> counts full and partial settlements among decisions that say how the case ended.</li>
+  <li>The figures describe outcomes, not why they happened. A low share granted may mean utilities in that state ask for more, and a short time to decide may reflect a legal deadline. Our coverage is not complete, so some states rest on few cases.</li>
+ </ul></details>
+</div></section>
 <section class="band" id="utilities" data-pg="utilities"><div class="wrap">
  <h2>Utilities</h2>
  <p class="lede">Each utility's case history, grouped by holding company, with credit ratings and outlooks where the company discloses them. Pick one to see every decision.</p>
  <div class="grid" id="ul"></div>
+ <details class="seol"><summary>A page for each utility, A to Z</summary><ul class="cols">__SEO_UL__</ul></details>
 </div></section>
 
 <section class="band" id="commissions" data-pg="states"><div class="wrap">
  <h2>Commissions and commissioners</h2>
- <p class="lede">All 50 states and DC. Party is shown where it is public: commissioners who run for election do so on a party ticket, while for appointed commissioners we show party only where the governor's announcement, the confirmation record or the commission states it, with a link, plus who appointed them. Open a state for its commissioners.</p>
+ <p class="lede">All 50 states and DC. For each commissioner we show how they got the seat: elected commissioners with the party they ran for, appointed commissioners with who appointed them and that official's party. An appointed commissioner's own party is added only where the governor's announcement, the confirmation record or the commission states it, with a link. Open a state for its commissioners.</p>
  <div id="cl"></div>
+ <details class="seol"><summary>A page for each state</summary><ul class="cols">__SEO_SL__</ul></details>
  <p><a href="__ROOT__downloads/us-utility-commissioners.csv">Download commissioners (CSV)</a></p>
 </div></section>
 
@@ -378,7 +439,7 @@ body[data-page="home"] #hsign{order:7}.hsign{background:#f4f1ec}.hsign .wrap{dis
 
 <script>
 {
-const DEC=__DEC__, TAGS=__TAGS__, RAT=__RAT__, CAL=__CAL__, COM=__COM__;window.__D={DEC,CAL};
+const DEC=__DEC__, TAGS=__TAGS__, RAT=__RAT__, CAL=__CAL__, COM=__COM__;window.__D={DEC,CAL,COM};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=(v,d=1)=>v==null?'–':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -427,9 +488,25 @@ function capHTML(r){const fs=r.fsrc||{},src=f=>fs[f]?` <small><a href="${esc(fs[
  const why=r.roe_why?`<h4>What decided the ROE</h4><p style="font-size:14px;margin:0">${esc(r.roe_why)}${src('roe_why')}</p>`:'';
  if(!rows.length&&!why)return'';
  return `<div class="cap">${rows.length?`<h4>Cost of capital and timing</h4><dl>${rows.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}${x[2]}</dd>`).join('')}</dl>`:''}${why}<small style="color:var(--mute)">From the row's cited source unless another source is linked.</small></div>`}
+function citeText(r){const long=d=>{const[y,m,dd]=d.split('-');return new Date(y,m-1,dd||1).toLocaleDateString('en-US',dd?{month:'long',day:'numeric',year:'numeric'}:{month:'long',year:'numeric'})};
+ const dk=String(r.docket||''),unk=/to verify/i.test(dk),clean=dk.replace(/\s*\(to verify\)/i,'').trim(),none=!clean||/^n\/s/i.test(clean);
+ const pp=v=>(+v).toFixed(2)+'%',mm=v=>'$'+(+v).toLocaleString('en-US',{maximumFractionDigits:1})+' million';
+ let t=`${r.utility}, ${COMN[r.state]||r.state}${none?' (docket number not stated in our source)':', Docket No. '+clean}, decided ${long(r.date)}.`;
+ if(unk)t+=' Docket number not yet confirmed against the commission record.';
+ const f=[];if(r.appr_roe!=null)f.push(`allowed ROE ${pp(r.appr_roe)}${r.req_roe!=null?` (requested ${pp(r.req_roe)})`:''}`);
+ if(r.appr_rev!=null)f.push(`revenue change ${mm(r.appr_rev)} a year${r.req_rev!=null?` (requested ${mm(r.req_rev)})`:''}`);
+ if(r.appr_eq!=null)f.push(`equity ratio ${(+r.appr_eq).toFixed(2).replace(/\.?0+$/,'')}%`);
+ if(f.length)t+=' '+f[0][0].toUpperCase()+f.join('; ').slice(1)+'.';
+ t+=r.src_type==='press'?` Source used: ${r.src}, ${r.url}. Not yet checked against the commission's order.`:` Source: ${r.src}, ${r.url}.`;
+ t+=` Compiled by Docket & Dollar, __SITE_URL__decisions/, accessed ${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}.`;return t}
+function citeHTML(r){return `<div class="cite"><h4>Cite this decision</h4><p class="ctext">${esc(citeText(r))}</p><button type="button" class="cbtn" data-cite="${esc(r.id)}">Copy citation</button><span class="cmsg" role="status"></span>${r.src_type==='press'?'<small>This row still rests on a news report or company summary, so the citation names that source. Check the commission\'s order before relying on it.</small>':''}</div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('.cbtn');if(!b)return;const r=DEC.find(x=>String(x.id)===b.dataset.cite);if(!r)return;const t=citeText(r),m=b.nextElementSibling;
+ let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(__){}a.remove()}
+ if(!ok){const sel=getSelection(),rg=document.createRange();rg.selectNodeContents(b.previousElementSibling);sel.removeAllRanges();sel.addRange(rg)}
+ m.textContent=ok?'Copied':'Selected: press Ctrl+C or Cmd+C to copy';setTimeout(()=>m.textContent='',4000)});
 function detailHTML(r){const all=r.recs.map(x=>x[1]).concat(r.appr_roe!=null?[r.appr_roe]:[]),lo=Math.floor(Math.min(...all,9)),hi=Math.ceil(Math.max(...all,11)),X=v=>(v-lo)/(hi-lo)*100;
  const pos=r.recs.length?`<h4>Who recommended what (ROE)</h4>${r.recs.map(x=>`<div class="pos"><span>${esc(x[0])}${x[3]?`<br><small style="color:var(--mute)">witness ${esc(x[3])}</small>`:''}</span><span class="tr">${r.appr_roe!=null?`<b style="left:${X(r.appr_roe)}%"></b>`:''}<i style="left:${X(x[1])}%"></i></span><span class="v">${x[1]}%${x[2]!=null?`<br><small>${x[2]}% eq.</small>`:''}</span></div>`).join('')}${r.appr_roe!=null?`<div class="pos al"><span>Commission allowed</span><span class="tr"><b style="left:${X(r.appr_roe)}%"></b></span><span class="v">${r.appr_roe}%</span></div>`:''}<small style="color:var(--mute)">Scale ${lo}% to ${hi}%. Positions as recorded in the order.</small>`:'';
- return `<div class="cols${r.recs.length?'':' one'}"><div><h4>Summary</h4><p style="font-size:14px;margin:0">${esc(summary(r))}</p>${r.issues.length?`<ul style="font-size:14px">${r.issues.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}<small style="color:var(--mute)">Written by Docket &amp; Dollar from the <a href="${esc(r.url)}">cited source</a>.</small></div><div>${pos}</div></div>${capHTML(r)}`}
+ return `<div class="cols${r.recs.length?'':' one'}"><div><h4>Summary</h4><p style="font-size:14px;margin:0">${esc(summary(r))}</p>${r.issues.length?`<ul style="font-size:14px">${r.issues.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}<small style="color:var(--mute)">Written by Docket &amp; Dollar from the <a href="${esc(r.url)}">cited source</a>.</small></div><div>${pos}</div></div>${capHTML(r)}${citeHTML(r)}`}
 document.addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const row=b.closest('table').querySelector('#dx-'+b.dataset.x);if(!row)return;row.hidden=!row.hidden;b.setAttribute('aria-expanded',String(!row.hidden))});
 // decisions table
 const st=[...new Set(DEC.map(r=>r.state))].sort((a,b)=>SN[a].localeCompare(SN[b]));
@@ -613,9 +690,10 @@ function drawMap(){const m=$('#mm').value,[lab,fmt,has]=MF[m];
  for(const [k,v] of vals){const p=document.querySelector(`#map path[data-s="${k}"]`);p.setAttribute('class',v==null?'na':'q'+bin(v));p.dataset.v=v==null?'':fmt(v)}
  $('#mleg').innerHTML=`<svg viewBox="0 0 136 10" preserveAspectRatio="none" style="width:100%;height:10px">${[0,1,2,3,4].map(i=>`<rect class="q${i}" x="${i*27.4}" width="26" height="10"></rect>`).join('')}</svg>`;
  $('#mlab').innerHTML=nums.length?`<span>${fmt(lo)}</span><span>${fmt(hi)}</span>`:'';}
+const MNOTE={SD:"Based on two small cases. Most settlements here don't publish an ROE."};
 function mInfo(k){if(!k){return}const rows=DEC.filter(r=>r.state===k),x=rows.length?stats(rows):null,m=$('#mm').value,p=document.querySelector(`#map path[data-s="${k}"]`);
  document.querySelectorAll('#map path.hl').forEach(e=>e.classList.remove('hl'));p&&p.classList.add('hl');
- $('#minfo').innerHTML=`<h3>${esc(SN[k]||k)}</h3>${p&&p.dataset.v?`<span class="big">${esc(p.dataset.v)}</span><small>${esc(MF[m][0])}</small>`:'<small>Not enough decisions yet for this measure.</small>'}${x?`<small style="margin-top:6px">${x.n} decision${x.n>1?'s':''} tracked${x.roe!=null?' · avg ROE '+x.roe.toFixed(2)+'%':''}</small>`:''}<small style="margin-top:6px"><a href="#s-${k}">Open scorecard →</a></small>`}
+ $('#minfo').innerHTML=`<h3>${esc(SN[k]||k)}</h3>${p&&p.dataset.v?`<span class="big">${esc(p.dataset.v)}</span><small>${esc(MF[m][0])}</small>${m==='roe'&&MNOTE[k]?`<small style="margin-top:6px;color:var(--mute)">${esc(MNOTE[k])}</small>`:''}`:'<small>Not enough decisions yet for this measure.</small>'}${x?`<small style="margin-top:6px">${x.n} decision${x.n>1?'s':''} tracked${x.roe!=null?' · avg ROE '+x.roe.toFixed(2)+'%':''}</small>`:''}<small style="margin-top:6px"><a href="#s-${k}">Open scorecard →</a></small>`}
 $('#map').addEventListener('pointerover',e=>{const p=e.target.closest('path');if(p)mInfo(p.dataset.s)});
 $('#map').addEventListener('focusin',e=>{const p=e.target.querySelector?.('path');if(p)mInfo(p.dataset.s)});
 $('#mm').addEventListener('input',()=>{drawMap();const h=document.querySelector('#map path.hl');if(h)mInfo(h.dataset.s)});drawMap();
@@ -628,7 +706,13 @@ const fmtT=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)?fmtD(s):/^\d{4}-\d{2}$/.test(s)?mY(s
 const termTxt=p=>{if(p.name==='Vacant')return '<span style="color:var(--mute)">Seat vacant</span>';if(!p.start&&!p.end)return '<span style="color:var(--mute)">Not published</span>'+(p.term_note?`<br><small style="color:var(--mute)">${esc(p.term_note)}</small>`:'')+(p.term_note?srcA(p.term_src,'source'):'');
  const t0=new Date().toISOString().slice(0,10),past=!p.end_est&&/^\d{4}-\d{2}/.test(p.end||'')&&p.end<t0;
  return `${p.start&&p.end?`${fmtT(p.start)} to ${fmtT(p.end)}`:p.end?`Term ends ${fmtT(p.end)}`:`From ${fmtT(p.start)}`}${p.end_est?' (est.)':''}${past?'<br><small style="color:var(--red)">Term has ended; still serving until a successor takes office</small>':''}${p.term_note?`<br><small style="color:var(--mute)">${esc(p.term_note)}</small>`:''}${srcA(p.term_src,'source')}${p.term_law?srcA(p.term_law,'term length'):''}`};
-const peopleTable=c=>`<div class="scroll"><table class="stack"><thead><tr><th>Commissioner</th><th>Party</th><th>Appointed by</th><th>Term</th></tr></thead><tbody>${c.people.map(p=>`<tr><td>${esc(p.name)}${p.chair?' (chair)':''}</td><td>${party(p.party)}${srcA(p.party_src,'source')}${p.role?`<br><small style="color:var(--mute)">${esc(p.role)}</small>${srcA(p.role_src,'source')}`:''}</td><td>${apptd(p)}</td><td>${termTxt(p)}</td></tr>`).join('')}</tbody></table></div>`;
+const hseat=(p,c)=>{const pty=p.party==='Unaffiliated'?'Independent':p.party,known=['Republican','Democrat','Independent'].includes(pty);
+ if(p.name==='Vacant'||p.party==='Seat vacant')return '<span style="color:var(--mute)">Seat vacant</span>';
+ if(!p.by){if(pty==='Republican'||pty==='Democrat')return `Elected, ${party(pty)}${srcA(p.party_src,'source')}`;
+  const sel=String(c.sel||'');return /appointed/i.test(sel)?'Appointed by the governor':/elected/i.test(sel)?'Elected':'–'}
+ const b=String(p.by),how=/^Elected by /.test(b)?esc(b.replace(/^Elected by General/,'Elected by the General')):/^(SC|Virginia) General Assembly$/.test(b)?'Elected by the '+esc(b):/^Appointed/.test(b)?esc(b):/^Jointly/.test(b)?'Appointed '+esc(b[0].toLowerCase()+b.slice(1)):'Appointed by '+esc(b);
+ return `${how}${p.by_party?' ('+esc(p.by_party)+')':''}${srcA(p.by_src,'source')}${known&&p.party_src?`<br><small>Own party: ${party(pty)}</small>${srcA(p.party_src,'source')}`:''}`};
+const peopleTable=c=>`<div class="scroll"><table class="stack"><thead><tr><th>Commissioner</th><th>How they got the seat</th><th>Term</th></tr></thead><tbody>${c.people.map(p=>`<tr><td>${esc(p.name)}${p.chair?' (chair)':''}</td><td>${hseat(p,c)}${p.role?`<br><small style="color:var(--mute)">${esc(p.role)}</small>${srcA(p.role_src,'source')}`:''}</td><td>${termTxt(p)}</td></tr>`).join('')}</tbody></table></div>`;
 $('#cl').innerHTML=COM.map(c=>`<details class="com"><summary><b>${esc(c.state)}</b><span>${esc(c.name)}</span><span>${c.seats} seats</span></summary><div class="in"><p>${esc(c.sel)}. <a href="${esc(c.web)}">Commission website</a> · <a href="#s-${c.code}">State page</a></p>${peopleTable(c)}</div></details>`).join('');
 
 // detail views
@@ -826,5 +910,78 @@ dispatchEvent(new Event('resize'));})();</script>
 
 
 })();</script>
+<script>(()=>{if(!window.__D||!document.getElementById('bform'))return;const $=i=>document.getElementById(i);const {DEC,CAL}=window.__D;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fd=s=>{if(!s)return '';const[y,m,d]=s.split('-');return new Date(y,m-1,d||1).toLocaleDateString('en-US',d?{month:'short',day:'numeric',year:'numeric'}:{month:'short',year:'numeric'})};
+const n=i=>{const v=parseFloat($(i).value);return isFinite(v)?v:null};
+const M=m=>{const a=Math.abs(m),s=m<0?'−':'';return s+(a>=1000?'$'+(a/1000).toFixed(2)+' billion':a>=1?'$'+a.toFixed(1)+' million':'$'+Math.round(a*1e6).toLocaleString('en-US'))};
+const D2=v=>(v<0?'−':'')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const cite=(x,what)=>`${what} (<a href="${esc(x.url)}" target="_blank" rel="noopener">source</a>)${x.src_type==='press'?' <span class="tag press">verify</span>':''}`;
+// ---------- bill impact ----------
+{const by={};for(const x of DEC){if(x.appr_rev==null)continue;const k=x.ukey+'|'+x.service;if(!by[k]||x.date>by[k].date)by[k]=x}
+ const opts=[];for(const x of Object.values(by))opts.push({k:'d|'+x.ukey+'|'+x.service,t:`${x.utility} (${x.state}, ${x.service.toLowerCase()}): granted ${fd(x.date)}`,x,dec:1});
+ for(const c of CAL)if(c.req_rev!=null)opts.push({k:'p|'+c.utility+'|'+c.service+'|'+c.filed,t:`${c.utility} (${c.state}, ${c.service.toLowerCase()}): pending, asked`,x:c,dec:0});
+ opts.sort((a,b)=>a.t.localeCompare(b.t));
+ const g1=document.createElement('optgroup'),g2=document.createElement('optgroup');g1.label='Decided cases';g2.label='Pending cases';
+ for(const o of opts){const e=document.createElement('option');e.value=o.k;e.textContent=o.t;(o.dec?g1:g2).append(e)}$('but').append(g1,g2);
+ const C=['res','com','ind'];
+ $('but').addEventListener('change',()=>{const o=opts.find(o=>o.k===$('but').value);if(!o){$('bsrc').innerHTML='';run();return}
+  const x=o.x;let h;
+  if(o.dec){$('binc').value=x.appr_rev;h=cite(x,`Increase granted: $${x.appr_rev}M a year, ${fd(x.date)} decision`);
+   h+=x.bill!=null?`. The source states a typical home bill change of <b>${D2(x.bill)} a month</b>${x.bill_note?' ('+esc(x.bill_note)+')':''}.`:'. The source does not state a typical home bill change.'}
+  else{$('binc').value=x.req_rev;h=cite(x,`Increase asked: $${x.req_rev}M a year, filed ${fd(x.filed)}`)+'. Not yet decided.'}
+  $('bsrc').innerHTML=h+' Class shares and customer numbers are not in our database: enter them from the filing.';run()});
+ function run(){const inc=n('binc'),bill=n('bbill');let st=0,ct=0,mt=0;const out={};
+  for(const c of C){const s=n('bs_'+c),cu=n('bc_'+c);st+=s||0;ct+=cu||0;
+   if(inc==null||s==null){['bm_','bpm_','bpy_'].forEach(p=>$(p+c).textContent='–');continue}
+   const m=inc*s/100;mt+=m;$('bm_'+c).textContent=M(m).replace(' million','M').replace(' billion','bn');
+   if(cu>0){const py=m*1e6/cu;out[c]=py/12;$('bpm_'+c).textContent=D2(py/12);$('bpy_'+c).textContent=D2(py)}else{$('bpm_'+c).textContent='–';$('bpy_'+c).textContent='–'}}
+  $('bs_tot').textContent=Math.round(st*10)/10+'%';$('bs_tot').classList.toggle('bad',Math.abs(st-100)>0.05);$('bc_tot').textContent=ct.toLocaleString('en-US');$('bm_tot').textContent=inc==null?'–':M(mt).replace(' million','M').replace(' billion','bn');
+  if(inc==null){$('bout').innerHTML='<p>Enter the increase to see the result.</p>';$('bmath').textContent='';return}
+  let h='';
+  if(Math.abs(st-100)>0.05)h+=`<div class="warn"><small>Check the shares</small><b>They add up to ${Math.round(st*10)/10}%, not 100%</b></div>`;
+  if(out.res!=null)h+=`<div><small>Average home, per month</small><b>${D2(out.res)}</b></div>`;
+  if(out.res!=null&&bill>0)h+=`<div><small>Change on a ${D2(bill)} monthly home bill</small><b>${(out.res/bill*100).toFixed(1)}%</b></div>`;
+  if(out.com!=null)h+=`<div><small>Average business, per month</small><b>${D2(out.com)}</b></div>`;
+  if(out.ind!=null)h+=`<div><small>Average industrial customer, per month</small><b>${D2(out.ind)}</b></div>`;
+  $('bout').innerHTML=h;
+  const s=n('bs_res'),cu=n('bc_res');
+  $('bmath').textContent=(s!=null&&cu>0)?`Homes: $${inc.toLocaleString('en-US')}M × ${s}% ÷ ${cu.toLocaleString('en-US')} customers ÷ 12 = ${D2(out.res)} a month.`:''}
+ $('bform').addEventListener('input',run);$('btab').addEventListener('input',run);$('bform').addEventListener('submit',e=>e.preventDefault());run()}
+})();</script>
+<script>(()=>{if(!window.__D)return;const {DEC,CAL}=window.__D,$=i=>document.getElementById(i);
+const med=a=>{a=a.filter(x=>x!=null&&isFinite(x)).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+const avg=a=>{a=a.filter(x=>x!=null&&isFinite(x));return a.length?a.reduce((x,y)=>x+y,0)/a.length:null};
+const usd=m=>m>=1000?'$'+(m/1000).toFixed(m>=10000?1:2)+' billion':'$'+Math.round(m).toLocaleString('en-US')+' million';
+const SN={};(window.__D.COM||[]).forEach(c=>SN[c.code]=c.state);
+// --- How commissions compare
+if($('cmpt')){
+ const COLS=[['state','State',0],['n','Decisions',1],['roe','Average allowed ROE',1],['cut','ROE cut from the ask',1],['share','Share of ask granted',1],['months','Months to decide',1],['settled','Cases settled',1]];
+ let key='roe',dir=-1;
+ const fmt={n:v=>String(v),roe:v=>v.toFixed(2)+'%',cut:v=>v.toFixed(2)+' pts',share:v=>Math.round(v)+'%',months:v=>v.toFixed(1),settled:v=>Math.round(v)+'%'};
+ const draw=()=>{const y=$('cpy').value,sv=$('cps').value,by={};
+  for(const r of DEC){if(r.date<y||(sv&&r.service!==sv))continue;(by[r.state]=by[r.state]||[]).push(r)}
+  const rows=[],few=[];
+  for(const st of Object.keys(SN))if(!by[st]||by[st].length<5)few.push({state:st,name:SN[st],n:(by[st]||[]).length});
+  for(const [st,rs] of Object.entries(by)){if(rs.length<5)continue
+   const roes=rs.map(r=>r.appr_roe).filter(x=>x!=null),cuts=rs.filter(r=>r.req_roe!=null&&r.appr_roe!=null).map(r=>r.req_roe-r.appr_roe),sh=rs.map(r=>r.share).filter(x=>x!=null),mo=rs.map(r=>r.months).filter(x=>x!=null),oc=rs.filter(r=>r.outcome&&r.outcome!=='Not stated');
+   rows.push({state:st,n:rs.length,roe:avg(roes),roe_n:roes.length,cut:avg(cuts),cut_n:cuts.length,share:med(sh),share_n:sh.length,months:med(mo),months_n:mo.length,settled:oc.length?100*oc.filter(r=>/settled/i.test(r.outcome)&&!/litigated/i.test(r.outcome)).length/oc.length:null,settled_n:oc.length})}
+  const mx={};for(const c of COLS)if(c[2])mx[c[0]]=Math.max(...rows.map(r=>r[c[0]]??-Infinity));
+  rows.forEach(r=>r.name=SN[r.state]||r.state);rows.sort((a,b)=>key==='state'?dir*a.name.localeCompare(b.name):(a[key]==null)-(b[key]==null)||dir*((a[key]??0)-(b[key]??0))||a.state.localeCompare(b.state));
+  const cell=(r,k)=>{const v=r[k];if(v==null)return '<td class="n">–</td>';const nn=r[k+'_n'];return `<td class="n">${fmt[k](v)}${nn!=null&&nn<r.n?`<small>${nn} of ${r.n}</small>`:''}${k===key&&mx[k]>0?`<span class="cmpbar" aria-hidden="true"><i style="width:${Math.max(2,100*v/mx[k])}%"></i></span>`:''}</td>`};
+  $('cmpt').innerHTML=`<thead><tr><th class="rk">#</th>${COLS.map(c=>`<th${c[2]?' class="n"':''} aria-sort="${c[0]===key?(dir>0?'ascending':'descending'):'none'}"><button type="button" data-k="${c[0]}">${c[1]}</button></th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr><td class="rk">${r[key]==null?'–':i+1}</td><td><a href="#s-${r.state}">${r.name}</a></td>${COLS.slice(1).map(c=>cell(r,c[0])).join('')}</tr>`).join('')}${few.length?`<tr class="cmpsep"><th colspan="${COLS.length+1}" scope="rowgroup">Fewer than five decisions in this period</th></tr>`:''}${few.sort((a,b)=>a.name.localeCompare(b.name)).map(r=>`<tr><td class="rk">–</td><td><a href="#s-${r.state}">${r.name}</a></td><td class="n">${r.n}</td><td colspan="${COLS.length-2}" style="color:var(--mute)">Too few recent decisions to compare</td></tr>`).join('')}</tbody>`;
+  $('cmpfew').textContent='';
+  $('cmpt').querySelectorAll('th button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k===key)dir=-dir;else{key=k;dir=k==='state'?1:-1}draw()})};
+ $('cpy').onchange=draw;$('cps').onchange=draw;draw();if(location.hash==='#compare')addEventListener('load',()=>setTimeout(()=>$('compare').scrollIntoView(),300))}
+// --- National totals
+if($('tot')){const yr=DEC.reduce((m,r)=>r.date>m?r.date:m,'').slice(0,4);
+ const pend=CAL.filter(c=>c.req_rev!=null),pa=pend.reduce((s,c)=>s+c.req_rev,0);
+ const yd=DEC.filter(r=>r.date.startsWith(yr)),both=yd.filter(r=>r.req_rev>0&&r.appr_rev!=null),ask=both.reduce((s,r)=>s+r.req_rev,0),got=both.reduce((s,r)=>s+r.appr_rev,0);
+ const er=avg(yd.filter(r=>r.service==='Electric').map(r=>r.appr_roe)),gr=avg(yd.filter(r=>r.service==='Gas').map(r=>r.appr_roe));
+ $('tot').innerHTML=`<div><b>${usd(pa)}</b><small>a year asked for in the ${pend.length} pending cases we track${CAL.length>pend.length?` (${CAL.length-pend.length} more don't state an amount)`:''}</small></div><div><b>${usd(got)}</b><small>a year granted in ${yr} decisions, of ${usd(ask)} asked (${Math.round(100*got/ask)}%), across the ${both.length} decisions that state both</small></div><div><b>${er!=null?er.toFixed(2)+'%':'–'} / ${gr!=null?gr.toFixed(2)+'%':'–'}</b><small>average allowed ROE in ${yr}, electric / gas</small></div>`;
+ const ys=[...new Set(DEC.map(r=>r.date.slice(0,4)))].sort().reverse();
+ $('toty').innerHTML=`<thead><tr><th>Year</th><th class="n">Decisions tracked</th><th class="n">Asked</th><th class="n">Granted</th><th class="n">Share granted</th><th class="n">Average allowed ROE</th></tr></thead><tbody>${ys.map(y=>{const d=DEC.filter(r=>r.date.startsWith(y)),b=d.filter(r=>r.req_rev>0&&r.appr_rev!=null),a=b.reduce((s,r)=>s+r.req_rev,0),g=b.reduce((s,r)=>s+r.appr_rev,0),ro=avg(d.map(r=>r.appr_roe));return `<tr><td>${y}</td><td class="n">${d.length}</td><td class="n">${a?usd(a):'–'}</td><td class="n">${a?usd(g):'–'}</td><td class="n">${a?Math.round(100*g/a)+'%':'–'}</td><td class="n">${ro!=null?ro.toFixed(2)+'%':'–'}</td></tr>`}).join('')}</tbody>`;
+ $('totn').textContent='Asked and granted count only decisions that state both amounts, per year (the first year for multi-year plans). Coverage before 2021 is thinner, so earlier years are not comparable with recent ones.'}
+})()</script>
 </body>
 </html>

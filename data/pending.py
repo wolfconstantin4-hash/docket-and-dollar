@@ -314,6 +314,82 @@ _S.update({
  "PU-26-52": dict(events=[_e("2026-04-01", "interim", "Interim rates start, refundable", *_xq)], sched_note="No hearing schedule found yet."),
 })
 
+# Pending cases batch 4, collected Dec 22, 2026. Same placement as pending-01.
+_rw = ("Rocky Mountain Power application, May 12, 2026", "https://wyofile.com/wp-content/uploads/RMP-rate-hike-request-to-WyPSC-May-2026.pdf")
+CAL += [
+ dict(state="WY", utility="Rocky Mountain Power (Wyoming)", holding="PacifiCorp (Berkshire Hathaway Energy)", service="Electric", docket="n/s", filed="2026-05-12", req_rev=70.5, req_roe=9.7,
+      due_basis="no date published", due=None, due_note="No decision date found; company wants new rates from Mar 15, 2027",
+      notes="An 8.8% rise overall: $68.3M from Mar 15, 2027 and a net $2.2M from Apr 1, 2027. The company asks for a 50% equity share and a 7.56% overall return. Its ROE today is 9.5%.",
+      src=_rw[0], url=_rw[1]),
+]
+_S.update({
+ "n/s|Rocky Mountain Power (Wyoming)": dict(events=[_e("2027-03-15", "rates", "Company's requested start for new rates", *_rw, est=True)],
+      sched_note="Hearing dates not found yet."),
+})
+
+# Pending cases batch 5, collected Dec 22, 2026. Same placement as pending-01.
+_ea = ("Entergy Arkansas rate case page", "https://www.entergyarkansas.com/ratecase2026")
+_eb = ("Entergy filing summary, Oct 2026", "https://s201.q4cdn.com/714390239/files/doc_downloads/2026/10/v2/E-AR-base-rate-case-filing.pdf")
+_sp = ("Spire 8-K, Nov 2, 2026", "https://www.sec.gov/Archives/edgar/data/0001126956/000119312526443825/sr-20261102.htm")
+_se = ("Sempra 8-K, Jun 15, 2026", "https://www.sec.gov/Archives/edgar/data/0001032208/000103220826000037/sempra-20260615.htm")
+_sd = ("SDG&E rate case page", "https://sdge.com/GRC")
+_mi = ("Citizens Utility Board update, Dec 3, 2026", "https://www.citizensutilityboard.org/blog/2026/12/03/update-on-rate-hike-battles-before-the-illinois-commerce-commission-icc/")
+_mf = "Filed Mar 20, 2026. The Citizens Utility Board argues for a 9.45%% ROE and a cut of about %s."
+CAL += [
+ dict(state="AR", utility="Entergy Arkansas", holding="Entergy", service="Electric", docket="26-001-U", filed="2026-02-27", req_rev=44.6, req_roe=9.7,
+      due_basis="company target", due="2026-12-31", due_note="Company expected a decision in Dec 2026; none found by Dec 22, 2026",
+      notes="First full rate case in ten years. It would also fold the yearly formula rate plan charges into base rates. The company shows almost no change for homes overall and about 7% more for small businesses.", src=_ea[0], url=_ea[1]),
+ dict(state="CA", utility="San Diego Gas & Electric", holding="Sempra", service="Electric", docket="A.26-06-015", filed="2026-06-15", req_rev=280.0, req_roe=None,
+      due_basis="company request", due="2027-12-31", due_note="Company asked for a proposed decision by the end of 2027", cur_note="ROE is set in California's separate cost-of-capital case",
+      notes="2028 general rate case covering electric and gas. Asks for about $3.8B in 2028, $280M (8.1%) more than its 2027 estimate. A typical home would pay about $14.03 more a month for electricity and $8.45 more for gas.", src=_sd[0], url=_sd[1]),
+ dict(state="CA", utility="Southern California Gas", holding="Sempra", service="Gas", docket="A.26-06-014", filed="2026-06-15", req_rev=None, req_roe=None,
+      due_basis="company request", due="2027-12-31", due_note="Company asked for a proposed decision by the end of 2027", cur_note="ROE is set in California's separate cost-of-capital case",
+      notes="2028 general rate case. Asks for a $5.096B revenue requirement in 2028, then 6.2%, 5.8% and 5.5% more in the next three years. An average home would pay about $5.67 more a month in 2028.", src=_se[0], url=_se[1]),
+ dict(state="MO", utility="Spire Missouri", holding="Spire Inc.", service="Gas", docket="GR-2027-0075", filed="2026-11-02", req_rev=228.0, req_roe=10.5,
+      due_basis="11-month legal deadline", due="2027-10-02", due_note="Estimate: Missouri's 11-month deadline from filing",
+      notes="Of the $228M, $57M would already be collected through a pipe replacement charge, so $171M is new. The company asks for a 55% equity share and a $5.1B rate base.", src=_sp[0], url=_sp[1]),
+ dict(state="IL", utility="MidAmerican Energy (Illinois)", holding="Berkshire Hathaway Energy", service="Electric", docket="26-0331", filed="2026-03-20", req_rev=26.1, req_roe=10.25,
+      due_basis="consumer group estimate", due="2027-02-15", due_note="Expected around mid-February 2027 (Citizens Utility Board)", notes=_mf % "28% ($7.25M)", src=_mi[0], url=_mi[1]),
+ dict(state="IL", utility="MidAmerican Energy (Illinois gas)", holding="Berkshire Hathaway Energy", service="Gas", docket="26-0332", filed="2026-03-20", req_rev=7.5, req_roe=10.5,
+      due_basis="consumer group estimate", due="2027-02-15", due_note="Expected around mid-February 2027 (Citizens Utility Board)", notes=_mf % "31% ($2.3M)", src=_mi[0], url=_mi[1]),
+]
+_S.update({
+ "26-001-U": dict(events=[_e("2026-11-04", "hearings", "Evidentiary hearing (Nov 4–5), Little Rock", *_ea), _e("2027-01-01", "rates", "Company's target for new rates", *_eb, est=True)], sched_note="The commission has not published a decision date we could find."),
+ "A.26-06-015": dict(events=[_e("2026-12-09", "comment", "Virtual public hearings (Dec 9–10)", *_sd), _e("2028-01-01", "rates", "Requested start for new rates", *_se, est=True)], sched_note="No commission schedule found yet."),
+ "A.26-06-014": dict(events=[_e("2028-01-01", "rates", "Requested start for new rates", *_se, est=True)], sched_note="No commission schedule found yet."),
+ "GR-2027-0075": dict(events=[_e("2027-10-01", "rates", "New rates expected by October 2027", *_sp, est=True)], sched_note="Hearings are not scheduled yet."),
+ "26-0331": dict(events=[], sched_note="A decision is expected around mid-February 2027."),
+ "26-0332": dict(events=[], sched_note="A decision is expected around mid-February 2027."),
+})
+
+# Pending cases batch 6, collected Dec 23, 2026. Same placement as pending-01.
+_ew = ("WKTN, notice of public hearings", "https://wktn.com/featured/public-hearings-scheduled-on-enbridge-gas-ohio-rate-increase-application/")
+_eq = ("Enbridge third quarter 2026 report", "https://newsfile.futunn.com/public/NN-PersistNoticeAttachment/7781/20261106/911_CSA_SEDAR_PLUS_NOTICE_RECORD_ID_2542608_en-us_0.pdf")
+_cg = ("Brakey Energy, Ohio energy report, Oct 2026", "https://www.brakeyenergy.com/ohio-energy-report-october/")
+CAL += [
+ dict(state="OH", utility="Enbridge Gas Ohio", holding="Enbridge", service="Gas", docket="25-1097-GA-AIR", filed="2025-12-31", req_rev=163.1, req_roe=None,
+      due_basis="company expectation", due="2027-03-31", due_note="Company expects a decision by the end of March 2027",
+      notes="A September 2026 settlement with commission staff and business customers would raise rates by about $145M, with a 9.59% ROE and a 52.87% equity share. The state consumer advocate opposes it. Staff had supported $113M to $129M.", src=_ew[0], url=_ew[1]),
+ dict(state="OH", utility="Columbia Gas of Ohio", holding="NiSource", service="Gas", docket="26-0965-GA-AIR", filed="2026-10-19", req_rev=158.8, req_roe=10.25,
+      due_basis="no date published", due=None, due_note="No decision date published; the company wants new rates from January 2028",
+      notes="A three-year plan: $158.8M (9.37%) in 2028, $103.2M in 2029 and $89.3M in 2030, after folding three surcharges into base rates.", src=_cg[0], url=_cg[1]),
+]
+_S.update({
+ "25-1097-GA-AIR": dict(events=[dict(d="2026-09-29", stage="hearings", what="Evidentiary hearing, Columbus", src=_ew[0], url=_ew[1]), dict(d="2027-03-01", stage="rates", what="New rates expected to start", src=_eq[0], url=_eq[1], est=True)], sched_note="The commission has not published a decision date."),
+ "26-0965-GA-AIR": dict(events=[dict(d="2028-01-01", stage="rates", what="Requested start for new rates", src=_cg[0], url=_cg[1], est=True)], sched_note="Hearings are not scheduled yet."),
+})
+
+# Pending cases batch 7, collected Dec 23, 2026. Same placement as pending-01.
+_dn = ("Dominion Energy North Carolina, public notice", "https://www.dominionenergy.com/-/media/content/rates-and-tariffs/pdfs/north-carolina/notice-of-application-for-general-rate-increase-and-public-hearings.pdf")
+_dh = ("North Carolina Utilities Commission hearing calendar", "https://www.ncuc.gov/hearings/hearings.html")
+CAL += [
+ dict(state="NC", utility="Dominion Energy North Carolina", holding="Dominion Energy", service="Electric", docket="E-22, Sub 765", filed="2026-04-30", req_rev=36.818, req_roe=10.5,
+      due_basis="company expectation", due="2027-02-28", due_note="The company's notice expects a decision in January or February 2027",
+      notes="The company asked for about 12% more. It planned to charge the new rates from December 1, 2026, with refunds if the commission allows less.", src=_dn[0], url=_dn[1]),
+]
+_S.update({
+ "E-22, Sub 765": dict(events=[dict(d="2026-11-20", stage="hearings", what="Expert witness hearing, Raleigh", src=_dh[0], url=_dh[1]), dict(d="2027-03-01", stage="rates", what="Final rates expected to start", src=_dn[0], url=_dn[1], est=True)], sched_note="The commission has not published a decision date."),
+})
 for _c in CAL:
     _k = _c["docket"] if _c["docket"] != "n/s" else "n/s|" + _c["utility"]
     _c.update(sched_checked="2026-12-22", events=[], sched_note="")

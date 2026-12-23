@@ -300,5 +300,75 @@
   "lo": 9.79,
   "hi": 10.23,
   "basis": "recent allowed ROE, ND, all services: 9.85% (last 4 decisions); 10.85% asked less typical cut of 55 bp (ND, all services)"
+ },
+ "WY|Rocky Mountain Power (Wyoming)|filed 2026-05-12": {
+  "made": "2026-12-23",
+  "pred": 9.22,
+  "lo": 9.07,
+  "hi": 9.62,
+  "basis": "recent allowed ROE, WY electric: 9.50% (last 3 decisions); 9.70% asked less typical cut of 75 bp (US electric)"
+ },
+ "AR|Entergy Arkansas|26-001-U": {
+  "made": "2026-12-23",
+  "pred": 9.34,
+  "lo": 9.19,
+  "hi": 9.81,
+  "basis": "recent allowed ROE, AR, all services: 9.73% (last 4 decisions); 9.70% asked less typical cut of 75 bp (US electric)"
+ },
+ "CA|San Diego Gas & Electric|A.26-06-015": {
+  "made": "2026-12-23",
+  "pred": 10.0,
+  "lo": 9.85,
+  "hi": 10.15,
+  "basis": "recent allowed ROE, CA electric: 10.00% (last 5 decisions)"
+ },
+ "CA|Southern California Gas|A.26-06-014": {
+  "made": "2026-12-23",
+  "pred": 9.9,
+  "lo": 9.75,
+  "hi": 10.05,
+  "basis": "recent allowed ROE, CA gas: 9.90% (last 4 decisions)"
+ },
+ "MO|Spire Missouri|GR-2027-0075": {
+  "made": "2026-12-23",
+  "pred": 9.62,
+  "lo": 9.4,
+  "hi": 9.8,
+  "basis": "recent allowed ROE, US gas: 9.48% (last 5 decisions); 10.50% asked less typical cut of 75 bp (US gas)"
+ },
+ "IL|MidAmerican Energy (Illinois)|26-0331": {
+  "made": "2026-12-23",
+  "pred": 8.69,
+  "lo": 8.54,
+  "hi": 8.9,
+  "basis": "recent allowed ROE, IL electric: 8.72% (last 5 decisions); 10.25% asked less typical cut of 160 bp (IL electric)"
+ },
+ "IL|MidAmerican Energy (Illinois gas)|26-0332": {
+  "made": "2026-12-23",
+  "pred": 9.65,
+  "lo": 9.46,
+  "hi": 9.8,
+  "basis": "recent allowed ROE, IL gas: 9.48% (last 5 decisions); 10.50% asked less typical cut of 68 bp (IL gas)"
+ },
+ "OH|Enbridge Gas Ohio|25-1097-GA-AIR": {
+  "made": "2026-12-23",
+  "pred": 9.74,
+  "lo": 9.59,
+  "hi": 9.89,
+  "basis": "recent allowed ROE, OH, all services: 9.74% (last 4 decisions)"
+ },
+ "OH|Columbia Gas of Ohio|26-0965-GA-AIR": {
+  "made": "2026-12-23",
+  "pred": 9.62,
+  "lo": 9.47,
+  "hi": 9.8,
+  "basis": "recent allowed ROE, OH, all services: 9.74% (last 4 decisions); 10.25% asked less typical cut of 75 bp (US gas)"
+ },
+ "NC|Dominion Energy North Carolina|E-22, Sub 765": {
+  "made": "2026-12-23",
+  "pred": 9.8,
+  "lo": 9.65,
+  "hi": 9.95,
+  "basis": "recent allowed ROE, NC electric: 9.80% (last 5 decisions); 10.50% asked less typical cut of 70 bp (NC electric)"
  }
 }
