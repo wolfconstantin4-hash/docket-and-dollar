@@ -2084,4 +2084,62 @@ UPD += [
       set=dict(filed="2025-07", bill=5.69, bill_note="67.3 ccf/month home, +6.81%", appr_rb=377.6),
       fsrc=dict(appr_rb=("Atmos Energy analyst update, July 2026", "https://s201.q4cdn.com/158157484/files/doc_presentations/2026/Jul/02/Jul26-Analyst-Update.pdf"))),
 ]
+# Updates 19, Dec 23, 2026: blanks filled from orders. Needs data-update-21 (batch-22 rows).
+_av = ("Washington UTC Order 08, Dec 20, 2024", "https://apiproxy.utc.wa.gov/cases/GetDocument?docID=1674&year=2024&docketNumber=240006")
+_ca = ("Washington UTC Order 05, Feb 24, 2025", "https://apiproxy.utc.wa.gov/cases/GetDocument?docID=1043&year=2024&docketNumber=240008")
+_cp = ("CenterPoint Energy second-quarter 2024 presentation", "https://www.sec.gov/Archives/edgar/data/1130310/000113031024000094/q2earningspresentationvf.htm")
+_cn = ("New York PSC order, May 19, 2021", "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7BBAA0010F-A876-43A5-AA99-24726289FD8F%7D")
+_avs = dict(req_roe=10.4, appr_roe=9.8, req_eq=48.5, appr_eq=48.5, req_cod=4.99, appr_cod=4.99, req_ror=7.61, appr_ror=7.32, filed="2024-01-18")
+UPD += [
+ dict(key=("WA", "Electric", "UE-240006", "2024-12-20"), set=dict(_avs), fsrc={k: _av for k in _avs}),
+ dict(key=("WA", "Gas", "UG-240007", "2024-12-20"), set=dict(_avs), fsrc={k: _av for k in _avs}),
+ dict(key=("WA", "Gas", "n/s", "2025-02-24"), utility="Cascade Natural Gas", was=dict(docket="n/s"),
+      set=dict(docket="UG-240008", req_roe=10.5, appr_roe=9.5, req_eq=50.285, appr_eq=49.5, req_ror=7.894, appr_ror=7.185, filed="2024-03-29"),
+      fsrc={k: _ca for k in ("docket", "req_roe", "appr_roe", "req_eq", "appr_eq", "req_ror", "appr_ror", "filed")}),
+ dict(key=("TX", "Gas", "OS-23-00015513", "2024-06-25"),
+      was=dict(note="Covers Houston, Texas Coast, South Texas and Beaumont/East Texas. The commission's bulletin confirms the final order but gives no figures."),
+      set=dict(req_rev=5.0, req_roe=10.5, appr_roe=9.8, req_eq=60.6, appr_eq=60.6, req_cod=4.8, appr_cod=4.8,
+               note="Covers Houston, Texas Coast, South Texas and Beaumont/East Texas. The return and equity share are the settlement's, as the company reports them. The amount granted is not stated."),
+      fsrc={k: _cp for k in ("req_rev", "req_roe", "appr_roe", "req_eq", "appr_eq", "req_cod", "appr_cod")}),
+ dict(key=("NY", "Gas", "20-G-0101", "2021-05-19"),
+      was=dict(src_type="press", src="Corning Natural Gas 8-K, July 2021", url="https://www.sec.gov/Archives/edgar/data/1582244/000117494721000673/form8k-26440_cng.htm",
+               outcome="Not stated", note="The company sued over four cuts that the commission made because of the pandemic."),
+      set=dict(src_type="order", src=_cn[0], url=_cn[1], outcome="Fully litigated", req_rev=6.256, appr_rev=-0.766, req_roe=10.2, req_eq=50.77, appr_eq=48.0, appr_rb=69.117,
+               note="Base rates were cut $0.766M, but an expiring tax credit makes the net effect +$0.505M (+1.77%). Staff had recommended 8.45%.")),
+]
+# Updates 20, Dec 23, 2026: blanks filled. Needs data-update-22.
+_ns=("Eversource 8-K exhibit (SEC), Oct 30, 2020","https://www.sec.gov/Archives/edgar/data/72741/000110465920122603/tm2034838d2_ex99-1.htm")
+_sl="https://www.stlawrencegas.com/wp-content/uploads/2026/02/Order-Adopting-Terms-of-a-Joint-Proposal-1-22-26.pdf"
+_bh=("Black Hills Corp. earnings release (SEC), Q1 2025","https://www.sec.gov/Archives/edgar/data/1130464/000095017025066115/bkh-ex99.htm")
+_aq=("Algonquin quarterly report, Q3 2025","https://s25.q4cdn.com/253745149/files/doc_financials/2025/q3/AQN-2025-Q3-Financials.pdf")
+UPD += [
+ dict(key=("MA","Gas","D.P.U. 19-120","2020-10-30"),set=dict(appr_rev=23.0,appr_roe=9.9,appr_eq=54.77),fsrc=dict(appr_rev=_ns,appr_roe=_ns,appr_eq=_ns)),
+ dict(key=("NY","Gas","n/s (Liberty St. Lawrence 2024 gas case)","2026-01-22"),
+  was=dict(docket="n/s (Liberty St. Lawrence 2024 gas case)",outcome="Not stated",src_type="release",src="NY DPS release, Jan 2026",url="https://dps.ny.gov/news/psc-cuts-liberty-gas-rate-request"),
+  set=dict(docket="24-G-0668",outcome="Settled",src_type="order",src="NY PSC order, Jan 22, 2026",url=_sl,req_roe=9.9,req_eq=48.0,appr_eq=46.0,req_ror=7.27,appr_ror=6.97,appr_rb=50.62,filed="2024-11-27",bill=3.01,bill_note="home heating customer, first year, before catch-up charges",
+   note="Three-year plan: $1.09M more in year two and $1.12M in year three. Equity share rises to 47%, then 48%. The company later raised its ask to $2.33M.")),
+ dict(key=("CO","Electric","24AL-0275E","2025-03-12"),was=dict(note="Ask reduced to $25M in rebuttal. ROE not stated in the release."),
+  set=dict(appr_ror=6.9,filed="2024-06-14",note="Ask reduced to $25M in rebuttal. The company reports an ROE range of 9.3% to 9.5% and an equity range of 47% to 49%, with no single figure. A May 2025 rehearing raised the increase to $17.5M."),
+  fsrc=dict(appr_ror=_bh,filed=_bh)),
+ dict(key=("MO","Gas","GR-2018-0013","2018-06-06"),set=dict(appr_roe=9.8),fsrc=dict(appr_roe=("MO PSC order, Jun 6, 2018","https://efis.psc.mo.gov/Document/Display/141376"))),
+ dict(key=("NH","Electric","DE 23-039","2025-04-24"),set=dict(appr_rev=5.5),fsrc=dict(appr_rev=_aq)),
+]
+# Updates 21, Dec 23, 2026: blanks filled, WI and MN. Needs data-update-22 with round 22.
+_mg=("MGE Energy investor update, Nov 2025","https://www.mgeenergy.com/MGEEnergy/media/Library/documents/financial-updates/20251107-financial-update.pdf")
+_c3=("Citizens Utility Board of Wisconsin","https://cubwi.org/mge-rate-hike-for-2024/")
+_c5=("Citizens Utility Board of Wisconsin","https://cubwi.org/mge-proposed-rate-hike-for-2026-2027/")
+_q=("MGE Energy quarterly report (SEC), 2026","https://www.sec.gov/Archives/edgar/data/1161728/000119312526446283/R32.htm")
+_x=("Judge's report on the settlement, GR-23-413","https://mn.gov/cah/assets/2500-39704-northern-states-power-company-xcel-rate-increase-puc-report_tcm19-650610.pdf")
+_p=("Judge's report on the settlement, GR-21-435","https://mn.gov/oah/assets/25000-38009-application-centerpoint-energy-for-authority-to-increase-natural-gas-rates_tcm19-528231.pdf")
+_r=("Judge's report on the settlement, GR-23-173","https://mn.gov/oah/assets/2500-39699-centerpoint-rate-increase-report_tcm19-669397.pdf")
+UPD += [
+ dict(key=("WI","Electric","n/s (MGE 2024-25 rates)","2023-11-03"),was=dict(docket="n/s (MGE 2024-25 rates)"),
+  set=dict(docket="3270-UR-125",req_rev=18.5,appr_eq=56.13,appr_rb=1185.6,filed="2023-04"),fsrc=dict(docket=_c3,req_rev=_c3,filed=_c3,appr_eq=_mg,appr_rb=_mg)),
+ dict(key=("WI","Electric","3270-UR-126","2025-11-20"),set=dict(req_rev=24.7,req_roe=10.0,appr_roe=9.8,appr_eq=56.09,appr_rb=1346.2),fsrc=dict(req_rev=_c5,req_roe=_c5,appr_roe=_q,appr_eq=_mg,appr_rb=_mg)),
+ dict(key=("WI","Gas","3270-UR-126 (gas)","2025-11-20"),set=dict(req_rev=5.7,req_roe=10.0,appr_roe=9.8,appr_eq=56.09,appr_rb=375.6),fsrc=dict(req_rev=_c5,req_roe=_c5,appr_roe=_q,appr_eq=_mg,appr_rb=_mg)),
+ dict(key=("MN","Gas","n/s (2023-24 gas case)","2025-02-13"),was=dict(docket="n/s (2023-24 gas case)"),
+  set=dict(docket="G-002/GR-23-413",req_roe=10.2,appr_roe=9.6,req_ror=7.48,appr_ror=7.16,filed="2023-11-01"),fsrc=dict(docket=_x,req_roe=_x,appr_roe=_x,req_ror=_x,appr_ror=_x,filed=_x)),
+ dict(key=("MN","Gas","G-008/GR-21-435","2022-08-18"),set=dict(req_roe=10.2,appr_roe=9.39,req_ror=7.06,appr_ror=6.65,filed="2021-11-01"),fsrc=dict(req_roe=_p,appr_roe=_p,req_ror=_p,appr_ror=_p,filed=_p)),
+ dict(key=("MN","Gas","G-008/GR-23-173","2025-05-29"),set=dict(req_ror=7.55,appr_ror=7.07),fsrc=dict(req_ror=_r,appr_ror=_r)),
+]
 # ---- new updates go above this line ----
