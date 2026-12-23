@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="Docket &amp; Dollar is a free database of US utility rate case decisions: requested versus allowed return on equity, revenue asked versus granted, equity ratios and settled or litigated outcomes for electric and gas utilities, each linked to the commission's own order or release. Also a calendar of pending cases, state scorecards, utility pages and a directory of every state utility commission and its commissioners. Like a rate case database or regulatory tracker, set in black and white with a vermilion chart.">
+<meta name="description" content="__DESC__">
+<link rel="canonical" href="__CANON__">
+<meta property="og:url" content="__CANON__">
+<meta property="og:type" content="website">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESC__">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#0b0b0b,#f3efec);--mute:light-dark(#5a5a5a,#b3aba6);--line:light-dark(#e2e2e2,#2e2623);--red:light-dark(#ff4a1c,#ff6a3d);--redInk:light-dark(#fff,#120d0b);--soft:light-dark(#fff1ec,#2a1610);--gas:light-dark(#0b0b0b,#f3efec);--water:light-dark(#8a8a8a,#8f8580)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5.4vw,56px)}h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:16px;padding-bottom:10px;border-bottom:4px solid var(--ink)}.signup h2{border-color:var(--red)}h3{font-size:22px}
+a{color:inherit}p{margin:0 0 12px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--line)}
+.lede{color:var(--mute);max-width:68ch;margin-bottom:20px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;gap:18px;align-items:center;min-height:56px;flex-wrap:wrap}
+.brand{font:800 22px "Sofia Sans Condensed",sans-serif;text-decoration:none;white-space:nowrap}.bwrap{display:flex;align-items:center;gap:14px;margin-right:auto;min-width:0}.slogan{font:800 20px/1.1 "Sofia Sans Condensed",sans-serif;color:var(--red);border-left:2px solid var(--ink);padding-left:16px;white-space:nowrap;letter-spacing:.01em}nav a[href$="#email"]{background:var(--red);color:var(--redInk);padding:8px 14px;border-radius:4px;border-bottom:0;align-self:center}nav a[href$="#email"]:hover{filter:brightness(.92)}@media(max-width:1020px){.slogan{font-size:17px;padding-left:12px}}@media(max-width:700px){.bwrap{flex-direction:column;align-items:flex-start;gap:3px}.slogan{display:block;border:0;padding:0 0 0 20px;font-size:16px}nav a[href$="#email"]{padding:6px 10px}}
+.brand i{display:inline-block;width:12px;height:12px;background:var(--red);margin-right:8px}
+nav.scroll{display:flex;gap:20px;white-space:nowrap;font-size:16px;scrollbar-width:none}nav.scroll::-webkit-scrollbar{display:none}nav a{text-decoration:none;font-weight:700;padding:14px 0 11px;border-bottom:3px solid transparent;transition:color .15s,border-color .15s}nav a:hover{border-bottom-color:var(--line)}.fh{position:fixed;z-index:4;overflow:hidden;background:var(--bg);border-bottom:2px solid var(--ink,#111);box-shadow:0 2px 6px rgba(0,0,0,.06);display:none}.fh table{margin:0;table-layout:fixed}.fh th{cursor:default;box-sizing:border-box}.hcols{display:grid;grid-template-columns:1fr 1fr;gap:48px}.hlist{list-style:none;margin:0 0 12px;padding:0}.hlist li{padding:12px 0;border-bottom:1px solid var(--line)}.hlist b{display:block}.hlist small{color:var(--mute)}.more{font-weight:700}.hgo{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:40px}.hgo a{display:block;padding:18px;border:1px solid var(--line);text-decoration:none}.hgo a b{display:block;font-size:18px;margin-bottom:4px}.hgo a span{color:var(--mute);font-size:14px}.hgo a:hover{border-color:var(--ink)}@media(max-width:720px){.hcols{grid-template-columns:1fr;gap:24px}}.intro{padding:clamp(28px,5vw,56px) 0 clamp(20px,3vw,32px);border-bottom:1px solid var(--line)}.intro .kick{color:var(--red);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;margin:0 0 10px}.intro h1{font-size:clamp(34px,5.6vw,60px);line-height:1.04;max-width:18ch;margin:0}.intro .sub{font-size:clamp(17px,1.6vw,20px);max-width:56ch;margin:14px 0 0;color:var(--mute)}.hero h2.hl{font-size:clamp(26px,3.4vw,40px);line-height:1.08;margin:0}.dd{display:flex;flex:none}.dd>.ddb{flex:none}.ddb{display:inline-flex;align-items:center;gap:6px}.ddb i{width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}.ddb[aria-expanded="true"] i{transform:translateY(1px) rotate(-135deg)}
+.ddm{position:fixed;z-index:20;background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--red);box-shadow:0 12px 32px rgba(0,0,0,.14);min-width:300px;max-width:calc(100vw - 24px);padding:6px;white-space:normal}.ddm[hidden]{display:none}
+.ddm a{display:block;padding:10px 12px;border:0;border-radius:4px;text-decoration:none;font-weight:400}.ddm a b{display:block;font-weight:700;font-size:15px}.ddm a span{display:block;font-size:13px;color:var(--mute);margin-top:2px;line-height:1.35}.ddm a:hover,.ddm a:focus{background:var(--soft);outline:none}.ddm a:focus-visible{outline:2px solid var(--red);outline-offset:-2px}.ddm a.all{border-top:1px solid var(--line);border-radius:0 0 4px 4px;margin-top:4px}.ddm a.all b{font-size:14px;color:var(--red)}
+.rform label.wide{grid-column:1/-1;max-width:520px}.rform input{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px}.rform input:focus{outline:2px solid var(--red);outline-offset:-1px}.rassume{margin-top:14px}
+.dx .cap{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.dx .cap dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:0 0 8px;font-size:14px}.dx .cap dt{color:var(--mute)}.dx .cap dd{margin:0}
+#decisions .filters{display:grid;grid-template-columns:minmax(220px,1.5fr) repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}#decisions .filters>*{width:100%;margin:0;min-height:44px;font-size:15px}@media(max-width:900px){#decisions .filters{grid-template-columns:1fr 1fr}#decisions .filters>#q{grid-column:1/-1}}#dt td{padding-top:12px;padding-bottom:12px}#dt th{font-size:13px}#dt td.dd8{white-space:nowrap;font-weight:600;font-size:14px}#dt a.un{font-weight:700;font-size:15.5px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:4px}#dt a.un:hover,#dt a.un:focus-visible{color:var(--red);text-decoration-color:var(--red)}#dt td small.dn{display:block;margin-top:4px;line-height:1.45;max-width:46em;color:var(--mute)}#dt td.n b{font-weight:700}#dt td.n{white-space:nowrap}#dt td.bl small{display:block;max-width:12em;margin-left:auto;font-size:12px;line-height:1.35;white-space:normal}#dt td.src{font-size:13px;max-width:12em}#dt .tg{display:block;margin-top:6px}#dt .mo{display:block;margin-top:8px}#dt .dash{color:var(--mute)}@media(max-width:720px){#dt td{padding-top:5px;padding-bottom:5px}#dt td.src,#dt td.bl,#dt td.bl small{max-width:none;margin-left:0}#dt td.bl small{white-space:normal}#dt tr:not(.dx){padding:10px 0}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body[data-page="home"] main#home{display:flex;flex-direction:column}body[data-page="home"] #lead{order:1}body[data-page="home"] #email{order:2}body[data-page="home"] #scorecards{order:3}body[data-page="home"] #next{order:4}body[data-page="home"] #hfeat{order:5}body[data-page="home"] #method{order:6}
+body[data-page="home"] #scorecards #sc{display:none}body[data-page="home"] #method li:nth-child(n+3){display:none}
+.lead{border-top:0;padding-top:clamp(28px,4vw,52px)}.lead h1{font-size:clamp(32px,4.6vw,54px);line-height:1.05;max-width:20ch;margin:0}.lead .sub{font-size:clamp(16px,1.5vw,19px);color:var(--mute);max-width:60ch;margin:14px 0 22px}
+.hsearch{position:relative;max-width:720px}.hsbox{display:flex;border:2px solid var(--ink);background:var(--bg)}.hsbox input{flex:1;min-width:0;border:0;font:17px "Instrument Sans",sans-serif;padding:14px 16px;background:transparent;color:var(--ink);min-height:54px}.hsbox input:focus{outline:none}.hsbox:focus-within{border-color:var(--red)}.hsbox button{border:0;background:var(--red);color:var(--redInk);font:700 16px "Instrument Sans",sans-serif;padding:0 22px;cursor:pointer}
+#hql{position:absolute;z-index:15;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.14);max-height:360px;overflow:auto}#hql li{padding:9px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;border-radius:4px}#hql li small{color:var(--mute);white-space:nowrap}#hql li[aria-selected="true"],#hql li:hover{background:var(--soft)}#hql li.none{cursor:default;color:var(--mute)}
+.kstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:30px;border-top:3px solid var(--ink)}.kstrip>div{padding:14px 16px 4px 0}.kstrip b{display:block;font:800 clamp(28px,3.4vw,40px)/1.05 "Sofia Sans Condensed",sans-serif}.kstrip small{color:var(--mute);font-size:13px;display:block;margin-top:4px;max-width:18em}
+@media(max-width:700px){.kstrip{grid-template-columns:1fr 1fr}.kstrip>div:nth-child(-n+2){border-bottom:1px solid var(--line);padding-bottom:12px}.hsbox button{padding:0 14px}}
+.fcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}@media(max-width:900px){.fcards{grid-template-columns:1fr}}
+.fcard{display:flex;flex-direction:column;padding:20px;border:1px solid var(--line);border-top:4px solid var(--red);text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s}.fcard:hover{border-color:var(--ink);border-top-color:var(--red);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.fcard>b{font:800 22px "Sofia Sans Condensed",sans-serif}.fcard>span{color:var(--mute);font-size:14px;margin:4px 0 14px}.fcard em{font-style:normal;font-weight:700;color:var(--red);margin-top:auto;padding-top:14px}
+.fx{background:var(--soft);padding:12px 14px;font-size:13px;line-height:1.45}.fx .q{color:var(--mute)}.fx .a{font:800 24px/1.1 "Sofia Sans Condensed",sans-serif;display:block;margin:4px 0 2px}.fx table{width:100%;border-collapse:collapse}.fx td{padding:3px 0;border-bottom:1px solid var(--line)}.fx td.n{text-align:right;font-weight:700}.fx tr:last-child td{border-bottom:0}
+.ebar{background:var(--ink);color:var(--bg)}.ebar .wrap{display:flex;align-items:center;justify-content:center;gap:16px;min-height:44px;padding-block:6px}.ebar p{margin:0;font-size:14px}.ebar b{font-weight:700}.ebar span{opacity:.85}.ebtn{background:var(--red);color:var(--redInk);border:0;font:700 14px "Instrument Sans",sans-serif;padding:7px 14px;border-radius:4px;cursor:pointer;white-space:nowrap}.ebtn:hover{filter:brightness(.92)}@media(max-width:700px){.ebar span{display:none}.ebar .wrap{justify-content:space-between;min-height:40px;gap:10px}.ebar p{font-size:13px}.ebtn{padding:6px 12px;font-size:13px}}#edlg{border:0;border-top:4px solid var(--red);padding:28px 24px 22px;max-width:min(560px,calc(100vw - 24px));width:100%;background:var(--bg);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.3)}#edlg::backdrop{background:rgba(0,0,0,.45)}#edlg h2{margin:0 0 6px;font-size:26px}#edlg p{color:var(--mute);margin:0 0 16px}#edlg .x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:var(--ink)}body[data-page="home"] #email{display:none!important}
+.lead .wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:clamp(28px,4vw,56px);align-items:center}.lead .kstrip{margin-top:0;grid-template-columns:1fr 1fr;border-top:0;border-left:3px solid var(--ink);padding-left:clamp(16px,2vw,28px);row-gap:6px}.lead .kstrip>div{padding:8px 12px 8px 0;border:0}.lead .kstrip b{font-size:clamp(26px,2.6vw,36px)}.lead .kstrip small{font-size:12.5px}.lead{padding-bottom:clamp(24px,3vw,40px)}.lead h1{font-size:clamp(32px,4vw,50px)}.lead .sub{margin:12px 0 18px}@media(max-width:900px){.lead .wrap{grid-template-columns:1fr;gap:18px}.lead .kstrip{border-left:0;border-top:2px solid var(--ink);padding-left:0;padding-top:6px}.lead .kstrip>div{padding:6px 10px 4px 0}.lead .kstrip>div:nth-child(-n+2){border-bottom:0}.lead .kstrip b{font-size:26px}.lead .kstrip small{font-size:12px;margin-top:2px}}
+nav a.on{color:var(--red);border-bottom-color:var(--red)}section[id]{scroll-margin-top:64px}@media(max-width:899px){nav.scroll{font-size:15px;gap:18px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}section[id]{scroll-margin-top:96px}header.top .wrap{row-gap:0;min-height:0;padding-top:6px}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);min-height:min(78vh,680px)}
+.hero .copy{padding:clamp(32px,5vw,64px) max(4vw,16px);display:flex;flex-direction:column;justify-content:center}
+.hero .copy p{font-size:17px;max-width:46ch;margin-top:16px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.big{font-size:clamp(34px,4.6vw,52px)}.figs small{display:block;font-size:13px;color:var(--mute);line-height:1.3}
+.hero .pic{background:var(--red);color:var(--redInk);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:flex-end}
+.pic h3{font:600 15px "Instrument Sans",sans-serif;margin-bottom:4px}.pic .sub{font-size:13px;opacity:.85;margin-bottom:10px}
+#dumb{width:100%;display:block}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero .pic{min-height:420px}}
+.signup{background:var(--ink);color:var(--bg)}.signup.band{padding-top:22px;padding-bottom:22px}.signup h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px;padding-bottom:6px}
+.signup .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.signup form{display:flex;gap:8px;flex-wrap:wrap}.signup input{flex:1 1 220px;font:16px inherit;padding:12px 14px;min-height:48px;border:2px solid var(--bg);background:transparent;color:inherit}
+.signup button,.btn{font:600 16px "Instrument Sans",sans-serif;min-height:48px;padding:0 20px;border:0;background:var(--red);color:var(--redInk);cursor:pointer}
+.signup .wrap>div>iframe{width:100%;height:120px;border:0;background:transparent}.signup [hidden]{display:none!important}.signup .bh-embed{min-height:56px}.signup .bh-alt{font-size:14px;margin:8px 0 0;opacity:.85}.signup .bh-alt a{color:inherit}.signup .msg{font-size:14px;margin-top:8px;min-height:1.4em}
+@media(max-width:720px){.signup .wrap{grid-template-columns:minmax(0,1fr)}}
+.xform{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px}.xform label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}.xform label.ck{flex-direction:row;align-items:center;gap:8px;grid-column:1/-1;color:var(--ink);font-size:14px}.xform input[type=checkbox]{width:20px;height:20px;accent-color:var(--red)}
+.xstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:14px}.xstats>div{background:var(--bg);padding:12px 14px}.xstats small{display:block;color:var(--mute);font-size:12px}.xstats b{font:800 26px "Sofia Sans Condensed",sans-serif}.xstats>p{background:var(--bg);padding:12px 14px;margin:0}
+.xwrap{max-height:540px;overflow:auto;border-bottom:1px solid var(--line)}.xwrap thead th{position:sticky;top:0;background:var(--bg)}#xtab td{white-space:nowrap}#xtab td:nth-child(2),#xtab td:nth-child(9){white-space:normal;min-width:12em}
+@media(max-width:700px){.xstats>div:last-child:nth-child(odd){grid-column:1/-1}}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+select,input[type=search]{font:16px "Instrument Sans",sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--ink);background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mute);border-bottom:1px solid var(--ink)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border:1px solid var(--line);white-space:nowrap}.tag.press{border-color:var(--red);color:var(--red)}td.pr b{color:var(--red);font-size:1.15em}td.pr small{color:var(--mute)}.tag.est{font-size:11px;margin-top:3px;cursor:help}a.xl{display:inline-block;background:var(--red);color:#fff;font-weight:600;padding:9px 16px;text-decoration:none;margin-right:12px}a.xl:hover{background:#000}p.dl{margin-top:16px}.plan{display:grid;grid-template-columns:1fr 1.4fr;gap:32px;margin-top:28px}.plan h3{font-size:16px;margin:0 0 8px}#pissues{padding-left:18px;font-size:14px;margin:0}#pissues li{margin-bottom:6px}#ppeer{font-size:13px}#ppeer td,#ppeer th{white-space:nowrap}@media(max-width:800px){.plan{grid-template-columns:1fr}}.card small.rt{display:block;margin-top:6px;color:var(--ink,inherit);font-weight:600}.usmap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;align-items:start;margin:8px 0 36px}.usmap svg{width:100%;height:auto;display:block}.usmap path{stroke:var(--bg);stroke-width:1;cursor:pointer;transition:opacity .15s}.usmap path:hover,.usmap path.hl{stroke:var(--ink);stroke-width:1.5}.usmap path.na{fill:var(--line)}.q0{fill:light-dark(#ffd9cc,#4a1d10)}.q1{fill:light-dark(#ffab91,#7a2c14)}.q2{fill:light-dark(#ff7a52,#b83e1a)}.q3{fill:light-dark(#e5481f,#ff6a3d)}.q4{fill:light-dark(#a92f10,#ffb59c)}.mside label{display:block;font-size:13px;color:var(--mute)}.mside select{width:100%;margin:4px 0 16px}.mleg{display:flex;gap:2px;margin:6px 0 4px}.mleg i{flex:1;height:10px}.mleg i.na{background:var(--line)}.mlab{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}.minfo{margin-top:20px;border-top:1px solid var(--line);padding-top:12px;min-height:7em}.minfo h3{margin:0 0 4px;font-size:18px}.minfo .big{font-size:32px}.minfo small{display:block;color:var(--mute)}@media(max-width:800px){.usmap{grid-template-columns:minmax(0,1fr)}}p.note{font-size:13px;color:var(--mute)}#calt tr.dx>td{white-space:normal}.cn{width:100%}.cn h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em}.cn p{margin:0 0 6px;font-size:15px;line-height:1.5}.cn small{color:var(--mute)}.cn h4.nx{margin-top:12px}.cn ul.nx{margin:2px 0 6px;padding-left:18px;font-size:14.5px;line-height:1.5}.cn ul.nx a{font-size:12px;margin-left:4px}.cn p.nxn{font-size:14px;color:var(--mute)}.cn small.nxc{display:inline-block;margin-bottom:6px}#calt td,#calt th{white-space:nowrap}.calctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:4px 0 12px;font-size:14px}.calctl select{margin-left:6px}#ccount{color:var(--mute)}.tlkey{margin-left:auto;color:var(--mute);font-size:12.5px;display:flex;align-items:center;gap:4px}.tlkey i{margin-left:8px}.tl{display:inline-flex;align-items:center;gap:9px;margin:3px 0 5px;position:relative;padding:0 1px}.tl::before{content:'';position:absolute;left:4px;right:4px;top:50%;height:2px;margin-top:-1px;background:var(--line)}.tl i,.tlkey i{position:relative;display:inline-block;width:12px;height:12px;border-radius:50%;box-sizing:border-box;flex:none;background:var(--bg,Canvas)}.tl i.d,.tlkey i.d{background:var(--red);border:2px solid var(--red)}.tl i.f,.tlkey i.f{border:2px solid var(--red)}.tl i.e,.tlkey i.e{border:2px dotted var(--ink)}.tl i.u,.tlkey i.u{border:2px solid var(--line);width:8px;height:8px;margin:0 2px}td.tlc small{display:block;color:var(--mute);font-size:12px}td.tlc{min-width:12em;white-space:normal!important}td.tlc b.ws{font-size:14px}.pbar{height:6px;background:var(--line);margin:5px 0 4px;max-width:150px}.pbar span{display:block;height:100%;background:var(--red)}ol.steps{margin:2px 0 8px;padding-left:20px;font-size:14px;line-height:1.6}ol.steps li span{color:var(--mute);font-size:12.5px;margin-left:4px}ol.steps li.done span{color:var(--red)}.cn p.par{font-size:14px;color:var(--mute)}@media(max-width:720px){.tlkey{margin-left:0}}#calt th:nth-child(2),#calt td:nth-child(2){min-width:0}#calt td.pr small{margin-left:4px}#calt td.due small{color:var(--mute);font-weight:400;font-size:12px}button.tag.topic{font:inherit;font-size:11.5px;margin-top:4px;background:light-dark(#f1f1f1,#222);color:inherit;border-color:transparent;cursor:pointer}button.tag.topic:hover{border-color:var(--red)}
+.cut{color:var(--red);font-weight:600}
+.count{font-size:13px;color:var(--mute);margin:8px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--bg);padding:18px;text-decoration:none;display:block}.card:hover{background:var(--soft)}
+.card .big{font-size:36px}.card small{color:var(--mute);font-size:13px}.card h3{margin-bottom:8px}
+.meter{height:8px;background:var(--line);margin:6px 0 2px}.meter i{display:block;height:100%;background:var(--red)}
+.cal{display:grid;gap:0}.cal .row{display:grid;grid-template-columns:8em minmax(0,1fr) 7em;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.cal .when{font:800 22px "Sofia Sans Condensed",sans-serif}.cal small{display:block;color:var(--mute);font-size:13px}
+@media(max-width:600px){.cal .row{grid-template-columns:minmax(0,1fr)}}
+#roechart,#spchart{width:100%;display:block}.legend{font-size:13px;color:var(--mute)}
+details.com{border-bottom:1px solid var(--line)}details.com summary{cursor:pointer;padding:12px 0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) 4em;gap:12px;list-style:none;align-items:baseline}
+details.com summary::-webkit-details-marker{display:none}details.com summary b{font-weight:600}details.com summary span{color:var(--mute);font-size:14px}
+details.com[open] summary b{color:var(--red)}details.com .in{padding:0 0 16px}
+@media(max-width:600px){details.com summary{grid-template-columns:minmax(0,1fr)}}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:start}
+.calc label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}.calc label select,.calc label input{display:block;width:100%;margin-top:4px}
+.calc input[type=number]{font:16px "Instrument Sans",sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--ink);background:var(--bg);color:var(--ink)}
+.out{background:var(--red);color:var(--redInk);padding:clamp(20px,3vw,32px)}.out .big{font-size:clamp(40px,6vw,64px)}.out p{margin:4px 0 16px}.out small{font-size:13px;opacity:.9}
+.out .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:720px){.calc{grid-template-columns:minmax(0,1fr)}}
+td.bl{white-space:normal;min-width:9em;max-width:12em}#dt td:nth-child(2),.view table td:nth-child(2){min-width:14em}
+.more{font:600 12px "Instrument Sans",sans-serif;border:1px solid var(--ink);background:var(--bg);color:var(--ink);padding:3px 8px;margin-top:6px;cursor:pointer;min-height:28px}
+tr.dx>td{background:var(--soft);padding:16px 18px}.dx .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.cols.one{grid-template-columns:minmax(0,1fr)}.dx h4{font:600 14px "Instrument Sans",sans-serif;margin:0 0 6px}.dx ul{margin:6px 0 0;padding-left:18px}.dx li{margin-bottom:4px}
+.pos{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:13px;margin-bottom:3px}.pos .tr{position:relative;height:14px;border-bottom:1px solid var(--line)}.pos .tr i{position:absolute;top:2px;width:10px;height:10px;border-radius:50%;background:var(--ink);transform:translateX(-5px)}.pos .tr b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--red)}.pos.al{color:var(--red);font-weight:600}.pos .v{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:720px){.dx .cols{grid-template-columns:minmax(0,1fr)}tr.dx{display:block!important}#calt tr.dx{display:table-row!important}#calt tr.dx[hidden],tr.dx[hidden]{display:none!important}#calt .cn{position:sticky;left:18px;width:calc(100vw - 72px)}#calt td:first-child,#calt th:first-child{position:sticky;left:0;background:var(--bg,Canvas);z-index:1;white-space:normal;min-width:9em}#calt tr.dx>td:first-child{background:var(--soft)}}
+.party-r{color:var(--red)}a.src{font-size:.8em;color:var(--mute)}.view{display:none}.view.on{display:block}
+.back{display:inline-block;margin-bottom:18px;font-size:15px}
+.method li{margin-bottom:6px}
+footer{background:var(--ink);color:var(--bg);font-size:14px}footer .wrap{padding-block:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:32px}
+footer h3{font-size:20px;margin-bottom:8px}footer p{opacity:.85}
+@media(max-width:720px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>main#home>section[data-pg]{display:none}__PAGECSS__{display:block}</style>
+</head>
+<body data-page="__PAGE__">
+<div class="ebar" id="ebar"><div class="wrap"><p><b>Free weekly rate case email</b><span>: new decisions, filings and ROEs every Monday</span></p><button type="button" class="ebtn" aria-haspopup="dialog" aria-controls="edlg">Sign up free</button></div></div>
+<dialog id="edlg" aria-labelledby="edh"><button type="button" class="x" aria-label="Close">&times;</button><h2 id="edh">The weekly rate case email</h2><p>New decisions, new filings and the week's ROE numbers, every Monday. Free, and you can unsubscribe at any time.</p><div id="eslot"></div></dialog>
+<header class="top"><div class="wrap">
+ <div class="bwrap"><a class="brand" href="__HOME__"><i></i>Docket &amp; Dollar</a><span class="slogan">Your free source for US utility rate case data</span></div>
+ <nav class="scroll" aria-label="Pages">__NAV__</nav>
+</div></header>
+
+<main id="home" class="view on">
+<section class="band lead" id="lead" data-pg="home"><div class="wrap">
+ <div class="lcol"><h1>See what utilities asked for, and what they got</h1>
+ <p class="sub">US electric and gas rate case decisions, pending cases and the commissioners who decide them, each figure linked to the order or release behind it.</p>
+ <form class="hsearch" id="hsf" role="search" autocomplete="off">
+  <label for="hq" class="vh">Search a utility, state or docket</label>
+  <div class="hsbox"><input id="hq" type="search" placeholder="Search a utility, state or docket" role="combobox" aria-autocomplete="list" aria-controls="hql" aria-expanded="false"><button type="submit">Search</button></div>
+  <ul id="hql" role="listbox" aria-label="Matches" hidden></ul>
+ </form></div>
+ <div class="kstrip">
+  <div><b id="k1">–</b><small id="k1s">median share of requested revenue granted</small></div>
+  <div><b id="k2">–</b><small>average allowed ROE</small></div>
+  <div><b id="k3">–</b><small id="k3s">decisions</small></div>
+  <div><b id="k4">–</b><small>pending cases tracked</small></div>
+ </div>
+</div></section>
+<section class="band signup" id="email" data-pg="all"><div class="wrap">
+ <div><h2>The weekly rate case email</h2><p>New decisions, new filings and the week's ROE numbers, every Monday. Free.</p></div>
+ <div>__SIGNUP_EMBED__<form id="sform" novalidate><input id="semail" type="email" placeholder="you@company.com" aria-label="Email address" autocomplete="email"><button>Sign me up</button></form><p class="msg" id="smsg" role="status"></p></div>
+</div></section>
+<section class="band" id="calendar" data-pg="calendar"><div class="wrap">
+ <h2>Rate case calendar</h2>
+ <p class="lede">Pending cases, one per row: the ROE each utility has now, what it is asking for, and our estimate of what it will get. Expected decision is the date the commission must or is expected to rule by; "est." means we worked it out from the state's legal deadline. Status shows how far each case has got and what happens next; open Notes for every step, its date and the sources.</p>
+ <div class="calctl"><label>State <select id="cst"><option value="">All states</option></select></label><label>Sort by <select id="csort"><option value="due">Expected decision</option><option value="utility">Utility</option><option value="state">State</option><option value="filed">Filed, newest first</option></select></label><span id="ccount"></span></div>
+ <div class="scroll"><table id="calt"><thead><tr><th>Utility</th><th>Expected decision</th><th>Status</th><th>State</th><th>Service</th><th>Filed</th><th class="n">Asked $M</th><th class="n">Current ROE</th><th class="n">ROE asked</th><th class="n">Predicted ROE</th><th>Docket</th></tr></thead><tbody id="cal"></tbody></table></div>
+ <p class="note">Current ROE is the ROE allowed in the utility's last rate decision; where none is stated, the cell says why. Predicted ROE is our estimate, not advice; the small figures are its range. It blends the state's recent allowed ROEs, the utility's ask less the typical cut, and staff and intervenor recommendations once filed. The range is where most past decisions in that group fell. We keep each first estimate and will score them against the final orders. <a href="#method">How we estimate</a></p>
+ <p class="dl"><a class="xl" href="__ROOT__downloads/docket-and-dollar-database.xlsx" download>Download the full database (Excel)</a> <a href="__ROOT__downloads/us-pending-rate-cases.csv">or pending cases as CSV</a></p>
+</div></section>
+
+<section class="hero" data-pg="none">
+ <div class="copy">
+  <h2 id="headline" class="hl">Utilities asked for more than commissions gave</h2>
+  <p>Every recent US rate case decision in one free table: what each utility asked for, what the state commission allowed, and the order behind it. Electric and gas, with pending cases, state scorecards and the commissioners who vote.</p>
+  <div class="figs">
+   <div><span class="big" id="f1">–</span><small>median share of requested revenue granted, all cases with both figures</small></div>
+   <div><span class="big" id="f2">–</span><small>average allowed ROE</small></div>
+   <div><span class="big" id="f3">–</span><small>decisions in <span id="f3s">–</span></small></div>
+  </div>
+ </div>
+ <div class="pic">
+  <h3>Return on equity: asked vs allowed</h3>
+  <p class="sub">Each line is one decision. Hollow dot is the utility's request, solid dot is what the commission allowed.</p>
+  <svg id="dumb" role="img" aria-label="Requested versus allowed return on equity for each decision"></svg>
+ </div>
+</section>
+
+
+<section class="band" id="next" data-pg="home"><div class="wrap">
+ <div class="hcols">
+  <div><h2>Decisions coming up</h2><p class="lede">The next pending cases due a ruling.</p><ol class="hlist" id="hnext"></ol><p><a class="more" href="__ROOT__calendar/__IX__">Full rate case calendar &rarr;</a></p></div>
+  <div><h2>Latest outcomes</h2><p class="lede">The most recent decisions in the database.</p><ol class="hlist" id="hlast"></ol><p><a class="more" href="__ROOT__decisions/__IX__">All decisions &rarr;</a></p></div>
+ </div>
+</div></section>
+<section class="band" id="hfeat" data-pg="home"><div class="wrap">
+ <h2>Free tools for rate case work</h2>
+ <div class="fcards">
+  <a class="fcard" id="fc1" data-tool="calc"><b>Rate case planner</b><span>What a commission is likely to allow for a new case.</span><div class="fx" id="fx1"></div><em>Open the planner &rarr;</em></a>
+  <a class="fcard" id="fc2" data-tool="roecalc"><b>ROE impact calculator</b><span>What a change in allowed ROE is worth in dollars.</span><div class="fx" id="fx2"></div><em>Open the calculator &rarr;</em></a>
+  <a class="fcard" id="fc3" data-tool="exhibit"><b>Exhibit builder</b><span>A peer table of allowed ROEs, ready for testimony.</span><div class="fx" id="fx3"></div><em>Build an exhibit &rarr;</em></a>
+ </div>
+</div></section>
+<section class="band" id="decisions" data-pg="decisions"><div class="wrap">
+ <h2>Decisions</h2>
+ <p class="lede">Final orders from 2021 to 2026, largest utilities first. Money in $ millions per year (first year for multi-year plans). Home bill is the monthly change for a typical household where the source states it. Rows marked <span class="tag press">verify</span> rely on a news report or company summary and still need checking against the order. Gray tags mark hot topics the order deals with; click one to filter.</p>
+ <div class="filters">
+  <input type="search" id="q" placeholder="Search utility, state, docket" aria-label="Search decisions">
+  <select id="fs" aria-label="Service"><option value="">All services</option><option>Electric</option><option>Gas</option></select>
+  <select id="fst" aria-label="State"><option value="">All states</option></select>
+  <select id="fo" aria-label="Outcome"><option value="">Settled or litigated</option><option>Settled</option><option>Partly settled</option><option>Fully litigated</option></select>
+  <select id="ft" aria-label="Hot topic"><option value="">All topics</option></select>
+ </div>
+ <div class="scroll"><table class="stack" id="dt"><thead><tr><th>Date</th><th>Utility</th><th>State</th><th>Service</th><th class="n">Asked $M</th><th class="n">Granted $M</th><th class="n">ROE asked / allowed</th><th class="n">Equity</th><th class="n">Home bill</th><th>Outcome</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+ <p class="count" id="dcount"></p>
+ <p class="dl"><a class="xl" href="__ROOT__downloads/docket-and-dollar-database.xlsx" download>Download the full database (Excel)</a> <a href="__ROOT__downloads/us-rate-case-decisions.csv">or decisions as CSV</a></p>
+</div></section>
+
+<section class="band" id="calc" data-pg="tools"><div class="wrap">
+ <h2>Rate case planner: what would we get here?</h2>
+ <p class="lede">Planning a filing, or judging one? Enter the state, service, revenue ask and ROE. The planner shows what commissions there have typically granted, the likely ROE range, what usually gets fought over, and the closest recent decisions. These are estimates from past decisions in our database, not advice.</p>
+ <div class="calc">
+  <form id="cform" novalidate>
+   <label>State<select id="cst"><option value="">All states</option></select></label>
+   <label>Service<select id="csv"><option value="">Electric and gas</option><option>Electric</option><option>Gas</option></select></label>
+   <label>Revenue increase requested ($ millions)<input id="crev" type="number" min="0" step="any" value="250" inputmode="decimal"></label>
+   <label>ROE requested (%)<input id="croe" type="number" min="0" max="20" step="0.05" value="10.5" inputmode="decimal"></label>
+  </form>
+  <div class="out" role="status" aria-live="polite">
+   <div class="two">
+    <div><small>Likely granted</small><div class="big" id="o1">–</div><p id="o1s"></p></div>
+    <div><small>Likely allowed ROE</small><div class="big" id="o2">–</div><p id="o2s"></p></div>
+   </div>
+   <div class="two">
+    <div><small>Allowed ROE range in this group</small><div class="big" id="o3">–</div><p id="o3s"></p></div>
+    <div><small>Settled rather than litigated</small><div class="big" id="o4">–</div><p id="o4s"></p></div>
+   </div>
+   <small id="obase"></small>
+  </div>
+ </div>
+ <div class="plan">
+  <div><h3>What usually gets fought over</h3><ul id="pissues"></ul></div>
+  <div><h3>Closest recent decisions</h3><div class="scroll"><table id="ppeer"><thead><tr><th>Date</th><th>Utility</th><th class="n">Asked $M</th><th class="n">Granted</th><th class="n">ROE asked / allowed</th></tr></thead><tbody></tbody></table></div><p id="ppend" style="font-size:14px"></p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="roecalc" data-pg="tools"><div class="wrap">
+ <h2>ROE impact calculator: what is a change in ROE worth?</h2>
+ <p class="lede">Compare two allowed returns on equity and see what the difference means in revenue each year and per customer. Pick a utility to start from its latest allowed ROE and equity ratio in our database, or type your own figures.</p>
+ <form id="rform" class="xform rform" novalidate>
+  <label class="wide">Start from a utility (optional)<select id="rut"><option value="">None, I'll type my own figures</option></select></label>
+  <label>Rate base ($ millions)<input id="rrb" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 5000"></label>
+  <label>Equity share of capital (%)<input id="req" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 52"></label>
+  <label>Income tax rate (%)<input id="rtx" type="number" inputmode="decimal" min="0" max="99" step="any" value="21"></label>
+  <label>ROE now or asked (%)<input id="rr0" type="number" inputmode="decimal" step="any" placeholder="e.g. 10.0"></label>
+  <label>ROE to compare (%)<input id="rr1" type="number" inputmode="decimal" step="any" placeholder="e.g. 9.5"></label>
+  <label>Customers (optional)<input id="rcu" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 1000000"></label>
+ </form>
+ <p class="count" id="rsrc"></p>
+ <div class="xstats" id="rout" role="status" aria-live="polite"></div>
+ <p class="count" id="rmath"></p>
+ <ul class="method rassume">
+  <li>Revenue change = rate base × equity share × change in ROE ÷ (1 − income tax rate).</li>
+  <li>Rate base, equity share and the cost of debt are held constant. Only the income tax gross-up is added, not other revenue-related items such as bad debt or regulatory fees.</li>
+  <li>The per-customer figure is a simple average across all customers of every class. It is not a residential bill estimate.</li>
+  <li>The tax rate starts at the 21% federal rate. Enter a combined federal and state rate if the case uses one. Rate base is filled in only where a decision we hold states it, with its date; customer numbers never are. Otherwise take them from the utility's filing.</li>
+ </ul>
+</div></section>
+<section class="band" id="exhibit" data-pg="tools"><div class="wrap">
+ <h2>Exhibit builder: allowed ROE peer table</h2>
+ <p class="lede">Build a peer group of decided cases and download it as a finished table with a citation for every row. Pick the states, service and years you want. Rows not yet checked against the commission's own order are left out unless you include them, and they are then marked †.</p>
+ <form id="xform" class="xform" novalidate>
+  <label>State<select id="xst"><option value="">All states</option></select></label>
+  <label>Region<select id="xrg"><option value="">Any region</option><option value="NE">Northeast</option><option value="SE">Southeast</option><option value="MW">Midwest</option><option value="SW">Southwest and Texas</option><option value="W">West</option></select></label>
+  <label>Service<select id="xsv"><option>Electric</option><option>Gas</option><option value="">Electric and gas</option></select></label>
+  <label>From<select id="xy0"></select></label>
+  <label>To<select id="xy1"></select></label>
+  <label>Leave out utility<select id="xex"><option value="">None</option></select></label>
+  <label class="ck"><input type="checkbox" id="xpr"> Include rows not yet checked against the order (†)</label>
+ </form>
+ <div class="xstats" id="xstats" role="status" aria-live="polite"></div>
+ <div class="scroll xwrap"><table id="xtab"><thead><tr><th>Decision</th><th>Utility</th><th>State</th><th>Service</th><th>Docket</th><th class="n">Allowed ROE</th><th class="n">Equity ratio</th><th>Outcome</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+ <p class="dl"><button type="button" class="btn" id="xdl">Download exhibit (Excel)</button> <button type="button" class="btn ghost" id="xcp">Copy table</button> <span id="xmsg" class="count"></span></p>
+ <p class="count">Every figure links to its source. Equity ratio is the common equity share of the capital structure the commission used, where stated. Check the order before filing anything; see the disclaimer at the foot of the page.</p>
+</div></section>
+
+<section class="band" id="scorecards" data-pg="states home"><div class="wrap">
+ <h2>State scorecards and map</h2>
+ <p class="lede">How each commission has ruled in the cases we track: average allowed ROE, the share of requested revenue it granted, and how often cases settle. Small samples for now, so read them as a first look.</p>
+ <div class="usmap">
+  <svg id="map" viewBox="0 0 975 610" role="img" aria-label="Map of US states colored by the selected measure"></svg>
+  <div class="mside">
+   <label for="mm">Color states by</label>
+   <select id="mm"><option value="roe">Average allowed ROE</option><option value="share">Share of ask granted (median)</option><option value="settled">Cases settled</option><option value="n">Decisions tracked</option></select>
+   <div class="mleg" id="mleg"></div><div class="mlab" id="mlab"></div>
+   <small style="display:flex;align-items:center;gap:6px;margin-top:8px;color:var(--mute)"><i style="display:inline-block;width:26px;height:10px;background:var(--line)"></i>Fewer than two decisions with this figure</small><small style="display:block;margin-top:4px;color:var(--mute)">Click a state for its scorecard.</small>
+   <div class="minfo" id="minfo" aria-live="polite"><small>Hover over or tap a state.</small></div>
+  </div>
+ </div>
+ <div class="grid" id="sc"></div>
+</div></section>
+
+<section class="band" id="utilities" data-pg="utilities"><div class="wrap">
+ <h2>Utilities</h2>
+ <p class="lede">Each utility's case history, grouped by holding company, with credit ratings and outlooks where the company discloses them. Pick one to see every decision.</p>
+ <div class="grid" id="ul"></div>
+</div></section>
+
+<section class="band" id="commissions" data-pg="states"><div class="wrap">
+ <h2>Commissions and commissioners</h2>
+ <p class="lede">All 50 states and DC. Party is shown where it is public: commissioners who run for election do so on a party ticket, while for appointed commissioners we show party only where the governor's announcement, the confirmation record or the commission states it, with a link, plus who appointed them. Open a state for its commissioners.</p>
+ <div id="cl"></div>
+ <p><a href="__ROOT__downloads/us-utility-commissioners.csv">Download commissioners (CSV)</a></p>
+</div></section>
+
+<section class="band" id="roe" data-pg="decisions"><div class="wrap">
+ <h2>Allowed ROE over time</h2>
+ <p class="lede">The lines show the median return on equity allowed in each quarter, electric and gas separately. The faint marks behind them are the single decisions. Pick a state or a service to narrow it. Hover or tap a point for the details.</p>
+ <div class="filters"><select id="rst" aria-label="State for ROE chart"><option value="">All states</option></select><select id="rsv" aria-label="Service for ROE chart"><option value="">Electric and gas</option><option>Electric</option><option>Gas</option></select></div>
+ <p class="legend"><span style="color:var(--red)">●</span> Electric, quarterly median &nbsp; <span style="color:var(--gas)">■</span> Gas, quarterly median &nbsp; <span style="opacity:.4">●</span> single decision</p>
+ <svg id="roechart" role="img" aria-label="Median allowed return on equity by quarter"></svg>
+ <p class="count" id="tip" role="status"></p>
+ <h3 style="margin-top:28px">Allowed ROE above the 10-year Treasury</h3>
+ <p class="lede">The gap, in percentage points, between the median allowed ROE in each quarter (same choice as above) and that quarter's average 10-year US Treasury yield from the <a href="https://www.federalreserve.gov/releases/h15/" target="_blank" rel="noopener">Federal Reserve H.15 release</a>. A wider gap means equity investors are paid more over the risk-free rate.</p>
+ <svg id="spchart" role="img" aria-label="Allowed ROE minus 10-year Treasury yield by quarter"></svg>
+ <p class="count" id="sptip" role="status"></p>
+</div></section>
+
+<section class="band" id="method" data-pg="home decisions"><div class="wrap">
+ <h2>How this is built</h2>
+ <ul class="method">
+  <li>Figures are compiled from commission orders, commission press releases and company filings, each with a link to its source. Where only a news report or company summary was available, the row is marked <span class="tag press">verify</span> until checked against the order.</li>
+  <li>Blank cells mean the source does not state the figure, often because a settlement was "black box".</li>
+  <li>Revenue is the first-year change for multi-year plans; later years are in the notes. Equity is the common equity share of the ratemaking capital structure.</li>
+  <li>Home bill is the monthly change for a typical residential customer, shown only where the commission or utility states it, with the usage it assumes. We do not estimate it ourselves.</li>
+  <li>Commissioner rosters come from Ballotpedia's chart of state executive officers and commission pages, and are re-checked monthly.</li>
+  <li>Predicted ROE for pending cases is a simple, transparent estimate, not advice. It averages up to three parts: the median allowed ROE of the five most recent decisions for the same state and service (falling back to the whole state, then the national figure, when there are fewer than three); the utility's requested ROE less the typical cut in that group; and the median of staff and intervenor recommendations once they are filed. The range is the middle half of past allowed ROEs in that group. Interest rates are not yet built in. We keep each first estimate unchanged and will publish how close it came.</li>
+ </ul>
+ <p>Last updated __UPDATED_LONG__.</p>
+</div></section>
+</main>
+
+<main id="detail" class="view"><section class="band"><div class="wrap" id="dbody"></div></section></main>
+
+<footer><div class="wrap">
+ <div><h3>Docket &amp; Dollar</h3><p>© __YEAR__ Docket &amp; Dollar. Data is free to use with attribution and a link back.</p><p>Last updated __UPDATED_LONG__.</p></div>
+ <div id="contact"><h3>Contact</h3><p>Questions, corrections, data requests or sponsorship: __CONTACT__</p><p>Spotted an error in a figure? Tell us the docket number and we will check it against the order.</p></div>
+ <div><h3>Disclaimer</h3><p>This site is for information only and is not investment, legal or regulatory advice. Figures are compiled from public commission documents and may contain errors or omissions; rows marked verify have not yet been checked against the final order. Always rely on the official order before making any decision. We are not affiliated with any commission or utility.</p></div>
+</div></footer>
+
+<script>
+{
+const DEC=__DEC__, TAGS=__TAGS__, RAT=__RAT__, CAL=__CAL__, COM=__COM__;window.__D={DEC,CAL};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=(v,d=1)=>v==null?'–':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=v=>v==null?'':Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:3})+'%';
+const med=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length?(a.length%2?a[m]:(a[m-1]+a[m])/2):null};
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const SN=Object.fromEntries(COM.map(c=>[c.code,c.state]));
+const fmtD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'})};
+
+// headline figures
+const shares=DEC.filter(r=>r.share!=null).map(r=>r.share), roes=DEC.filter(r=>r.appr_roe!=null).map(r=>r.appr_roe);
+const ms=med(shares);
+$('#f1').textContent=Math.round(ms)+'%';$('#f2').textContent=num(avg(roes),2)+'%';
+$('#f3').textContent=DEC.length;$('#f3s').textContent=(n=>n.has('DC')?`${n.size-1} states and DC`:`${n.size} states`)(new Set(DEC.map(r=>r.state)));
+$('#headline').textContent=`Commissions granted ${Math.round(ms)}% of what utilities asked for`;
+
+// dumbbell
+const pairs=DEC.filter(r=>r.req_roe!=null&&r.appr_roe!=null).sort((a,b)=>b.req_roe-a.req_roe);
+const dumb=$('#dumb');
+function drawDumb(){const W=dumb.clientWidth||600,rh=26,top=22,H=top+pairs.length*rh+8,L=Math.min(210,W*.45),R=W-12;
+ const lo=9,hi=12,x=v=>L+(v-lo)/(hi-lo)*(R-L);dumb.setAttribute('viewBox',`0 0 ${W} ${H}`);dumb.setAttribute('height',H);
+ let s='';for(const t of [9,9.5,10,10.5,11,11.5,12]){s+=`<line x1="${x(t)}" x2="${x(t)}" y1="${top-6}" y2="${H}" stroke="currentColor" stroke-opacity=".25"/><text x="${x(t)}" y="12" font-size="12" text-anchor="middle" fill="currentColor">${t}%</text>`}
+ pairs.forEach((r,i)=>{const y=top+i*rh+rh/2;const mx=Math.floor((L-12)/6.6),raw=r.utility.replace(/\s*\(.*?\)/,'')+' '+r.state,nm=esc(raw.length>mx?raw.slice(0,mx-4)+'… '+r.state:raw);
+  s+=`<text x="${L-10}" y="${y+4}" font-size="13" text-anchor="end" fill="currentColor">${nm}</text><line x1="${x(r.appr_roe)}" x2="${x(r.req_roe)}" y1="${y}" y2="${y}" stroke="currentColor" stroke-width="3"/><circle cx="${x(r.req_roe)}" cy="${y}" r="6" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="${x(r.appr_roe)}" cy="${y}" r="6" fill="currentColor"/>`});
+ dumb.innerHTML=s}
+const ro1=new ResizeObserver(drawDumb);ro1.observe(dumb);
+
+const COMN=Object.fromEntries(COM.map(c=>[c.code,c.name]));
+function summary(r){const cc=/Cost of capital/.test(r.note);let t='';
+ if(cc)t=`In this cost of capital decision ${r.utility} asked for a ${r.req_roe}% ROE; the ${COMN[r.state]} allowed ${r.appr_roe}%${r.appr_eq!=null?' on a '+r.appr_eq+'% equity ratio':''}.`;
+ else{t=`${r.utility} asked the ${COMN[r.state]} for ${r.req_rev!=null?'$'+num(r.req_rev)+'M a year':'a rate increase'}${r.req_roe!=null?' and a '+r.req_roe+'% ROE':''}. `;
+  t+=`The commission ${r.appr_rev!=null?(r.appr_rev<0?'cut revenue by $'+num(-r.appr_rev)+'M':'granted $'+num(r.appr_rev)+'M')+(r.share!=null&&r.appr_rev>=0?` (${Math.round(r.share)}% of the request)`:''):'set new rates'}${r.appr_roe!=null?' with a '+r.appr_roe+'% ROE':''}${r.appr_eq!=null?' on '+r.appr_eq+'% equity':''}.`}
+ t+=r.outcome==='Settled'?' The case was settled.':r.outcome==='Partly settled'?' Part of the case was settled.':r.outcome==='Not stated'?'':' The commission decided the contested issues.';
+ if(r.bill!=null)t+=` A typical household pays about $${num(r.bill,2)} more a month (${r.bill_note}).`;return t}
+function capHTML(r){const fs=r.fsrc||{},src=f=>fs[f]?` <small><a href="${esc(fs[f][1])}" target="_blank" rel="noopener">${esc(fs[f][0])}</a></small>`:'',
+ both=(a,b)=>{const x=src(a),y=src(b);return x&&y&&fs[a][1]!==fs[b][1]?` <small>asked: ${x.replace(/^ <small>|<\/small>$/g,'')}; allowed: ${y.replace(/^ <small>|<\/small>$/g,'')}</small>`:(y||x)},
+ pp=v=>v.toFixed(2).replace(/0$/,'')+'%',two=(a,b,fmt)=>a!=null&&b!=null?`${fmt(a)} asked, ${fmt(b)} allowed`:b!=null?`${fmt(b)} allowed`:`${fmt(a)} asked`,
+ rows=[];
+ if(r.req_rb!=null||r.appr_rb!=null)rows.push(['Rate base',two(r.req_rb,r.appr_rb,v=>'$'+num(v,0)+'M')+(r.rb_basis?` <small>(${esc(r.rb_basis)})</small>`:''),both('req_rb','appr_rb')]);
+ if(r.req_ror!=null||r.appr_ror!=null)rows.push(['Overall rate of return',two(r.req_ror,r.appr_ror,pp),both('req_ror','appr_ror')]);
+ if(r.req_cod!=null||r.appr_cod!=null)rows.push(['Cost of long-term debt',two(r.req_cod,r.appr_cod,pp),both('req_cod','appr_cod')]);
+ if(r.eq_basis)rows.push(['Equity share basis',esc(r.eq_basis),src('eq_basis')]);
+ if(r.filed)rows.push(['Filed',(r.filed.length===7?new Date(+r.filed.slice(0,4),+r.filed.slice(5,7)-1,1).toLocaleDateString('en-US',{month:'long',year:'numeric'}):fmtD(r.filed))+(r.months?`, decided ${r.months_approx?'about ':''}${Math.round(r.months)} months later`:''),src('filed')]);
+ const LB={req_roe:'ROE asked',appr_roe:'ROE allowed',req_eq:'Equity asked',appr_eq:'Equity allowed',req_rev:'Revenue asked',appr_rev:'Revenue granted',bill:'Home bill'},oth=Object.keys(fs).filter(k=>LB[k]);
+ if(oth.length)rows.push(['Other figures from',oth.map(k=>`${LB[k]}: <a href="${esc(fs[k][1])}" target="_blank" rel="noopener">${esc(fs[k][0])}</a>`).join('<br>'),'']);
+ const why=r.roe_why?`<h4>What decided the ROE</h4><p style="font-size:14px;margin:0">${esc(r.roe_why)}${src('roe_why')}</p>`:'';
+ if(!rows.length&&!why)return'';
+ return `<div class="cap">${rows.length?`<h4>Cost of capital and timing</h4><dl>${rows.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}${x[2]}</dd>`).join('')}</dl>`:''}${why}<small style="color:var(--mute)">From the row's cited source unless another source is linked.</small></div>`}
+function detailHTML(r){const all=r.recs.map(x=>x[1]).concat(r.appr_roe!=null?[r.appr_roe]:[]),lo=Math.floor(Math.min(...all,9)),hi=Math.ceil(Math.max(...all,11)),X=v=>(v-lo)/(hi-lo)*100;
+ const pos=r.recs.length?`<h4>Who recommended what (ROE)</h4>${r.recs.map(x=>`<div class="pos"><span>${esc(x[0])}${x[3]?`<br><small style="color:var(--mute)">witness ${esc(x[3])}</small>`:''}</span><span class="tr">${r.appr_roe!=null?`<b style="left:${X(r.appr_roe)}%"></b>`:''}<i style="left:${X(x[1])}%"></i></span><span class="v">${x[1]}%${x[2]!=null?`<br><small>${x[2]}% eq.</small>`:''}</span></div>`).join('')}${r.appr_roe!=null?`<div class="pos al"><span>Commission allowed</span><span class="tr"><b style="left:${X(r.appr_roe)}%"></b></span><span class="v">${r.appr_roe}%</span></div>`:''}<small style="color:var(--mute)">Scale ${lo}% to ${hi}%. Positions as recorded in the order.</small>`:'';
+ return `<div class="cols${r.recs.length?'':' one'}"><div><h4>Summary</h4><p style="font-size:14px;margin:0">${esc(summary(r))}</p>${r.issues.length?`<ul style="font-size:14px">${r.issues.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}<small style="color:var(--mute)">Written by Docket &amp; Dollar from the <a href="${esc(r.url)}">cited source</a>.</small></div><div>${pos}</div></div>${capHTML(r)}`}
+document.addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const row=b.closest('table').querySelector('#dx-'+b.dataset.x);if(!row)return;row.hidden=!row.hidden;b.setAttribute('aria-expanded',String(!row.hidden))});
+// decisions table
+const st=[...new Set(DEC.map(r=>r.state))].sort((a,b)=>SN[a].localeCompare(SN[b]));
+$('#fst').innerHTML+=st.map(s=>`<option value="${s}">${esc(SN[s])}</option>`).join('');
+function rowHTML(r){return `<tr><td class="dd8">${fmtD(r.date)}</td><td><a class="un" href="#u-${r.ukey}">${esc(r.utility)}</a>${r.note?`<small class="dn">${esc(r.note)}</small>`:''}${r.tags.length?`<span class="tg">${r.tags.map(g=>`<button type="button" class="tag topic" data-t="${esc(g)}">${esc(g)}</button>`).join(' ')}</span>`:''}<span class="mo"><button class="more" type="button" data-x="${r.id}" aria-expanded="false">Summary${r.recs.length?' and who recommended what':''}</button></span></td><td><a href="#s-${r.state}">${esc(r.state)}</a></td><td>${esc(r.service)}</td><td class="n">${num(r.req_rev)}</td><td class="n">${num(r.appr_rev)}${r.share!=null?`<br><small class="cut">${Math.round(r.share)}%</small>`:''}</td><td class="n">${r.req_roe==null&&r.appr_roe==null?'<span class="dash">–</span>':`${r.req_roe!=null?pct(r.req_roe):'–'} / <b>${r.appr_roe!=null?pct(r.appr_roe):'–'}</b>`}</td><td class="n">${r.appr_eq!=null?num(r.appr_eq,1)+'%':'<span class="dash">–</span>'}</td><td class="n bl">${r.bill!=null?`+$${num(r.bill,2)}/mo<br><small style="color:var(--mute)">${esc(r.bill_note)}</small>`:'<small style="color:var(--mute)">Not stated</small>'}</td><td>${esc(r.outcome)}</td><td class="src"><a href="${esc(r.url)}">${esc(r.docket)}</a>${r.src_type==='press'?' <span class="tag press">verify</span>':''}</td></tr><tr class="dx" id="dx-${r.id}" hidden><td colspan="11">${detailHTML(r)}</td></tr>`}
+let shown=DEC;
+function renderDec(){const q=$('#q').value.toLowerCase(),s=$('#fs').value,t=$('#fst').value,o=$('#fo').value,g=$('#ft').value;
+ shown=DEC.filter(r=>(!s||r.service===s)&&(!t||r.state===t)&&(!o||r.outcome===o)&&(!g||r.tags.includes(g))&&(!q||[r.utility,r.holding,r.docket,SN[r.state],r.state].join(' ').toLowerCase().includes(q)));
+ $('#dt tbody').innerHTML=shown.map(rowHTML).join('');$('#dcount').textContent=`${shown.length} of ${DEC.length} decisions`}
+for(const g of TAGS){const n=DEC.filter(r=>r.tags.includes(g)).length;if(n)$('#ft').insertAdjacentHTML('beforeend',`<option value="${esc(g)}">${esc(g)} (${n})</option>`)}
+document.addEventListener('click',e=>{const b=e.target.closest('button.tag.topic');if(!b)return;$('#ft').value=b.dataset.t;$('#ft').dispatchEvent(new Event('input',{bubbles:true}))});
+for(const id of ['#q','#fs','#fst','#fo','#ft'])$(id).addEventListener('input',renderDec);renderDec();
+addEventListener('claude:export',e=>e.detail.setRows('#dt',shown.map(r=>({Date:r.date,Utility:r.utility,State:r.state,Service:r.service,'Asked $M':r.req_rev??'','Granted $M':r.appr_rev??'','ROE asked':r.req_roe??'','ROE allowed':r.appr_roe??'',Equity:r.appr_eq??'','Home bill $/month':r.bill??'',Outcome:r.outcome,Topics:r.tags.join('; '),Docket:r.docket,Source:r.url}))));
+
+
+// ask vs get calculator
+$('#cst').innerHTML+=st.map(x=>`<option value="${x}">${esc(SN[x])}</option>`).join('');
+const q=(a,p)=>{a=[...a].sort((x,y)=>x-y);if(!a.length)return null;const i=(a.length-1)*p,l=Math.floor(i);return a[l]+(a[Math.min(l+1,a.length-1)]-a[l])*(i-l)};
+function calc(){const S=$('#cst').value,V=$('#csv').value,R=parseFloat($('#crev').value),E=parseFloat($('#croe').value);
+ const pick=(useS,useV)=>DEC.filter(r=>(!useS||!S||r.state===S)&&(!useV||!V||r.service===V));
+ let pool=pick(1,1),scope=(S?SN[S]:'all states')+(V?', '+V.toLowerCase():'');
+ const enough=p=>p.filter(r=>r.share!=null).length>=3;
+ if(!enough(pool)&&S){pool=pick(0,1);scope=`all states${V?', '+V.toLowerCase():''} (too few ${SN[S]} cases)`}
+ const sh=pool.filter(r=>r.share!=null).map(r=>r.share),cut=pool.filter(r=>r.req_roe!=null&&r.appr_roe!=null).map(r=>r.req_roe-r.appr_roe),al=pool.filter(r=>r.appr_roe!=null).map(r=>r.appr_roe);
+ const m=q(sh,.5),lo=q(sh,.25),hi=q(sh,.75);
+ if(m!=null&&R>0){$('#o1').textContent='$'+num(R*m/100,0)+'M';$('#o1s').textContent=`${Math.round(m)}% of the request (middle half of cases: ${Math.round(lo)}-${Math.round(hi)}%, $${num(R*lo/100,0)}-${num(R*hi/100,0)}M)`}else{$('#o1').textContent='–';$('#o1s').textContent='Enter a request, or pick a wider scope.'}
+ const c=q(cut,.5),a=q(al,.5);
+ if(E>0&&c!=null){const v=Math.min(E,E-c);$('#o2').textContent=v.toFixed(2)+'%';$('#o2s').textContent=`Typical cut of ${Math.round(c*100)} basis points from the request. Median allowed ROE in this group: ${a!=null?a.toFixed(2)+'%':'n/a'}.`}else{$('#o2').textContent=a!=null?a.toFixed(2)+'%':'–';$('#o2s').textContent='Median allowed ROE in this group.'}
+ const settled=pool.length?Math.round(pool.filter(r=>/Settled|Partly/.test(r.outcome)).length/pool.length*100):0;
+ $('#obase').textContent=`Based on ${sh.length} decisions with both revenue figures and ${cut.length} with both ROEs, ${scope}.`;
+ {const mo=pool.filter(r=>r.months).map(r=>r.months);$('#obase').textContent+=mo.length>=3?` Typical time from filing to decision: ${Math.round(q(mo,.5))} months (${mo.length} cases with a filing date).`:''}
+ const alo=q(al,.25),ahi=q(al,.75);$('#o3').textContent=alo==null?'–':Math.abs(ahi-alo)<.005?alo.toFixed(2)+'%':`${alo.toFixed(2)}–${ahi.toFixed(2)}%`;
+ const ra=q(pool.filter(r=>r.req_roe!=null).map(r=>r.req_roe),.5);
+ $('#o3s').textContent=alo==null?'':(E>0&&ra!=null?`Middle half of allowed ROEs. Your ${E.toFixed(2)}% ask is ${Math.abs(E-ra)<.05?'in line with':Math.abs(Math.round((E-ra)*100))+' basis points '+(E>ra?'above':'below')} the typical ask here (${ra.toFixed(2)}%).`:'Middle half of allowed ROEs.');
+ $('#o4').textContent=pool.length?settled+'%':'–';$('#o4s').textContent=pool.length?`${pool.filter(r=>/Settled|Partly/.test(r.outcome)).length} of ${pool.length} cases ended fully or partly settled.`:'';
+ const tc={};pool.forEach(r=>r.tags.forEach(t=>tc[t]=(tc[t]||0)+1));
+ const tl=Object.entries(tc).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([t,n])=>`<li><b>${esc(t)}</b>: ${n} of ${pool.length} cases</li>`);
+ const recent=[...pool].sort((a,b)=>b.date.localeCompare(a.date));
+ const il=recent.filter(r=>r.issues.length).slice(0,3).map(r=>`<li>${esc(r.issues[0])} <small style="color:var(--mute)">${esc(r.utility)}, ${r.date.slice(0,4)}</small></li>`);
+ $('#pissues').innerHTML=(tl.join('')+il.join(''))||'<li>No issue notes for this group yet.</li>';
+ $('#ppeer tbody').innerHTML=recent.slice(0,6).map(r=>`<tr><td>${r.date.slice(0,7)}</td><td><a href="#u-${r.ukey}">${esc(r.utility)}</a> <small>${esc(r.state)}</small></td><td class="n">${num(r.req_rev)}</td><td class="n">${r.share!=null?Math.round(r.share)+'%':num(r.appr_rev)}</td><td class="n">${r.req_roe==null&&r.appr_roe==null?'':`${r.req_roe!=null?pct(r.req_roe):'–'} / ${r.appr_roe!=null?pct(r.appr_roe):'–'}`}</td></tr>`).join('');
+ const pc=CAL.filter(c=>(!S||c.state===S)&&(!V||c.service===V));
+ $('#ppend').innerHTML=pc.length?'Now under review here: '+pc.map(c=>`${esc(c.utility)} (${!c.due?'no decision date published':`decision ${/Estimate|expected/i.test(c.due_note)?'expected':'due'} ${fmtD(c.due)}`})`).join('; ')+'. <a href="#calendar">See the calendar</a>.':''}
+for(const id of ['#cst','#csv','#crev','#croe'])$(id).addEventListener('input',calc);$('#cform').addEventListener('submit',e=>e.preventDefault());calc();
+
+// Exhibit builder
+const RG={NE:'CT DE MA MD ME NH NJ NY PA RI VT DC',SE:'AL AR FL GA KY LA MS NC SC TN VA WV',MW:'IA IL IN KS MI MN MO ND NE OH SD WI',SW:'AZ NM OK TX',W:'AK CA CO HI ID MT NV OR UT WA WY'};
+const XDEC=DEC.filter(r=>r.appr_roe!=null),xyrs=[...new Set(XDEC.map(r=>+r.date.slice(0,4)))].sort();
+$('#xst').innerHTML+=[...new Set(XDEC.map(r=>r.state))].sort((a,b)=>SN[a].localeCompare(SN[b])).map(x=>`<option value="${x}">${esc(SN[x])}</option>`).join('');
+$('#xy0').innerHTML=xyrs.map(y=>`<option${y===Math.max(xyrs[0],xyrs[xyrs.length-1]-4)?' selected':''}>${y}</option>`).join('');
+$('#xy1').innerHTML=xyrs.map(y=>`<option${y===xyrs[xyrs.length-1]?' selected':''}>${y}</option>`).join('');
+const xcite=r=>{const src=r.src||'';return `${COMN[r.state]||SN[r.state]}, ${r.docket}, ${src}${src.includes(r.date.slice(0,4))?'':(src?', ':'')+fmtD(r.date)}`};
+let XR=[];
+function xrows(){const st=$('#xst').value,rg=$('#xrg').value,sv=$('#xsv').value,y0=+$('#xy0').value,y1=+$('#xy1').value,ex=$('#xex').value,pr=$('#xpr').checked;
+ return XDEC.filter(r=>(!st||r.state===st)&&(!rg||RG[rg].split(' ').includes(r.state))&&(!sv||r.service===sv)&&+r.date.slice(0,4)>=Math.min(y0,y1)&&+r.date.slice(0,4)<=Math.max(y0,y1)&&(!ex||r.ukey!==ex)&&(pr||r.src_type!=='press')).sort((a,b)=>b.date.localeCompare(a.date))}
+function xstat(a){a=a.filter(v=>v!=null);return a.length?{n:a.length,avg:avg(a),med:med(a),lo:Math.min(...a),hi:Math.max(...a)}:null}
+function xdraw(){const st=$('#xst').value,rg=$('#xrg').value;
+ const pool=XDEC.filter(r=>(!st||r.state===st)&&(!rg||RG[rg].split(' ').includes(r.state))),cur=$('#xex').value;
+ $('#xex').innerHTML='<option value="">None</option>'+[...new Map(pool.map(r=>[r.ukey,r.utility.replace(/\s*\(.*?\)/,'')])).entries()].sort((a,b)=>a[1].localeCompare(b[1])).map(([k,n])=>`<option value="${k}"${k===cur?' selected':''}>${esc(n)}</option>`).join('');
+ XR=xrows();const s=xstat(XR.map(r=>r.appr_roe)),e=xstat(XR.map(r=>r.appr_eq));
+ $('#xstats').innerHTML=s?`<div><small>Decisions</small><b>${s.n}</b></div><div><small>Average allowed ROE</small><b>${s.avg.toFixed(2)}%</b></div><div><small>Median</small><b>${s.med.toFixed(2)}%</b></div><div><small>Range</small><b>${s.lo.toFixed(2)}–${s.hi.toFixed(2)}%</b></div><div><small>Median equity ratio</small><b>${e?e.med.toFixed(2)+'%':'Not stated'}</b>${e?`<small>${e.n} of ${s.n} state it</small>`:''}</div>`:'<p>No checked decisions match this choice yet. Widen the years or region, or include unchecked rows.</p>';
+ $('#xtab tbody').innerHTML=XR.map(r=>`<tr><td>${fmtD(r.date)}</td><td>${esc(r.utility)}</td><td>${esc(r.state)}</td><td>${esc(r.service)}</td><td>${esc(r.docket)}</td><td class="n">${pct(r.appr_roe)}${r.src_type==='press'?' †':''}</td><td class="n">${r.appr_eq!=null?pct(r.appr_eq):'<small style="color:var(--mute)">Not stated</small>'}</td><td>${esc(r.outcome)}</td><td><a class="src" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.src||'source')}</a></td></tr>`).join('');
+ $('#xmsg').textContent=''}
+for(const id of ['#xst','#xrg','#xsv','#xy0','#xy1','#xex','#xpr'])$(id).addEventListener('input',xdraw);$('#xform').addEventListener('submit',e=>e.preventDefault());xdraw();
+function xdesc(){const st=$('#xst').value,rg=$('#xrg'),sv=$('#xsv').value;return `${st?SN[st]:rg.value?rg.selectedOptions[0].text:'All states'}; ${sv||'Electric and gas'}; decisions ${Math.min(+$('#xy0').value,+$('#xy1').value)}–${Math.max(+$('#xy0').value,+$('#xy1').value)}${$('#xex').value?'; excluding '+$('#xex').selectedOptions[0].text:''}${$('#xpr').checked?'; includes rows not yet checked against the order (†)':'; only rows checked against a commission document'}`}
+function xtable(){const H=['Decision date','Utility','State','Service','Docket','Allowed ROE (%)','Equity ratio (%)','Outcome','Citation','Source URL'];
+ return [H,...XR.map(r=>[r.date,r.utility,r.state,r.service,r.docket,r.appr_roe,r.appr_eq,r.outcome,xcite(r)+(r.src_type==='press'?' † not yet checked against the order':''),r.url])]}
+$('#xcp').addEventListener('click',async()=>{const t=xtable().map(r=>r.map(v=>v==null?'':String(v)).join('\t')).join('\n');try{await navigator.clipboard.writeText(t);$('#xmsg').textContent='Copied. Paste into Excel or Word.'}catch(e){$('#xmsg').textContent='Copy is blocked here; use the download instead.'}});
+// minimal xlsx writer (stored zip, inline strings)
+const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+ for(const [name,str] of files){const n=enc.encode(name),d=enc.encode(str),c=crc32(d),h=new DataView(new ArrayBuffer(30));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(8,0,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,n.length,true);
+  parts.push(new Uint8Array(h.buffer),n,d);const g=new DataView(new ArrayBuffer(46));g.setUint32(0,0x02014b50,true);g.setUint16(4,20,true);g.setUint16(6,20,true);g.setUint32(16,c,true);g.setUint32(20,d.length,true);g.setUint32(24,d.length,true);g.setUint16(28,n.length,true);g.setUint32(42,off,true);
+  cd.push(new Uint8Array(g.buffer),n);off+=30+n.length+d.length}
+ const cs=cd.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+const xe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function xlsx(){const s=xstat(XR.map(r=>r.appr_roe)),e=xstat(XR.map(r=>r.appr_eq)),today=new Date().toISOString().slice(0,10);
+ const rows=[[['Allowed ROE peer group',1]],[[xdesc(),0]],[[`Prepared with Docket & Dollar (${location.host||'docketanddollar.com'}) on ${today}. Figures from commission orders and releases; check each order before use.`,0]],[],
+  [['Summary',1]],[['Decisions',0],[s?s.n:0,0]],[['Average allowed ROE (%)',0],[s?+s.avg.toFixed(3):'',0]],[['Median allowed ROE (%)',0],[s?+s.med.toFixed(3):'',0]],[['Lowest / highest (%)',0],[s?`${s.lo} / ${s.hi}`:'',0]],[['Median equity ratio (%)',0],[e?+e.med.toFixed(2):'Not stated',0]],[],
+  ...xtable().map((r,i)=>r.map(v=>[v==null?'Not stated':v,i?0:1]))];
+ const col=i=>String.fromCharCode(65+i);
+ const sd=rows.map((r,ri)=>`<row r="${ri+1}">${r.map(([v,b],ci)=>typeof v==='number'?`<c r="${col(ci)}${ri+1}"${b?' s="1"':''}><v>${v}</v></c>`:`<c r="${col(ci)}${ri+1}" t="inlineStr"${b?' s="1"':''}><is><t xml:space="preserve">${xe(v)}</t></is></c>`).join('')}</row>`).join('');
+ const W=[12,34,7,10,22,14,14,16,70,60];
+ return zip([['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+  ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+  ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="ROE peer group" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+  ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+  ['xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf/><xf fontId="1" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
+  ['xl/worksheets/sheet1.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>${W.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${sd}</sheetData></worksheet>`]])}
+$('#xdl').addEventListener('click',()=>{if(!XR.length){$('#xmsg').textContent='Nothing to download for this choice.';return}const a=document.createElement('a');a.href=URL.createObjectURL(xlsx());a.download=`roe-peer-group-${new Date().toISOString().slice(0,10)}.xlsx`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('#xmsg').textContent='Downloaded.'});
+
+// ROE over time
+const rc=$('#roechart');let pts=DEC.filter(r=>r.appr_roe!=null);
+const TSY=__TSY__,qk=d=>{const [y,m]=d.split('-');return y+'Q'+(((m-1)/3|0)+1)},qd=k=>+new Date(+k.slice(0,4),(k[5]-1)*3+1,15);
+function qmed(rows){const g={};rows.forEach(p=>(g[qk(p.date)]??=[]).push(p.appr_roe));return Object.keys(g).sort().map(k=>({k,v:med(g[k]),n:g[k].length}))}
+function axes(W,H,l,r,t,b,d0,d1,lo,hi,step,fmtY){const X=d=>l+(d-d0)/(d1-d0)*(W-l-r),Y=v=>t+(hi-v)/(hi-lo)*(H-t-b);let s='';
+ for(let v=lo;v<=hi+1e-9;v+=step)s+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" stroke-opacity=".12"/><text x="${l-6}" y="${Y(v)+4}" font-size="12" text-anchor="end" fill="currentColor" fill-opacity=".7">${fmtY(v)}</text>`;
+ const y0=new Date(d0).getFullYear(),y1=new Date(d1).getFullYear(),ev=(y1-y0)*90>W-l-r?2:1;for(let y=y0;y<=y1;y++){const d=+new Date(y,0,1);if(d>d0&&d<d1&&(y%ev===0))s+=`<line x1="${X(d)}" x2="${X(d)}" y1="${H-b}" y2="${H-b+4}" stroke="currentColor" stroke-opacity=".4"/><text x="${X(d)}" y="${H-8}" font-size="12" text-anchor="middle" fill="currentColor" fill-opacity=".7">${y}</text>`}
+ return {X,Y,s}}
+const qlab=k=>k.slice(0,4)+' Q'+k[5];
+function drawRoe(){const W=rc.clientWidth||800,H=Math.max(260,Math.min(380,W*.45)),l=44,b=28,t=12,r=W<560?12:96;rc.setAttribute('viewBox',`0 0 ${W} ${H}`);rc.setAttribute('height',H);
+ if(!pts.length){rc.innerHTML='';drawSp();return}const ds=pts.map(p=>qd(qk(p.date))),d0=Math.min(...ds)-60*864e5,d1=Math.max(...ds)+60*864e5,vs=pts.map(p=>p.appr_roe),lo=Math.min(9,Math.floor(Math.min(...vs)*2)/2),hi=Math.max(11,Math.ceil(Math.max(...vs)*2)/2);
+ let {X,Y,s}=axes(W,H,l,r,t,b,d0,d1,lo,hi,.5,v=>v.toFixed(1)+'%');
+ pts.forEach(p=>{const x=X(+new Date(p.date)),y=Y(p.appr_roe),tt=esc(`${p.utility} (${p.state}, ${p.service}): ${p.appr_roe}% allowed, ${fmtD(p.date)}`);
+  s+=p.service==='Gas'?`<rect x="${x-3.5}" y="${y-3.5}" width="7" height="7" fill="var(--gas)" fill-opacity=".28" data-t="${tt}" tabindex="0"><title>${tt}</title></rect>`:`<circle cx="${x}" cy="${y}" r="3.5" fill="var(--red)" fill-opacity=".28" data-t="${tt}" tabindex="0"><title>${tt}</title></circle>`});
+ for(const [sv,col] of [['Electric','var(--red)'],['Gas','var(--gas)']]){const q=qmed(pts.filter(p=>p.service===sv));if(!q.length)continue;
+  s+=`<polyline fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" points="${q.map(o=>X(qd(o.k))+','+Y(o.v)).join(' ')}"/>`;
+  q.forEach(o=>{const x=X(qd(o.k)),y=Y(o.v),tt=esc(`${qlab(o.k)}: ${sv.toLowerCase()} median ${o.v.toFixed(2)}% (${o.n} decision${o.n>1?'s':''})`);s+=sv==='Gas'?`<rect x="${x-4.5}" y="${y-4.5}" width="9" height="9" rx="1" fill="${col}" stroke="var(--bg,#fff)" stroke-width="2" data-t="${tt}" tabindex="0"><title>${tt}</title></rect>`:`<circle cx="${x}" cy="${y}" r="4.5" fill="${col}" stroke="var(--bg,#fff)" stroke-width="2" data-t="${tt}" tabindex="0"><title>${tt}</title></circle>`});
+  const e=q[q.length-1];if(r>40)s+=`<text x="${X(qd(e.k))+10}" y="${Y(e.v)+(sv==='Gas'?14:-6)}" font-size="12" fill="currentColor">${sv} ${e.v.toFixed(2)}%</text>`}
+ rc.innerHTML=s;drawSp()}
+const sp=$('#spchart');
+function drawSp(){const W=sp.clientWidth||800,H=Math.max(200,Math.min(280,W*.32)),l=44,b=28,t=12,r=W<560?12:96;sp.setAttribute('viewBox',`0 0 ${W} ${H}`);sp.setAttribute('height',H);
+ const q=qmed(pts).filter(o=>TSY[o.k]!=null).map(o=>({...o,tsy:TSY[o.k],g:o.v-TSY[o.k]}));if(!q.length){sp.innerHTML='';$('#sptip').textContent='No quarters with both an allowed ROE and a Treasury average for this choice yet.';return}
+ const d0=qd(q[0].k)-60*864e5,d1=qd(q[q.length-1].k)+60*864e5,hi=Math.ceil(Math.max(...q.map(o=>o.g))),lo=Math.min(0,Math.floor(Math.min(...q.map(o=>o.g))));
+ const hi2=hi%2?hi+1:hi;let {X,Y,s}=axes(W,H,l,r,t,b,d0,d1,lo,hi2,2,v=>v.toFixed(0)+' pt');
+ s+=`<polyline fill="none" stroke="var(--ink,currentColor)" stroke-width="2" stroke-linejoin="round" points="${q.map(o=>X(qd(o.k))+','+Y(o.g)).join(' ')}"/>`;
+ q.forEach(o=>{const tt=esc(`${qlab(o.k)}: median allowed ROE ${o.v.toFixed(2)}% minus 10-year Treasury ${o.tsy.toFixed(2)}% = ${o.g.toFixed(2)} points`);s+=`<circle cx="${X(qd(o.k))}" cy="${Y(o.g)}" r="4.5" fill="var(--ink,currentColor)" stroke="var(--bg,#fff)" stroke-width="2" data-t="${tt}" tabindex="0"><title>${tt}</title></circle>`});
+ const e=q[q.length-1];if(r>40)s+=`<text x="${X(qd(e.k))+10}" y="${Y(e.g)+4}" font-size="12" fill="currentColor">${e.g.toFixed(2)} pt</text>`;
+ sp.innerHTML=s;$('#sptip').textContent=`Latest quarter with both figures: ${qlab(e.k)}, gap ${e.g.toFixed(2)} points.`}
+new ResizeObserver(drawSp).observe(sp);
+for(const ev of ['pointerover','focusin'])sp.addEventListener(ev,e=>{const t=e.target.dataset?.t;if(t)$('#sptip').textContent=t});
+
+const ro2=new ResizeObserver(drawRoe);ro2.observe(rc);
+$('#rst').innerHTML+=[...new Set(DEC.filter(r=>r.appr_roe!=null).map(r=>r.state))].sort((a,b)=>SN[a].localeCompare(SN[b])).map(x=>`<option value="${x}">${esc(SN[x])}</option>`).join('');
+for(const id of ['#rst','#rsv'])$(id).addEventListener('input',()=>{const a=$('#rst').value,b=$('#rsv').value;pts=DEC.filter(r=>r.appr_roe!=null&&(!a||r.state===a)&&(!b||r.service===b));$('#tip').textContent=pts.length?`${pts.length} decisions shown`:'No decisions with an allowed ROE for this choice yet';drawRoe()});
+for(const ev of ['pointerover','focusin'])rc.addEventListener(ev,e=>{const t=e.target.dataset?.t;if(t)$('#tip').textContent=t});
+
+// calendar
+const mY=d=>new Date(...d.split('-').map((v,i)=>i==1?v-1:+v)).toLocaleDateString('en-US',{month:'short',year:'numeric'});
+const TODAY=new Date().toISOString().slice(0,10);
+const schedHtml=c=>{const up=(c.events||[]).filter(e=>e.d>=TODAY).sort((a,b)=>a.d<b.d?-1:1).slice(0,3);
+ const li=up.map(e=>`<li><b>${fmtD(e.d)}</b> ${esc(e.what)} <a href="${esc(e.url)}" title="${esc(e.src)}">source</a></li>`).join('');
+ return `<h4 class="nx">Coming up</h4>${li?`<ul class="nx">${li}</ul>`:''}${c.sched_note&&(!li||/company|not published|not yet/i.test(c.sched_note))?`<p class="nxn">${esc(c.sched_note)}</p>`:(!li?'<p class="nxn">No upcoming dates published yet.</p>':'')}<small class="nxc">Schedule last checked ${c.sched_checked?fmtD(c.sched_checked):'not yet'}. Hearings often move; check the docket before relying on a date.</small><br>`};
+const STG=[['filed','Filed'],['comment','Public input'],['hearings','Hearings'],['rec',"Judge's recommendation"],['order','Order'],['rates','New rates']];
+const stageOf=c=>{const ev=c.events||[],o={};
+ o.filed={d:c.filed,est:false};
+ for(const k of ['comment','hearings','rec','order','rates']){const es=ev.filter(e=>e.stage===k).sort((a,b)=>a.d<b.d?-1:1);if(es.length){const up=es.find(e=>e.d>=TODAY)||es[es.length-1];o[k]={d:up.d,est:!!up.est,what:up.what}}}
+ if(!o.order&&c.due)o.order={d:c.due,est:/Estimate|expected|approximate/i.test(c.due_note||'')};
+ return o};
+const NOW_LBL={filed:'Filed',comment:'Public input',hearings:'Hearings held',rec:"Judge's recommendation out",order:'Decided',rates:'New rates in effect'};
+const NXT_LBL={filed:'filing',comment:'public input',hearings:'hearings',rec:"judge's recommendation",order:'decision',rates:'new rates'};
+const fmtX=x=>x.d.length>7&&!x.est?fmtD(x.d):mY(x.d);
+const tlHtml=c=>{const o=stageOf(c);let cur='filed',n=0,nxt=null;
+ STG.forEach(([k],i)=>{const x=o[k];if(!x)return;if(x.d.slice(0,10)<=TODAY){cur=k;n=i+1}else if(!nxt||x.d<nxt.x.d)nxt={k,x}});
+ const intr=(c.events||[]).filter(e=>e.stage==='interim'&&e.d<=TODAY).pop();
+ const pct=Math.round(100*n/STG.length);
+ return `<b class="ws">${NOW_LBL[cur]}</b><div class="pbar" role="progressbar" aria-valuenow="${n}" aria-valuemin="0" aria-valuemax="${STG.length}" aria-label="Step ${n} of ${STG.length}"><span style="width:${pct}%"></span></div><small>${nxt?`Next: ${NXT_LBL[nxt.k]}, ${fmtX(nxt.x)}${nxt.x.est?' (est.)':''}`:cur==='order'||cur==='rates'?'Waiting for the final figures':'Next date not published'}${intr?`<br>Interim rates since ${mY(intr.d)}`:''}</small>`};
+const stepsHtml=c=>{const o=stageOf(c);
+ return `<h4 class="nx">Steps</h4><ol class="steps">${STG.map(([k,l])=>{const x=o[k];const past=x&&x.d.slice(0,10)<=TODAY;
+  return `<li class="${past?'done':''}"><b>${l}</b> ${x?`${fmtX(x)}${x.est?' (estimate)':''} <span>${past?'Done':'Upcoming'}</span>`:'<span>No date published</span>'}</li>`}).join('')}</ol>`};
+const calSel=$('#cst');[...new Set(CAL.map(c=>c.state))].sort().forEach(s=>calSel.insertAdjacentHTML('beforeend',`<option>${s}</option>`));
+const renderCal=()=>{const st=calSel.value,so=$('#csort').value;
+ const rows=CAL.filter(c=>!st||c.state===st).slice().sort((a,b)=>so==='utility'?a.utility.localeCompare(b.utility):so==='state'?(a.state+a.utility).localeCompare(b.state+b.utility):so==='filed'?(b.filed>a.filed?1:-1):((a.due||'9999')<(b.due||'9999')?-1:1));
+ $('#ccount').textContent=`${rows.length} of ${CAL.length} pending cases`;
+ $('#cal').innerHTML=rows.map(c=>`<tr><td><b>${esc(c.utility)}</b>${c.notes?`<br><button class="more" type="button" data-c="${c.docket+c.filed}" aria-expanded="false">Notes</button>`:''}</td><td class="due" title="${esc(c.due_note)}"><b>${!c.due?'Not set':/Estimate|expected|approximate/i.test(c.due_note)?mY(c.due)+' <small>est.</small>':'by '+fmtD(c.due)}</b><br><small>${esc(c.due_basis||'')}</small></td><td class="tlc">${tlHtml(c)}</td><td><a href="#s-${c.state}">${esc(c.state)}</a></td><td>${esc(c.service)}</td><td>${mY(c.filed)}</td><td class="n">${c.req_rev!=null?num(c.req_rev):'–'}</td><td class="n">${c.cur_roe!=null?`<a href="${esc(c.cur_url)}" title="Allowed in ${esc(c.cur_docket)}, ${fmtD(c.cur_date)}">${pct(c.cur_roe)}</a><br><small style="color:var(--mute)">${c.cur_date.slice(0,4)} order</small>`:`–${c.cur_note?`<br><small style="color:var(--mute);white-space:normal;display:inline-block;max-width:11em;text-align:right">${esc(c.cur_note)}</small>`:''}`}</td><td class="n">${c.req_roe!=null?pct(c.req_roe):'–'}</td><td class="n pr" title="${esc(c.pred_basis||'')}">${c.pred!=null?`<b>${pct(c.pred)}</b> <small>${num(c.pred_lo,2)}–${num(c.pred_hi,2)}</small>`:'–'}</td><td><a href="${esc(c.url)}" title="${esc(c.src)}">${esc(c.docket)}</a></td></tr>${c.notes?`<tr class="dx" data-cn="${esc(c.docket+c.filed)}" hidden><td colspan="11"><div class="cn"><h4>Case notes</h4><p>${esc(c.notes)}</p>${c.holding&&c.holding!==c.utility?`<p class="par">Parent company: ${esc(c.holding)}</p>`:''}${schedHtml(c)}${stepsHtml(c)}<small>Written by Docket &amp; Dollar from the <a href="${esc(c.url)}">cited source</a>: ${esc(c.src)}.</small></div></td></tr>`:''}`).join('');};
+calSel.addEventListener('change',renderCal);$('#csort').addEventListener('change',renderCal);renderCal();
+document.getElementById('cal').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const r=[...document.querySelectorAll('#cal tr[data-cn]')].find(t=>t.dataset.cn===b.dataset.c);if(!r)return;r.hidden=!r.hidden;b.setAttribute('aria-expanded',String(!r.hidden))});
+
+// scorecards
+function stats(rows){const sh=rows.filter(r=>r.share!=null).map(r=>r.share),ro=rows.filter(r=>r.appr_roe!=null).map(r=>r.appr_roe);
+ return {n:rows.length,roe:avg(ro),share:med(sh),settled:rows.filter(r=>/Settled|Partly/.test(r.outcome)).length/rows.length*100}}
+const byState=st.map(s=>({s,...stats(DEC.filter(r=>r.state===s))})).sort((a,b)=>b.n-a.n||SN[a.s].localeCompare(SN[b.s]));
+$('#sc').innerHTML=byState.map(x=>`<a class="card" href="#s-${x.s}"><h3>${esc(SN[x.s])}</h3><span class="big">${x.roe!=null?x.roe.toFixed(2)+'%':'–'}</span><small> avg allowed ROE</small>
+ <div class="meter"><i style="width:${x.share??0}%"></i></div><small>${x.share!=null?Math.round(x.share)+'% of requested revenue granted (median)':'Revenue share not available'}</small><br><small>${x.n} decision${x.n>1?'s':''} · ${Math.round(x.settled)}% settled</small></a>`).join('');
+
+// utilities
+const U={};DEC.forEach(r=>{(U[r.ukey]??={key:r.ukey,name:r.utility.replace(/\s*\(.*?\)/,''),holding:r.holding,rows:[]}).rows.push(r)});
+const UL=Object.values(U).sort((a,b)=>a.holding.localeCompare(b.holding)||a.name.localeCompare(b.name));
+$('#ul').innerHTML=UL.map(u=>{const l=u.rows[0];return `<a class="card" href="#u-${u.key}"><small>${esc(u.holding)}</small><h3>${esc(u.name)}</h3><small>${u.rows.length} decision${u.rows.length>1?'s':''} · latest ${fmtD(l.date)}${l.appr_roe?' · ROE '+l.appr_roe+'%':''}</small>${RAT[u.key]?`<small class="rt">Moody's ${esc(RAT[u.key].moodys||'–')} · S&amp;P ${esc(RAT[u.key].sp||'–')} · Fitch ${esc(RAT[u.key].fitch||'–')}</small>`:''}</a>`}).join('');
+
+
+// US map
+const MAP=__MAP__,MF={roe:['Average allowed ROE',v=>v.toFixed(2)+'%',r=>r.appr_roe!=null],share:['Median share of ask granted',v=>Math.round(v)+'%',r=>r.share!=null],settled:['Cases settled',v=>Math.round(v)+'%',r=>true],n:['Decisions tracked',v=>String(v),r=>true]};
+$('#map').innerHTML=Object.entries(MAP).map(([k,g])=>`<a href="#s-${k}" aria-label="${esc(SN[k]||k)}"><path data-s="${k}" d="${g.d}"></path></a>`).join('');
+function drawMap(){const m=$('#mm').value,[lab,fmt,has]=MF[m];
+ const val=k=>{const rows=DEC.filter(r=>r.state===k);if(rows.filter(has).length<2)return null;return stats(rows)[m]};
+ const vals=Object.keys(MAP).map(k=>[k,val(k)]),nums=vals.map(x=>x[1]).filter(v=>v!=null),lo=Math.min(...nums),hi=Math.max(...nums),bin=v=>hi===lo?2:Math.min(4,Math.floor((v-lo)/(hi-lo)*5));
+ for(const [k,v] of vals){const p=document.querySelector(`#map path[data-s="${k}"]`);p.setAttribute('class',v==null?'na':'q'+bin(v));p.dataset.v=v==null?'':fmt(v)}
+ $('#mleg').innerHTML=`<svg viewBox="0 0 136 10" preserveAspectRatio="none" style="width:100%;height:10px">${[0,1,2,3,4].map(i=>`<rect class="q${i}" x="${i*27.4}" width="26" height="10"></rect>`).join('')}</svg>`;
+ $('#mlab').innerHTML=nums.length?`<span>${fmt(lo)}</span><span>${fmt(hi)}</span>`:'';}
+function mInfo(k){if(!k){return}const rows=DEC.filter(r=>r.state===k),x=rows.length?stats(rows):null,m=$('#mm').value,p=document.querySelector(`#map path[data-s="${k}"]`);
+ document.querySelectorAll('#map path.hl').forEach(e=>e.classList.remove('hl'));p&&p.classList.add('hl');
+ $('#minfo').innerHTML=`<h3>${esc(SN[k]||k)}</h3>${p&&p.dataset.v?`<span class="big">${esc(p.dataset.v)}</span><small>${esc(MF[m][0])}</small>`:'<small>Not enough decisions yet for this measure.</small>'}${x?`<small style="margin-top:6px">${x.n} decision${x.n>1?'s':''} tracked${x.roe!=null?' · avg ROE '+x.roe.toFixed(2)+'%':''}</small>`:''}<small style="margin-top:6px"><a href="#s-${k}">Open scorecard →</a></small>`}
+$('#map').addEventListener('pointerover',e=>{const p=e.target.closest('path');if(p)mInfo(p.dataset.s)});
+$('#map').addEventListener('focusin',e=>{const p=e.target.querySelector?.('path');if(p)mInfo(p.dataset.s)});
+$('#mm').addEventListener('input',()=>{drawMap();const h=document.querySelector('#map path.hl');if(h)mInfo(h.dataset.s)});drawMap();
+
+// commissions
+const party=p=>p==='Republican'?'<b class="party-r">Republican</b>':p==='Democrat'?'<b>Democrat</b>':esc(p);
+const srcA=(u,t)=>u?` <a class="src" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:'';
+const apptd=p=>p.by?`${esc(p.by)}${p.by_party?' ('+esc(p.by_party)+')':''}${srcA(p.by_src,'source')}`:(p.party==='Republican'||p.party==='Democrat'?'Elected':'–');
+const fmtT=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)?fmtD(s):/^\d{4}-\d{2}$/.test(s)?mY(s):esc(s);
+const termTxt=p=>{if(p.name==='Vacant')return '<span style="color:var(--mute)">Seat vacant</span>';if(!p.start&&!p.end)return '<span style="color:var(--mute)">Not published</span>'+(p.term_note?`<br><small style="color:var(--mute)">${esc(p.term_note)}</small>`:'')+(p.term_note?srcA(p.term_src,'source'):'');
+ const t0=new Date().toISOString().slice(0,10),past=!p.end_est&&/^\d{4}-\d{2}/.test(p.end||'')&&p.end<t0;
+ return `${p.start&&p.end?`${fmtT(p.start)} to ${fmtT(p.end)}`:p.end?`Term ends ${fmtT(p.end)}`:`From ${fmtT(p.start)}`}${p.end_est?' (est.)':''}${past?'<br><small style="color:var(--red)">Term has ended; still serving until a successor takes office</small>':''}${p.term_note?`<br><small style="color:var(--mute)">${esc(p.term_note)}</small>`:''}${srcA(p.term_src,'source')}${p.term_law?srcA(p.term_law,'term length'):''}`};
+const peopleTable=c=>`<div class="scroll"><table class="stack"><thead><tr><th>Commissioner</th><th>Party</th><th>Appointed by</th><th>Term</th></tr></thead><tbody>${c.people.map(p=>`<tr><td>${esc(p.name)}${p.chair?' (chair)':''}</td><td>${party(p.party)}${srcA(p.party_src,'source')}${p.role?`<br><small style="color:var(--mute)">${esc(p.role)}</small>${srcA(p.role_src,'source')}`:''}</td><td>${apptd(p)}</td><td>${termTxt(p)}</td></tr>`).join('')}</tbody></table></div>`;
+$('#cl').innerHTML=COM.map(c=>`<details class="com"><summary><b>${esc(c.state)}</b><span>${esc(c.name)}</span><span>${c.seats} seats</span></summary><div class="in"><p>${esc(c.sel)}. <a href="${esc(c.web)}">Commission website</a> · <a href="#s-${c.code}">State page</a></p>${peopleTable(c)}</div></details>`).join('');
+
+// detail views
+const tbl=rows=>`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Utility</th><th>State</th><th>Service</th><th class="n">Asked $M</th><th class="n">Granted $M</th><th class="n">ROE asked / allowed</th><th class="n">Equity</th><th class="n">Home bill</th><th>Outcome</th><th>Source</th></tr></thead><tbody>${rows.map(rowHTML).join('')}</tbody></table></div>`;
+function route(){const h=location.hash.slice(1);let html='';
+ if(h.startsWith('u-')&&U[h.slice(2)]){const u=U[h.slice(2)],x=stats(u.rows),sib=UL.filter(v=>v.holding===u.holding&&v.key!==u.key);
+  html=`<a class="back" href="#utilities">← All utilities</a><p class="lede" style="margin:0">${esc(u.holding)}</p><h1>${esc(u.name)}</h1><div class="figs" style="max-width:720px"><div><span class="big">${x.roe!=null?x.roe.toFixed(2)+'%':'–'}</span><small>average allowed ROE</small></div><div><span class="big">${x.share!=null?Math.round(x.share)+'%':'–'}</span><small>of requested revenue granted</small></div><div><span class="big">${x.n}</span><small>decisions tracked</small></div></div>${RAT[u.key]?(r=>`<h2 style="margin-top:36px">Credit ratings</h2><div class="scroll"><table style="max-width:640px"><thead><tr><th>Moody's</th><th>S&amp;P</th><th>Fitch</th></tr></thead><tbody><tr><td>${esc(r.moodys||'–')}</td><td>${esc(r.sp||'–')}</td><td>${esc(r.fitch||'–')}</td></tr></tbody></table></div><p style="font-size:13px;color:var(--mute)">${esc(r.basis[0].toUpperCase()+r.basis.slice(1))} ratings and outlooks as disclosed by the company (${esc(r.asof)}): <a href="${esc(r.url)}">${esc(r.src)}</a>. Ratings change; check the agencies before relying on them.</p>`)(RAT[u.key]):''}<h2 style="margin-top:36px">Case history</h2>${tbl(u.rows)}${sib.length?`<h3 style="margin-top:28px">Other ${esc(u.holding)} utilities</h3><p>${sib.map(v=>`<a href="#u-${v.key}">${esc(v.name)}</a>`).join(' · ')}</p>`:''}`}
+ else if(h.startsWith('s-')&&SN[h.slice(2)]){const code=h.slice(2),c=COM.find(c=>c.code===code),rows=DEC.filter(r=>r.state===code),x=rows.length?stats(rows):null,cal=CAL.filter(k=>k.state===code);
+  html=`<a class="back" href="#scorecards">← All states</a><h1>${esc(c.state)}</h1><p class="lede">${esc(c.name)} · ${esc(c.sel)} · ${c.seats} seats · <a href="${esc(c.web)}">website</a></p>${x?`<div class="figs" style="max-width:720px"><div><span class="big">${x.roe!=null?x.roe.toFixed(2)+'%':'–'}</span><small>average allowed ROE</small></div><div><span class="big">${x.share!=null?Math.round(x.share)+'%':'–'}</span><small>of requested revenue granted (median)</small></div><div><span class="big">${Math.round(x.settled)}%</span><small>of ${x.n} cases settled</small></div></div><h2 style="margin-top:36px">Decisions</h2>${tbl(rows)}`:'<p>No decisions in the database yet for this state.</p>'}${cal.length?`<h2 style="margin-top:36px">Pending</h2><ul>${cal.map(k=>`<li>${esc(k.utility)} (${esc(k.service)}): ${k.req_rev!=null?'$'+num(k.req_rev)+'M requested, ':''}${esc(k.due_note)}</li>`).join('')}</ul>`:''}<h2 style="margin-top:36px">Commissioners</h2>${peopleTable(c)}`}
+ $('#home').classList.toggle('on',!html);$('#detail').classList.toggle('on',!!html);
+ if(html){$('#dbody').innerHTML=html;scrollTo(0,0)}else if(h&&document.getElementById(h))document.getElementById(h).scrollIntoView()}
+addEventListener('hashchange',route);route();
+
+// sign-up box
+const hasEmbed=!!document.querySelector('.signup iframe, .signup .bh-embed');if(hasEmbed){$('#sform').hidden=true;$('#smsg').hidden=true;}
+$('#sform').addEventListener('submit',e=>{e.preventDefault();const v=$('#semail').value.trim();
+ $('#smsg').textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?'Thanks. The mailing list opens in January; sign-ups are not being collected yet, so please check back soon.':'Please enter a valid email address.'});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#cst,#csv,#crev,#croe,#q,#fs,#fst,#fo,#ft,#rst,#rsv,#mm').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+(()=>{const nav=document.querySelector('header.top nav'),links=[...nav.querySelectorAll('a[data-spy]')],secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+ const set=id=>{links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','true');const l=a.offsetLeft-nav.offsetLeft,r=l+a.offsetWidth;if(l<nav.scrollLeft||r>nav.scrollLeft+nav.clientWidth)nav.scrollTo({left:Math.max(0,l-24),behavior:'smooth'})}else a.removeAttribute('aria-current')})};
+ const pick=()=>{const y=document.querySelector('header.top').offsetHeight+innerHeight*.25;let cur=null,best=-1e9;for(const s of secs){if(!s.offsetParent)continue;const t=s.getBoundingClientRect().top;if(t<=y&&t>best){best=t;cur=s.id}}set(cur)};
+ addEventListener('scroll',pick,{passive:true});addEventListener('resize',pick);pick();})();
+</script>
+<script>
+(()=>{const hdr=document.querySelector('header.top');const fh=document.createElement('div');fh.className='fh';fh.setAttribute('aria-hidden','true');document.body.appendChild(fh);
+ let cur=null,key='',raf=0;
+ const cands=()=>[...document.querySelectorAll('.scroll>table')].filter(t=>t.id!=='xtab'&&t.tHead&&t.offsetParent&&t.rows.length>8&&getComputedStyle(t.tHead).display!=='none');
+ const upd=()=>{raf=0;const H=hdr.getBoundingClientRect().bottom;let t=null;
+  for(const x of cands()){const r=x.getBoundingClientRect(),th=x.tHead.getBoundingClientRect();if(th.top<H&&r.bottom>H+th.height*2){t=x;break}}
+  if(!t){fh.style.display='none';cur=null;return}
+  const w=t.parentElement,wr=w.getBoundingClientRect(),k=t.tHead.innerHTML;
+  if(t!==cur||k!==key){cur=t;key=k;const c=document.createElement('table');c.className=t.className.replace('stack','');c.innerHTML='<thead>'+k+'</thead>';fh.replaceChildren(c);
+   [...c.tHead.rows[0].cells].forEach((h,i)=>{h.addEventListener('click',()=>t.tHead.rows[0].cells[i]?.click())})}
+  const c=fh.firstChild,src=[...t.tHead.rows[0].cells];c.style.width=t.offsetWidth+'px';[...c.tHead.rows[0].cells].forEach((h,i)=>{if(src[i])h.style.width=src[i].getBoundingClientRect().width+'px'});
+  Object.assign(fh.style,{display:'block',top:H+'px',left:wr.left+'px',width:wr.width+'px'});c.style.transform=`translateX(${-w.scrollLeft}px)`};
+ const req=()=>{if(!raf)raf=requestAnimationFrame(upd)};
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);document.addEventListener('scroll',req,{capture:true,passive:true});document.addEventListener('click',()=>setTimeout(req,50));req();})();
+</script>
+<script>
+(()=>{const PAGE=document.body.dataset.page,R='__ROOT__',IX='__IX__';
+ const MAP={calendar:'calendar',decisions:'decisions',roe:'decisions',calc:'tools',exhibit:'tools',scorecards:'states',commissions:'states',utilities:'utilities',next:''};
+ const url=(pg,h)=>R+(pg?pg+'/'+IX:(IX||'./'))+(h?'#'+h:'');
+ const shown=el=>{const s=el.closest('main>section');return !s||getComputedStyle(s).display!=='none'};
+ const dest=h=>{if(h.startsWith('u-'))return PAGE==='utilities'?null:url('utilities',h);if(h.startsWith('s-'))return PAGE==='states'?null:url('states',h);
+  const el=document.getElementById(h);if(el&&shown(el))return null;
+  if(h in MAP){const pg=MAP[h];return url(pg,pg===h?'':h)}return null};
+ const h0=location.hash.slice(1);if(h0){const d=dest(h0);if(d)location.replace(d)}
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const d=dest(a.getAttribute('href').slice(1));if(d){e.preventDefault();e.stopPropagation();location.href=d}},true);
+ if(PAGE!=='home'){const s=document.getElementById('email'),m=document.getElementById('home');if(s&&m)m.appendChild(s)}
+ if(PAGE==='home'&&window.__D){const {CAL,DEC}=window.__D;
+  const fd=s=>{if(!s)return 'Not set';const[y,m,d]=s.split('-');return new Date(y,m-1,d||1).toLocaleDateString('en-US',d?{month:'short',day:'numeric',year:'numeric'}:{month:'short',year:'numeric'})};
+  const e=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const nx=CAL.filter(c=>c.due).sort((a,b)=>a.due<b.due?-1:1).slice(0,5);
+  document.getElementById('hnext').innerHTML=nx.map(c=>`<li><b><a href="${url('calendar')}">${e(c.utility)}</a></b><small>${e(c.state)} · ${e(c.service)} · decision expected ${fd(c.due)}${c.req_rev!=null?` · asks $${c.req_rev}M`:''}</small></li>`).join('');
+  const ls=[...DEC].sort((a,b)=>a.date<b.date?1:-1).slice(0,5);
+  document.getElementById('hlast').innerHTML=ls.map(r=>`<li><b>${r.ukey?`<a href="${url('utilities','u-'+r.ukey)}">${e(r.utility)}</a>`:e(r.utility)}</b><small>${e(r.state)} · ${e(r.service)} · ${fd(r.date)}${r.appr_roe!=null?` · ROE ${Number(r.appr_roe).toFixed(2)}%`:''}${r.appr_rev!=null?` · granted $${r.appr_rev}M`:''}</small></li>`).join('')}
+})();
+</script>
+<script>(()=>{const dd=document.querySelector('.dd');if(!dd)return;const b=dd.querySelector('.ddb'),m=dd.querySelector('.ddm'),its=[...m.querySelectorAll('a')];let t;document.body.appendChild(m);const inside=n=>dd.contains(n)||m.contains(n);
+const place=()=>{const r=b.getBoundingClientRect(),w=Math.min(340,innerWidth-24);m.style.width=w+'px';m.style.top=(r.bottom+2)+'px';m.style.left=Math.max(12,Math.min(r.left-12,innerWidth-w-12))+'px'};
+const open=f=>{clearTimeout(t);if(m.hidden){place();m.hidden=false;b.setAttribute('aria-expanded','true')}if(f)its[0].focus()};
+const close=r=>{m.hidden=true;b.setAttribute('aria-expanded','false');if(r)b.focus()};
+b.addEventListener('click',e=>{e.preventDefault();m.hidden?open(e.detail===0):close()});
+b.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();open(true)}else if(e.key==='Escape')close()});
+m.addEventListener('keydown',e=>{const i=its.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();its[(i+1)%its.length].focus()}else if(e.key==='ArrowUp'){e.preventDefault();its[(i-1+its.length)%its.length].focus()}else if(e.key==='Escape'){e.preventDefault();close(true)}else if(e.key==='Home'){e.preventDefault();its[0].focus()}else if(e.key==='End'){e.preventDefault();its[its.length-1].focus()}});
+if(matchMedia('(hover:hover)').matches){dd.addEventListener('mouseenter',()=>open());dd.addEventListener('mouseleave',()=>{t=setTimeout(()=>close(),250)});m.addEventListener('mouseenter',()=>clearTimeout(t));m.addEventListener('mouseleave',()=>{t=setTimeout(()=>close(),250)})}
+dd.addEventListener('focusout',e=>{if(!inside(e.relatedTarget))close()});m.addEventListener('focusout',e=>{if(!inside(e.relatedTarget))close()});
+document.addEventListener('click',e=>{if(!inside(e.target))close()});
+its.forEach(a=>a.addEventListener('click',()=>close()));
+addEventListener('resize',()=>close());addEventListener('scroll',()=>{if(!m.hidden)place()},{passive:true});document.querySelector('nav.scroll')?.addEventListener('scroll',()=>close(),{passive:true});
+})();</script>
+<script>(()=>{const f=document.getElementById('rform');if(!f||!window.__D)return;const $=i=>document.getElementById(i);
+const D=window.__D.DEC,by={};for(const x of D){const k=x.ukey+'|'+x.service;(by[k]=by[k]||[]).push(x)}
+const opts=Object.entries(by).map(([k,a])=>{a.sort((p,q)=>(q.date||'').localeCompare(p.date||''));const r=a.find(x=>x.appr_roe!=null);return r?{k,name:a[0].utility+' ('+a[0].state+', '+a[0].service.toLowerCase()+')',roe:r,eq:a.find(x=>x.appr_eq!=null)}:null}).filter(Boolean).sort((p,q)=>p.name.localeCompare(q.name));
+for(const o of opts){const e=document.createElement('option');e.value=o.k;e.textContent=o.name;$('rut').append(e)}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cite=(x,what)=>`${what} from the ${esc(x.date)} decision (<a href="${esc(x.url)}" target="_blank" rel="noopener">source</a>)${x.src_type==='press'?' <span class="tag press">verify</span>':''}`;
+$('rut').addEventListener('change',()=>{const o=opts.find(o=>o.k===$('rut').value);if(!o){$('rsrc').innerHTML='';calc();return}
+$('rr0').value=o.roe.appr_roe;const bits=[cite(o.roe,'Allowed ROE '+o.roe.appr_roe.toFixed(2)+'%')];
+const a=by[o.k],rbx=a.find(x=>x.appr_rb!=null);if(rbx){$('rrb').value=rbx.appr_rb;bits.push(cite(rbx,'Rate base $'+rbx.appr_rb.toLocaleString('en-US')+'M'))}
+if(o.eq){$('req').value=o.eq.appr_eq;bits.push(cite(o.eq,'Equity share '+o.eq.appr_eq+'%'))}else{$('req').value='';bits.push('Equity share not stated in the decisions we hold: enter it from the filing')}
+$('rsrc').innerHTML=bits.join('. ')+'.';calc()});
+const n=i=>{const v=parseFloat($(i).value);return isFinite(v)?v:null};
+const money=m=>{const a=Math.abs(m);return (a>=1000?'$'+(a/1000).toFixed(2)+' billion':a>=1?'$'+a.toFixed(1)+' million':'$'+Math.round(a*1e6).toLocaleString('en-US'))};
+function calc(){const rb=n('rrb'),eq=n('req'),tx=n('rtx'),r0=n('rr0'),r1=n('rr1'),cu=n('rcu');
+if(rb==null||eq==null||tx==null||r0==null||r1==null||tx>=100||rb<=0){$('rout').innerHTML='<p>Enter the rate base, equity share, tax rate and both ROEs to see the result.</p>';$('rmath').textContent='';return}
+const d=r0-r1,rev=rb*(eq/100)*(d/100)/(1-tx/100),bp=Math.round(d*100);
+const dir=rev>=0?'Lower revenue at '+r1.toFixed(2)+'%':'Higher revenue at '+r1.toFixed(2)+'%';
+let h=`<div><small>${dir}, per year</small><b>${money(rev)}</b></div><div><small>ROE difference</small><b>${Math.abs(bp)} basis points</b></div>`;
+if(cu&&cu>0){const pc=Math.abs(rev)*1e6/cu;h+=`<div><small>Per customer, per month</small><b>$${(pc/12).toFixed(2)}</b></div><div><small>Per customer, per year</small><b>$${pc.toFixed(2)}</b></div>`}
+else h+=`<div><small>Each 10 basis points is worth</small><b>${money(rb*(eq/100)*0.001/(1-tx/100))}</b></div>`;
+$('rout').innerHTML=h;
+$('rmath').textContent=`$${rb.toLocaleString('en-US')}M × ${eq}% × ${Math.abs(d).toFixed(2)} points ÷ (1 − ${tx}%) = ${money(rev)} a year.`}
+f.addEventListener('input',calc);f.addEventListener('submit',e=>e.preventDefault());calc();
+})();</script>
+<script>addEventListener('load',()=>{const t=location.hash&&document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),60)});</script>
+<script>(()=>{if(document.body.dataset.page!=='home'||!window.__D)return;const {DEC,CAL}=window.__D,$=i=>document.getElementById(i);
+const base=p=>{const a=document.querySelector(`nav a[href*="${p}/"]`);return a?a.getAttribute('href').split('#')[0]:p+'/'};
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const med=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length?(a.length%2?a[m]:(a[m-1]+a[m])/2):null};
+const sh=DEC.filter(r=>r.share!=null).map(r=>r.share),ro=DEC.filter(r=>r.appr_roe!=null).map(r=>r.appr_roe);
+$('k1').textContent=Math.round(med(sh))+'%';$('k1s').textContent=`median share of the ask granted (${sh.length} decisions)`;$('k2').textContent=(ro.reduce((a,b)=>a+b,0)/ro.length).toFixed(2)+'%';
+{const sc=document.querySelector('#scorecards');sc.querySelector('h2').textContent='Explore by state';sc.querySelector('.lede').textContent='Color the map by allowed ROE, share of the ask granted or how often cases settle, then click a state for its scorecard and commissioners.'}
+$('k3').textContent=DEC.length;$('k3s').textContent='decisions in '+(n=>n.has('DC')?`${n.size-1} states and DC`:`${n.size} states`)(new Set(DEC.map(r=>r.state)));$('k4').textContent=CAL.length;
+// search
+const SNm={};document.querySelectorAll('#fst option[value]').forEach(o=>{if(o.value)SNm[o.value]=o.textContent});
+const items=[],seen=new Set();
+for(const r of DEC){if(!seen.has(r.ukey)){seen.add(r.ukey);items.push({t:r.utility.replace(/\s*\(.*?\)/,''),k:'Utility · '+r.state,u:base('utilities')+'#u-'+r.ukey,s:(r.utility+' '+(r.holding||'')).toLowerCase()})}}
+for(const [c,n] of Object.entries(SNm))items.push({t:n,k:'State',u:base('states')+'#s-'+c,s:(n+' '+c).toLowerCase(),st:c.toLowerCase()});
+for(const r of DEC)if(r.docket&&r.docket!=='n/s')items.push({t:r.docket.replace(/\s*\(to verify\)/,''),k:r.utility+', '+r.date.slice(0,4),u:base('utilities')+'#u-'+r.ukey,s:r.docket.toLowerCase(),d:1});
+for(const c of CAL)if(c.docket&&c.docket!=='n/s')items.push({t:c.docket,k:c.utility+', pending',u:base('calendar'),s:c.docket.toLowerCase(),d:1});
+const q=$('hq'),L=$('hql');let cur=[],sel=-1;
+const find=v=>{v=v.trim().toLowerCase();if(!v)return[];const sc=it=>it.st===v?0:it.s.startsWith(v)?1:it.s.includes(' '+v)?2:it.s.includes(v)?3:9;
+ return items.map(it=>[sc(it)+(it.d?.5:0),it]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].t.localeCompare(b[1].t)).slice(0,8).map(x=>x[1])};
+const show=()=>{cur=find(q.value);sel=-1;if(!q.value.trim()){L.hidden=true;q.setAttribute('aria-expanded','false');return}
+ L.innerHTML=cur.length?cur.map((it,i)=>`<li role="option" id="ho${i}" aria-selected="false" data-i="${i}"><span>${e(it.t)}</span><small>${e(it.k)}</small></li>`).join(''):'<li class="none" role="option" aria-disabled="true">No match. Try a utility name, a state or a docket number.</li>';
+ L.hidden=false;q.setAttribute('aria-expanded','true')};
+const mark=()=>{[...L.children].forEach((li,i)=>li.setAttribute('aria-selected',String(i===sel)));if(sel>=0){q.setAttribute('aria-activedescendant','ho'+sel);L.children[sel].scrollIntoView({block:'nearest'})}else q.removeAttribute('aria-activedescendant')};
+const go=it=>{if(it)location.href=it.u};
+q.addEventListener('input',show);
+q.addEventListener('keydown',ev=>{if(L.hidden&&ev.key==='ArrowDown'){show();return}if(ev.key==='ArrowDown'){ev.preventDefault();if(cur.length){sel=(sel+1)%cur.length;mark()}}else if(ev.key==='ArrowUp'){ev.preventDefault();if(cur.length){sel=(sel-1+cur.length)%cur.length;mark()}}else if(ev.key==='Escape'){L.hidden=true;q.setAttribute('aria-expanded','false')}});
+$('hsf').addEventListener('submit',ev=>{ev.preventDefault();if(!cur.length)cur=find(q.value);go(cur[sel>=0?sel:0])});
+L.addEventListener('mousedown',ev=>{const li=ev.target.closest('li[data-i]');if(li){ev.preventDefault();go(cur[+li.dataset.i])}});
+q.addEventListener('blur',()=>setTimeout(()=>{L.hidden=true;q.setAttribute('aria-expanded','false')},150));
+// tool cards with live examples
+document.querySelectorAll('.fcard').forEach(a=>a.href=base('tools')+'#'+a.dataset.tool);
+const cnt={};DEC.filter(r=>r.service==='Electric'&&r.share!=null).forEach(r=>cnt[r.state]=(cnt[r.state]||0)+1);
+const S=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0][0],pool=DEC.filter(r=>r.state===S&&r.service==='Electric'),ps=pool.filter(r=>r.share!=null).map(r=>r.share),pr=pool.filter(r=>r.appr_roe!=null).map(r=>r.appr_roe);
+$('fx1').innerHTML=`<span class="q">Example: a $250M electric case in ${e(SNm[S]||S)}</span><span class="a">about $${Math.round(250*med(ps)/100)}M granted</span>median ${Math.round(med(ps))}% of the ask across ${ps.length} decisions; median allowed ROE ${med(pr).toFixed(2)}%`;
+const rev=5000*.52*.005/(1-.25);
+$('fx2').innerHTML=`<span class="q">Example: $5bn rate base, 52% equity, 25% tax, ROE 10.0% to 9.5%</span><span class="a">$${rev.toFixed(1)}M a year</span>about $${(rev*1e6/1e6/12).toFixed(2)} a month per customer, with 1 million customers`;
+const ex=DEC.filter(r=>r.service==='Electric'&&r.appr_roe!=null&&r.src_type!=='press').slice(0,3);
+$('fx3').innerHTML=`<span class="q">Example: latest electric decisions</span><table>${ex.map(r=>`<tr><td>${e(r.utility.replace(/\s*\(.*?\)/,''))} <span class="q">${e(r.state)} ${r.date.slice(0,4)}</span></td><td class="n">${r.appr_roe.toFixed(2)}%</td></tr>`).join('')}</table>`;
+})();</script>
+<script>(()=>{const d=document.getElementById('edlg'),slot=document.getElementById('eslot');if(!d)return;let home=null,box=null;
+const open=()=>{box=box||document.querySelector('#email .wrap>div:last-child');if(box){home=box.parentNode;slot.append(box)}d.showModal();const i=d.querySelector('input');if(i)i.focus()};
+d.addEventListener('close',()=>{if(box&&home)home.append(box)});
+d.querySelector('.x').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});
+document.querySelector('.ebtn').addEventListener('click',open);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href$="#email"]');if(a&&document.body.dataset.page==='home'){e.preventDefault();e.stopPropagation();open()}},true);
+})();</script>
+</body>
+</html>

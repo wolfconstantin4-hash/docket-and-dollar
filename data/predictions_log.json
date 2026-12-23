@@ -1,0 +1,304 @@
+{
+ "PA|UGI Electric|R-2025-3059430": {
+  "made": "2026-12-21",
+  "pred": 9.5,
+  "lo": 9.35,
+  "hi": 9.9,
+  "basis": "recent allowed ROE, US electric: 9.50% (last 5 decisions)",
+  "decided": "2026-12-17",
+  "actual": null,
+  "note": "decided; allowed ROE not yet confirmed from the order text"
+ },
+ "MI|DTE Electric|filed 2026-04-28": {
+  "made": "2026-12-21",
+  "pred": 9.9,
+  "lo": 9.75,
+  "hi": 10.05,
+  "basis": "recent allowed ROE, MI electric: 9.90% (last 5 decisions)"
+ },
+ "MI|Consumers Energy|U-22070": {
+  "made": "2026-12-21",
+  "pred": 9.78,
+  "lo": 9.63,
+  "hi": 9.93,
+  "basis": "recent allowed ROE, MI electric: 9.90% (last 5 decisions); 10.25% asked less typical cut of 60 bp (MI electric)"
+ },
+ "IA|MidAmerican Energy|RPU-2026-0001": {
+  "made": "2026-12-21",
+  "pred": 9.8,
+  "lo": 9.58,
+  "hi": 9.95,
+  "basis": "recent allowed ROE, US gas: 9.80% (last 5 decisions)"
+ },
+ "MN|Minnesota Power (ALLETE)|E-015/GR-26-199": {
+  "made": "2026-12-21",
+  "pred": 9.5,
+  "lo": 9.35,
+  "hi": 9.9,
+  "basis": "recent allowed ROE, US electric: 9.50% (last 5 decisions)"
+ },
+ "MN|Great Plains Natural Gas|G-004/GR-26-335": {
+  "made": "2026-12-21",
+  "pred": 9.8,
+  "lo": 9.58,
+  "hi": 9.95,
+  "basis": "recent allowed ROE, US gas: 9.80% (last 5 decisions)"
+ },
+ "MN|Otter Tail Power|E-017/GR-25-359": {
+  "made": "2026-12-21",
+  "pred": 9.6,
+  "lo": 9.43,
+  "hi": 9.75,
+  "basis": "recent allowed ROE, MN electric: 9.60% (last 3 decisions)"
+ },
+ "OR|Portland General Electric|UE 473": {
+  "made": "2026-12-21",
+  "pred": 9.5,
+  "lo": 9.35,
+  "hi": 9.9,
+  "basis": "recent allowed ROE, US electric: 9.50% (last 5 decisions)"
+ },
+ "OR|Pacific Power (PacifiCorp)|UE 470": {
+  "made": "2026-12-21",
+  "pred": 9.5,
+  "lo": 9.35,
+  "hi": 9.9,
+  "basis": "recent allowed ROE, US electric: 9.50% (last 5 decisions)"
+ },
+ "CA|Pacific Gas and Electric|A.25-05-009": {
+  "made": "2026-12-21",
+  "pred": 10.0,
+  "lo": 9.85,
+  "hi": 10.15,
+  "basis": "recent allowed ROE, CA electric: 10.00% (last 5 decisions)"
+ },
+ "PA|Peoples Natural Gas|R-2026-3060855": {
+  "made": "2026-12-21",
+  "pred": 9.48,
+  "lo": 9.33,
+  "hi": 9.8,
+  "basis": "recent allowed ROE, US gas: 9.48% (last 5 decisions)",
+  "decided": "2026-12-03",
+  "actual": 9.95,
+  "in_range": false,
+  "miss": 0.47,
+  "actual_src": "https://www.puc.pa.gov/press-release/2026/puc-approves-peoples-gas-rate-changes-significantly-smaller-than-companys-original-request-12032026"
+ },
+ "MN|CenterPoint Energy Minnesota Gas|filed 2026-11": {
+  "made": "2026-12-21",
+  "pred": 9.3,
+  "lo": 9.15,
+  "hi": 9.6,
+  "basis": "recent allowed ROE, MN, all services: 9.30% (last 5 decisions)"
+ },
+ "MO|Ameren Missouri|ER-2026-0291": {
+  "made": "2026-12-21",
+  "pred": 9.5,
+  "lo": 9.35,
+  "hi": 9.9,
+  "basis": "recent allowed ROE, US electric: 9.50% (last 5 decisions)"
+ },
+ "MO|Evergy Missouri West|ER-2027-0077": {
+  "made": "2026-12-21",
+  "pred": 9.5,
+  "lo": 9.35,
+  "hi": 9.9,
+  "basis": "recent allowed ROE, US electric: 9.50% (last 5 decisions)"
+ },
+ "NY|New York State Electric & Gas|25-E-0375": {
+  "made": "2026-12-21",
+  "pred": 9.4,
+  "lo": 9.25,
+  "hi": 9.55,
+  "basis": "recent allowed ROE, NY electric: 9.40% (last 3 decisions)"
+ },
+ "NY|Rochester Gas and Electric|25-E-0379": {
+  "made": "2026-12-21",
+  "pred": 9.4,
+  "lo": 9.25,
+  "hi": 9.55,
+  "basis": "recent allowed ROE, NY electric: 9.40% (last 3 decisions)"
+ },
+ "IN|Duke Energy Indiana|Cause 46507": {
+  "made": "2026-12-22",
+  "pred": 9.62,
+  "lo": 9.47,
+  "hi": 9.83,
+  "basis": "recent allowed ROE, IN electric: 9.78% (last 4 decisions); 10.20% asked less typical cut of 72 bp (IN electric)"
+ },
+ "OH|Ohio Edison / Cleveland Electric Illuminating / Toledo Edison|26-0347-EL-AIR": {
+  "made": "2026-12-22",
+  "pred": 9.61,
+  "lo": 9.46,
+  "hi": 9.8,
+  "basis": "recent allowed ROE, US electric: 9.73% (last 5 decisions); 10.20% asked less typical cut of 70 bp (US electric)"
+ },
+ "MD|Baltimore Gas and Electric (electric)|Case 9888": {
+  "made": "2026-12-22",
+  "pred": 8.85,
+  "lo": 8.7,
+  "hi": 9.6,
+  "basis": "recent allowed ROE, MD electric: 9.55% (last 4 decisions); 10.40% asked less typical cut of 70 bp (US electric); staff and intervenor recommendations, median 7.30%"
+ },
+ "WA|Puget Sound Energy|UE-260005": {
+  "made": "2026-12-22",
+  "pred": 9.55,
+  "lo": 9.4,
+  "hi": 9.7,
+  "basis": "recent allowed ROE, WA electric: 9.55% (last 3 decisions)"
+ },
+ "WA|Puget Sound Energy|UG-260006": {
+  "made": "2026-12-22",
+  "pred": 9.55,
+  "lo": 9.4,
+  "hi": 9.7,
+  "basis": "recent allowed ROE, WA gas: 9.55% (last 3 decisions)"
+ },
+ "WA|Cascade Natural Gas|UG-260127": {
+  "made": "2026-12-22",
+  "pred": 9.55,
+  "lo": 9.4,
+  "hi": 9.7,
+  "basis": "recent allowed ROE, WA gas: 9.55% (last 3 decisions)"
+ },
+ "AZ|Southwest Gas (Arizona)|G-01551A-26-0018": {
+  "made": "2026-12-22",
+  "pred": 9.46,
+  "lo": 9.31,
+  "hi": 9.61,
+  "basis": "recent allowed ROE, AZ, all services: 9.55% (last 4 decisions); 10.25% asked less typical cut of 88 bp (US gas)"
+ },
+ "DE|Delmarva Power (Delaware)|25-1555": {
+  "made": "2026-12-22",
+  "pred": 9.77,
+  "lo": 9.5,
+  "hi": 9.92,
+  "basis": "recent allowed ROE, US electric: 9.73% (last 5 decisions); 10.50% asked less typical cut of 70 bp (US electric)"
+ },
+ "VA|Virginia Natural Gas|filed 2026-08-04": {
+  "made": "2026-12-22",
+  "pred": 9.75,
+  "lo": 9.55,
+  "hi": 9.9,
+  "basis": "recent allowed ROE, VA, all services: 9.75% (last 5 decisions)"
+ },
+ "VA|Columbia Gas of Virginia|PUR-2026-00014": {
+  "made": "2026-12-22",
+  "pred": 9.75,
+  "lo": 9.55,
+  "hi": 9.9,
+  "basis": "recent allowed ROE, VA, all services: 9.75% (last 5 decisions)"
+ },
+ "KY|Columbia Gas of Kentucky|2026-00099": {
+  "made": "2026-12-22",
+  "pred": 9.78,
+  "lo": 9.43,
+  "hi": 9.93,
+  "basis": "recent allowed ROE, KY, all services: 9.78% (last 5 decisions)"
+ },
+ "CT|Connecticut Light & Power (Eversource)|26-05-10": {
+  "made": "2026-12-22",
+  "pred": 9.2,
+  "lo": 9.05,
+  "hi": 9.35,
+  "basis": "recent allowed ROE, CT, all services: 9.20% (last 4 decisions)"
+ },
+ "NM|El Paso Electric (New Mexico)|25-00082-UT": {
+  "made": "2026-12-22",
+  "pred": 9.86,
+  "lo": 9.5,
+  "hi": 10.01,
+  "basis": "recent allowed ROE, US electric: 9.73% (last 5 decisions); 10.70% asked less typical cut of 70 bp (US electric)"
+ },
+ "OK|Oklahoma Gas and Electric|filed 2026-09-30": {
+  "made": "2026-12-22",
+  "pred": 9.73,
+  "lo": 9.5,
+  "hi": 9.88,
+  "basis": "recent allowed ROE, US electric: 9.73% (last 5 decisions)"
+ },
+ "NJ|New Jersey Natural Gas|GR26060278": {
+  "made": "2026-12-22",
+  "pred": 9.4,
+  "lo": 9.25,
+  "hi": 9.6,
+  "basis": "recent allowed ROE, NJ gas: 9.60% (last 5 decisions); 10.10% asked less typical cut of 90 bp (NJ gas)"
+ },
+ "SD|MidAmerican Energy (South Dakota gas)|NG26-006": {
+  "made": "2026-12-22",
+  "pred": 9.55,
+  "lo": 9.4,
+  "hi": 9.8,
+  "basis": "recent allowed ROE, US gas: 9.48% (last 5 decisions); 10.50% asked less typical cut of 88 bp (US gas)"
+ },
+ "NH|Liberty Utilities (EnergyNorth Natural Gas)|DG 26-037": {
+  "made": "2026-12-22",
+  "pred": 9.48,
+  "lo": 9.33,
+  "hi": 9.8,
+  "basis": "recent allowed ROE, US gas: 9.48% (last 5 decisions)"
+ },
+ "CO|Black Hills Colorado Electric|26AL-0232E": {
+  "made": "2026-12-22",
+  "pred": 9.77,
+  "lo": 9.5,
+  "hi": 9.92,
+  "basis": "recent allowed ROE, US electric: 9.73% (last 5 decisions); 10.50% asked less typical cut of 70 bp (US electric)"
+ },
+ "MI|Consumers Energy|filed 2026-12-18": {
+  "made": "2026-12-22",
+  "pred": 9.8,
+  "lo": 9.65,
+  "hi": 9.95,
+  "basis": "recent allowed ROE, MI gas: 9.80% (last 5 decisions)"
+ },
+ "OH|Duke Energy Ohio|26-0132-EL-AIR": {
+  "made": "2026-12-22",
+  "pred": 9.73,
+  "lo": 9.5,
+  "hi": 9.88,
+  "basis": "recent allowed ROE, US electric: 9.73% (last 5 decisions)"
+ },
+ "VA|Appalachian Power|PUR-2026-00044": {
+  "made": "2026-12-22",
+  "pred": 9.55,
+  "lo": 9.4,
+  "hi": 9.75,
+  "basis": "recent allowed ROE, VA electric: 9.70% (last 5 decisions); 10.50% asked less typical cut of 105 bp (VA, all services); staff and intervenor recommendations, median 9.49%"
+ },
+ "VA|Kentucky Utilities (Old Dominion Power)|PUR-2026-00051": {
+  "made": "2026-12-22",
+  "pred": 9.8,
+  "lo": 9.5,
+  "hi": 9.95,
+  "basis": "recent allowed ROE, VA electric: 9.70% (last 5 decisions); 10.95% asked less typical cut of 105 bp (VA, all services); staff and intervenor recommendations, median 9.80%"
+ },
+ "NM|Southwestern Public Service (New Mexico)|filed 2025-11": {
+  "made": "2026-12-22",
+  "pred": 9.6,
+  "lo": 9.36,
+  "hi": 9.75,
+  "basis": "recent allowed ROE, NM electric: 9.45% (last 3 decisions); 10.50% asked less typical cut of 75 bp (US electric)"
+ },
+ "TX|Southwestern Electric Power (Texas)|PUCT 58819": {
+  "made": "2026-12-22",
+  "pred": 9.61,
+  "lo": 9.39,
+  "hi": 9.76,
+  "basis": "recent allowed ROE, TX electric: 9.57% (last 5 decisions); 10.75% asked less typical cut of 110 bp (TX electric); staff and intervenor recommendations, median 9.60%"
+ },
+ "TX|Electric Transmission Texas|filed 2026-04": {
+  "made": "2026-12-22",
+  "pred": 9.48,
+  "lo": 9.33,
+  "hi": 9.66,
+  "basis": "recent allowed ROE, TX electric: 9.57% (last 5 decisions); 10.50% asked less typical cut of 110 bp (TX electric)"
+ },
+ "ND|Northern States Power (North Dakota gas)|PU-26-52": {
+  "made": "2026-12-22",
+  "pred": 10.08,
+  "lo": 9.79,
+  "hi": 10.23,
+  "basis": "recent allowed ROE, ND, all services: 9.85% (last 4 decisions); 10.85% asked less typical cut of 55 bp (ND, all services)"
+ }
+}
