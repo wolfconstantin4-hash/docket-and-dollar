@@ -2464,4 +2464,42 @@ UPD += [
   fsrc=dict(req_eq=_dte, req_rb=_dte, note=_dte)),
  dict(key=("MI", "Electric", "U-20561", "2020-05-08"), utility="DTE Electric", set={}, was={}, fsrc=dict(appr_roe=_m60)),
 ]
+# verify-10: 3 labels cleared, 3 rows linked to official documents (label kept). Paste after verify-09.
+# Docket change: "n/s (Cheyenne Light 2022 case)" becomes "20003-214-ER-22" (not used in extras.py or summaries).
+_dps = ("NY Department of Public Service 2022-2023 annual report", "https://dps.ny.gov/system/files/documents/2023/07/dps-2022-2023-annual-report-7.13.23.pdf")
+_cng = ("Corning Natural Gas 8-K, June 2022", "https://www.sec.gov/Archives/edgar/data/1582244/000110465922072432/tm2218804d1_8k.htm")
+_pac = ("Pennsylvania PUC summary of the 2020 court ruling on its order", "https://www.puc.pa.gov/filing-resources/court-decision-summaries/2020/")
+_ugk = ("UGI Utilities 2018 annual report (10-K)", "https://sec.gov/Archives/edgar/data/100548/000010054818000021/ugiutilitiesinc10-k2018.htm")
+_ugf = ("UGI Electric filing on the Pennsylvania PUC docket", "https://www.puc.pa.gov/pcdocs/1551523.pdf")
+_mn = "https://mn.gov/puc/old-site/newsroom/?id=14-"
+_m17 = ("Minnesota PUC news release, May 12, 2017", _mn + "294425")
+_x17 = ("Xcel Energy 8-K, May 2017", "https://sec.gov/Archives/edgar/data/81018/000007290317000022/nspm2016ratecasetcrfsettle.htm")
+_m21 = ("Minnesota PUC news release, Nov 5, 2021", _mn + "507676")
+_m18 = ("Minnesota PUC news release, Nov 8, 2018", _mn + "359012")
+_wyn = ("Wyoming PSC public notice, Dec 5, 2022", "https://wyomingdigitalcollections.ptfs.com/aw-server/rest/product/purl/WSL/s/99909c9f-f4ab-43f6-983a-a312b16e655d")
+_wyl = ("Wyoming PSC list of major cases for the legislature, 2022", "https://wyoleg.gov/InterimCommittee/2022/07-202206292-020622CorpsComPSCcasesupdate.pdf")
+UPD += [
+ dict(key=("NY", "Gas", "21-G-0394", "2022-06-16"), utility="Corning Natural Gas",
+  set=dict(req_rev=3.6, src_type="release", src=_dps[0], url=_dps[1]),
+  was=dict(src_type="press", src=_cng[0], url=_cng[1]),
+  fsrc=dict(filed=_cng, outcome=_cng, note=_cng)),
+ dict(key=("PA", "Electric", "R-2017-2640058", "2018-10-25"), utility="UGI Electric",
+  set=dict(appr_rev=3.201, req_roe=10.95, src_type="release", src=_pac[0], url=_pac[1]),
+  was=dict(appr_rev=3.2, src_type="press", src=_ugk[0], url=_ugk[1]),
+  fsrc=dict(req_rev=_ugf, req_roe=_ugf, filed=_ugk, outcome=_ugk, note=_ugk)),
+ # 244.72 included a $59.75M sales true-up; the commission states 184.97 without it.
+ dict(key=("MN", "Electric", "E-002/GR-15-826", "2017-05-11"), utility="Northern States Power-Minnesota",
+  set=dict(appr_rev=184.97, src_type="release", src=_m17[0], url=_m17[1],
+   note="Total over four years, 2016 to 2019, not counting about $60M more for 2016 because sales were below forecast. The request covered three years: $194.6M, $52.1M and $50.4M."),
+  was=dict(appr_rev=244.72, src_type="press", src=_x17[0], url=_x17[1],
+   note="Total over four years, 2016 to 2019. The request covered three years: $194.6M, $52.1M and $50.4M."),
+  fsrc=dict(appr_eq=_x17, note=_m17)),
+ dict(key=("MN", "Electric", "E-017/GR-20-719", "2022-02-01"), utility="Otter Tail Power (Minnesota)", set={}, was={},
+  fsrc=dict(req_rev=_m21, appr_rev=_m21, bill=_m21)),
+ dict(key=("MN", "Gas", "G-011/GR-17-563", "2018-12-26"), utility="Minnesota Energy Resources",
+  set=dict(req_rev=12.6), was={}, fsrc=dict(req_rev=_m18, appr_rev=_m18)),
+ dict(key=("WY", "Electric", "n/s (Cheyenne Light 2022 case)", "2023-01-26"), utility="Black Hills Energy (Cheyenne Light, Fuel and Power)",
+  set=dict(docket="20003-214-ER-22", req_rev=15.366, req_roe=10.3, filed="2022-06-02"), was=dict(docket="n/s (Cheyenne Light 2022 case)"),
+  fsrc=dict(docket=_wyn, req_rev=_wyn, req_roe=_wyl, filed=_wyl)),
+]
 # ---- new updates go above this line ----
