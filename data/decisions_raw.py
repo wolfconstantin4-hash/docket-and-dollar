@@ -3163,5 +3163,53 @@ LABELS = {
 "Formula rates and annual adjusters": ["n/s (Oklahoma Natural Gas 2026 review)"],
 }
 
+# Batch 38 (round 34), collected Dec 24, 2026: OR, IL, WI, WY, CT, MD, AZ, AK 2021-26.
+_pc=("Portland General Electric investor presentation, Apr 28, 2022","https://investors.portlandgeneral.com/static-files/28b6c2d8-5974-4810-b541-4c06e7d3af84")
+pr("OR","Portland General Electric","Portland General Electric","Electric","UE 394","2022-04-25",59.0,10.0,None,9.5,None,50.0,"Not stated","The commission's figure. The company counts a $74M increase, of which $64M is higher power costs. New rates began May 9, 2022.","Oregon PUC news release, Apr 27, 2022","https://www.oregon.gov/puc/news-events/Documents/PR-202205.pdf","release")
+D[-1].update(appr_rb=5600,appr_ror=6.83,appr_cod=4.125,fsrc={**{k:_pc for k in("appr_roe","appr_eq","appr_rb","appr_ror","appr_cod","note")},"date":("Portland General Electric 8-K, May 10, 2022","https://www.sec.gov/Archives/edgar/data/784977/000078497722000039/por-20220510.htm")})
+_ip=("Idaho Power quarterly report, third quarter 2024","https://www.sec.gov/Archives/edgar/data/49648/000105787724000047/R18.htm")
+pr("OR","Idaho Power (Oregon)","IDACORP","Electric","UE 426","2024-09-23",10.7,6.7,10.4,9.5,51.0,50.0,"Settled","Rates rose 12.14% on Oct 15, 2024.","Oregon PUC Order 24-311","https://apps.puc.state.or.us/orders/2024ords/24-311.pdf","order")
+D[-1].update(filed="2023-12-15",appr_rb=188.9,req_ror=7.807,appr_ror=7.302,req_cod=5.104,appr_cod=5.104,fsrc={"appr_eq":_ip,"appr_cod":_ip,"appr_rb":_ip,"date":("Oregon PUC docket page, UE 426","https://apps.puc.state.or.us/edockets/DocketNoLayout.asp?DocketID=23908")})
+pr("OR","Cascade Natural Gas (Oregon)","MDU Resources","Gas","UG 525","2026-10-13",16.4,12.0,10.4,9.5,50.0,50.0,"Settled","The company lowered its ask to $13.8M during the case. New rates began Oct 31, 2026.","Oregon PUC Order 26-386","https://apps.puc.state.or.us/orders/2026ords/26-386.pdf","order")
+D[-1].update(filed="2025-11-25",req_ror=7.866,appr_ror=7.416,req_cod=5.332,appr_cod=5.332,roe_why="The order calls 9.5% a small step up from the 9.4% set in the company's last case.")
+_mt=("ICC news release, Oct 8, 2026","https://www.illinois.gov/content/dam/soi/en/web/illinois/iisnewsattachments/33022-100826-10.08.26-mtcarmel-26-0007.pdf.pdf")
+pr("IL","Mt. Carmel Public Utility","Mt. Carmel Public Utility","Electric","26-0007","2026-10-08",None,2.16,None,10.65,None,None,"Not stated","The commission took $61,000 off the request. The allowed ROE was 11.29% before.",*_mt,"release")
+pr("IL","Mt. Carmel Public Utility","Mt. Carmel Public Utility","Gas","26-0007 (gas)","2026-10-08",None,0.55,None,10.5,None,None,"Not stated","The allowed ROE was 11.41% before.",*_mt,"release")
+_wa=("Settlement agreement, May 26, 2021 (copy hosted by Wisconsin Public Radio)","https://wpr-public.s3.amazonaws.com/wprorg/412171.pdf")
+_wr=("Wisconsin Public Radio, Nov 22, 2021","https://www.wpr.org/economy/higher-utility-bills-store-xcel-and-alliant-customers-utilities-make-clean-energy-transition")
+_wl=("Alliant Energy 2022 results release","https://www.sec.gov/Archives/edgar/data/352541/000035254123000012/lnt022320238-kexh991.htm")
+for _sv,_dk,_a,_n in(("Electric","6680-UR-123",70.3,"Covers 2022 and 2023. The settlement asked for a 6.2% rise; the radio report puts the approved 2022 rise at 10.9%. The final dollar amount was not found."),("Gas","6680-UR-123 (gas)",15.4,"Covers 2022, with gas rates for 2023 to be reset later. The radio report puts the approved rise at 8.6%, the same as in the settlement. The final dollar amount was not found.")):
+    pr("WI","Wisconsin Power and Light","Alliant Energy",_sv,_dk,"2021-11-18",_a,None,10.0,10.0,52.5,52.5,"Settled",_n,*_wr,"press")
+    D[-1].update(filed="2021-05-27",fsrc={**{k:_wa for k in("docket","req_rev","req_roe","appr_roe","req_eq","appr_eq","filed")},"outcome":_wl})
+_bh=("Black Hills Corp. third quarter 2026 results","https://ir.blackhillscorp.com/news-releases/news-release-details/black-hills-corp-reports-2026-third-quarter-results-and")
+_bo=("Wyoming PSC order, May 21, 2026","https://wyomingdigitalcollections.ptfs.com/aw-server/rest/product/purl/WSL/s/9bf853ad-1d18-4dc0-b9f8-325b8d531ddc")
+pr("WY","Black Hills Power (Wyoming)","Black Hills Corp.","Electric","20002-148-ER-26","2026-10-07",5.121592,4.0,None,9.6,None,53.0,"Settled","Serves northeast Wyoming. Its rates were last set in 2014.",*_bh,"press")
+D[-1].update(filed="2026-03-18",fsrc={"req_rev":_bo,"docket":_bo,"note":("Black Hills Energy rate review page","https://www.blackhillsenergy.com/billing-and-payments/rates-and-regulatory-information/northeastern-wyoming-electric-regulatory-rate")})
+_ct=("CT Mirror, Sep 16, 2026","https://ctmirror.org/2026/09/16/pura-gas-rate-cuts-appeal/")
+_ca=("Connecticut Attorney General news release, Sep 16, 2026","https://portal.ct.gov/ag/press-releases/2026-press-releases/decreasing-rates-for-connecticut-natural-gas-and-southern-connecticut-gas")
+_cs=("Connecticut Intel, Nov 2026","https://connecticutintel.substack.com/p/cng-and-southern-connecticut-gas")
+pr("CT","Connecticut Natural Gas","Avangrid","Gas","23-11-02 (CNG, 2026 remand)","2026-09-16",None,-1.8,None,9.2,None,None,"Fully litigated","New decision after a court threw out the one of Nov 2024. The $1.8M is on top of the 2024 cut; the two together come to $26.4M.",*_ct,"press")
+D[-1].update(fsrc={"appr_rev":_ca,"note":_cs})
+pr("CT","Southern Connecticut Gas","Avangrid","Gas","23-11-02 (SCG, 2026 remand)","2026-09-16",None,0.4,None,9.2,None,None,"Fully litigated","New decision after a court threw out the one of Nov 2024. It gives back $0.4M of the 2024 cut, which leaves a cut of $10.9M.",*_ct,"press")
+D[-1].update(fsrc={"appr_rev":_ca,"note":_cs})
+_ml=("Maryland PSC list of rate cases","https://psc.maryland.gov/online-services/file-a-public-comment/utility-rate-cases/")
+_mc=("Chesapeake Utilities quarterly report, third quarter 2025","https://www.sec.gov/Archives/edgar/data/19745/000162828025050291/cpk-20250930.htm")
+pr("MD","Chesapeake Utilities (Maryland)","Chesapeake Utilities","Gas","Case 9722","2024-09-26",6.9,2.6,11.5,None,None,None,"Partly settled","Covers Chesapeake's Maryland division, Sandpiper Energy and Elkton Gas. The commission took the settled $2.6M but refused the settlement's rate design and $0.88M for a new billing system. A second order in 2025 allowed $0.9M for that system.","Maryland PSC 2024 annual report","https://psc.maryland.gov/wp-content/uploads/MD-PSC-2024-Annual-Report.pdf","order")
+D[-1].update(filed="2024-01-30",appr_ror=6.88,fsrc={"date":_ml,"req_rev":_mc,"req_roe":_mc})
+_th=("Maryland PSC news release, 2026","https://psc.maryland.gov/news/2026/maryland-psc-to-hear-public-comments-on-town-of-thurmonts-electricity-rate-increase-request/")
+pr("MD","Thurmont Municipal Light Company","Town of Thurmont","Electric","Case 9833","2026-06-19",1.114,None,None,None,None,None,"Not stated","Town-owned utility with about 2,900 customers, so there is no ROE. Decided by Order 92471; the amount allowed was not found.",*_ml,"release")
+D[-1].update(filed="2025-11-14",fsrc={"req_rev":_th,"note":_th})
+_ss=("Patagonia Regional Times","https://patagoniaregionaltimes.org/sulphur-springs-has-first-rate-hike-since-2016/")
+_sa=("SSVEC 2025 annual report","https://www.ssvec-annualreport.org/")
+pr("AZ","Sulphur Springs Valley Electric Cooperative","Member-owned cooperative","Electric","n/s (SSVEC 2025 case)","2025-12-03",None,None,None,None,None,None,"Not stated","Member-owned, so there is no ROE. Revenue rises by about 7.79%, the first increase since 2016. The sources give no total in dollars.",*_ss,"press")
+D[-1].update(bill=11.25,bill_note="average home, about 752 kWh a month",fsrc={"note":_sa,"date":_ss})
+pr("AK","Chugach Electric Association","Member-owned cooperative","Electric","U-23-047 / U-23-048","2024-09-25",None,None,None,None,None,None,"Partly settled","Member-owned, so there is no ROE. The co-op asked to earn 1.75 times its interest costs; the commission kept 1.55. Final rates came out 1% below the interim ones. The source gives no total increase in dollars.","Alaska Energy Transparency Project","https://www.akenergytransparency.org/news/the-chugach-rate-casea-wrap-up","press")
+D[-1].update(filed="2023-07-03")
+
+LABELS = {
+"Multi-year rate plan": ["6680-UR-123"],
+"Settlement changed by commission": ["Case 9722"],
+}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

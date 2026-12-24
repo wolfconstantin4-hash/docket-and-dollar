@@ -433,5 +433,40 @@
   "lo": 9.29,
   "hi": 9.71,
   "basis": "recent allowed ROE, NM, all services: 9.38% (last 5 decisions); 10.75% asked less typical cut of 100 bp (NM, all services)"
+ },
+ "ND|Montana-Dakota Utilities (North Dakota)|PU-26-241": {
+  "made": "2026-12-23",
+  "pred": 9.99,
+  "lo": 9.69,
+  "hi": 10.14,
+  "basis": "recent allowed ROE, ND electric: 9.78% (last 4 decisions); 10.80% asked less typical cut of 60 bp (ND electric)"
+ },
+ "MT|Montana-Dakota Utilities (Montana)|2025.09.072": {
+  "made": "2026-12-23",
+  "pred": 9.65,
+  "lo": 9.5,
+  "hi": 9.8,
+  "basis": "recent allowed ROE, MT electric: 9.65% (last 3 decisions)"
+ },
+ "AK|Golden Valley Electric Association|filed 2025-12-01": {
+  "made": "2026-12-23",
+  "pred": 9.55,
+  "lo": 9.4,
+  "hi": 9.8,
+  "basis": "recent allowed ROE, US electric: 9.55% (last 5 decisions)"
+ },
+ "NH|Northern Utilities (New Hampshire)|DG 26-008": {
+  "made": "2026-12-23",
+  "pred": 9.3,
+  "lo": 9.15,
+  "hi": 9.45,
+  "basis": "recent allowed ROE, NH, all services: 9.30% (last 5 decisions)"
+ },
+ "ME|Northern Utilities (Maine)|2026-00049": {
+  "made": "2026-12-23",
+  "pred": 9.55,
+  "lo": 9.4,
+  "hi": 9.8,
+  "basis": "recent allowed ROE, US gas: 9.55% (last 5 decisions)"
  }
 }

@@ -435,6 +435,27 @@ CAL += [
       notes="A typical home bill would rise 25.5%, or $12.31 a month at 50 therms. The fixed monthly charge would go from $12.40 to $17.30. The current allowed ROE is 9.375%.", src="New Mexico Gas Company; Santa Fe New Mexican, Dec 21, 2026", url="https://www.nmgco.com/en/new_rates_proposed"),
 ]
 
+# Pending cases batch 13, collected Dec 24, 2026. Same placement as pending-01.
+_md=("MDU Resources third quarter 2026 slides","https://s25.q4cdn.com/697625600/files/content_files/Q3-2026-Earnings-Slide-Deck.pdf")
+_ut=("Unitil third quarter 2026 earnings call","https://www.fool.com/earnings/call-transcripts/2026/11/03/unitil-corp-utl-q3-2026-earnings-call-transcript/")
+CAL += [
+ dict(state="ND", utility="Montana-Dakota Utilities (North Dakota)", holding="MDU Resources", service="Electric", docket="PU-26-241", filed="2026-06-30", req_rev=34.5, req_roe=10.8,
+      due_basis="no date published", due=None, due_note="No decision date published; the review is expected to run into 2027",
+      notes="A 14.5% rise overall and about $19.10 a month for a typical home. Interim rates of about $26.3M a year began Sep 1, 2026, refundable. The company asks for a 50.159% equity share.", src="Montana-Dakota Utilities testimony, North Dakota PSC", url="https://www.psc.nd.gov/webdocs/case/26-0241/001-020.pdf"),
+ dict(state="MT", utility="Montana-Dakota Utilities (Montana)", holding="MDU Resources", service="Electric", docket="2025.09.072", filed="2025-09-30", req_rev=14.1, req_roe=None,
+      due_basis="no date published", due=None, due_note="No decision date published; settlement awaiting a commission vote as of Nov 2026",
+      notes="All parties settled on Jun 5, 2026 at $10.0M a year and a 9.65% ROE. Interim rates of $10.4M a year began Apr 1, 2026, refundable.", src=_md[0], url=_md[1]),
+ dict(state="AK", utility="Golden Valley Electric Association", holding="Member-owned cooperative", service="Electric", docket="n/s", filed="2025-12-01", req_rev=10.7, req_roe=None,
+      due_basis="commission deadline", due=None, due_note="The co-op expects the review to run through February 2027",
+      notes="Member-owned, so there is no ROE. Asks for 6.7% more overall, or 8.3% on the home energy rate. An interim 7.4% rise began Jan 15, 2026, refundable.", src="Alaska Energy Transparency Project, Dec 13, 2025; Golden Valley Electric Association", url="https://www.akenergytransparency.org/news/gvea-files-rate-case-with-the-rca"),
+ dict(state="NH", utility="Northern Utilities (New Hampshire)", holding="Unitil Corp.", service="Gas", docket="DG 26-008", filed="2026-04-01", req_rev=9.8, req_roe=None,
+      due_basis="company expectation", due=None, due_note="Company expects permanent rates from Apr 1, 2027",
+      notes="Temporary rates of $5.5M a year began Jun 1, 2026. The company also asks for two yearly step increases. The ROE allowed today is 9.3%.", src="Unitil investor presentation, May 5, 2026", url="https://investors.unitil.com/static-files/25065fc8-b4db-4d4a-9855-bd798a1395c3"),
+ dict(state="ME", utility="Northern Utilities (Maine)", holding="Unitil Corp.", service="Gas", docket="2026-00049", filed="2026-06-01", req_rev=10.4, req_roe=None,
+      due_basis="no date published", due=None, due_note="No decision date published",
+      notes="About $11 a month more on average in delivery charges. The ROE allowed today is 9.35%.", src=_ut[0], url=_ut[1]),
+]
+
 for _c in CAL:
     _k = _c["docket"] if _c["docket"] != "n/s" else "n/s|" + _c["utility"]
     _c.update(sched_checked="2026-12-22", events=[], sched_note="")

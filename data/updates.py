@@ -2304,4 +2304,11 @@ dict(key=("DE","Gas","24-1044","2026-01-01"), utility="Delmarva Power & Light (D
 UPD += [
  dict(key=("AZ","Electric","E-01345A-25-0105 (to verify)","2026-12-17"),was=dict(docket="E-01345A-25-0105 (to verify)"),set=dict(docket="E-01345A-25-0105")),
 ]
+# Updates 26 (round 34), Dec 24, 2026: Great Plains MN 2020 ask; El Paso Electric NM 2021 note.
+_j=("Minnesota administrative law judge's report, G-004/GR-19-511","https://mn.gov/cah/assets/2500-36528-great-plains-puc-rate-increase-report_tcm19-439099.pdf")
+_c=("New Mexico Supreme Court, Apr 24, 2026","https://caselaw.findlaw.com/court/nm-supreme-court/118310983.html")
+UPD += [
+dict(key=("MN","Gas","G-004/GR-19-511","2020-10-26"), utility="Great Plains Natural Gas (Minnesota)", was=dict(req_rev=None,req_roe=None,req_eq=None,req_ror=None,filed=None,note=''), set=dict(req_rev=3.64,req_roe=10.2,req_eq=50.815,req_ror=7.46,filed="2019-09-27",note="The ask includes a pipe replacement charge moved into base rates; without it the ask was $2.86M."), fsrc={"req_rev":_j,"req_roe":_j,"req_eq":_j,"req_ror":_j,"filed":_j,"note":_j}),
+dict(key=("NM","Electric","20-00104-UT","2021-06-23"), utility="El Paso Electric (New Mexico)", was=dict(note="The company said it would appeal to the New Mexico Supreme Court."), set=dict(note="The state supreme court later threw this order out. The commission issued a new final order on Nov 30, 2023, with new rates from Jan 1, 2024."), fsrc={"note":_c}),
+]
 # ---- new updates go above this line ----
