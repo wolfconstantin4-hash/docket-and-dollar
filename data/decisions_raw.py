@@ -3513,5 +3513,24 @@ D[-1].update(filed="2016-05-17",req_ror=7.19,req_cod=3.85)
 
 LABELS = {"Formula rates and annual adjusters": ["U-37423","U-37424","n/s (Alagasco July 2016 RSE review)","n/s (Alagasco October 2016 RSE review)","n/s (Mobile Gas October 2016 RSE review)","n/s (Spire Alabama 2018 RSE extension)","n/s (Spire Gulf 2021 RSE extension)"]}
 
+# Batch 48 (round 44): Texas transmission cases, all from Texas PUC orders.
+def _tx(u,h,dk,it,dt,filed,ap,out,note,**k):
+    pr("TX",u,h,"Electric","PUCT "+dk,dt,k.pop("rq",None),ap,None,k.pop("roe",None),None,k.pop("eq",None),out,note,"Texas PUC order, Docket "+dk,"https://interchange.puc.texas.gov/search/documents/?controlNumber=%s&itemNumber=%s"%(dk,it),"order")
+    D[-1].update(filed=filed,**k)
+_co="Member-owned cooperative"
+_tx("Electric Transmission Texas","AEP / Berkshire Hathaway Energy","51583","9","2021-01-14","2020-12-09",-8.3,"Settled","Transmission rates only. The agreement sets a yearly revenue requirement of $311M and lets the company put off its first full rate case. The cut is measured against actual revenue for the 12 months to September 2020.")
+_tx("Electric Transmission Texas","AEP / Berkshire Hathaway Energy","54502","13","2023-02-16","2022-12-29",-14.0,"Settled","Transmission rates only. The agreement sets a yearly revenue requirement of $322.7M and moves the deadline for a full rate case. The ROE, debt cost and equity share are the values set for updates between rate cases.",roe=9.6,eq=40.0,appr_cod=4.25)
+_tx("Cross Texas Transmission","LS Power","51534","15","2021-01-14","2020-11-19",-8.85,"Settled","Transmission rates only. The agreement sets a yearly revenue requirement of $70.15M and replaces a full rate case. The cut is approximate and is measured against actual revenue for the 12 months to September 2020.")
+_tx("Lone Star Transmission","NextEra Energy","51206","11","2020-09-24","2020-08-21",-5.3,"Settled","Transmission rates only. The agreement replaces a full rate case. The $5.3M cut is applied in each rate update until the next full case.")
+_tx("Wind Energy Transmission Texas","Axium Infrastructure","54348","19","2023-04-05","2022-11-15",-8.7,"Settled","Transmission rates only. The agreement cuts rates through a credit. The commission did not accept it in place of a full rate case and ordered one by the end of 2024. The 9.6% ROE did not change.")
+_tx("Rio Grande Electric Cooperative",_co,"50302","80","2021-08-06","2019-12-02",0.435622,"Not stated","Transmission rates only. The total yearly transmission cost is set at $683,887, against $696,884 first asked.",req_rb=5.379857,appr_rb=5.33579,appr_ror=5.4138)
+_tx("Lamar County Electric Cooperative",_co,"50036","37","2020-04-17","2019-09-19",0.205883,"Not stated","Transmission rates only. The total yearly transmission cost is set at $286,820, as asked.",rq=0.205883,req_rb=1.012882,appr_rb=1.012882,appr_ror=4.4416)
+_tx("East Texas Electric Cooperative",_co,"50295","60","2021-01-14","2019-11-26",None,"Not stated","Transmission rates only. The total yearly transmission cost is set at $244,902, against $257,463 first asked. The return is based on a debt coverage ratio of 1.65, not an ROE.",req_rb=0.809484,appr_rb=0.731092)
+_tx("Floresville Electric Light & Power System","City of Floresville","50205","52","2020-08-27","2019-11-22",None,"Settled","Transmission rates only. The total yearly transmission cost is set at $446,967, against $473,109 in the changed request.",req_rb=3.644968,appr_rb=3.596317,appr_ror=4.61)
+_tx("Kerrville Public Utility Board","City of Kerrville","50288","55","2020-11-19","2019-11-25",None,"Not stated","Transmission rates only. The total yearly transmission cost is set at $104,790, against $163,579 first asked.",req_rb=1.005613,appr_rb=0.775066,appr_ror=5.10,appr_cod=3.11)
+_tx("Fayette Electric Cooperative",_co,"50204","41","2020-09-24","2019-11-20",None,"Not stated","Transmission rates only. The total yearly transmission cost is set at $52,980, against $53,628 in the changed request. The return is based on a debt coverage ratio of 1.75, not an ROE.",appr_rb=0.157895,appr_ror=5.8803)
+
+LABELS = {}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
