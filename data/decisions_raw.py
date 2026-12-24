@@ -3495,5 +3495,23 @@ _la("Concordia Electric Cooperative",_co,"Electric","U-35996","2021-10-21",None,
 
 LABELS = {"Cost of capital only": ["20210015-EI (2022 ROE change)"], "Storm and wildfire costs": ["20190156-EI","U-36339"], "Formula rates and annual adjusters": ["U-36542","U-36541","U-36997","U-36998","U-36658","U-36265","U-36682","U-37112","U-37496","U-36579","U-36580","U-36368","U-36807","U-37392","U-37154","U-37531","U-36339","U-37341","U-37483","U-35996"]}
 
+# Batch 47 (round 43).
+_f19=("Louisiana PSC meeting transcript, Feb 19, 2025","https://lpsc.louisiana.gov/docs/transcripts/February-19-2025-BE.pdf")
+pr("LA","South Coast Gas","","Gas","U-37423","2025-02-19",1.5,1.5,None,None,None,None,"Settled","Yearly review under the rate stabilization plan; the company had a loss for the year. The 10% midpoint ROE did not change. Amounts are approximate. The date is the commission vote.",_f19[0],_f19[1],"release")
+D[-1].update(filed="2024-11-01")
+pr("LA","Pierre Part Natural Gas","","Gas","U-37424","2025-02-19",0.168,0.168,None,None,None,None,"Settled","Yearly review under the rate stabilization plan; the company had a loss for the year. The 10% midpoint ROE did not change. Amounts are approximate. The date is the commission vote.",_f19[0],_f19[1],"release")
+D[-1].update(filed="2024-11-01")
+
+_al16=("Alabama PSC 2016 annual report","https://psc.alabama.gov/wp-content/uploads/2021/12/PSC_Annual_Report_2016.pdf")
+pr("AL","Spire Alabama","Spire Inc.","Gas","n/s (Alagasco July 2016 RSE review)","2016-07-01",None,-5.840168,None,None,None,None,"Not stated","The company was named Alagasco then. A check during the year under the rate stabilization plan; such checks can only cut rates or leave them unchanged. The 10.8% target ROE did not change. The date is the day new rates began.",_al16[0],_al16[1],"release")
+pr("AL","Spire Alabama","Spire Inc.","Gas","n/s (Alagasco October 2016 RSE review)","2016-10-01",None,-4.844516,None,None,None,None,"Not stated","The company was named Alagasco then. A check during the year under the rate stabilization plan; such checks can only cut rates or leave them unchanged. The 10.8% target ROE did not change. The date is the day new rates began.",_al16[0],_al16[1],"release")
+pr("AL","Spire Gulf","Spire Inc.","Gas","n/s (Mobile Gas October 2016 RSE review)","2016-10-01",None,-1.32354,None,None,None,None,"Not stated","The company was named Mobile Gas then. A check during the year under the rate stabilization plan; such checks can only cut rates or leave them unchanged. The 10.8% target ROE did not change. The date is the day new rates began.",_al16[0],_al16[1],"release")
+pr("AL","Spire Alabama","Spire Inc.","Gas","n/s (Spire Alabama 2018 RSE extension)","2018-10-25",None,None,None,10.4,None,None,"Not stated","Extends the rate stabilization plan through 2022 with an ROE range of 10.15%% to 10.65%% and an equity cap of 55.5%%. Later commission reports show a target of 10.5%%, not 10.4%%. No revenue change is set here.".replace("%%","%"),"Alabama PSC 2018 annual report","https://psc.alabama.gov/wp-content/uploads/2021/12/2018-PSC-Annual-Report.pdf","release")
+pr("AL","Spire Gulf","Spire Inc.","Gas","n/s (Spire Gulf 2021 RSE extension)","2021-09-30",None,None,None,9.95,None,None,"Not stated","Extends the rate stabilization plan from October 1, 2021, with an ROE range of 9.70% to 10.30% and an equity cap of 55.5%. The old target was 10.7%. No revenue change is set here.","Alabama PSC 2021 annual report","https://psc.alabama.gov/wp-content/uploads/2022/01/2021-PSC-Annual-Report.pdf","release")
+pr("DE","Delmarva Power & Light (Delaware)","Exelon","Electric","16-0649","2017-05-23",62.76628,31.5,10.6,9.7,49.44,None,"Settled","Settlement with the commission staff, the Public Advocate and large customers. The company lowered its request to $60.2M during the case.","Delaware PSC order 9048, May 23, 2017","https://depsc.delaware.gov/wp-content/uploads/sites/54/2017/05/Binder1.pdf","order")
+D[-1].update(filed="2016-05-17",req_ror=7.19,req_cod=3.85)
+
+LABELS = {"Formula rates and annual adjusters": ["U-37423","U-37424","n/s (Alagasco July 2016 RSE review)","n/s (Alagasco October 2016 RSE review)","n/s (Mobile Gas October 2016 RSE review)","n/s (Spire Alabama 2018 RSE extension)","n/s (Spire Gulf 2021 RSE extension)"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
