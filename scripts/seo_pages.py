@@ -11,6 +11,7 @@ def _ym(s):
     m = re.match(r"^(\d{4})-(\d{2})$", s or "")
     return datetime.date(int(m.group(1)), int(m.group(2)), 1).strftime("%b %Y") if m else s
 def _m(v): return "–" if v is None else (f"{v:,.1f}" if v < 100 else f"{v:,.0f}")
+def _dm(v): return "–" if v is None else ("-$" if v < 0 else "$") + _m(abs(v)) + "M"
 def _p(v): return "–" if v is None else f"{v:.2f}%"
 def _avg(xs): xs = [x for x in xs if x is not None]; return sum(xs) / len(xs) if xs else None
 def _med(xs): xs = [x for x in xs if x is not None]; return statistics.median(xs) if xs else None
@@ -48,7 +49,7 @@ def _dec_table(rows, root, ix, show_utility=True, show_state=True):
 def _pend(cal, root, ix):
     if not cal: return ""
     li = "".join(f'<li><b>{E(c["utility"])}</b> ({E(c["service"])}, {E(c["state"])}): '
-                 f'{"$" + _m(c["req_rev"]) + "M a year requested" if c.get("req_rev") is not None else "amount not stated"}'
+                 f'{_dm(c["req_rev"]) + " a year requested" if c.get("req_rev") is not None else "amount not stated"}'
                  f'{", ROE " + _p(c["req_roe"]) + " requested" if c.get("req_roe") is not None else ""}; filed {_d(c.get("filed"))}. {E(c.get("due_note") or "")}</li>' for c in cal)
     return f'<h2>Pending rate cases</h2><ul>{li}</ul><p><a href="{root}calendar/{ix}">Full rate case calendar &rarr;</a></p>'
 
@@ -80,8 +81,8 @@ def build(html, docs, dec, cal, coms, make_nav, site_url, signup_url, ix):
         figs, roe = _figs(rows); last = rows[0]
         lastt = (f'Latest decision: {_d(last["date"])}, {last["service"].lower()}, {last["_sn"]}'
                  + (f', allowed ROE {_p(last["appr_roe"])}' if last["appr_roe"] is not None else "")
-                 + (f', ${_m(last["appr_rev"])}M granted' if last["appr_rev"] is not None else "")
-                 + (f' of ${_m(last["req_rev"])}M asked' if last["appr_rev"] is not None and last["req_rev"] is not None else "") + ".")
+                 + (f', {_dm(last["appr_rev"])} granted' if last["appr_rev"] is not None else "")
+                 + (f' of {_dm(last["req_rev"])} asked' if last["appr_rev"] is not None and last["req_rev"] is not None else "") + ".")
         title = f"{name} rate cases: allowed ROE and decisions | Docket & Dollar"
         desc = (f"{name} rate case history: {len(rows)} decision{'s' if len(rows) > 1 else ''} since {first}"
                 + (f", average allowed ROE {_p(roe)}" if roe is not None else "") + f". {lastt} Free, with links to each order.")
