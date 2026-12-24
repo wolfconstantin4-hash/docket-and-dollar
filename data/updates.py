@@ -2628,4 +2628,25 @@ UPD += [
 {'key': ('MO', 'Electric', 'ER-2018-0145', '2018-11-26'), 'utility': 'Evergy Missouri Metro (formerly Kansas City Power & Light)', 'was': {'date': '2018-11-26', 'note': 'The date is the tariff approval. New rates took effect Dec 6, 2018.'}, 'set': {'date': '2018-10-31', 'note': 'The date is the order approving the settlement. New rates took effect Dec 6, 2018.'}, 'fsrc': {'date': ('Missouri PSC order, Oct 31, 2018', 'https://efis.psc.mo.gov/Document/Display/354769')}},
 {'key': ('MO', 'Electric', 'ER-2018-0146', '2018-11-26'), 'utility': 'Evergy Missouri West (formerly KCP&L Greater Missouri Operations)', 'was': {'date': '2018-11-26', 'note': 'The date is the tariff approval. New rates took effect Dec 6, 2018.'}, 'set': {'date': '2018-10-31', 'note': 'The date is the order approving the settlement. New rates took effect Dec 6, 2018.'}, 'fsrc': {'date': ('Missouri PSC order, Oct 31, 2018', 'https://efis.psc.mo.gov/Document/Display/354769')}},
 ]
+# verify-15: 1 label cleared (Evergy Missouri West), 1 row linked (Spire Missouri, label kept). Paste after verify-14. No docket changes.
+# The Evergy order approves the settlement without repeating its amount; the $55M is in paragraph 1 of the approved settlement.
+_e = "https://efis.psc.mo.gov/Document/Display/"
+_or = ("Missouri PSC report and order, Dec 4, 2024", _e + "809083")
+_st = ("Settlement approved by the Missouri PSC, filed Oct 2, 2024", _e + "801386")
+_ev = ("Evergy Missouri West 2024 financial report", "https://investors.evergy.com/static-files/79c41fa2-1bd9-445b-9de7-9ec40e2ddd01")
+_sp = ("Missouri PSC amended report and order, Nov 12, 2021", _e + "140394")
+_ss = ("Missouri PSC staff accounting schedules for the amended order, Nov 2021", _e + "141472")
+UPD += [
+ dict(key=("MO", "Electric", "ER-2024-0189", "2024-12-04"), utility="Evergy Missouri West",
+  set=dict(src_type="order", src=_or[0], url=_or[1]),
+  was=dict(src_type="press", src=_ev[0], url=_ev[1]),
+  fsrc=dict(date=_or, appr_rev=_st, req_roe=_ev, req_eq=_ev, note=_ev)),
+ dict(key=("MO", "Gas", "GR-2021-0108", "2021-11-12"), utility="Spire Missouri",
+  set=dict(appr_cod=3.99), was={},
+  fsrc=dict(date=_sp, docket=_sp, appr_cod=_sp, appr_eq=_ss, appr_ror=_ss)),
+]
+# Round 41, Dec 24, 2026: SWEPCO Arkansas 2022 filing day and requested return.
+UPD += [
+{'key': ('AR', 'Electric', '21-070-U', '2022-05-23'), 'utility': 'Southwestern Electric Power (SWEPCO)', 'was': {'filed': '2021-07', 'req_ror': None}, 'set': {'filed': '2021-07-23', 'req_ror': 5.69}, 'fsrc': {'filed': ('Arkansas PSC quarterly report, Jun 2022', 'https://apsc.arkansas.gov/wp-content/uploads/QR_06-30-22.pdf'), 'req_ror': ('Arkansas PSC quarterly report, Jun 2022', 'https://apsc.arkansas.gov/wp-content/uploads/QR_06-30-22.pdf')}},
+]
 # ---- new updates go above this line ----

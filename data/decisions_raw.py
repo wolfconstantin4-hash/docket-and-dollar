@@ -3423,5 +3423,28 @@ D[-1].update(filed="2024-03",appr_ror=7.10,fsrc=dict(date=_ag,req_rev=_ek,filed=
 
 LABELS = {"Formula rates and annual adjusters": ["2018-UN-205 (2020 plan)","2005-UN-503 (2019 review)","2012-UN-139 (2019 review)","2015-UN-109 (2019 review)","2023-UN-142 (2024 plan)"]}
 
+# Batch 45 (round 41), Dec 24, 2026: Arkansas, Tennessee and Louisiana, all from commission reports, orders and bulletins. LABELS at the end.
+_aq="https://apsc.arkansas.gov/wp-content/uploads/"
+pr("AR","Southwestern Electric Power (SWEPCO)","American Electric Power","Electric","19-008-U","2019-12-20",None,23.9,10.5,9.45,None,None,"Settled","The commission approved the settlement with some changes. The increase shown is net; the total yearly revenue approved is $182.8M, against $228.0M asked. Arkansas returns include some zero-cost items.","Arkansas PSC quarterly report, Dec 2019",_aq+"QR_12-31-19.pdf","release")
+D[-1].update(filed="2019-02-28",req_ror=5.21,appr_ror=4.93)
+pr("AR","Southwestern Electric Power (SWEPCO)","American Electric Power","Electric","23-012-FR","2023-09-12",24.4,15.284088,None,None,None,None,"Settled","Yearly formula review. The yearly 4% limit capped the request at $15.3M.","Arkansas PSC quarterly report, Sep 2023",_aq+"QR_9-30-23-1.pdf","release")
+D[-1].update(filed="2023-04-14")
+pr("AR","Ashley-Chicot Electric Cooperative","Member-owned cooperative","Electric","20-001-U","2021-09-27",None,None,None,None,None,None,"Settled","The source gives total yearly revenue, not the change: $10,603,309 asked and $10,119,875 approved, against $10,141,505 at the old rates.","Arkansas PSC quarterly report, Sep 2021",_aq+"QR_09-30-21.pdf","release")
+D[-1].update(filed="2020-11-30")
+_tn="https://tpucdockets.tn.gov/archive/filings/"
+pr("TN","Atmos Energy (Tennessee)","Atmos Energy","Gas","16-00013","2016-06-13",4.887864,4.887864,None,None,None,None,"Not stated","Yearly rate review, approved as filed. Commission vote May 9, 2016. The ROE was carried over from an earlier case.","Tennessee Regulatory Authority order, Jun 13, 2016",_tn+"2016/1600013s.pdf","order")
+D[-1].update(filed="2016-02-01")
+pr("TN","Atmos Energy (Tennessee)","Atmos Energy","Gas","17-00012","2017-08-03",2.199886,2.127842,None,None,None,None,"Not stated","Yearly rate review. Commission vote May 23, 2017. The review uses the existing 9.80% ROE.","Tennessee PUC order, Aug 3, 2017",_tn+"2017/1700012o.pdf","order")
+D[-1].update(filed="2017-01-31")
+_lb="https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId="
+_b10=("Louisiana PSC bulletin #1210, Jan 10, 2020",_lb+"mSccFngsaxE%3D"); _b03=("Louisiana PSC bulletin #1203, Oct 4, 2019",_lb+"cHOiNAkOdos%3D")
+pr("LA","CenterPoint Energy Arkla (Louisiana)","CenterPoint Energy","Gas","U-35383","2019-12-27",None,2.341097,None,None,None,None,"Not stated","Yearly rate stabilization review. Commission vote December 18, 2019.",_b10[0],_b10[1],"release")
+pr("LA","CenterPoint Energy Entex (Louisiana)","CenterPoint Energy","Gas","U-35381","2019-12-27",None,0.291367,None,None,None,None,"Not stated","Yearly rate stabilization review. Commission vote December 18, 2019.",_b10[0],_b10[1],"release")
+pr("LA","Jefferson Davis Electric Cooperative","Member-owned cooperative","Electric","U-35183","2019-09-24",None,-0.556191,None,None,None,None,"Not stated","Yearly formula review; rates fell. The target is a debt coverage ratio of 1.45, not an ROE. Commission vote September 11, 2019.",_b03[0],_b03[1],"release")
+pr("LA","Concordia Electric Cooperative","Member-owned cooperative","Electric","U-35194","2019-09-25",None,-0.415532,None,None,None,None,"Not stated","Yearly formula review; rates fell. The target is an interest coverage ratio (TIER) of 1.50, not an ROE. Commission vote September 11, 2019.",_b03[0],_b03[1],"release")
+pr("LA","CenterPoint Energy Arkla (Louisiana)","CenterPoint Energy","Gas","U-37385","2025-04-25",None,6.488614,None,None,None,None,"Not stated","Yearly rate stabilization review. The order gives the increase as approximate. Commission vote March 26, 2025.","Louisiana PSC bulletin #1349, May 9, 2025",_lb+"2un1oAOjOhE%3D","release")
+
+LABELS = {"Formula rates and annual adjusters": ["23-012-FR","16-00013","17-00012","U-35383","U-37385","U-35381","U-35183","U-35194"], "Settlement changed by commission": ["19-008-U"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
