@@ -2502,4 +2502,44 @@ UPD += [
   set=dict(docket="20003-214-ER-22", req_rev=15.366, req_roe=10.3, filed="2022-06-02"), was=dict(docket="n/s (Cheyenne Light 2022 case)"),
   fsrc=dict(docket=_wyn, req_rev=_wyn, req_roe=_wyl, filed=_wyl)),
 ]
+# Round 38, Dec 24, 2026: missing docket numbers, asked amounts, ROEs and filing days, from commission documents.
+_k22 = ("Kansas Corporation Commission report to the legislature, 2022", "https://www.kcc.ks.gov/images/PDFs/legislative-reports/2022%20Utilities%20and%20Common%20Carriers%20Report.pdf")
+_k24 = ("Kansas Corporation Commission report to the legislature, 2024", "https://www.kcc.ks.gov/images/PDFs/legislative-reports/2024_Utilities_and_Common_Carriers_Report.pdf")
+_k25 = ("Kansas Corporation Commission report to the legislature, 2025", "https://www.kcc.ks.gov/images/PDFs/legislative-reports/2025_Utilities_Common_Carriers.pdf")
+_k26 = ("Kansas Corporation Commission report to the legislature, 2026", "https://www.kcc.ks.gov/images/PDFs/legislative-reports/2026%20Utilities%20%20Common%20Carriers%20Report.pdf")
+_o19 = ("Oklahoma Corporation Commission annual report, fiscal year 2019", "https://oklahoma.gov/content/dam/ok/en/occ/documents/ajls/about/annual-reports/FY2019-annual-report.pdf")
+_oor = ("Oklahoma Corporation Commission Order 692809, Cause PUD 201800097", "https://imaging.occ.ok.gov/AP/Orders/occ30215040.pdf")
+_o23 = ("Oklahoma Corporation Commission annual report, fiscal year 2023", "https://oklahoma.gov/content/dam/ok/en/occ/documents/ajls/about/annual-reports/FY2023-annual-report.pdf")
+_kyo = ("Kentucky PSC order, Case 2020-00350, Jun 30, 2021", "https://psc.ky.gov/pscscf/2020%20Cases/2020-00350/20210630_PSC_ORDER.pdf")
+UPD += [
+dict(key=("KS","Electric","n/s (2023 Evergy Kansas case)","2023-11-21"), utility="Evergy Kansas Central", was=dict(docket="n/s (2023 Evergy Kansas case)"), set=dict(docket="23-EKCE-775-RTS",filed="2023-04-25",req_ror=7.4189), fsrc=dict(docket=_k24,filed=_k24,req_ror=_k24)),
+dict(key=("KS","Electric","n/s (2023 Evergy Kansas case)","2023-11-21"), utility="Evergy Kansas Metro", was=dict(docket="n/s (2023 Evergy Kansas case)"), set=dict(docket="23-EKCE-775-RTS",filed="2023-04-25",req_ror=7.4282), fsrc=dict(docket=_k24,filed=_k24,req_ror=_k24)),
+dict(key=("KS","Electric","25-EKCE-294-RTS (to verify)","2025-09-25"), utility="Evergy Kansas Central", was=dict(docket="25-EKCE-294-RTS (to verify)",filed="2025-01"), set=dict(docket="25-EKCE-294-RTS",filed="2025-01-31"), fsrc=dict(docket=_k26,filed=_k26)),
+dict(key=("KS","Gas","n/s (Atmos Kansas 2022 case)","2023-05-09"), utility="Atmos Energy (Kansas)", was=dict(docket="n/s (Atmos Kansas 2022 case)"), set=dict(docket="23-ATMG-359-RTS",filed="2022-09-09"), fsrc=dict(docket=_k24,filed=_k24)),
+dict(key=("KS","Gas","n/s (Kansas Gas Service 2018 case)","2019-02-05"), utility="Kansas Gas Service", was=dict(docket="n/s (Kansas Gas Service 2018 case)"), set=dict(docket="18-KGSG-560-RTS"), fsrc=dict(docket=_k22)),
+dict(key=("KS","Gas","24-KGSG-610-RTS","2024-10-03"), utility="Kansas Gas Service", was=dict(outcome="Not stated"), set=dict(outcome="Settled",req_roe=10.25,filed="2024-03-01"), fsrc=dict(outcome=_k25,req_roe=_k25,filed=_k25)),
+dict(key=("OK","Electric","n/s","2019-03-14"), utility="Public Service Co. of Oklahoma", was=dict(docket="n/s"), set=dict(docket="PUD 201800097",req_roe=10.3,appr_roe=9.4,appr_ror=6.97), fsrc=dict(docket=_oor,req_roe=_o19,appr_roe=_oor,appr_ror=_oor)),
+dict(key=("OK","Electric","n/s","2023-11-03"), utility="Public Service Co. of Oklahoma", was=dict(docket="n/s"), set=dict(docket="PUD2022-000093",req_roe=10.4,filed="2022-11-22"), fsrc=dict(docket=_o23,req_roe=_o23,filed=_o23)),
+dict(key=("KY","Electric","2020-00350","2021-06-30"), utility="Louisville Gas and Electric", was=dict(note="Commission set rates below the application and the settlement; ROE 9.425% for electric and gas."), set=dict(req_rev=131.1,req_roe=10.0,filed="2020-11-25",note="The settlement had an increase of $77.3M and a 9.55% ROE. The commission lowered both."), fsrc=dict(req_rev=_kyo,req_roe=_kyo,filed=_kyo,note=_kyo)),
+dict(key=("KY","Gas","2020-00350 (gas)","2021-06-30"), utility="Louisville Gas and Electric (gas)", was=dict(note="Same order as LG&E electric."), set=dict(req_rev=30.0,req_roe=10.0,filed="2020-11-25",note="Same order as LG&E electric. The settlement had an increase of $24.2M and a 9.55% ROE. The commission lowered both."), fsrc=dict(req_rev=_kyo,req_roe=_kyo,filed=_kyo,note=_kyo)),
+]
+# verify-11: 1 label cleared. Paste after verify-10. No docket changes.
+_mdr = ("Maryland PSC 2025 annual report", "https://psc.maryland.gov/wp-content/uploads/2026/04/MD-PSC-2025-Annual-Report.pdf")
+_cgm = ("Columbia Gas of Maryland, regulatory information", "https://www.columbiagasmd.com/our-company/about-us/regulatory-information")
+UPD += [
+ dict(key=("MD", "Gas", "Case 9754", "2025-04-22"), utility="Columbia Gas of Maryland",
+  set=dict(appr_rev=7.819559, src_type="release", src=_mdr[0], url=_mdr[1],
+   note="A law judge's proposed order of Mar 18, 2025, which became final on Apr 22 as Order No. 91621. ROE not stated."),
+  was=dict(appr_rev=7.8, src_type="press", src=_cgm[0], url=_cgm[1],
+   note="Date is when the final order and new rates took effect. ROE not stated."),
+  fsrc={}),
+]
+# verify-12: 1 label cleared. Paste after verify-11. No docket changes.
+_occ = ("Oklahoma Corporation Commission news release, June 19, 2018", "https://oklahoma.gov/content/dam/ok/en/occ/documents/ajls/news/2018/06-19-2018ogeratecut.pdf")
+UPD += [
+ dict(key=("OK", "Electric", "n/s (OG&E 2018 case)", "2018-06-19"), utility="Oklahoma Gas and Electric",
+  set=dict(src_type="release", src=_occ[0], url=_occ[1]),
+  was=dict(src_type="press", src="News On 6, June 19, 2018", url="https://newson6.com/story/38456984/oge-settlement-goes-to-oklahoma-corporation-commission-vote"),
+  fsrc={}),
+]
 # ---- new updates go above this line ----

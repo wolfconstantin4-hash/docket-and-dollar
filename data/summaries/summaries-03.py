@@ -35,7 +35,7 @@ ISSUES = {
   "Approved a three-year plan negotiated with other parties: delivery revenue rises 6.4%, 10.9% and 8.2%.",
   "A typical home's total bill rises about $14.32 a month in year one, against $18.91 requested.",
   "Includes a larger low-income program and targets for safety, reliability and customer service."],
- "25-EKCE-294-RTS (to verify)": [
+ "25-EKCE-294-RTS": [
   "Unanimous approval of a settlement: $128M of the $196.4M requested.",
   "A home using 900 kWh a month pays about $8.47 more.",
   "One commissioner dissented in part, calling the 9.7% return used in the separate transmission charge excessive."],

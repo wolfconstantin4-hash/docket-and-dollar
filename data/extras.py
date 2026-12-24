@@ -364,6 +364,7 @@ _T = {
         "GUD 10739",
         "GUD 10656",
         "21-BHCG-418-RTS",
+        "PUD 201600468",
     ],
     "Formula rates and annual adjusters": [
         "E-01345A-25-0105",
@@ -476,6 +477,8 @@ _T = {
         "42315 (2026 review)",
         "GUD 10640",
         "GUD 10855",
+        "21-SPEE-411-RTS",
+        "25-SPEE-395-RTS",
     ],
     "Cost of capital only": [
         "A.25-03-010 et al. (D.25-12-043)",

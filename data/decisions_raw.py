@@ -3313,5 +3313,20 @@ D[-1].update(filed="2017-03-24",req_ror=8.48,appr_ror=8.48,req_cod=6.0,appr_cod=
 
 LABELS = {"Formula rates and annual adjusters": ["GUD 10640", "GUD 10855"]}
 
+# Batch 42 (round 38), Dec 24, 2026. Commission orders, releases and reports only.
+_ok19=("Oklahoma Corporation Commission annual report, fiscal year 2019","https://oklahoma.gov/content/dam/ok/en/occ/documents/ajls/about/annual-reports/FY2019-annual-report.pdf")
+pr("OK","Oklahoma Gas and Electric","OGE Energy","Electric","PUD 201800140","2019-09-19",77.6,0.0,9.9,None,None,None,"Partly settled","Base rates and the fixed monthly charge stayed the same. The costs of scrubbers at the Sooner plant and of switching two Muskogee units to natural gas were accepted. Not every party signed the settlement.","Oklahoma Corporation Commission news release, Sep 19, 2019","https://oklahoma.gov/content/dam/ok/en/occ/documents/ajls/news/2019/09-19-19-oge-ratecase.pdf","release")
+D[-1].update(fsrc=dict(docket=_ok19,req_roe=_ok19,note=_ok19))
+pr("OK","Empire District Electric (Liberty, Oklahoma)","Algonquin Power & Utilities","Electric","PUD 201600468","2017-08-17",3.8,0.99217,None,None,None,None,"Not stated","The amount granted is a separate charge for environmental costs, not a general rate increase.","Oklahoma Corporation Commission annual report, fiscal year 2018","https://oklahoma.gov/content/dam/ok/en/occ/documents/ajls/about/annual-reports/FY2018-annual-report.pdf","release")
+D[-1].update(filed="2016-12-21")
+
+_ks="https://www.kcc.ks.gov/images/PDFs/legislative-reports/"
+pr("KS","Southern Pioneer Electric","Pioneer Electric Cooperative","Electric","21-SPEE-411-RTS","2021-07-29",1.495735,1.466997,None,None,None,None,"Not stated","Yearly formula review. The return is based on 1.60 times debt payments, not an ROE. Commission staff corrected small errors in the filing and the company agreed.","Kansas Corporation Commission report to the legislature, 2022",_ks+"2022%20Utilities%20and%20Common%20Carriers%20Report.pdf","release")
+D[-1].update(filed="2021-05-03")
+pr("KS","Southern Pioneer Electric","Pioneer Electric Cooperative","Electric","25-SPEE-395-RTS","2025-07-17",2.70183,2.621944,None,None,None,None,"Not stated","Yearly formula review. The return is based on 1.60 times debt payments, not an ROE. Commission staff took out costs such as sponsorships, meals and gifts.","Kansas Corporation Commission report to the legislature, 2026",_ks+"2026%20Utilities%20%20Common%20Carriers%20Report.pdf","release")
+D[-1].update(filed="2025-05-01")
+
+LABELS = {"Formula rates and annual adjusters": ["21-SPEE-411-RTS", "25-SPEE-395-RTS"], "Riders and surcharges": ["PUD 201600468"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
