@@ -35,7 +35,7 @@ ISSUES = {
  "PUD 2023-000087": [
   "A 2-1 vote made permanent the rates customers had paid since July 2024, less than half of what the company first asked for.",
   "Home rates had risen 6.6% on July 1, 2024."],
- "n/s (OCC, approved Jan 15, 2025)": [
+ "PUD2023-000086": [
   "Approved a settlement reached in late 2024, with no change to the interim rates in place since October 23, 2024.",
   "Those rates added about $12 a month for a home using 1,100 kWh."],
  "n/s (Atmos Cities 2024 rate review)": [
@@ -81,6 +81,6 @@ SRC = {
  "20000-671-ER-24": ("Rocky Mountain Power testimony in its 2026 Wyoming case", "https://www.rockymountainpower.net/content/dam/pcorp/documents/en/rockymountainpower/rates-regulation/wyoming/filings/docket-20000-710-er-26/03_Direct_Testimony_of_Joelle_R_Steward.pdf"),
  "n/s (Mon Power 2023 case)": ("Company release on the settlement, January 2024", "https://www.firstenergycorp.com/newsroom/news_articles/mp-and-pe-reach-settlement-in-rate-review.html"),
  "PUD 2023-000087": ("Oklahoma Corporation Commission release, Mar 27, 2025", "https://oklahoma.gov/occ/news/news-feed/2025/corporation-commissioners-affirm-interim-og-e-rates.html"),
- "n/s (OCC, approved Jan 15, 2025)": ("PSO rate review page", "https://www.psoklahoma.com/ratereview.aspx"),
+ "PUD2023-000086": ("PSO rate review page", "https://www.psoklahoma.com/ratereview.aspx"),
  "n/s (Atmos Cities 2024 rate review)": ("City of Hurst, Texas, Resolution 1867 and staff report, Sept 2024", "https://hursttx.gov/home/showpublisheddocument/13214/638614658527630000"),
 }

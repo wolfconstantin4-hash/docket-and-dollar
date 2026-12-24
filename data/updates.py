@@ -2314,4 +2314,72 @@ dict(key=("NM","Electric","20-00104-UT","2021-06-23"), utility="El Paso Electric
 UPD += [
 dict(key=("KS","Gas","21-BHCG-418-RTS","2021-12-30"), utility="Black Hills Energy (Kansas gas)", was={"filed":"2021-05"}, set={"filed":"2021-05-07"}, fsrc={"filed":("Kansas Corporation Commission report to the legislature, 2023","https://www.kcc.ks.gov/images/PDFs/legislative-reports/2023_Utilities_and_Common_Carriers_Report.pdf")}),
 ]
+# verify-07: 7 labels cleared, 6 rows filled or linked to official documents (label kept). Written against site-repo of Dec 24, 2026 (1,095 decisions); paste last.
+# Docket changes: Black Hills Wyoming gas 2023 (to 30026-78-GR-23) and PSO January 2025 (to PUD2023-000086). Check extras.py for the old strings.
+_wy = "https://wyomingdigitalcollections.ptfs.com/aw-server/rest/product/purl/WSL/s/"
+_w24 = ("Wyoming PSC annual report, fiscal year 2024", _wy + "5a384c13-ca39-4922-bf04-8150581ecf09")
+_w25 = ("Wyoming PSC annual report, fiscal year 2025", _wy + "d84add89-9be7-43bc-9bfb-8d219a927c7b")
+_whn = ("Wyoming PSC hearing notice, Docket No. 30026-78-GR-23", _wy + "44dea4a9-fdcf-4934-b34f-709557f13382")
+_bh = ("Black Hills 8-K, Feb 2024", "https://www.sec.gov/Archives/edgar/data/1130464/000095017024012259/bkh-ex99.htm")
+_cow = ("Cowboy State Daily report, Apr 16, 2025", "https://cowboystatedaily.com/2025/04/16/another-double-digit-rocky-mountain-power-rate-hike-approved-more-likely-ahead")
+_nd = ("North Dakota PSC order, Case No. PU-23-367, Nov 7, 2024", "https://www.psc.nd.gov/webdocs/case/23-0367/090-010.pdf")
+_xc = ("Xcel Energy compliance filing, Dec 6, 2024, North Dakota PSC", "https://www.psc.nd.gov/webdocs/case/23-0367/095-010.pdf")
+_dc = ("DC PSC annual report, 2017", "https://dcpsc.org/PSCAnnualReport/2017/site/regulatory_accomplishments.html")
+_dco = ("DC PSC Order No. 20755, June 2021, on Pepco's past cases", "https://edocket.dcpsc.org/apis/api/Filing/download?attachId=125643&guidFileName=11d5a9e6-644a-4c0f-a03a-63651a542d8f.pdf")
+_ex = ("Exelon presentation, Nov 2, 2017", "https://www.sec.gov/Archives/edgar/data/1168165/000162828017010601/exc20171102992.htm")
+_n19 = ("North Carolina Utilities Commission statistical report, 2019", "https://www.ncuc.gov/statbook/2019report.pdf")
+_n21 = ("North Carolina Utilities Commission statistical report, 2021", "https://www.ncuc.gov/statbook/2021report.pdf")
+_n22 = ("North Carolina Utilities Commission statistical report, 2022", "https://www.ncuc.gov/statbook/2022report.pdf")
+_d18 = ("Duke Energy 8-K order summary, Feb 2018", "https://www.sec.gov/Archives/edgar/data/0001326160/000110465918011899/a18-7072_1ex99d1.htm")
+_dec = ("Duke Energy 8-K exhibit 99.1 (Apr 2021) on the NCUC order", "https://www.sec.gov/Archives/edgar/data/30371/000110465921045429/tm2111251d2_ex99-1.htm")
+_dep = ("Duke Energy 8-K exhibit 99.1 (Apr 2021) on the NCUC order", "https://www.sec.gov/Archives/edgar/data/1326160/000110465921051629/tm2113358d1_ex99-1.htm")
+_occ = ("Oklahoma Corporation Commission news release, Mar 2025", "https://oklahoma.gov/occ/news/news-feed/2025/corporation-commissioners-affirm-interim-og-e-rates.html")
+_oca = ("Oklahoma Corporation Commission audit letter, June 5, 2025", "https://oklahoma.gov/content/dam/ok/en/occ/documents/pu/pud-reports-page/securitization-reports/pso/2025-06-05-pso-audit-report.pdf")
+_ma = ("Massachusetts DPU order, D.P.U. 26-50, Nov 30, 2026", "https://www.mass.gov/doc/dpu-26-50-final-order-113026/download")
+_or = ("Oregon PUC news release, Oct 27, 2022", "https://www.oregon.gov/puc/news-events/Documents/PR-202222.pdf")
+_acc = ("Arizona Corporation Commission open meeting highlights, Dec 3, 2025", "https://www.azcc.gov/news/home/2025/12/05/december-3--2025-open-meeting-highlights")
+UPD += [
+ # cleared
+ dict(key=("WY", "Gas", "n/s (Black Hills Wyoming Gas 2023 case)", "2024-01-17"), utility="Black Hills Energy (Wyoming gas)",
+  set=dict(docket="30026-78-GR-23", req_rev=19.262, appr_rev=13.907, req_ror=7.73, appr_ror=7.33, src_type="release", src=_w24[0], url=_w24[1]),
+  was=dict(docket="n/s (Black Hills Wyoming Gas 2023 case)", req_rev=19.3, appr_rev=13.9, src_type="press", src=_bh[0], url=_bh[1]),
+  fsrc=dict(filed=_w24, req_rev=_whn, req_roe=_whn, req_ror=_whn, docket=_whn, date=_bh)),
+ dict(key=("WY", "Electric", "20000-671-ER-24", "2025-04-15"), utility="Rocky Mountain Power (Wyoming)",
+  set=dict(req_roe=9.65, req_ror=7.45, req_eq=49.99, filed="2024-08-02", note="", src_type="release", src=_w25[0], url=_w25[1]),
+  was=dict(note="The ROE is the one the company says is now in force.", src_type="press", src=_cow[0], url=_cow[1]),
+  fsrc=dict(req_rev=_w25, appr_roe=_w25, appr_ror=_w25, bill=_cow)),
+ dict(key=("ND", "Gas", "PU-23-367", "2024-11-07"), utility="Northern States Power-Minnesota (North Dakota gas)",
+  set=dict(src_type="order", src=_nd[0], url=_nd[1]), was=dict(src_type="press", src=_xc[0], url=_xc[1]),
+  fsrc=dict(req_rev=_nd, appr_rev=_nd, bill=_xc, req_rb=_xc, appr_rb=_xc, appr_ror=_xc, note=_xc)),
+ dict(key=("DC", "Electric", "FC 1139", "2017-07-25"), utility="Potomac Electric Power (Pepco DC)",
+  set=dict(src_type="release", src=_dc[0], url=_dc[1]), was=dict(src_type="press", src=_ex[0], url=_ex[1]),
+  fsrc=dict(appr_roe=_dco, date=_dco, appr_eq=_ex, req_roe=_ex, req_eq=_ex, req_rb=_ex, req_ror=_ex)),
+ dict(key=("NC", "Electric", "E-2, Sub 1142", "2018-02-23"), utility="Duke Energy Progress",
+  set=dict(req_rev=425.6, appr_rev=193.978, src_type="release", src=_n19[0], url=_n19[1],
+   note="The company first asked for $477.5M. The commission lists $194M as approved; the company put the net effect at $151M a year for the first four years."),
+  was=dict(req_rev=477.5, appr_rev=151.0, src_type="press", src=_d18[0], url=_d18[1],
+   note="The ask was later lowered to $425.6M. The order left the final dollar figure to be worked out; the approved figure is the company's estimate on the day for the first four years, then $193M a year."),
+  fsrc=dict(req_rev=_n19, req_eq=_d18, req_rb=_d18, appr_rb=_d18, rb_basis=_d18, req_ror=_d18, note=_d18)),
+ dict(key=("NC", "Electric", "E-7, Sub 1214", "2021-03-31"), utility="Duke Energy Carolinas",
+  set=dict(req_rev=445.3, appr_rev=328.3, src_type="release", src=_n22[0], url=_n22[1],
+   note="Base rates, before tax money given back to customers over five years. After those give-backs the company put the ask at $291M and the grant at $29M."),
+  was=dict(req_rev=291.0, appr_rev=29.0, src_type="press", src=_dec[0], url=_dec[1],
+   note="Net figures after excess deferred tax give-backs (gross $446M asked, about $325M approved)."),
+  fsrc=dict(appr_roe=_n21, appr_eq=_n21, filed=_n22, note=_dec)),
+ dict(key=("NC", "Electric", "E-2, Sub 1219", "2021-04-16"), utility="Duke Energy Progress",
+  set=dict(req_rev=585.9, appr_rev=308.2, src_type="release", src=_n22[0], url=_n22[1],
+   note="Stipulations approved without change. Base rates, before tax money given back to customers over five years. After give-backs the company put the ask at $464M and the grant at $180M, rising to $248M in years 3-5."),
+  was=dict(req_rev=464.0, appr_rev=180.0, src_type="press", src=_dep[0], url=_dep[1],
+   note="Stipulations approved without change. Net of tax and rider give-backs; granted rises to $248M in years 3-5."),
+  fsrc=dict(appr_roe=_n21, appr_eq=_n21, filed=_n22, req_roe=_dep, req_eq=_dep, note=_dep)),
+ # label kept, official links added
+ dict(key=("DC", "Electric", "FC 1150", "2018-08-09"), utility="Potomac Electric Power (Pepco DC)", set={}, was={}, fsrc=dict(appr_roe=_dco, appr_eq=_dco, date=_dco)),
+ dict(key=("OK", "Electric", "PUD 2023-000087", "2025-03-27"), utility="Oklahoma Gas and Electric", set={}, was={}, fsrc=dict(req_rev=_occ, appr_rev=_occ, date=_occ)),
+ dict(key=("OK", "Electric", "n/s (OCC, approved Jan 15, 2025)", "2025-01-15"), utility="Public Service Co. of Oklahoma", set=dict(docket="PUD2023-000086"),
+  was=dict(docket="n/s (OCC, approved Jan 15, 2025)"), fsrc=dict(docket=_oca, date=_oca)),
+ dict(key=("MA", "Gas", "D.P.U. 20-120", "2021-09-30"), utility="Boston Gas (National Grid)", set={}, was={}, fsrc=dict(appr_roe=_ma)),
+ dict(key=("OR", "Gas", "UG 435", "2022-10-24"), utility="NW Natural", set={}, was={}, fsrc=dict(appr_rev=_or)),
+ dict(key=("AZ", "Electric", "n/s (SSVEC 2025 case)", "2025-12-03"), utility="Sulphur Springs Valley Electric Cooperative", set=dict(outcome="Settled"),
+  was=dict(outcome="Not stated"), fsrc=dict(outcome=_acc, date=_acc)),
+]
 # ---- new updates go above this line ----
