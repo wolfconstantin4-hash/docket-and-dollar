@@ -659,7 +659,7 @@ const tlHtml=c=>{const o=stageOf(c);let cur='filed',n=0,nxt=null;
  STG.forEach(([k],i)=>{const x=o[k];if(!x)return;if(x.d.slice(0,10)<=TODAY){cur=k;n=i+1}else if(!nxt||x.d<nxt.x.d)nxt={k,x}});
  const intr=(c.events||[]).filter(e=>e.stage==='interim'&&e.d<=TODAY).pop();
  const pct=Math.round(100*n/STG.length);
- return `<b class="ws">${NOW_LBL[cur]}</b><div class="pbar" role="progressbar" aria-valuenow="${n}" aria-valuemin="0" aria-valuemax="${STG.length}" aria-label="Step ${n} of ${STG.length}"><span style="width:${pct}%"></span></div><small>${nxt?`Next: ${NXT_LBL[nxt.k]}, ${fmtX(nxt.x)}${nxt.x.est?' (est.)':''}`:cur==='order'||cur==='rates'?'Waiting for the final figures':'Next date not published'}${intr?`<br>Interim rates since ${mY(intr.d)}`:''}</small>`};
+ return `<b class="ws">${NOW_LBL[cur]}</b><div class="pbar" role="progressbar" aria-valuenow="${n}" aria-valuemin="0" aria-valuemax="${STG.length}" aria-label="Step ${n} of ${STG.length}"><span style="width:${pct}%"></span></div><small>${nxt?`Next: ${nxt.k==='comment'&&/testimony/i.test(nxt.x.what||'')?'testimony due':NXT_LBL[nxt.k]}, ${fmtX(nxt.x)}${nxt.x.est?' (est.)':''}`:cur==='order'||cur==='rates'?'Waiting for the final figures':'Next date not published'}${intr?`<br>Interim rates since ${mY(intr.d)}`:''}</small>`};
 const stepsHtml=c=>{const o=stageOf(c);
  return `<h4 class="nx">Steps</h4><ol class="steps">${STG.map(([k,l])=>{const x=o[k];const past=x&&x.d.slice(0,10)<=TODAY;
   return `<li class="${past?'done':''}"><b>${l}</b> ${x?`${fmtX(x)}${x.est?' (estimate)':''} <span>${past?'Done':'Upcoming'}</span>`:'<span>No date published</span>'}</li>`}).join('')}</ol>`};

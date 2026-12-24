@@ -302,7 +302,7 @@ CAL += [
       notes="A transmission-only company. The parties signed an amended settlement on Aug 28, 2026: yearly revenue of $404.8M against $439.3M asked, a 9.60% ROE and 41% equity. The commission has not yet signed a final order. It asked for 45% equity.",
       src="PUCT Docket 59642, revised proposed order (item 100)", url="https://interchange.puc.texas.gov/search/documents/?controlNumber=59642&itemNumber=100"),
  dict(state="ND", utility="Northern States Power (North Dakota gas)", holding="Xcel Energy", service="Gas", docket="PU-26-52", filed="2026-01-30", req_rev=13.761, req_roe=10.85, cur_note="9.9% was approved in 2024, per the application",
-      due_basis="no date published", due=None, due_note="No schedule set as of the company's October 2026 report",
+      due_basis="no date published", due=None, due_note="No decision date set; the scheduling order sets testimony dates through Apr 30, 2027",
       notes="An 11.9% rise at 52.5% equity on a $235M rate base. Interim rates of about $12M have been charged since April 1, 2026.",
       src=_nd[0], url=_nd[1]),
 ]
@@ -315,7 +315,7 @@ _S.update({
  "PU-26-52": dict(events=[_e("2026-04-01", "interim", "Interim rates start, refundable", *_xq),
     _e("2027-02-05", "comment", "PSC staff testimony due", *_nd52), _e("2027-03-26", "comment", "Company rebuttal testimony due", *_nd52),
     _e("2027-04-12", "comment", "Staff reply testimony due", *_nd52), _e("2027-04-30", "comment", "Company reply testimony due", *_nd52)],
-    sched_note="The scheduling order sets testimony dates through Apr 30, 2027; no hearing or decision date is set yet."),
+    sched_note="The scheduling order sets testimony dates through Apr 30, 2027; no hearing or decision date is set yet.", sched_checked="2026-12-24"),
 })
 
 # Pending cases batch 4, collected Dec 22, 2026. Same placement as pending-01.
