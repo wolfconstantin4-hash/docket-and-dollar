@@ -2649,4 +2649,39 @@ UPD += [
 UPD += [
 {'key': ('AR', 'Electric', '21-070-U', '2022-05-23'), 'utility': 'Southwestern Electric Power (SWEPCO)', 'was': {'filed': '2021-07', 'req_ror': None}, 'set': {'filed': '2021-07-23', 'req_ror': 5.69}, 'fsrc': {'filed': ('Arkansas PSC quarterly report, Jun 2022', 'https://apsc.arkansas.gov/wp-content/uploads/QR_06-30-22.pdf'), 'req_ror': ('Arkansas PSC quarterly report, Jun 2022', 'https://apsc.arkansas.gov/wp-content/uploads/QR_06-30-22.pdf')}},
 ]
+# verify-16: 4 labels cleared (CenterPoint Ohio, Columbia Gas PA 2018, Nicor 2018, Ameren Illinois electric 2018), 5 rows linked with labels kept. Paste after verify-15. No docket changes.
+_oh = ("PUCO annual report, fiscal year 2026, page 9", "https://dam.assets.ohio.gov/image/upload/puco.ohio.gov/empliibrary/files/reports/PUCO_FY2026_Annual_Report.pdf")
+_on = ("Ohio News, Jan 8, 2026", "https://www.ohio.news/stories/five-things-to-know-for-thursday-jan-8/")
+_pa = ("Pennsylvania PUC letter approving the new rates, Dec 14, 2018", "https://www.puc.pa.gov/pcdocs/1598371.docx")
+_pr = ("Pennsylvania PUC news release, June 13, 2018", "https://www.puc.pa.gov/press-release/by-id/4043")
+_pd = ("Pennsylvania PUC docket page", "https://www.puc.pa.gov/docket/R-2018-2647577")
+_pt = ("Pittsburgh Tribune-Review", "https://archive.triblive.com/news/regional/state-cuts-columbia-gas-rate-hike-in-half-company-to-refund-23-8-million-to-customers")
+_i18 = ("Illinois Commerce Commission 2018 annual report", "https://beta.ilga.gov/reports/ReportsSubmitted/260RSGAEmail587RSGAAttach2018%20Annual%20Report.pdf")
+_i19 = ("Illinois Commerce Commission 2019 annual report, page 4", "https://beta.ilga.gov/reports/ReportsSubmitted/778RSGAEmail1657RSGAAttach2019%20Annual%20Report%20Electricity%20Gas%20Water%20Sewer.pdf")
+_i23 = ("Illinois Commerce Commission 2023 annual report", "https://ilga.gov/reports/ReportsSubmitted/4691RSGAEmail9924RSGAAttach2023%20Electricity%20Gas%20Water%20Sewer%20Report.pdf")
+_nb = ("NBC Chicago, Feb 1, 2018", "https://www.nbcchicago.com/news/local/commission-approves-first-nicor-rate-hike-in-nearly-a-decade-472174113.html")
+_ef = ("Effingham Radio, Nov 3, 2018", "https://www.effinghamradio.com/2018/11/03/icc-sets-new-electric-and-gas-rates-for-ameren/")
+_de = ("DE PSC news release, Nov 20, 2018", "https://depsc.delaware.gov/2018/11/20/public-service-commission-approves-settlement-reduce-delmarva-power-gas-rates/")
+UPD += [
+ dict(key=("OH", "Gas", "24-0832-GA-AIR", "2026-01-07"), utility="CenterPoint Energy Ohio (formerly Vectren Energy Delivery of Ohio)",
+  set=dict(src_type="release", src=_oh[0], url=_oh[1]), was=dict(src_type="press", src=_on[0], url=_on[1]),
+  fsrc=dict(appr_rev=_oh, appr_roe=_oh, note=_oh)),
+ dict(key=("PA", "Gas", "R-2018-2647577", "2018-12-06"), utility="Columbia Gas of Pennsylvania",
+  set=dict(src_type="release", src=_pa[0], url=_pa[1]), was=dict(src_type="press", src=_pt[0], url=_pt[1]),
+  fsrc=dict(appr_rev=_pa, docket=_pa, date=_pd, req_rev=_pr, bill=_pt, filed=_pt, note=_pt)),
+ dict(key=("IL", "Gas", "17-0124", "2018-01-31"), utility="Nicor Gas",
+  set=dict(src_type="release", src=_i18[0], url=_i18[1]), was=dict(src_type="press", src=_nb[0], url=_nb[1]),
+  fsrc=dict(appr_rev=_i18, req_rev=_nb, date=_nb, note=_nb)),
+ dict(key=("IL", "Electric", "18-0807", "2018-11-01"), utility="Ameren Illinois",
+  set=dict(src_type="release", src=_i18[0], url=_i18[1]), was=dict(src_type="press", src=_ef[0], url=_ef[1]),
+  fsrc=dict(appr_rev=_i18, date=_ef, filed=_ef, note=_ef)),
+ # label kept, official links added
+ dict(key=("IL", "Gas", "18-0463", "2018-11-01"), utility="Ameren Illinois", set={}, was={}, fsrc=dict(appr_rev=_i18)),
+ dict(key=("IL", "Electric", "18-0808", "2018-12-04"), utility="Commonwealth Edison (ComEd)", set={}, was={}, fsrc=dict(appr_rev=_i18)),
+ dict(key=("IL", "Electric", "19-0436", "2019-12-17"), utility="Ameren Illinois",
+  set=dict(note="Yearly update under the state's formula rate law. The date is the company's announcement of the approval. The commission's 2019 report gives a decrease of about $60.1M and does not say what it is measured against."),
+  was=dict(note="Yearly update under the state's formula rate law. The date is the company's announcement of the approval."), fsrc=dict(note=_i19)),
+ dict(key=("IL", "Electric", "22-0487", "2023-12-14"), utility="Ameren Illinois", set={}, was={}, fsrc=dict(appr_roe=_i23)),
+ dict(key=("DE", "Gas", "17-0978", "2018-11-08"), utility="Delmarva Power & Light (Delaware gas)", set={}, was={}, fsrc=dict(date=_de)),
+]
 # ---- new updates go above this line ----
