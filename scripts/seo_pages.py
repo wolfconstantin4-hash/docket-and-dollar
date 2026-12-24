@@ -17,10 +17,10 @@ def _avg(xs): xs = [x for x in xs if x is not None]; return sum(xs) / len(xs) if
 def _med(xs): xs = [x for x in xs if x is not None]; return statistics.median(xs) if xs else None
 E = H.escape
 
-def _shell(html, title, desc, canon, nav, home, body, signup_url, root, ix):
+def _shell(html, title, desc, canon, nav, home, body, signup_url, root, ix, ld=None):
     head = html[:html.index("</head>")]
     head = (head.replace("__TITLE__", E(title)).replace("__DESC__", E(desc)).replace("__CANON__", canon)
-                .replace("__PAGECSS__", "main#none").replace("__LD__", seo_meta.crumbs(title, canon)).replace("__ROOT__", root).replace("__IX__", ix))
+                .replace("__PAGECSS__", "main#none").replace("__LD__", ld if ld is not None else seo_meta.crumbs(title, canon)).replace("__ROOT__", root).replace("__IX__", ix))
     head += "<style>.seo h1{margin:6px 0 4px}.seo .sub{color:var(--mute);margin:0 0 18px}.seo h2{margin-top:40px}.seo td small{display:block;color:var(--mute)}.seo .crumb{font-size:14px;margin:0 0 6px}.seo .crumb a{color:var(--mute)}.seo ul.cols{columns:3 220px;padding-left:18px}</style>\n</head>\n"
     hdr = html[html.index('<header class="top">'):html.index("</header>") + 9].replace("__NAV__", nav).replace("__HOME__", home)
     ebar = ('<div class="ebar" id="ebar"><div class="wrap"><p><b>Free weekly rate case email</b><span>: new decisions, filings and ROEs every Monday</span></p>'
@@ -42,7 +42,7 @@ def _dec_table(rows, root, ix, show_utility=True, show_state=True):
         out.append("<tr><td>" + _d(r["date"]) + "</td>" +
                    (f'<td><a href="{root}utilities/{r["ukey"]}/{ix}">{E(r["utility"])}</a></td>' if show_utility else "") +
                    (f'<td><a href="{root}states/{_slug(r["_sn"])}/{ix}">{E(r["_sn"])}</a></td>' if show_state else "") +
-                   f'<td>{E(r["service"])}</td><td class="n">{_m(r["req_rev"])}</td><td class="n">{_m(r["appr_rev"])}</td><td class="n">{roe}</td><td class="n">{eq}</td>'
+                   f'<td>{E(r["service"])}</td><td class="n">{_m(r["req_rev"])}</td><td class="n">{_m(r["appr_rev"])}{"<small>Rate cut</small>" if r["appr_rev"] is not None and r["appr_rev"] < 0 else ""}</td><td class="n">{roe}</td><td class="n">{eq}</td>'
                    f'<td>{E(r["outcome"] or "–")}</td><td>{E(r["docket"] or "–")}<small>{src}{ver}</small></td></tr>')
     return f'<div class="scroll"><table class="stack"><thead><tr>{hd}</tr></thead><tbody>{"".join(out)}</tbody></table></div>'
 
@@ -64,6 +64,57 @@ def _figs(rows):
     return (f'<div class="figs" style="max-width:720px"><div><span class="big">{_p(roe) if roe is not None else "–"}</span><small>average allowed ROE</small></div>'
             f'<div><span class="big">{"–" if sh is None else "Rate cut" if sh < 0 else str(round(sh)) + "%"}</span><small>{shs}</small></div>'
             f'<div><span class="big">{len(rows)}</span><small>decisions tracked</small></div></div>'), roe
+
+def _pl(n, w): return f"{n} {w}" if n == 1 else f"{n} {w}s"
+def _brief(rows, name, pc):
+    """A short plain-English summary of a utility's record, from the figures shown on the page."""
+    last = rows[0]; nm = E(name); out = []
+    a, g = last["req_rev"], last["appr_rev"]
+    s = f"The most recent decision we track came on {_d(last['date'])}, in {"an" if last['service'].lower()[0] in "aeiou" else "a"} {last['service'].lower()} case in {E(last['_sn'])}"
+    if g is not None and g < 0:
+        s += f": revenue was cut by {_dm(abs(g))} a year" + (f", after {nm} had asked for {_dm(a)}" if a is not None and a > 0 else "")
+    elif g is not None and a is not None and a > 0:
+        s += f": {nm} asked for {_dm(a)} a year and was granted {_dm(g)}, or {round(g / a * 100)}% of the request"
+    elif g is not None:
+        s += f": {nm} was granted {_dm(g)} a year"
+    elif a is not None:
+        s += f": {nm} asked for {_dm(a)} a year; the source does not state the amount granted"
+    if last["appr_roe"] is not None:
+        s += f". The allowed ROE was {_p(last['appr_roe'])}" + (f", against {_p(last['req_roe'])} requested" if last["req_roe"] is not None else "")
+    s += "."
+    if last["outcome"] in ("Settled", "Partly settled", "Fully litigated"):
+        s += {"Settled": " The case was settled.", "Partly settled": " The case was partly settled.", "Fully litigated": " The case was fully litigated."}[last["outcome"]]
+    if last.get("src_type") == "press":
+        s += f" These figures come from a {E(last.get('src_kind') or 'non-commission source')} and are not yet confirmed by the commission's order."
+    out.append(s)
+    if len(rows) > 1:
+        roes = [r["appr_roe"] for r in rows if r["appr_roe"] is not None]
+        shs = [r["share"] for r in rows if r.get("share") is not None]
+        first = min(r["date"] for r in rows)[:4]
+        t = f"Across the {len(rows)} {nm} decisions we track since {first}"
+        bits = []
+        if len(roes) > 1: bits.append(f"the allowed ROE averaged {_p(_avg(roes))}, ranging from {_p(min(roes))} to {_p(max(roes))}")
+        elif len(roes) == 1: bits.append(f"one set an ROE, at {_p(roes[0])}")
+        if len(shs) > 1 and _med(shs) >= 0: bits.append(f"the median share of the requested increase granted was {round(_med(shs))}%")
+        st = sum(1 for r in rows if r["outcome"] in ("Settled", "Partly settled"))
+        known = sum(1 for r in rows if r["outcome"] in ("Settled", "Partly settled", "Fully litigated"))
+        if known == 1: bits.append("the one with a stated outcome was " + ("settled in whole or in part" if st else "not settled"))
+        elif known == 2 and st == 2: bits.append("both with a stated outcome were settled in whole or in part")
+        elif known: bits.append(f"none of the {known} with a stated outcome was settled" if st == 0 else
+                              (f"all {known} with a stated outcome were settled in whole or in part" if st == known and known > 1 else
+                               f"{st} of {known} with a stated outcome {'was' if st == 1 else 'were'} settled in whole or in part"))
+        if bits: out.append(t + ", " + (", and ".join([", ".join(bits[:-1]), bits[-1]]) if len(bits) > 1 else bits[0]) + ".")
+    for c in pc[:2]:
+        due = c.get("due")
+        out.append(f"{'An' if c['service'].lower()[0] in 'aeiou' else 'A'} {c['service'].lower()} case in {E(c['state'])} is pending" + (f", asking for {_dm(c['req_rev'])} a year" if c.get("req_rev") is not None else "")
+                   + (f", with a decision expected by {_d(due) if len(due) == 10 else _ym(due)}" if due else "") + ".")
+    iss = last.get("issues") or []
+    li = ""
+    if iss:
+        src = last.get("sum_src")
+        li = ("<h3>What the latest decision covered</h3><ul>" + "".join(f"<li>{E(i)}</li>" for i in iss) + "</ul>"
+              + f'<p><small>Written by Docket &amp; Dollar from the <a href="{E(src[1] if src else last["url"])}" rel="noopener">{E(src[0]) if src else "cited source"}</a>.</small></p>')
+    return '<h2>In brief</h2><p>' + " ".join(out) + "</p>" + li
 
 def _seat(p):
     if p["name"] == "Vacant": return "Seat vacant"
@@ -94,7 +145,7 @@ def build(html, docs, dec, cal, coms, make_nav, site_url, signup_url, ix):
                 + (f", average allowed ROE {_p(roe)}" if roe is not None else "") + f". {lastt} Free, with links to each order.")
         pc = [c for c in cal if _slug(re.sub(r"\s*\(.*?\)", "", c["utility"])) == k]
         body = (f'<p class="crumb"><a href="{root}utilities/{ix}">Utilities</a></p><h1>{E(name)}</h1>'
-                f'<p class="sub">{E(hold)} · {", ".join(f"<a href=\"{root}states/{_slug(s)}/{ix}\">{E(s)}</a>" for s in states)}</p>{figs}<p>{E(lastt)}</p>'
+                f'<p class="sub">{E(hold)} · {", ".join(f"<a href=\"{root}states/{_slug(s)}/{ix}\">{E(s)}</a>" for s in states)}</p>{figs}{_brief(rows, name, pc)}'
                 f'<h2>Rate case decisions</h2>{_dec_table(rows, root, ix, show_utility=len({r["utility"] for r in rows}) > 1, show_state=len(states) > 1)}{_pend(pc, root, ix)}'
                 f'<p style="margin-top:28px"><a href="{root}utilities/{ix}#u-{k}">Open {E(name)} in the interactive database, with credit ratings &rarr;</a></p>')
         canon = f"{site_url}utilities/{k}/"

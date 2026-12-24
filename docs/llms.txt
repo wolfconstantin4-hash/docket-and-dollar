@@ -1,0 +1,17 @@
+# Docket & Dollar
+
+> Free database of US electric and gas utility rate case decisions: revenue asked and granted, return on equity (ROE) asked and allowed, equity ratios and outcomes, each figure linked to the commission order or other document it comes from. Also pending cases, state commission scorecards and commissioners.
+
+1,231 decisions and 63 pending cases as of 2026-12-24. Published by Docket & Dollar. Free to use and quote with credit and a link to https://docketanddollar.com/; please ask before republishing the database or a large part of it.
+
+## Main pages
+- [Decisions](https://docketanddollar.com/decisions/): every decision in one table, with ROE charts
+- [Rate case calendar](https://docketanddollar.com/calendar/): pending cases, expected decision dates and predicted ROE
+- [States](https://docketanddollar.com/states/): scorecards, how commissions compare and commissioners
+- [Utilities](https://docketanddollar.com/utilities/): each utility's rate case history
+- [Methodology](https://docketanddollar.com/methodology/): sources, definitions and how rows are checked
+
+## Downloads
+- [Decisions, CSV](https://docketanddollar.com/downloads/us-rate-case-decisions.csv)
+- [Pending cases, CSV](https://docketanddollar.com/downloads/us-pending-rate-cases.csv)
+- [Full database, Excel](https://docketanddollar.com/downloads/docket-and-dollar-database.xlsx)

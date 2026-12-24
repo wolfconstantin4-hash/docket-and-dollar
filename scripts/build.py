@@ -279,6 +279,7 @@ for slug, label, title, desc in PAGES:
            .replace("__ROOT__", root).replace("__IX__", IX))
     d_ = docs if slug == "home" else os.path.join(docs, slug)
     os.makedirs(d_, exist_ok=True)
+    out = __import__("prerender").fill(out, slug, dec, CAL, root)
     if not PREVIEW: out = seo_meta.move_data(out, docs, root)
     open(os.path.join(d_, "index.html"), "w", encoding="utf-8").write(out)
     pages_out.append(canon)
@@ -298,4 +299,19 @@ pages_out += seo_pages.build(html, docs, dec, CAL, coms, make_nav, SITE_URL, SIG
 from urllib.parse import urlparse
 open(os.path.join(docs, "CNAME"), "w").write(urlparse(SITE_URL).netloc + "\n")
 open(os.path.join(docs, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n")
-open(os.path.join(docs, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc><lastmod>{UPDATED}</lastmod></url>" for u in pages_out) + '</urlset>\n')
+import site_extras
+pages_out += site_extras.methodology(html, docs, dec, CAL, coms, make_nav, SITE_URL, SIGNUP_PAGE_URL, IX, UPDATED)
+site_extras.llms(docs, SITE_URL, dec, CAL, UPDATED)
+# First sitemap date for a page not seen before: the newest decision or filing it shows, but not before launch (Dec 23, 2026).
+def _seed(u):
+    rel = u[len(SITE_URL):].strip("/").split("/")
+    ds = []
+    if len(rel) == 2 and rel[0] == "utilities":
+        ds = [r["date"] for r in dec if r["ukey"] == rel[1]] + [c.get("filed") or "" for c in CAL if _sl(re.sub(r"\s*\(.*?\)", "", c["utility"])) == rel[1]]
+    elif len(rel) == 2 and rel[0] == "states":
+        code = next((c["code"] for c in coms if _sl(c["state"]) == rel[1]), None)
+        ds = [r["date"] for r in dec if r["state"] == code] + [c.get("filed") or "" for c in CAL if c["state"] == code]
+    else:
+        return UPDATED
+    return min(UPDATED, max(["2026-12-23"] + [x for x in ds if re.match(r"^\d{4}-\d{2}-\d{2}$", x)]))
+site_extras.sitemap(ROOT, docs, SITE_URL, pages_out, UPDATED, _seed)

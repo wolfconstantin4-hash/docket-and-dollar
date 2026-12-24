@@ -12,16 +12,26 @@ def _trail(site, *steps):
     return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": n, "name": name, "item": url}
             for n, (name, url) in enumerate([("Docket & Dollar", site), *steps], 1)]}
 
+def _upd():
+    from settings import UPDATED
+    return UPDATED
+
 def page(html, slug, title, desc, canon, site):
     """Structured data for a main page, and its own h1."""
     org = {"@type": "Organization", "name": "Docket & Dollar", "url": site, "logo": site + "assets/icon-192.png"}
     if slug == "home":
-        ld = _ld({"@type": "WebSite", "name": "Docket & Dollar", "alternateName": ["Docket and Dollar", "docketanddollar.com"], "url": site}, org)
+        ld = _ld({"@type": "WebSite", "name": "Docket & Dollar", "alternateName": ["Docket and Dollar", "docketanddollar.com"], "url": site, "publisher": org}, org,
+                 {"@type": "Dataset", "name": "Docket & Dollar US rate case database", "description": "US electric and gas utility rate case decisions and pending cases: revenue asked and granted, ROE asked and allowed, equity ratios and outcomes, each linked to its source.",
+                  "url": site, "isAccessibleForFree": True, "license": site + "#data-terms", "creator": org, "publisher": org, "dateModified": _upd(), "spatialCoverage": "United States",
+                  "keywords": ["rate case", "allowed ROE", "return on equity", "utility regulation", "public utility commission"],
+                  "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": site + "downloads/us-rate-case-decisions.csv"},
+                                   {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": site + "downloads/us-pending-rate-cases.csv"},
+                                   {"@type": "DataDownload", "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "contentUrl": site + "downloads/docket-and-dollar-database.xlsx"}]})
     else:
         items = [_trail(site, (title.split(" | ")[0], canon))]
         if slug in ("decisions", "calendar"):
             f = "us-rate-case-decisions.csv" if slug == "decisions" else "us-pending-rate-cases.csv"
-            items.append({"@type": "Dataset", "name": title.split(" | ")[0], "description": desc, "url": canon, "isAccessibleForFree": True, "license": site + "#data-terms", "creator": org,
+            items.append({"@type": "Dataset", "name": title.split(" | ")[0], "description": desc, "url": canon, "isAccessibleForFree": True, "license": site + "#data-terms", "creator": org, "publisher": org, "dateModified": _upd(),
                           "spatialCoverage": "United States", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": site + "downloads/" + f}]})
         ld = _ld(*items)
         a = f"<h2>{HEAD[slug]}</h2>"
