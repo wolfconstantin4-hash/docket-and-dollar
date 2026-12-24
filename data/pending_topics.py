@@ -23,4 +23,13 @@ PENDING_TOPICS = {
     ('TX', 'Southwestern Electric Power (Texas)', 'Electric'): ['Riders and surcharges'],
     ('CT', 'Connecticut Light & Power (Eversource)', 'Electric'): ['Storm and wildfire costs'],
     ('OK', 'Oklahoma Gas and Electric', 'Electric'): ['Low-income customers'],
+    ('IN', 'Indiana Michigan Power', 'Electric'): ['Data centers and large loads', 'Multi-year rate plan', 'Future test year'],
+    ('FL', 'Florida City Gas', 'Gas'): ['Riders and surcharges', 'Future test year', 'Storm and wildfire costs'],
+    ('DE', 'Delmarva Power (Delaware)', 'Electric'): ['Riders and surcharges', 'Low-income customers'],
+    ('NH', 'Liberty Utilities (EnergyNorth Natural Gas)', 'Gas'): ['Multi-year rate plan', 'Riders and surcharges', 'Low-income customers'],
+    ('WY', 'Rocky Mountain Power (Wyoming)', 'Electric'): ['Storm and wildfire costs', 'Riders and surcharges', 'Future test year'],
+    ('ND', 'Northern States Power (North Dakota gas)', 'Gas'): ['Future test year'],
+    ('NM', 'Southwestern Public Service (New Mexico)', 'Electric'): ['Future test year'],
+    ('NC', 'Dominion Energy North Carolina', 'Electric'): ['Riders and surcharges'],
+    ('NM', 'New Mexico Gas Company', 'Gas'): ['Low-income customers'],
 }
