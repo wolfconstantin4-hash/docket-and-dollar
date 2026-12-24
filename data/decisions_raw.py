@@ -3082,5 +3082,63 @@ LABELS = {
 "Riders and surcharges": ["GUD 10739","GUD 10656"],
 }
 
+# Batch 36 (round 32), Dec 24, 2026: Montana, Rhode Island, Ohio, New York municipal electric utilities. LABELS at the end.
+_mc="https://archive.legmt.gov/content/Committees/Administration/Consumer%20Counsel/"
+def _m(u,h,sv,n,dt,rr,ar,r0,r1,out,note,when,path,**k):
+    pr("MT",u,h,sv,n,dt,rr,ar,r0,r1,None,None,out,note,"Montana Consumer Counsel case report, "+when,_mc+path)
+    D[-1].update(**k)
+_m("Energy West Montana","Hope Utilities","Gas","D2017.9.80","2018-09-26",1.52696,0.479461,10.75,9.2,"Not stated","Final Order 7575c. After the 2017 tax cut the company lowered its request to $1.36M.","Dec 2018","Reports/120618StatusofCases.pdf",filed="2017-09-29")
+_m("Cut Bank Gas","Hope Utilities","Gas","D2017.9.80 (Cut Bank)","2018-09-26",0.183284,0.128238,None,None,"Not stated","Decided together with Energy West Montana. After the 2017 tax cut the company lowered its request to $0.178M.","Dec 2018","Reports/120618StatusofCases.pdf",filed="2017-09-29")
+_m("Montana-Dakota Utilities (Montana)","MDU Resources","Electric","D2018.9.60","2019-07-31",11.882128,9.0,10.3,None,"Settled","Final Order 7645e. Another $0.3M followed 12 months later. The source gives no allowed ROE.","Sep 2019","Minutes/Sept17/StatusofCasesSeptember172019.pdf",filed="2018-09-28",req_ror=7.54,
+   fsrc={"filed":("Montana Consumer Counsel case report, Dec 2018",_mc+"Reports/120618StatusofCases.pdf")})
+_m("Montana-Dakota Utilities (Montana gas)","MDU Resources","Gas","D2017.9.79","2018-06-13",2.820168,0.975,9.9,9.4,"Settled","Final Order 7573f. After the 2017 tax cut the company lowered its request to $1.6M.","Aug 2018","Reports/08272018StatusofCases.pdf")
+_m("Montana-Dakota Utilities (Montana gas)","MDU Resources","Gas","2020.06.076","2021-02-16",8.559529,7.25,10.2,None,"Settled","Final Order 7741e. The source gives no allowed ROE.","May 2021","Reports/051921Status%20of%20Cases.pdf",filed="2020-06-22")
+
+_ri="https://ripuc.ri.gov/sites/g/files/xkgbur841/files/"
+pr("RI","Pascoag Utility District","Pascoag Utility District","Electric","24-14-EL","2024-12-19",0.444918,0.38427,None,None,None,None,"Settled","Publicly owned; the order states no ROE. Written order issued Jan 6, 2025.","Rhode Island PUC Order 25225",_ri+"2025-01/Pascoag%20Utility%20District%2024-14-EL%20Rate%20Case%20Ord25225%201-6-25-%20Final%20w-Appendix.pdf","order")
+D[-1].update(filed="2024-04",bill=3.61,bill_note="500 kWh a month: $88.08 to $91.69")
+pr("RI","Pascoag Utility District","Pascoag Utility District","Electric","5134","2021-12-06",0.379332,0.340484,None,None,None,None,"Settled","Publicly owned; the order states no ROE. The written order came in early 2022.","Rhode Island PUC Order 24315",_ri+"eventsactions/docket/5134-PascoagUtility-Ord24315-(2-21-22).pdf","order")
+D[-1].update(filed="2021-03-19")
+
+_oc=("Ohio Consumers' Counsel, Jul 2023","https://occ.ohio.gov/sites/default/files/about/rfp/OCC-24-132%20NEO%20Revenue%20Requirements%20&%20Rate%20Design.pdf")
+pr("OH","Northeast Ohio Natural Gas","Hope Utilities","Gas","23-154-GA-AIR","2024-04-17",5.981455,None,None,None,None,None,"Not stated","The sources do not give the approved increase in dollars.","Northeast Ohio Natural Gas notice to customers","https://neogas.com/New_Tariff_Announcement.html")
+D[-1].update(filed="2023-03-31",req_ror=8.71,bill=4.38,bill_note="8 Mcf a month",fsrc={k:_oc for k in ("filed","req_rev","req_ror")})
+pr("OH","Northeast Ohio Natural Gas","Hope Utilities","Gas","18-1720-GA-AIR","2019-09-26",None,None,None,None,None,None,"Settled","The settlement set total yearly revenue of about $37.9M. The source does not give the increase.",_oc[0],_oc[1])
+D[-1].update(appr_ror=8.12)
+
+_dd="https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B"
+_ds="https://dps.ny.gov/system/files/documents/"
+def _n(u,n,dt,rr,ar,out,note,src,url,t,sv="Electric",h=None,**k):
+    pr("NY",u,h or u.replace(" (New York)",""),sv,n,dt,rr,ar,None,None,None,None,out,note,src,url,t)
+    D[-1].update(**k)
+_S="Publicly owned: the order allows %s%% on its surplus, not an ROE."
+_n("Jamestown Board of Public Utilities","25-E-0410","2025-12-18",3.247,3.246563,"Fully litigated",_S%"4.72","New York PSC order, Dec 19, 2025",_dd+"3011389B-0000-C720-9C5E-2481F3FEEB63%7D&DocTitle=Order+Determining+Revenue+Requirement","order",filed="2025-07-01",appr_rb=91.890307,appr_ror=4.69,appr_cod=4.5)
+_n("Village of Rouses Point Electric","25-E-0333","2026-02-12",1.004376,1.002615,"Fully litigated",_S%"4.77","New York PSC order, Feb 13, 2026",_dd+"C038589C-0000-CC5F-A537-3F5E5A4AE8CA%7D&DocTitle=Order+Determining+Revenue+Requirement+and+Rate+Design","order",filed="2025-06-10",appr_rb=4.87515,appr_ror=4.76,bill=13.75,bill_note="500 kWh a month: $17.94 to $31.69")
+_n("Village of Spencerport Electric","25-E-0229","2025-10-16",0.776098,0.591705,"Fully litigated",_S%"5.23","New York PSC order, Oct 20, 2025",_dd+"C0C6029A-0000-CF30-9944-963961D1C221%7D","order",filed="2025-04-04",appr_rb=2.084466,req_ror=4.14,appr_ror=5.01,bill=5.18,bill_note="500 kWh a month: $25.72 to $30.90")
+_n("Village of Wellsville Electric","23-E-0415","2024-04-18",0.516,0.564758,"Fully litigated",_S%"4.13"+" Another $62,214 could follow from May 2025.","New York PSC order, Apr 19, 2024",_dd+"20A1F78E-0000-C616-AC01-90923500C0D9%7D","order",filed="2023-07-31",appr_rb=5.545741,req_ror=4.62,appr_ror=4.0,appr_cod=3.85)
+_n("Boonville Municipal Commission","24-E-0244","2024-09-19",0.942,0.647838,"Fully litigated",_S%"4.21"+" A second increase of $108,000 was refused.","New York PSC order, Sep 20, 2024",_dd+"60861092-0000-C715-89BD-6A44F27076F7%7D","order",filed="2024-04-19",req_rb=3.73794,appr_rb=3.686765,req_ror=4.49,appr_ror=3.91,appr_cod=3.0,bill=3.88,bill_note="500 kWh a month in summer: $29.23 to $33.11")
+_n("Village of Fairport Electric","20-E-0595","2021-05-13",0.400738,0.445865,"Fully litigated",_S%"1.80"+" The village later raised its request to $535,292. Another $164,598 followed in year 2.","New York PSC order, May 14, 2021",_dd+"AED25C6B-1955-46AD-8D3A-B5EA89094E8A%7D","order",filed="2020-11-18",appr_rb=31.656189,appr_ror=2.16,appr_cod=3.48,bill=0.78,bill_note="750 kWh a month: $40.17 to $40.95")
+_n("Massena Electric Department","15-E-0307","2016-04-20",0.857227,0.857227,"Settled",_S%"3.92","New York PSC order, Apr 21, 2016",_dd+"256F6606-7647-4FBB-9F2A-21AAE3A0779C%7D","order",filed="2015-05-29",appr_rb=15.856535,appr_ror=3.89)
+_C="New York PSC meeting summary, "
+def _c(u,n,dt,rr,ar,note,when,path,**k): _n(u,n,dt,rr,ar,"Not stated",note,_C+when,_ds+path,"release",**k)
+_M="Publicly owned. The meeting summary gives no return."
+_c("Village of Fairport Electric","24-E-0328","2024-11-14",2.675,1.48982,"Publicly owned. Another $445,801 followed in Dec 2025. The meeting summary gives no return.","Nov 14, 2024","2024/11/11.14.24-consent-agenda-staff-report-final.pdf",fsrc={"req_rev":("New York DPS notice, Jul 2024","https://dps.ny.gov/event/fairport-v-psc-seeks-comment-village-fairport-monroe-county-proposal-amend-its-electric")})
+_c("Village of Westfield Electric","24-E-0379","2024-11-14",None,0.945015,_M,"Nov 14, 2024","2024/11/11.14.24-consent-agenda-staff-report-final.pdf")
+_c("Village of Arcade Electric","25-E-0382","2026-01-22",None,0.486371,_M,"Jan 22, 2026","2026/01/january-2026-consent-agenda-report.pdf")
+_c("Village of Endicott Electric","25-E-0285","2025-09-18",0.629445,0.511333,_M,"Sep 18, 2025","2025/09/september-2025-consent-agenda-report.pdf",fsrc={"req_rev":("New York DPS notice, Jun 2025","https://dps.ny.gov/event/endicott-v-psc-seeks-comment-proposed-tariff-amendments-filed-village-endicott-would-increase")})
+_c("Village of Greene Electric","25-E-0463","2026-03-19",None,0.532732,_M,"Mar 19, 2026","2026/03/march-2026-consent-agenda-report.pdf")
+_c("Village of Churchville Electric","23-E-0159","2023-09-14",None,0.162881,"Publicly owned. On Feb 15, 2024, after a rehearing, the commission approved an increase of $92,753 for the rate year.","Sep 14, 2023","2023/09/9.14.23-consent-agenda-report-final.pdf")
+_c("Village of Groton Electric","22-E-0060","2022-07-14",None,0.302581,_M,"Jul 14, 2022","2022/11/summary-of-consent-agenda-items-for-the-july-14-2022-session.pdf")
+_c("Village of Theresa Electric","22-E-0543","2023-04-20",None,0.085383,"Publicly owned. A second step adds $10,869. The meeting summary gives no return.","Apr 20, 2023","2023/04/consent-agenda-report-april-20-2023-session-final.pdf")
+_c("Penn Yan Municipal Utilities Board","23-E-0728","2024-06-20",None,0.925564,_M,"Jun 20, 2024","2024/06/6.20.24-consent-agenda-staff-report-final.pdf")
+_c("Pennsylvania Electric (New York)","22-E-0668","2023-06-22",None,0.3,"Serves the Waverly area. The meeting summary gives no return.","Jun 22, 2023","2023/06/6.22.23-consent-agenda-report-final.pdf",h="FirstEnergy")
+_c("Valley Energy (New York)","26-G-0283","2026-10-15",0.3,0.3,"The meeting summary gives no return.","Oct 15, 2026","2026/10/october-2026-consent-agenda-report-.pdf",sv="Gas",h="Valley Energy",fsrc={"req_rev":("New York DPS notice, 2026","https://dps.ny.gov/event/comments-due-proposal-filed-valley-energy-inc-increase-its-total-annual-revenues-about-300000")})
+pr("NY","Niagara Mohawk (National Grid)","National Grid","Gas","24-G-0323","2025-08-14",148.0,57.4,10.0,9.5,None,48.0,"Settled","The increases are spread evenly over 3 years. Without that, year 1 would be $91.1M.","New York PSC order, Aug 14, 2025",_dd+"2087A998-0000-C22F-BBDD-FA9090F43FAC%7D","order")
+D[-1].update(filed="2024-05-28",appr_cod=4.45,bill=7.66,bill_note="78 therms a month, West region")
+
+LABELS = {
+"Multi-year rate plan": ["24-G-0323","20-E-0595","24-E-0328"],
+}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

@@ -2191,4 +2191,67 @@ UPD += [
  dict(key=("SC","Electric","2025-172-E","2026-03-01"),set=dict(appr_ror=7.41),fsrc=dict(appr_ror=_s)),
  dict(key=("TX","Gas","n/s (Atmos Cities 2024 rate review)","2024-10-01"),was=dict(appr_rev=112.144,note="Yearly rate review agreed with a group of cities, not decided by the state. The amount granted is the company's figure for added yearly operating income. Date is when new rates began."),set=dict(req_rev=196.8,appr_rev=164.7,note="Yearly rate review settled with a group of cities rather than decided by the state. Figures are system-wide. Date is when the new rates began."),fsrc=dict(req_rev=_h,appr_rev=_h)),
 ]
+# Updates 24 (round 32), Dec 24, 2026: Niagara Mohawk electric 2025, blanks filled from the order.
+_o=("New York PSC order, Aug 14, 2025","https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B2087A998-0000-C22F-BBDD-FA9090F43FAC%7D")
+UPD += [
+dict(key=("NY","Electric","24-E-0322","2025-08-14"), utility="Niagara Mohawk (National Grid)", was=dict(req_rev=None,appr_eq=None), set=dict(req_rev=525.5,appr_eq=48.0), fsrc={"req_rev":_o,"appr_eq":_o}),
+]
+# verify-06: 10 labels cleared, 4 rows filled or linked to official documents (label kept). Written against site-repo of Dec 24, 2026 (1,027 decisions); paste last.
+# Docket changes: Niagara Mohawk 2017 electric and gas. Both old strings are in a topic list in extras.py and need the new docket there.
+_x = "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId="
+_n18 = ("NY PSC order, Case 17-E-0238 and others, Mar 15, 2018", _x + "%7B5CD14472-802C-4E01-9165-1A15C6B6E279%7D")
+_c18 = ("NY PSC order, Cases 17-E-0459 and 17-G-0460, June 14, 2018", _x + "%7B9E4F3908-1FBC-4F49-AB00-FDFE18D5586F%7D")
+_c21 = ("NY PSC order, Cases 20-E-0428 and 20-G-0429, Nov 18, 2021", _x + "%7B620496E5-AD82-48C0-A17D-418AF7FD78F7%7D")
+_k21 = ("NY PSC order, Cases 19-G-0309 and 19-G-0310, Aug 12, 2021", _x + "%7BCC550437-3EC4-4F79-8F83-CFA85C572020%7D")
+_co = ("NY PSC order citing the 2022 rate order, Aug 15, 2024", _x + "%7B30BC5791-0000-C718-B87D-7ED49C5EE2C2%7D")
+_nf = ("Niagara Mohawk financial statements, July 2018", "https://nationalgrid.com/document/139896/download")
+_hv = ("Hudson Valley Press, June 20, 2018", "https://hudsonvalleypress.com/2018/06/20/psc-dramatically-lowers-central-hudsons-rate-request/")
+_mh = ("MidHudson News, Nov 2021", "https://midhudsonnews.com/?p=111198")
+_ga = ("Georgia PSC annual report, 2023", "https://psc.ga.gov/site/downloads/annual_reports/2023_GAPSC_Annual_Report.pdf")
+_al = ("Atlanta Gas Light news release, Dec 19, 2023", "https://atlantagaslight.com/company/press-room/georgia-public-service-commission-approves-atlanta-gas-lights-annual-gram-filing.html")
+_ks = ("Kansas Corporation Commission report to the legislature, 2025", "https://www.kcc.ks.gov/images/PDFs/legislative-reports/2025_Utilities_Common_Carriers.pdf")
+_cn = ("Kansas consumer board newsletter, third quarter 2024", "https://curb.kansas.gov/curb_news/CURB_News_24Q3.pdf")
+_ok = ("Oklahoma Corporation Commission annual report, fiscal year 2022", "https://oklahoma.gov/content/dam/ok/en/occ/documents/ajls/about/annual-reports/FY2022-annual-report.pdf")
+_ps = ("PSO rate review page", "https://psoklahoma.com/company/about/rates/2021-step")
+_du = ("Duke Energy 2023 annual report (10-K), copy filed with the Florida PSC", "https://www.floridapsc.com/library/filings/2024/01488-2024/01488-2024.pdf")
+_kc = ("Kansas Corporation Commission news release, May 9, 2023", "https://www.kcc.ks.gov/news-5-9-23")
+_at = ("Atmos Energy 2023 annual report (10-K)", "https://atmosenergy.com/static/142f792d07021286793599a2372f39e4/Atmos%20Energy%2010-K%202023.pdf")
+UPD += [
+ # cleared
+ *[dict(key=("NY", s, "n/s (Niagara Mohawk 2017 %s case)" % s.lower(), "2018-03-15"), utility="Niagara Mohawk (National Grid)",
+  set=dict(docket=d, req_rev=q, appr_rev=a, req_roe=9.79, note=n, src_type="order", src=_n18[0], url=_n18[1]),
+  was=dict(docket="n/s (Niagara Mohawk 2017 %s case)" % s.lower(), note="Three-year plan. The source gives only the total added over the three years, %s." % t, src_type="press", src=_nf[0], url=_nf[1]),
+  fsrc=dict(filed=_nf))
+  for s, d, q, a, t, n in (
+   ("Electric", "17-E-0238", 326.0, 43.058, "$240.8M", "Three-year plan; first-year amount after customer credits, then $88.6M and $89.6M. The company lowered its request during the case."),
+   ("Gas", "17-G-0239", 81.0, 13.209, "$60.8M", "Three-year plan; first-year amount after customer credits, then $20.7M and $21.5M. The company lowered its request during the case."))],
+ *[dict(key=("NY", s, d, "2018-06-14"), utility="Central Hudson Gas & Electric",
+  set=dict(appr_rev=a, src_type="order", src=_c18[0], url=_c18[1]), was=dict(appr_rev=w, src_type="press", src=_hv[0], url=_hv[1]),
+  fsrc=dict(bill=_hv, date=_c18, req_roe=_c18, appr_roe=_c18, appr_eq=_c18))
+  for s, d, w, a in (("Electric", "17-E-0459", 13.7, 13.725), ("Gas", "17-G-0460", 3.2, 3.154))],
+ *[dict(key=("NY", s, d, "2021-11-18"), utility="Central Hudson Gas & Electric",
+  set=dict(req_roe=9.1, req_eq=50.0, src_type="order", src=_c21[0], url=_c21[1]), was=dict(src_type="press", src=_mh[0], url=_mh[1]),
+  fsrc=dict(bill=_mh, appr_roe=_c21, appr_eq=_c21, docket=_c21))
+  for s, d in (("Electric", "20-E-0428"), ("Gas", "20-G-0429"))],
+ dict(key=("GA", "Gas", "42315 (2024 review)", "2023-12-19"), utility="Atlanta Gas Light",
+  set=dict(req_rev=53.12498, appr_rev=52.996889, src_type="release", src=_ga[0], url=_ga[1]),
+  was=dict(appr_rev=52.9, src_type="press", src=_al[0], url=_al[1]), fsrc=dict(bill=_al)),
+ dict(key=("KS", "Electric", "24-SPEE-688-RTS", "2024-07-30"), utility="Southern Pioneer Electric",
+  set=dict(req_rev=0.914833, src_type="release", src=_ks[0], url=_ks[1]), was=dict(src_type="press", src=_cn[0], url=_cn[1]), fsrc=dict(note=_cn)),
+ dict(key=("OK", "Electric", "n/s (PSO 2021 case)", "2021-12-28"), utility="Public Service Co. of Oklahoma",
+  set=dict(req_roe=10.0, filed="2021-04-30", note="PSO first asked for nearly $140M. AARP and a labor union did not sign the settlement.", src_type="release", src=_ok[0], url=_ok[1]),
+  was=dict(note="AARP and a labor union did not sign the settlement.", src_type="press", src=_ps[0], url=_ps[1]), fsrc=dict(bill=_ps, appr_roe=_ok)),
+ # Atmos Kansas: the release gives the ask and the grant; no ROE is shown on the row
+ dict(key=("KS", "Gas", "n/s (Atmos Kansas 2022 case)", "2023-05-09"), utility="Atmos Energy (Kansas)",
+  set=dict(req_rev=8.3, appr_rev=2.2, outcome="Settled", note="The settlement spreads the increase over all customer classes; Atmos had asked to put it all on homes.", bill=1.03, bill_note="average home", src_type="release", src=_kc[0], url=_kc[1]),
+  was=dict(appr_rev=2.027, outcome="Not stated", note="The amount granted is the company's figure for added yearly operating income. Date is when new rates began.", src_type="press", src=_at[0], url=_at[1]), fsrc=dict(appr_rb=_at)),
+ # label kept
+ *[dict(key=("NY", "Gas", d, "2021-08-12"), utility=u, set=dict(req_rev=q), was={}, fsrc=dict(req_rev=_k21, date=_k21, docket=_k21))
+  for u, d, q in (("Brooklyn Union Gas (KEDNY, National Grid)", "19-G-0309", 199.6), ("KeySpan Gas East (KEDLI, National Grid)", "19-G-0310", 59.5))],
+ dict(key=("NY", "Gas", "21-G-0394", "2022-06-16"), utility="Corning Natural Gas", set={}, was={}, fsrc=dict(appr_roe=_co, date=_co)),
+ dict(key=("OH", "Electric", "21-887-EL-AIR", "2022-12-14"), utility="Duke Energy Ohio",
+  set=dict(appr_roe=9.5, appr_eq=50.5, note="Settlement signed late Sep 2022. Residential 1,000 kWh bill about +2.4%."),
+  was=dict(note="Settlement signed late Sep 2022; PUCO approved mid-December 2022 (exact order date still to confirm). Residential 1,000 kWh bill about +2.4%."),
+  fsrc=dict(appr_roe=_du, appr_eq=_du, date=_du)),
+]
 # ---- new updates go above this line ----

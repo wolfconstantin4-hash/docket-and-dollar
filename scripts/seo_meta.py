@@ -21,7 +21,7 @@ def page(html, slug, title, desc, canon, site):
         items = [_trail(site, (title.split(" | ")[0], canon))]
         if slug in ("decisions", "calendar"):
             f = "us-rate-case-decisions.csv" if slug == "decisions" else "us-pending-rate-cases.csv"
-            items.append({"@type": "Dataset", "name": title.split(" | ")[0], "description": desc, "url": canon, "isAccessibleForFree": True, "creator": org,
+            items.append({"@type": "Dataset", "name": title.split(" | ")[0], "description": desc, "url": canon, "isAccessibleForFree": True, "license": site + "#data-terms", "creator": org,
                           "spatialCoverage": "United States", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": site + "downloads/" + f}]})
         ld = _ld(*items)
         a = f"<h2>{HEAD[slug]}</h2>"
