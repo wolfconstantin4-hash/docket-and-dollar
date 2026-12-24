@@ -499,7 +499,7 @@ _T = {
         "20-0381",
         "n/s (Ameren Illinois 2021 formula update)",
         "22-0297",
-        "n/s (Entergy Mississippi 2022 plan)",
+        "2018-UN-205 (2022 plan)",
         "2022-UN-137 (2023 plan)",
         "23-SPEE-792-RTS",
         "42959",

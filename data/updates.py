@@ -2542,4 +2542,29 @@ UPD += [
   was=dict(src_type="press", src="News On 6, June 19, 2018", url="https://newson6.com/story/38456984/oge-settlement-goes-to-oklahoma-corporation-commission-vote"),
   fsrc={}),
 ]
+# verify-13: no labels cleared; 5 rows get official links, 3 of them get their real docket. Paste after verify-12.
+# Docket changes: "n/s (National Grid 2017 gas case)" -> "D.P.U. 17-170" (date also changes, 2018-10-01 -> 2018-09-28),
+# "n/s (Berkshire Gas 2018 case)" -> "D.P.U. 18-40", "n/s (Entergy Mississippi 2022 plan)" -> "2018-UN-205 (2022 plan)".
+# NOTE: extras.py _T uses the Entergy Mississippi key: rename it there too or the build stops.
+_dpu = ("Massachusetts DPU 2018 annual report", "https://www.mass.gov/files/documents/2019/02/14/DPU%202018%20ANNUAL%20REPORT%20-%20WEB.pdf")
+_msp = ("Mississippi PSC news release, Mar 17, 2020", "https://www.psc.ms.gov/sites/default/files/2020-03/release_specialdocketmeet031720FINALRELEASE.pdf")
+_mpu = ("Mississippi Public Utilities Staff report, 2022", "https://www.psc.ms.gov/sites/default/files/MPUS%202022%20Annual%20Report.pdf")
+_cop = ("Colorado PUC presentation to legislators", "https://content.leg.colorado.gov/sites/default/files/images/public_utilities_commission_presentation_-_august_22.pdf")
+UPD += [
+ dict(key=("MA", "Gas", "n/s (National Grid 2017 gas case)", "2018-10-01"), utility="Boston Gas (National Grid)",
+  set=dict(docket="D.P.U. 17-170", date="2018-09-28",
+   note="Covers Boston Gas and Colonial Gas. The state granted $56M, then took off $44M, mostly for the federal tax cut."),
+  was=dict(docket="n/s (National Grid 2017 gas case)", date="2018-10-01",
+   note="Covers Boston Gas and Colonial Gas. The state granted $56M, then took off $44M, mostly for the federal tax cut. Date is when new rates began."),
+  fsrc=dict(docket=_dpu, date=_dpu)),
+ dict(key=("MA", "Gas", "n/s (Berkshire Gas 2018 case)", "2019-01-18"), utility="Berkshire Gas",
+  set=dict(docket="D.P.U. 18-40"), was=dict(docket="n/s (Berkshire Gas 2018 case)"), fsrc=dict(docket=_dpu)),
+ dict(key=("MS", "Electric", "n/s (Mississippi Power 2019 case)", "2020-03-17"), utility="Mississippi Power",
+  set=dict(bill=-2.48, bill_note="typical residential customer"), was={}, fsrc=dict(date=_msp, bill=_msp)),
+ dict(key=("MS", "Electric", "n/s (Entergy Mississippi 2022 plan)", "2022-07-12"), utility="Entergy Mississippi",
+  set=dict(docket="2018-UN-205 (2022 plan)", bill=5.90, bill_note="average residential customer"),
+  was=dict(docket="n/s (Entergy Mississippi 2022 plan)"), fsrc=dict(docket=_mpu, bill=_mpu)),
+ dict(key=("CO", "Electric", "16AL-0326E", "2017-01-01"), utility="Black Hills Colorado Electric",
+  set={}, was={}, fsrc=dict(appr_roe=_cop)),
+]
 # ---- new updates go above this line ----
