@@ -2567,4 +2567,50 @@ UPD += [
  dict(key=("CO", "Electric", "16AL-0326E", "2017-01-01"), utility="Black Hills Colorado Electric",
   set={}, was={}, fsrc=dict(appr_roe=_cop)),
 ]
+# Round 39, Dec 24, 2026: New York rows moved from meeting summaries to the commission's own orders, with asks, filing days, rate base and returns.
+_d="https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B"
+_O={'22-E-0060': ('New York PSC meeting summary, Jul 14, 2022', 'https://dps.ny.gov/system/files/documents/2022/11/summary-of-consent-agenda-items-for-the-july-14-2022-session.pdf'), '22-E-0543': ('New York PSC meeting summary, Apr 20, 2023', 'https://dps.ny.gov/system/files/documents/2023/04/consent-agenda-report-april-20-2023-session-final.pdf'), '24-E-0379': ('New York PSC meeting summary, Nov 14, 2024', 'https://dps.ny.gov/system/files/documents/2024/11/11.14.24-consent-agenda-staff-report-final.pdf'), '25-E-0382': ('New York PSC meeting summary, Jan 22, 2026', 'https://dps.ny.gov/system/files/documents/2026/01/january-2026-consent-agenda-report.pdf'), '23-E-0728': ('New York PSC meeting summary, Jun 20, 2024', 'https://dps.ny.gov/system/files/documents/2024/06/6.20.24-consent-agenda-staff-report-final.pdf'), '25-E-0463': ('New York PSC meeting summary, Mar 19, 2026', 'https://dps.ny.gov/system/files/documents/2026/03/march-2026-consent-agenda-report.pdf'), '25-E-0285': ('New York PSC meeting summary, Sep 18, 2025', 'https://dps.ny.gov/system/files/documents/2025/09/september-2025-consent-agenda-report.pdf'), '22-E-0668': ('New York PSC meeting summary, Jun 22, 2023', 'https://dps.ny.gov/system/files/documents/2023/06/6.22.23-consent-agenda-report-final.pdf')}
+_M="Publicly owned. The meeting summary gives no return."
+def _u(u,n,dt,issued,ref,old,note,**s):
+    was={k:None for k in s}; was["note"]=old; was["outcome"]="Not stated"; was["src"],was["url"]=_O[n]; was["src_type"]="release"
+    return dict(key=("NY","Electric",n,dt),utility=u,was=was,set=dict(s,note=note,outcome="Fully litigated",src="New York PSC order, "+issued,url=_d+ref+"%7D",src_type="order"),fsrc={})
+_S="Publicly owned: the order allows %s%% on its surplus, not an ROE."
+UPD += [
+_u("Village of Groton Electric","22-E-0060","2022-07-14","Jul 18, 2022","B2C5D4AA-C129-495E-808A-182468E72162",_M,_S%"4.00",req_rev=0.329,filed="2022-01-20",req_ror=2.49),
+_u("Village of Theresa Electric","22-E-0543","2023-04-20","Apr 21, 2023","30F7A487-0000-C434-832F-7A81F8C42BE3","Publicly owned. A second step adds $10,869. The meeting summary gives no return.",_S%"4.52"+" A second step adds $10,869 when a new bucket truck is in service.",req_rev=0.112527,filed="2022-09-27",req_ror=4.0,appr_ror=3.81,appr_rb=0.044636),
+_u("Village of Westfield Electric","24-E-0379","2024-11-14","Nov 19, 2024","A0244693-0000-C01A-90FD-FC084B0213EB",_M,_S%"4.05",req_rev=0.960664,filed="2024-06-28",req_ror=4.0,appr_ror=4.02,appr_rb=9.274404,appr_cod=4.0),
+_u("Village of Arcade Electric","25-E-0382","2026-01-22","Jan 23, 2026","F047EC9B-0000-C119-B86B-6FC2B2985091",_M,_S%"4.63"+" The village also asked for a second increase in 2027, which was refused.",req_rev=0.594,filed="2025-06-30",req_ror=4.6,appr_ror=4.27,appr_rb=10.186192,appr_cod=2.85),
+_u("Penn Yan Municipal Utilities Board","23-E-0728","2024-06-20","Jun 21, 2024","80EE3B90-0000-C212-A4EC-B5AF3C5C9BD3",_M,_S%"3.96",req_rev=0.966356,filed="2023-12-21",req_ror=4.7,appr_rb=7.33125,appr_cod=4.34,bill=8.01,bill_note="750 kWh a month: $39.63 to $47.64"),
+_u("Village of Greene Electric","25-E-0463","2026-03-19","Mar 20, 2026","F0300C9D-0000-C92D-B97D-4128A7733ADA",_M,_S%"4.33"+" The village also asked for a second increase of $191,000, which was refused.",req_rev=0.629,filed="2025-07-31",appr_ror=4.32,appr_rb=3.531505,appr_cod=4.32),
+_u("Village of Endicott Electric","25-E-0285","2025-09-18","Sep 19, 2025","D0416399-0000-C058-BAD2-8E64F2630470",_M,_S%"4.79",filed="2025-05-06",req_ror=4.0,appr_ror=4.29,appr_rb=5.464028),
+_u("Pennsylvania Electric (New York)","22-E-0668","2023-06-22","Jun 23, 2023","50B6E888-0000-C810-A45C-550C5276E55B","Serves the Waverly area. The meeting summary gives no return.","Serves the Waverly area. The company limited its request to $300,000, so the ROE is what that amount allows; the commission's usual method gave 8.99%.",appr_roe=6.17,appr_eq=50.10,appr_cod=4.21,req_rev=0.3,filed="2022-11-28",req_ror=5.37),
+dict(key=("NY","Electric","23-E-0159","2023-09-14"),utility="Village of Churchville Electric",was=dict(req_rev=None),set=dict(req_rev=0.296),fsrc=dict(req_rev=("New York PSC rehearing order, Feb 20, 2024",_d+"30E3C78D-0000-C51B-9B06-25A7C37B819D%7D"))),
+]
+# verify-14: 3 labels cleared (New York). Paste after verify-13. No docket changes.
+# The two Niagara Mohawk notes wrongly said the amounts were before customer credits; the order shows they are after them.
+_d = "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B"
+_nm = ("NY PSC order, Cases 20-E-0380 and 20-G-0381, Jan 20, 2022", _d + "F8B4C3B1-D008-4F5F-82CA-5DC27D4C4B4A%7D")
+_nf = ("NY PSC order, Case 16-G-0257, Apr 20, 2017", _d + "04C29538-33E8-4148-BF51-7C910ADCB64B%7D")
+_ng = ("National Grid summary of the joint proposal, Oct 2021", "https://www.nationalgridus.com/media/pdfs/ny/2021-october-uny-joint-proposal-summary.pdf")
+_ns = ("National Fuel statement, Apr 20, 2017", "https://wellsvilleregionalnews.blogspot.com/2017/04/rate-hike-approved-for-national-fuel-gas.html")
+_ct = ("New York appeals court decision, 2019", "https://caselaw.findlaw.com/court/ny-supreme-court/1983453.html")
+_rates = dict(appr_ror=6.08, appr_cod=3.41, req_roe=9.5, req_eq=48.0, req_ror=6.32, req_cod=3.40, filed="2020-07-31", src_type="order", src=_nm[0], url=_nm[1])
+UPD += [
+ dict(key=("NY", "Electric", "20-E-0380", "2022-01-20"), utility="Niagara Mohawk (National Grid)",
+  set=dict(_rates, req_rev=100.4, appr_rb=6481.479,
+   note="Three-year plan: the first-year increase after customer credits, then $62.3M and $63.3M. Before credits, the order shows $49.4M, $95.6M and $109.8M. The ROE asked is for a one-year plan; for several years the company asked for 10%."),
+  was=dict(src_type="press", src=_ng[0], url=_ng[1],
+   note="Three-year plan; first-year amount as smoothed for bills and before customer credits, then $62.3M and $63.3M. The company's investor summary shows $49M, $96M and $110M."),
+  fsrc=dict(date=_nm, appr_roe=_nm, appr_eq=_nm)),
+ dict(key=("NY", "Gas", "20-G-0381", "2022-01-20"), utility="Niagara Mohawk (National Grid)",
+  set=dict(_rates, req_rev=41.8, appr_rb=1560.299,
+   note="Three-year plan: the first-year increase after customer credits, then $15.7M and $16.3M. Before credits, the order shows $12.5M, $29.1M and $33.0M. The ROE asked is for a one-year plan; for several years the company asked for 10%."),
+  was=dict(src_type="press", src=_ng[0], url=_ng[1],
+   note="Three-year plan; first-year amount as smoothed for bills and before customer credits, then $15.7M and $16.3M. The company's investor summary shows $13M, $29M and $33M."),
+  fsrc=dict(date=_nm, docket=_nm, appr_roe=_nm, appr_eq=_nm)),
+ dict(key=("NY", "Gas", "16-G-0257", "2017-04-20"), utility="National Fuel Gas Distribution (New York)",
+  set=dict(req_roe=10.2, appr_ror=6.92, appr_cod=5.62, appr_rb=704.011, filed="2016-04-28", src_type="order", src=_nf[0], url=_nf[1]),
+  was=dict(filed="2016-04", src_type="press", src=_ns[0], url=_ns[1]),
+  fsrc=dict(req_rev=_nf, appr_rev=_nf, appr_eq=_nf, filed=_nf, docket=_nf, date=_nf, note=_ct)),
+]
 # ---- new updates go above this line ----

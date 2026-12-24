@@ -3328,5 +3328,72 @@ D[-1].update(filed="2025-05-01")
 
 LABELS = {"Formula rates and annual adjusters": ["21-SPEE-411-RTS", "25-SPEE-395-RTS"], "Riders and surcharges": ["PUD 201600468"]}
 
+# Batch 43 (round 39), Dec 24, 2026: New York orders 2016-2026 and Montana-Dakota Utilities 2016. LABELS at the end.
+_dd="https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B"
+def _n(u,h,sv,n,dt,rr,ar,r0,r1,e0,e1,out,note,issued,ref,**k):
+    pr("NY",u,h,sv,n,dt,rr,ar,r0,r1,e0,e1,out,note,"New York PSC order, "+issued,_dd+ref+"%7D","order")
+    D[-1].update(**k)
+_NY="New York State Electric & Gas (NYSEG)"; _NYG="New York State Electric & Gas (NYSEG gas)"
+_RG="Rochester Gas and Electric (RG&E)"; _RGG="Rochester Gas and Electric (RG&E gas)"; _AV="Avangrid (Iberdrola)"
+_KN="Brooklyn Union Gas (KEDNY, National Grid)"; _KL="KeySpan Gas East (KEDLI, National Grid)"
+
+# NYSEG and RG&E, Nov 2020 (three-year plan; the commission changed the parties' proposal)
+_r="4E457600-A932-4843-9EBA-CEEE6CAA6457"
+_n(_NY,_AV,"Electric","19-E-0378","2020-11-19",162.7,45.298,9.5,8.8,50.0,48.0,"Settled","Three-year plan: another $45.640M and $36.007M follow in years 2 and 3. The commission cut the later increases that the parties had agreed. The request is the company's updated one.","Nov 19, 2020",_r,filed="2019-05-20",req_ror=6.74,appr_ror=6.10,req_cod=3.99,appr_cod=3.63)
+_n(_NYG,_AV,"Gas","19-G-0379","2020-11-19",4.087,-0.514,9.5,8.8,50.0,48.0,"Settled","Three-year plan: increases of $3.350M and $5.269M follow in years 2 and 3.","Nov 19, 2020",_r,filed="2019-05-20",req_ror=6.74,appr_ror=6.10,req_cod=3.99,appr_cod=3.63)
+_n(_RG,_AV,"Electric","19-E-0380","2020-11-19",38.7,21.352,9.5,8.8,50.0,48.0,"Settled","Three-year plan: another $13.9M and $15.8M follow in years 2 and 3. The commission changed the yearly amounts that the parties had agreed.","Nov 19, 2020",_r,filed="2019-05-20",req_ror=7.24,appr_ror=6.62,req_cod=4.98,appr_cod=4.62,bill=1.20)
+_n(_RGG,_AV,"Gas","19-G-0381","2020-11-19",-1.8,-1.127,9.5,8.8,50.0,48.0,"Settled","Three-year plan: increases of $0.859M and $3.866M follow in years 2 and 3.","Nov 19, 2020",_r,filed="2019-05-20",req_ror=7.24,appr_ror=6.62,req_cod=4.98,appr_cod=4.62,bill=-0.80)
+# NYSEG and RG&E, Jun 2016
+_r="9DD1BECA-915E-427E-A430-CC771B9EDE7C"; _q="Three-year plan: another $%sM and $%sM follow in years 2 and 3. The companies asked for an ROE of 9.84%% to 10.29%%."
+_n(_NY,_AV,"Electric","15-E-0283","2016-06-15",123.8,29.6,None,9.0,50.0,48.0,"Settled",_q%("29.9","30.3"),"Jun 15, 2016",_r,filed="2015-05-20")
+_n(_NYG,_AV,"Gas","15-G-0284","2016-06-15",36.9,13.1,None,9.0,50.0,48.0,"Settled",_q%("13.9","14.8"),"Jun 15, 2016",_r,filed="2015-05-20")
+_n(_RG,_AV,"Electric","15-E-0285","2016-06-15",42.5,3.0,None,9.0,50.0,48.0,"Settled",_q%("21.6","25.9"),"Jun 15, 2016",_r,filed="2015-05-20")
+_n(_RGG,_AV,"Gas","15-G-0286","2016-06-15",22.2,8.8,None,9.0,50.0,48.0,"Settled",_q%("7.7","9.5"),"Jun 15, 2016",_r,filed="2015-05-20")
+# National Grid downstate gas, Dec 2016
+_r="6E189404-3533-4B23-8292-687DC884CA88"; _q="Three-year plan: another $%sM and $%sM follow in years 2 and 3. Part of the first step moves site cleanup costs from a surcharge into base rates; net of that the company asked for $%sM."
+_n(_KN,"National Grid","Gas","16-G-0059","2016-12-15",290.0,272.1,None,9.0,None,48.0,"Settled",_q%("41.0","48.9","245"),"Dec 16, 2016",_r,filed="2016-01-29")
+_n(_KL,"National Grid","Gas","16-G-0058","2016-12-15",175.0,112.0,None,9.0,None,48.0,"Settled",_q%("19.6","27.0","142"),"Dec 16, 2016",_r,filed="2016-01-29")
+_n("Corning Natural Gas","Corning Natural Gas Holding","Gas","16-G-0369","2017-06-15",5.92784,3.056553,10.2,9.0,50.03,48.0,"Settled","Three-year plan: another $650,706 and $633,594 follow in years 2 and 3.","Jun 15, 2017","48E0A275-0370-4381-92D6-FA4A86562119",filed="2016-06-17",req_ror=6.95,req_cod=3.71,appr_cod=3.25)
+_n("Liberty Utilities (St. Lawrence Gas)","Algonquin Power & Utilities","Gas","21-G-0577","2023-06-22",3.447,2.579086,10.5,9.2,50.0,48.0,"Settled","Three-year plan: another $647,278 and $809,922 follow in years 2 and 3, spread more evenly on bills. The company later raised its request to $4.33M.","Jun 22, 2023","60EDE488-0000-CA1A-B4FC-A03884A319FE",filed="2021-11-24",req_ror=7.35,appr_ror=6.66,req_cod=4.33,appr_cod=4.33,bill=7.84,bill_note="typical heating home, year 1")
+_n("Liberty Utilities (St. Lawrence Gas)","Enbridge","Gas","15-G-0382","2016-07-14",1.23,0.484987,10.5,9.0,50.0,48.0,"Settled","Three-year plan: another $434,847 and $307,322 follow in years 2 and 3. Bills did not change in year 1. Enbridge owned the company at the time.","Jul 15, 2016","F5F58DFE-3E7B-4D45-A3AF-BD90396D4347",filed="2015-06-29",appr_ror=5.48)
+
+# Small investor-owned utilities
+_n("Pennsylvania Electric (New York)","FirstEnergy","Electric","17-E-0685","2018-05-17",0.3,0.3,None,None,None,None,"Fully litigated","Serves the Waverly area; first base rate increase since 1988. No ROE was set: the increase works out to a return of 7.51% on 30% equity, below the 8.65% the commission's method gave.","May 18, 2018","80E67853-91F2-42DE-85D3-445932789A24",filed="2017-11-13",appr_rb=9.092,req_ror=5.43,appr_ror=6.24)
+_n("Valley Energy","C&T Enterprises","Gas","18-G-0730","2019-08-08",0.3,0.186972,10.0,8.4,48.0,46.0,"Fully litigated","","Aug 14, 2019","658CFDA8-0CAC-4D9C-A454-F5B68AC68316",filed="2018-11-28",appr_rb=1.795627,req_ror=7.51,appr_ror=6.50,req_cod=5.2,appr_cod=4.94)
+_n("Valley Energy","C&T Enterprises","Gas","23-G-0227","2023-10-12",0.3,0.213627,11.5,9.15,46.0,46.0,"Fully litigated","","Oct 13, 2023","40E3298B-0000-CE1C-8F2B-CEC955AE19BB",filed="2023-04-28",req_ror=7.61,appr_ror=6.54,req_cod=4.32,appr_cod=4.32)
+_n("Fishers Island Electric","Fishers Island Utility Company","Electric","19-E-0525","2020-09-17",0.3,0.267281,None,8.65,None,45.0,"Fully litigated","Serves about 760 customers. The filing named no ROE.","Sep 18, 2020","AAFBCAFB-29BC-4755-A80C-27CEF860866F",filed="2019-08-01",appr_rb=2.081162,appr_ror=6.49,bill=29.13,bill_note="1,000 kWh a month, year-round home: $211.70 to $240.83")
+_n("Fishers Island Electric","Fishers Island Utility Company","Electric","24-E-0262","2025-03-20",0.3,0.296691,None,9.3,None,43.0,"Fully litigated","The filing named no ROE.","Mar 21, 2025","60CEB995-0000-C41E-A7C0-E7A67298A7DF",filed="2024-05-01",appr_rb=2.172254,appr_ror=7.26,appr_cod=5.73)
+
+# Publicly owned
+_S="Publicly owned: the order allows %s%% on its surplus, not an ROE."
+def _p(u,n,dt,rr,ar,note,issued,ref,sv="Electric",**k): _n(u,u,sv,n,dt,rr,ar,None,None,None,None,"Fully litigated",note,issued,ref,**k)
+_F="Village of Fairport Electric"; _B="Boonville Municipal Commission"
+_p(_F,"16-E-0005","2016-06-22",0.46444,0.302598,_S%"3.05","Jun 23, 2016","2CED128C-F0DB-43A5-9F4D-FA44E93E0CC2",filed="2016-01-05",appr_rb=27.273853,appr_ror=3.05,appr_cod=3.25)
+_p(_F,"17-E-0009","2017-07-13",1.52648,1.31167,_S%"3.45","Jul 13, 2017","61B0D9B4-9AF3-4CB7-8EF3-FA82F6CABB13",filed="2017-01-06",appr_rb=27.258117,appr_ror=2.95,appr_cod=1.90)
+_p(_B,"16-E-0565","2017-02-16",0.161477,0.161477,_S%"2.25"+" The order found that the utility could have asked for more.","Feb 21, 2017","5BE84EAF-7CDD-4FA3-B51A-DDC1F3FC1493",filed="2016-10-07",appr_rb=4.02183,appr_ror=2.12)
+_p(_B,"19-E-0177","2019-11-14",0.291141,0.363447,"The utility raised its request to $363,447 in August 2019 and got all of it. "+_S%"1.50","Nov 15, 2019","07C335F2-98B3-49AE-A656-6CBDC75F5FD0",filed="2019-03-08",appr_rb=3.62567,appr_ror=1.84)
+_p("Village of Arcade Electric","17-E-0092","2017-09-14",0.395756,0.268327,_S%"3.60","Sep 18, 2017","011DB332-30E7-40BC-AF11-5040D6227A95",filed="2017-02-09",appr_rb=9.472313,appr_ror=3.65,appr_cod=3.75)
+_p("Village of Akron Electric","17-E-0231","2017-10-19",0.319412,0.289005,_S%"3.92","Oct 23, 2017","8C137237-BEBA-4018-ABEA-3C584B1CAFBD",filed="2017-04-20",appr_rb=3.982533,appr_ror=3.82,appr_cod=3.58)
+_p("Bath Electric, Gas & Water Systems","17-E-0429","2018-04-19",0.625974,0.613904,_S%"3.81","Apr 23, 2018","76ED35C3-2A2E-4F0F-AB3C-7BB05EF7FA91",filed="2017-07-19",req_ror=3.75,appr_cod=2.98,bill=7.66,bill_note="1,176 kWh a month in winter: $60.62 to $68.28")
+_p("Bath Electric, Gas & Water Systems (gas)","17-G-0423","2018-04-19",0.304629,0.142197,_S%"3.81","Apr 23, 2018","2F05829A-BE06-42F1-8D6D-171EE407FBB3",sv="Gas",filed="2017-07-14",appr_cod=2.98)
+D[-1]["holding"]="Bath Electric, Gas & Water Systems"
+_p("Mohawk Municipal Commission","17-E-0802","2018-12-13",0.136634,0.122568,"First increase since the state began regulating the utility in 1998; three earlier filings were withdrawn. "+_S%"4.10","Dec 17, 2018","869213C0-7CDC-4E49-A4FB-70F79313DF06",filed="2017-12-21",appr_rb=0.703712,req_ror=3.83,appr_ror=4.10)
+_p("Hamilton Municipal Utilities Commission","18-E-0722","2019-09-19",0.213484,0.128826,_S%"3.39","Sep 20, 2019","E5EEB10D-767E-46CB-BBBE-C6D13CCDBD2C",filed="2018-11-20",appr_rb=4.487729,req_ror=3.91,appr_ror=3.66,appr_cod=4.50)
+_p("Penn Yan Municipal Utilities Board","18-E-0782","2019-05-16",0.331333,0.310022,_S%"3.53","May 20, 2019","EDCFA5EE-612C-42C5-8D82-34FC3C2865ED",filed="2018-12-20",appr_rb=4.642064,req_ror=4.11,appr_ror=3.51,appr_cod=3.71)
+_p("Village of Silver Springs Electric","19-E-0266","2019-09-19",0.057746,0.047266,"Serves about 450 customers. "+_S%"3.53","Sep 20, 2019","58721D1B-5B2D-4CCA-BD19-669166543161",filed="2019-04-08",appr_rb=0.865424,req_ror=4.11,appr_ror=2.94)
+_p("Village of Freeport Electric","19-E-0538","2020-06-11",1.259574,0.0,"Publicly owned. The commission found that no increase was needed and refused a rehearing in Nov 2020.","Jun 15, 2020","70A2C3B9-1F90-497E-9FC7-38FA4BC03FCB",filed="2019-08-07",appr_rb=56.225874,req_ror=3.17,appr_ror=3.53)
+_p("Village of Freeport Electric","25-E-0724","2026-08-13",7.13126,5.912248,_S%"4.27"+" The village lowered its request to $6,954,813 in April 2026.","Aug 14, 2026","703701A0-0000-CB18-8E93-7AC551B5EA0C",filed="2025-11-25",appr_rb=47.679133,req_ror=5.205,appr_ror=3.72,bill=18.62,bill_note="750 kWh a month in summer: $106.12 to $124.74")
+_p("Village of Angelica Electric","21-E-0429","2022-01-20",0.200227,0.200227,"First increase since the state began regulating the utility in 1998. "+_S%"2.59","Jan 20, 2022","D858127F-FD0D-4A29-9B44-7BD422619106",filed="2021-07-27",appr_rb=0.431295,req_ror=2.61,appr_ror=2.15,appr_cod=2.09)
+_p("Salamanca Board of Public Utilities","21-E-0453","2022-05-12",0.255167,0.265692,"First increase since 2004. "+_S%"2.73","May 17, 2022","4F0FB1E6-88DB-4282-B3D6-3331562F9323",filed="2021-08-17",appr_rb=7.494604,req_ror=2.01,appr_ror=2.33,appr_cod=1.83)
+_p("Village of Philadelphia Electric (New York)","22-E-0501","2023-05-18",0.123554,0.112155,_S%"4.5"+" The village later raised its request to $128,159. A second step follows when a new bucket truck is in service.","May 19, 2023","A0893588-0000-C214-A34C-0AE0DC62F637",filed="2022-08-29",req_ror=4.08,appr_ror=4.5)
+D[-1]["holding"]="Village of Philadelphia Electric"
+_p("Village of Richmondville Electric","26-E-0302","2026-09-17",0.207901,0.221241,_S%"4.84"+" The village raised its request to $267,301 in August 2026.","Sep 18, 2026","3085B5A0-0000-C41D-B257-C4FD703F875E",filed="2026-04-30",appr_rb=1.056553,req_ror=4.0,appr_ror=4.9,appr_cod=5.8)
+
+pr("MT","Montana-Dakota Utilities (Montana)","MDU Resources","Electric","n/s (MDU Montana 2015 case)","2016-03-25",None,7.4,None,None,None,None,"Settled","The company asked for 21.1% and got 13.3% in two steps: $3M on Apr 1, 2016 and $4.4M on Apr 1, 2017. The settlement set no ROE; the commission called 9.0% to 9.5% acceptable.","Montana PSC news release, Mar 25, 2016","https://www.psc.mt.gov/News/Old-News/Archive/Montana-Public-Service-Commission-approves-settlement-between-Montana-Dakota-Utilities-consumer-advocates","release")
+D[-1].update(filed="2015-06")
+
+LABELS = {"Multi-year rate plan": ["19-E-0378","19-G-0379","19-E-0380","19-G-0381","15-E-0283","15-G-0284","15-E-0285","15-G-0286","16-G-0059","16-G-0058","16-G-0369","21-G-0577","15-G-0382"],
+ "Settlement changed by commission": ["19-E-0378","19-E-0380"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
