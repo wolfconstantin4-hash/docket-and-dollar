@@ -3260,5 +3260,17 @@ LABELS = {
 "Formula rates and annual adjusters": ["42959","42959 (2023 review)","42959 (2024 review)","34734 (2017 review)","34734 (2019 review)","40828 (2018 review)","42315 (2023 review)","42315 (2026 review)"],
 }
 
+# Batch 40 (round 36), collected Dec 24, 2026: IA, KY, KS, WA. Commission orders and releases only.
+pr("IA","Liberty Utilities (Midstates, Iowa gas)","Algonquin Power & Utilities","Gas","RPU-2020-0002","2021-10-27",0.533892,0.45,None,None,None,None,"Settled","The settlement was filed on Jul 13, 2021.","Iowa Utilities Board news release, Oct 27, 2021","https://iub.iowa.gov/press-release/2021-10-27/iub-approves-settlement-liberty-utilities-rate-request","release")
+D[-1].update(filed="2020-12")
+pr("KY","Kenergy","Member-owned cooperative","Electric","2021-00066","2021-06-24",3.665491,3.816512,None,None,None,None,"Fully litigated","Member-owned, so there is no ROE. The commission allowed slightly more than the co-op asked for, but refused to raise the fixed monthly charge of $18.20.","Kentucky PSC order","https://psc.ky.gov/pscscf/2021%20Cases/2021-00066/20210624_PSC_ORDER.pdf","order")
+D[-1].update(filed="2021-03-11",bill=6.87,bill_note="1,248 kWh a month: $145.54 to $152.41")
+pr("KS","Empire District Electric (Liberty, Kansas)","Algonquin Power & Utilities","Electric","21-EPDE-444-RTS","2022-05-26",4.465956,-0.636091,None,None,None,None,"Settled","The company withdrew the rest of its request, which was about adding wind farms to rates, and may ask again later.","Kansas Corporation Commission report to the legislature, 2023","https://www.kcc.ks.gov/images/PDFs/legislative-reports/2023_Utilities_and_Common_Carriers_Report.pdf","release")
+D[-1].update(filed="2021-05-28")
+pr("WA","NW Natural (Washington)","NW Natural Holdings","Gas","UG-181053","2019-10-21",8.3,5.1,None,None,None,None,"Settled","New rates began Nov 1, 2019.","Washington UTC news release, Oct 21, 2019 (copy hosted by CleanTech Alliance)","https://www.cleantechalliance.org/2019/10/22/state-regulators-approve-increase-to-nw-natural-customer-rates/","release")
+D[-1].update(filed="2018-12",req_ror=7.63,appr_ror=7.16,bill=1.81,bill_note="57 therms a month")
+
+LABELS = {}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

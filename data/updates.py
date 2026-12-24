@@ -2311,4 +2311,7 @@ UPD += [
 dict(key=("MN","Gas","G-004/GR-19-511","2020-10-26"), utility="Great Plains Natural Gas (Minnesota)", was=dict(req_rev=None,req_roe=None,req_eq=None,req_ror=None,filed=None,note=''), set=dict(req_rev=3.64,req_roe=10.2,req_eq=50.815,req_ror=7.46,filed="2019-09-27",note="The ask includes a pipe replacement charge moved into base rates; without it the ask was $2.86M."), fsrc={"req_rev":_j,"req_roe":_j,"req_eq":_j,"req_ror":_j,"filed":_j,"note":_j}),
 dict(key=("NM","Electric","20-00104-UT","2021-06-23"), utility="El Paso Electric (New Mexico)", was=dict(note="The company said it would appeal to the New Mexico Supreme Court."), set=dict(note="The state supreme court later threw this order out. The commission issued a new final order on Nov 30, 2023, with new rates from Jan 1, 2024."), fsrc={"note":_c}),
 ]
+UPD += [
+dict(key=("KS","Gas","21-BHCG-418-RTS","2021-12-30"), utility="Black Hills Energy (Kansas gas)", was={"filed":"2021-05"}, set={"filed":"2021-05-07"}, fsrc={"filed":("Kansas Corporation Commission report to the legislature, 2023","https://www.kcc.ks.gov/images/PDFs/legislative-reports/2023_Utilities_and_Common_Carriers_Report.pdf")}),
+]
 # ---- new updates go above this line ----
