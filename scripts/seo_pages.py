@@ -66,23 +66,28 @@ def _figs(rows):
             f'<div><span class="big">{len(rows)}</span><small>decisions tracked</small></div></div>'), roe
 
 def _pl(n, w): return f"{n} {w}" if n == 1 else f"{n} {w}s"
+def _bm(v):
+    """Money for running text: under $1M in whole dollars, so small amounts don't read as $0.0M."""
+    if v is None: return "–"
+    if abs(v) < 1: return ("-$" if v < 0 else "$") + f"{round(abs(v) * 1e6):,}"
+    return _dm(v)
 def _brief(rows, name, pc):
     """A short plain-English summary of a utility's record, from the figures shown on the page."""
     last = rows[0]; nm = E(name); out = []
     a, g = last["req_rev"], last["appr_rev"]
     s = f"The most recent decision we track came on {_d(last['date'])}, in {"an" if last['service'].lower()[0] in "aeiou" else "a"} {last['service'].lower()} case in {E(last['_sn'])}"
     if g == 0 and a is not None and a > 0:
-        s += f": {nm} asked for {_dm(a)} a year and got no change in revenue"
+        s += f": {nm} asked for {_bm(a)} a year and got no change in revenue"
     elif g is not None and g < 0:
-        s += f": revenue was cut by {_dm(abs(g))} a year" + (f", after {nm} had asked for {_dm(a)}" if a is not None and a > 0 else "")
+        s += f": revenue was cut by {_bm(abs(g))} a year" + (f", after {nm} had asked for {_bm(a)}" if a is not None and a > 0 else "")
     elif g is not None and a is not None and a > 0:
-        s += f": {nm} asked for {_dm(a)} a year and was granted {_dm(g)}, or {round(g / a * 100)}% of the request"
+        s += f": {nm} asked for {_bm(a)} a year and was granted {_bm(g)}, or {round(g / a * 100)}% of the request"
     elif g is not None and g == 0:
         s += f": {nm} got no change in revenue"
     elif g is not None:
-        s += f": {nm} was granted {_dm(g)} a year"
+        s += f": {nm} was granted {_bm(g)} a year"
     elif a is not None:
-        s += f": {nm} asked for {_dm(a)} a year; the source does not state the amount granted"
+        s += f": {nm} asked for {_bm(a)} a year; the source does not state the amount granted"
     if last["appr_roe"] is not None:
         s += f". The allowed ROE was {_p(last['appr_roe'])}" + (f", against {_p(last['req_roe'])} requested" if last["req_roe"] is not None else "")
     s += "."
@@ -110,7 +115,7 @@ def _brief(rows, name, pc):
         if bits: out.append(t + ", " + (", and ".join([", ".join(bits[:-1]), bits[-1]]) if len(bits) > 1 else bits[0]) + ".")
     for c in pc[:2]:
         due = c.get("due")
-        out.append(f"{'An' if c['service'].lower()[0] in 'aeiou' else 'A'} {c['service'].lower()} case in {E(c['state'])} is pending" + (f", asking for {_dm(c['req_rev'])} a year" if c.get("req_rev") is not None else "")
+        out.append(f"{'An' if c['service'].lower()[0] in 'aeiou' else 'A'} {c['service'].lower()} case in {E(c['state'])} is pending" + (f", asking for {_bm(c['req_rev'])} a year" if c.get("req_rev") is not None else "")
                    + (f", with a decision expected by {_d(due) if len(due) == 10 else _ym(due)}" if due else "") + ".")
     iss = last.get("issues") or []
     li = ""
