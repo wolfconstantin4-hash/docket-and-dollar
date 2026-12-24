@@ -96,7 +96,8 @@ def _brief(rows, name, pc):
     if last["outcome"] in ("Settled", "Partly settled", "Fully litigated"):
         s += {"Settled": " The case was settled.", "Partly settled": " The case was partly settled.", "Fully litigated": " The case was fully litigated."}[last["outcome"]]
     if last.get("src_type") == "press":
-        s += f" This decision rests on a {E(last.get('src_kind') or 'non-commission source')} and is not yet confirmed by the commission's order."
+        _k = last.get('src_kind') or 'non-commission source'
+        s += f" This decision rests on {'an' if _k[0] in 'aeiou' else 'a'} {E(_k)} and is not yet confirmed by the commission's order."
     out.append(s)
     if len(rows) > 1:
         roes = [r["appr_roe"] for r in rows if r["appr_roe"] is not None]

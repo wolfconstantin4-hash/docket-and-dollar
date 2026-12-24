@@ -96,7 +96,7 @@ ISSUES = {
   "On a second look, the commission raised the increase from $76.1M to $91.0M, about 5.3% of revenue.",
   "It also lifted the allowed return, giving an overall return of 7.07%."],
  "2024.05.053": [
-  "Allowed $246M of the $289M cost of the Yellowstone County gas plant, finding about $43M unjustified.",
+  "Allowed $246M of the $289M cost of the Yellowstone County gas plant, finding about $43M unjustified; raised to $265.9M in Dec 2026.",
   "Customers get refunds with interest, because final rates are lower than those the company put in place in May 2025."],
  "GR24010071": [
   "Settlement approved: $157M of about $222.6M requested. A typical heating customer pays 15.7% more, or $19.38 a month.",

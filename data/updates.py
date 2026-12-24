@@ -2704,4 +2704,21 @@ UPD += [
 {'key': ('MD', 'Electric', 'Case 9424', '2017-02-15'), 'utility': 'Delmarva Power & Light (MD)', 'was': {'appr_ror': None, 'appr_rb': None}, 'set': {'appr_ror': 6.74, 'appr_rb': 707.246}, 'fsrc': {'appr_ror': ('Maryland PSC Order 88033, Case 9424, Feb 15, 2017', 'https://psc.maryland.gov/wp-content/uploads/Order-No.-88033-Case-No.-9424-Delmarva-Power-Rate-Case.pdf'), 'appr_rb': ('Maryland PSC Order 88033, Case 9424, Feb 15, 2017', 'https://psc.maryland.gov/wp-content/uploads/Order-No.-88033-Case-No.-9424-Delmarva-Power-Rate-Case.pdf')}},
 {'key': ('MA', 'Gas', 'D.P.U. 26-50', '2026-11-30'), 'utility': 'Boston Gas (National Grid)', 'was': {'req_eq': None, 'appr_eq': None, 'appr_ror': None, 'appr_rb': None}, 'set': {'req_eq': 53.13, 'appr_eq': 50.11, 'appr_ror': 6.88, 'appr_rb': 5137.898}, 'fsrc': {'req_eq': ('Massachusetts DPU order, D.P.U. 26-50, Nov 30, 2026', 'https://www.mass.gov/doc/dpu-26-50-final-order-113026/download'), 'appr_eq': ('Massachusetts DPU order, D.P.U. 26-50, Nov 30, 2026', 'https://www.mass.gov/doc/dpu-26-50-final-order-113026/download'), 'appr_ror': ('Massachusetts DPU order, D.P.U. 26-50, Nov 30, 2026', 'https://www.mass.gov/doc/dpu-26-50-final-order-113026/download'), 'appr_rb': ('Massachusetts DPU order, D.P.U. 26-50, Nov 30, 2026', 'https://www.mass.gov/doc/dpu-26-50-final-order-113026/download')}},
 ]
+# verify-17: 0 labels cleared, 3 rows improved. Paste after verify-16. No docket changes.
+# Black Hills Colorado Electric: the DATE changes (2017-01-01, when rates began, to 2016-12-19, the commission's decision).
+_co = ("Colorado PUC Decision C17-0275, Apr 7, 2017", "https://www.dora.state.co.us/PUC/DocketsDecisions/decisions/2017/C17-0275_16AL-0326E.pdf")
+_xb = ("Colorado PUC bulletin", "https://content.govdelivery.com/accounts/CODORA/bulletins/423911b")
+_mt = ("Montana Free Press, Dec 21, 2026", "https://montanafreepress.org/2026/12/21/rate-increase-psc-northwestern-energy/")
+UPD += [
+ dict(key=("CO", "Electric", "16AL-0326E", "2017-01-01"), utility="Black Hills Colorado Electric",
+  set=dict(date="2016-12-19", note="Decision C16-1140; new rates began in January 2017, and the company asked for a rehearing on Jan 9, 2017. A gas power plant recovered through a separate rider has its own capital structure, with 32.7% equity."),
+  was=dict(date="2017-01-01", note="The source shows only that these terms took effect in January 2017. A gas power plant recovered through a separate rider has its own capital structure, with 32.7% equity."),
+  fsrc=dict(date=_co, docket=_co, note=_co)),
+ dict(key=("CO", "Gas", "25AL-0538G", "2026-09-04"), utility="Public Service Co. of Colorado",
+  set=dict(note="The PUC confirms the date, the settlement amount, the 35% cut from the request and the bill impact; the ROE and equity share are still from press."),
+  was=dict(note="PUC confirms date, 35% cut from request and bill impact; amount, ROE and equity still from press."), fsrc=dict(appr_rev=_xb)),
+ dict(key=("MT", "Electric", "2024.05.053", "2025-12-24"), utility="NorthWestern Energy",
+  set=dict(note="Final Order 7968t. Base-rate figures; lower supply costs offset most of the increase. Part of the Yellowstone County gas plant's cost was disallowed; on Dec 18, 2026 the commission raised the amount allowed to $265.9M, and the new rates are not set yet. Dollar and equity figures from the company."),
+  was=dict(note="Final Order 7968t. Base-rate figures; lower supply costs offset most of the increase. Part of the Yellowstone County gas plant's cost was disallowed. Dollar and equity figures from the company."), fsrc=dict(note=_mt)),
+]
 # ---- new updates go above this line ----
