@@ -3446,5 +3446,54 @@ pr("LA","CenterPoint Energy Arkla (Louisiana)","CenterPoint Energy","Gas","U-373
 
 LABELS = {"Formula rates and annual adjusters": ["23-012-FR","16-00013","17-00012","U-35383","U-37385","U-35381","U-35183","U-35194"], "Settlement changed by commission": ["19-008-U"]}
 
+# Batch 46 (round 42), Dec 24, 2026: Florida, Oregon, and Louisiana PSC meeting transcripts. LABELS at the end.
+_fl="https://www.floridapsc.com/library/Orders/"
+pr("FL","Duke Energy Florida","Duke Energy","Electric","20220143-EI","2022-10-21",24.428,24.428,None,10.1,None,None,"Settled","The 2021 settlement lets the ROE rise by 0.25 points if Treasury bond yields rise enough. The commission approved that step, from 9.85% to 10.1%, and the revenue that goes with it.","Florida PSC order PSC-2022-0357-FOF-EI, Oct 21, 2022",_fl+"2022/09810-2022.pdf","order")
+D[-1].update(filed="2022-08-12")
+pr("FL","Tampa Electric","Emera","Electric","20220122-EI","2022-09-12",10.0,10.0,None,10.2,None,None,"Settled","The 2021 settlement lets the ROE rise by 0.25 points if Treasury bond yields rise enough. The commission approved that step, from 9.95% to 10.2%, and the revenue that goes with it.","Florida PSC order PSC-2022-0322-FOF-EI, Sep 12, 2022",_fl+"2022/06215-2022.pdf","order")
+D[-1].update(filed="2022-07-01")
+pr("FL","Florida Power & Light","NextEra Energy","Electric","20210015-EI (2022 ROE change)","2022-10-21",None,None,None,10.8,None,None,"Settled","The 2021 settlement lets the ROE rise by 0.2 points, to 10.8%, if Treasury bond yields rise enough. Base rates do not change.","Florida PSC order PSC-2022-0358-FOF-EI, Oct 21, 2022",_fl+"2022/09813-2022.pdf","order")
+D[-1].update(filed="2022-08-23")
+pr("FL","Florida Public Utilities (electric)","Chesapeake Utilities","Electric","20170150-EI","2017-12-26",1.823869,1.55805,None,None,None,None,"Settled","Pays for $15.2M of grid reliability and modernization projects. The ROE range of 9.25% to 11.25% was set earlier and did not change.","Florida PSC order PSC-2017-0488-PAA-EI, Dec 26, 2017",_fl+"2017/10865-2017.pdf","order")
+D[-1].update(filed="2017-07-03",bill=2.69,bill_note="1,000 kWh, base rate part")
+pr("FL","Florida Public Utilities (electric)","Chesapeake Utilities","Electric","20190156-EI","2020-10-08",None,None,None,None,None,None,"Settled","Hurricane Michael and Dorian costs. Base rates rise by $2.2M a year for new plant, plus an amount to recover $6.8M of storm costs over 10 years. Another $45.8M is recovered through a five-year surcharge.","Florida PSC order PSC-2020-0347-AS-EI, Oct 8, 2020",_fl+"2020/11003-2020.pdf","order")
+D[-1].update(filed="2019-08-07")
+_or="https://apps.puc.state.or.us/orders/"
+pr("OR","Cascade Natural Gas (Oregon)","MDU Resources","Gas","UG 305","2016-12-12",1.906285,0.7,None,9.4,None,49.0,"Settled","The company lowered its request to $0.99M during the case.","Oregon PUC Order 16-477, Dec 12, 2016",_or+"2016ords/16-477.pdf","order")
+D[-1].update(filed="2016-04-29",appr_ror=7.284,appr_cod=5.25,req_cod=5.295)
+pr("OR","Cascade Natural Gas (Oregon)","MDU Resources","Gas","UG 347","2019-03-14",2.310808,1.67771,9.4,9.4,50.0,50.0,"Settled","Tax savings returned to customers lower the overall effect from 2.56% to about 1.80%.","Oregon PUC Order 19-088, Mar 14, 2019",_or+"2019ords/19-088.pdf","order")
+D[-1].update(filed="2018-05-31",bill=1.34,req_rb=111.129,appr_rb=109.295,req_ror=7.325,appr_ror=7.27,req_cod=5.25,appr_cod=5.14)
+_lt="https://lpsc.louisiana.gov/docs/transcripts/"; _lb="https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId="
+def _t(d,u): return ("Louisiana PSC meeting transcript, "+d,_lt+u)
+_co="Member-owned cooperative"; _vd=" The date is the commission vote."
+_m23=_t("Mar 15, 2023","March%202023%20B&E%20Transcript.pdf"); _j23=_t("Jun 7, 2023","June%202023%20B&E%20Transcript.pdf"); _a24=_t("Apr 19, 2024","April-19-2024-BE.pdf"); _u25=_t("Jun 18, 2025","June-18-2025-BE.pdf"); _m25=_t("Mar 26, 2025","March%2026%202025%20BE.pdf"); _d25=_t("Dec 17, 2025","December-17-2025-BE.pdf")
+_b54=("Louisiana PSC bulletin #1354, Jul 18, 2025",_lb+"m38TKqLMUsw%3D"); _b49=("Louisiana PSC bulletin #1349, May 9, 2025",_lb+"2un1oAOjOhE%3D"); _b67=("Louisiana PSC bulletin #1367, Jan 16, 2026",_lb+"BEpbMRfWiVM%3D")
+def _la(u,h,sv,dk,dt,rq,ap,out,note,s,**k):
+    pr("LA",u,h,sv,dk,dt,rq,ap,None,k.pop("roe",None),None,None,out,note,s[0],s[1],k.pop("t","release")); D[-1].update(**k)
+_la("CenterPoint Energy Entex (Louisiana)","CenterPoint Energy","Gas","U-36542","2023-03-15",None,3.829197,"Settled","Yearly rate stabilization review; the company had earned 4.27%. The amount is net of tax savings."+_vd,_m23,filed="2022-09-30",bill=2.34)
+_la("CenterPoint Energy Arkla (Louisiana)","CenterPoint Energy","Gas","U-36541","2023-03-15",None,1.196555,"Settled","Yearly rate stabilization review; the company had earned 7.47%. The amount is net of tax savings."+_vd,_m23,filed="2022-09-30",bill=0.94)
+_la("CenterPoint Energy Entex (Louisiana)","CenterPoint Energy","Gas","U-36997","2024-04-19",4.4,4.1,"Settled","Yearly rate stabilization review; the company had earned 5.47%. The 9.95% midpoint ROE did not change. Amounts are approximate."+_vd,_a24)
+_la("CenterPoint Energy Arkla (Louisiana)","CenterPoint Energy","Gas","U-36998","2024-04-19",7.0,6.7,"Settled","Yearly rate stabilization review; the company had earned 3.67%. The 9.95% midpoint ROE did not change. Amounts are approximate."+_vd,_a24)
+_la("Atmos Energy (Louisiana)","Atmos Energy","Gas","U-36658","2024-04-19",None,None,"Settled","Renews the rate stabilization clause with a 9.8% ROE and an equity share of no more than 58%. Passed 4 to 1. No revenue change is set here."+_vd,_a24,roe=9.8,filed="2023-01-31")
+_la("Entergy Louisiana (gas)","Entergy","Gas","U-36265","2023-06-07",None,4.432271,"Settled","Yearly rate stabilization review for 2021; the company had earned 2.57%. The 9.8% target ROE did not change."+_vd,_j23,filed="2022-01-31")
+_la("Entergy Louisiana (gas)","Entergy","Gas","U-36682","2025-07-16",None,6.0,"Settled","Yearly rate stabilization review for 2022; the company had earned 1.04%. The 9.8% target ROE did not change. The amount is approximate. Commission vote June 18, 2025.",_u25,filed="2023-02-24",fsrc=dict(date=_b54))
+_la("Entergy Louisiana (gas)","Entergy","Gas","U-37112","2025-07-16",None,-0.34,"Settled","Yearly rate stabilization review for 2023; the company had earned 10.68%, above its range. The amount is approximate. Commission vote June 18, 2025.",_u25,filed="2024-02-01",fsrc=dict(date=_b54))
+_la("Entergy Louisiana (gas)","Entergy","Gas","U-37496","2025-07-16",None,-2.8,"Settled","Yearly rate stabilization review for 2024; the company had earned 12.04%, above its range. The amount is approximate. Commission vote June 18, 2025.",_u25,filed="2025-01-29",fsrc=dict(date=_b54))
+_la("South Coast Gas","","Gas","U-36579","2023-06-07",-0.32662,-0.578226,"Settled","Yearly review under the rate stabilization plan; the company had earned 20.07%, so rates fell."+_vd,_j23,filed="2022-11-02")
+_la("Pierre Part Natural Gas","","Gas","U-36580","2023-06-07",-0.072708,-0.084365,"Settled","Yearly review under the rate stabilization plan; the company had earned 21.73%, so rates fell."+_vd,_j23,filed="2022-11-02")
+_dm="Dixie Electric Membership Corporation (DEMCO)"
+_la(_dm,_co,"Electric","U-36368","2023-01-18",12.659095,12.063373,"Settled","Yearly formula review for 2021. Collected from February to December 2023. The target is an interest coverage ratio, not an ROE."+_vd,_t("Jan 18, 2023","January%202023%20B&E%20Transcript.pdf"),filed="2022-05-16")
+_la(_dm,_co,"Electric","U-36807","2024-04-19",12.68,12.389302,"Settled","Yearly formula review for 2022. Collected from May to December 2024. The target is an interest coverage ratio (TIER) of 1.45, not an ROE."+_vd,_a24,filed="2023-05-15")
+_la(_dm,_co,"Electric","U-37392","2025-10-13",None,None,"Settled","Sets a new three-year formula plan with an interest coverage target of 1.50, not an ROE. The company said that total revenue stays the same and home rates are restructured. Commission vote September 17, 2025.",("Louisiana PSC order U-37392, Oct 13, 2025",_lb+"F1ZaiLKPxFY%3D"),filed="2024-09-24",t="order",fsrc=dict(note=_t("Sep 17, 2025","September-17-2025-BE.pdf")))
+_la("Claiborne Electric Cooperative",_co,"Electric","U-37154","2024-09-17",3.4,3.319265,"Settled","Yearly formula review for 2023. The target is a debt coverage ratio of 1.85, not an ROE. The amount asked is approximate."+_vd,_t("Sep 17, 2024","September-17-2024-BE.pdf"),filed="2024-04-01")
+_la("Claiborne Electric Cooperative",_co,"Electric","U-37531","2025-07-16",1.38,1.14,"Settled","Yearly formula review for 2024. The target is a debt coverage ratio of 1.75 to 1.95, not an ROE. Amounts are approximate. Commission vote June 18, 2025.",_u25,filed="2025-02-28",fsrc=dict(date=_b54))
+_la("South Louisiana Electric Cooperative Association (SLECA)",_co,"Electric","U-36339","2023-04-26",None,6.42198,"Settled","Also sets up a three-year formula plan and continues a storm charge. The target is an interest coverage ratio (TIER) of 1.35, not an ROE."+_vd,_t("Apr 26, 2023","April%202023%20B&E%20Transcript.pdf"),filed="2022-04-20")
+_la("Panola-Harrison Electric Cooperative",_co,"Electric","U-37208","2025-04-25",None,4.2,"Settled","The monthly home customer charge falls from $15 to $12.50. The amount is approximate. Commission vote March 26, 2025.",_m25,filed="2024-05-15",fsrc=dict(date=_b49))
+_la("Pointe Coupee Electric Membership Corporation",_co,"Electric","U-37341","2025-03-26",None,3.6,"Settled","Also restarts the yearly formula plan and adds a charge of $1.1M over three years for an emergency reserve. The target is a debt coverage ratio, not an ROE. The amount is approximate."+_vd,_m25,filed="2024-07-30")
+_la("Beauregard Electric Cooperative",_co,"Electric","U-37483","2026-01-08",None,7.75,"Settled","Restarts the yearly formula plan for three years. The target is a debt coverage ratio of 1.80, not an ROE. The amount is approximate. Commission vote December 17, 2025.",_d25,filed="2025-01-14",fsrc=dict(date=_b67))
+_la("Concordia Electric Cooperative",_co,"Electric","U-35996","2021-10-21",None,0.517538,"Settled","Yearly formula review for 2020. Commission vote September 22, 2021.",("Louisiana PSC order U-35996, Oct 21, 2021",_lb+"HXXwawBS7ek%3D"),t="order")
+
+LABELS = {"Cost of capital only": ["20210015-EI (2022 ROE change)"], "Storm and wildfire costs": ["20190156-EI","U-36339"], "Formula rates and annual adjusters": ["U-36542","U-36541","U-36997","U-36998","U-36658","U-36265","U-36682","U-37112","U-37496","U-36579","U-36580","U-36368","U-36807","U-37392","U-37154","U-37531","U-36339","U-37341","U-37483","U-35996"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
