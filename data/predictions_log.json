@@ -426,5 +426,12 @@
   "lo": 9.5,
   "hi": 11.15,
   "basis": "recent allowed ROE, US electric: 9.55% (last 5 decisions); 13.20% asked less typical cut of 75 bp (US electric)"
+ },
+ "NM|New Mexico Gas Company|filed 2026-12-21": {
+  "made": "2026-12-23",
+  "pred": 9.56,
+  "lo": 9.29,
+  "hi": 9.71,
+  "basis": "recent allowed ROE, NM, all services: 9.38% (last 5 decisions); 10.75% asked less typical cut of 100 bp (NM, all services)"
  }
 }

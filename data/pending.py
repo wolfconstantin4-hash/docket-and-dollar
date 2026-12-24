@@ -428,6 +428,13 @@ CAL += [
       due_basis="company expectation", due=None, due_note="Company expects a decision by August 2027",
       notes="An increase of 25.1% in base rates in Juneau, with 58.33% equity. The company also asked for 12.5% from late June 2026 as a temporary, refundable step.", src="Avista investor presentation, May 2026", url="https://www.sec.gov/Archives/edgar/data/104918/000119312526221870/ava-ex99_1.htm"),
 ]
+# Pending cases batch 12, collected Dec 24, 2026. Same placement as pending-01.
+CAL += [
+ dict(state="NM", utility="New Mexico Gas Company", holding="Bernhard Capital Partners", service="Gas", docket="n/s", filed="2026-12-21", req_rev=94.4, req_roe=10.75,
+      due_basis="company expectation", due=None, due_note="Company expects a decision during 2027 and new rates in January 2028",
+      notes="A typical home bill would rise 25.5%, or $12.31 a month at 50 therms. The fixed monthly charge would go from $12.40 to $17.30. The current allowed ROE is 9.375%.", src="New Mexico Gas Company; Santa Fe New Mexican, Dec 21, 2026", url="https://www.nmgco.com/en/new_rates_proposed"),
+]
+
 for _c in CAL:
     _k = _c["docket"] if _c["docket"] != "n/s" else "n/s|" + _c["utility"]
     _c.update(sched_checked="2026-12-22", events=[], sched_note="")

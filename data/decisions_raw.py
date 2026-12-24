@@ -3140,5 +3140,28 @@ LABELS = {
 "Multi-year rate plan": ["24-G-0323","20-E-0595","24-E-0328"],
 }
 
+# Batch 37 (round 33), collected Dec 24, 2026: MO, NH, OK, AR 2024-26; TX and KS 2016.
+_og17=("ONE Gas quarterly report, first quarter 2017","https://www.sec.gov/Archives/edgar/data/1587732/000158773217000023/onegas10-qx3312017.htm")
+_mo=("Evergy Missouri West 2024 financial report","https://investors.evergy.com/static-files/79c41fa2-1bd9-445b-9de7-9ec40e2ddd01")
+_mc=("Missouri PSC order, May 30, 2024","https://efis.psc.mo.gov/Document/Display/785607")
+pr("MO","Evergy Missouri West","Evergy","Electric","ER-2024-0189","2024-12-04",104.5,55.0,10.5,None,52.0,None,"Partly settled","The increase is after lowering fuel and purchased power costs in base rates by about $49M. The report states no allowed return. New rates began in January 2025.",_mo[0],_mo[1],"press")
+D[-1].update(filed="2024-02-02",fsrc={"req_rev":_mc,"docket":_mc,"filed":_mc,"date":("Missouri PSC order, Dec 17, 2025","https://efis.psc.mo.gov/Document/Display/860559")})
+pr("NH","Unitil Energy Systems","Unitil Corp.","Electric","DE 25-025","2026-04-27",None,13.0,None,9.45,None,52.67,"Not stated","Permanent rates from May 1, 2026, settled back to the start of temporary rates on July 1, 2025.","Unitil investor presentation, May 5, 2026","https://investors.unitil.com/static-files/25065fc8-b4db-4d4a-9855-bd798a1395c3","press")
+D[-1].update(filed="2025-05",fsrc={"filed":("Unitil news release, May 1, 2025","https://unitil.com/news/unitil-energy-systems-files-change-electric-distribution-rates-new-hampshire-customers")})
+pr("OK","Oklahoma Natural Gas","ONE Gas","Gas","n/s (Oklahoma Natural Gas 2026 review)","2026-10-14",28.7,28.7,None,None,None,None,"Not stated","Yearly review under a formula plan, which keeps the 9.4% ROE set earlier. Rates began on June 26, 2026, subject to refund. The approval has been appealed to the state supreme court.","ONE Gas third quarter 2026 results","https://www.sec.gov/Archives/edgar/data/1587732/000158773226000050/ogskmmddyyyearningsrelease.htm","press")
+_d=("ONE Gas investor update, Sep 2026","https://s23.q4cdn.com/945657003/files/doc_presentations/2026/Sep/11/September-2026-Investor-Deck-Update.pdf")
+D[-1].update(filed="2026-02",bill=1.53,bill_note="average home, after tax credits",fsrc={"appr_rev":_d,"note":_d,"bill":("KTUL report, Apr 30, 2026","https://ktul.com/news/local/oklahoma-natural-gas-seeks-287m-base-rate-hike-average-bills-could-rise-153-a-month")})
+pr("AR","Arkansas Electric Cooperative Corporation","Arkansas Electric Cooperative Corporation","Electric","25-071-U","2026-04-20",54.1,None,None,None,None,None,"Not stated","Wholesale supplier owned by its member cooperatives, so there is no ROE. Order No. 6 approved the application, which asked for 5% more. The commission's report does not restate the dollar amount granted.","Arkansas PSC quarterly report, Jun 30, 2026","https://media.ark.org/psc/QR_6-30-26.pdf","release")
+pr("TX","Texas Gas Service (Central Texas and South Texas)","ONE Gas","Gas","GUD 10526","2016-11-15",11.6,6.8,None,9.5,None,60.5,"Settled","The case joined the Central Texas and South Texas service areas.","ONE Gas quarterly report, first quarter 2017",_og17[1],"press")
+_p=("Texas Railroad Commission judges' proposal, GUD 10526","https://www.rrc.texas.gov/media/portalvhdskzlfb8q9lqr9/36611/gud-10526-pfd-attachments.pdf")
+D[-1].update(filed="2016-06-20",appr_ror=7.308,appr_cod=3.95,fsrc={k:_p for k in("filed","appr_roe","appr_eq","appr_ror","appr_cod")})
+pr("KS","Kansas Gas Service","ONE Gas","Gas","16-KGSG-491-RTS","2016-11-29",28.0,8.1,None,None,None,None,"Settled","Net of a pipe replacement charge moved into base rates; with it the ask was $35.4M and the grant $15.5M. The settlement states no ROE.",_og17[0],_og17[1],"press")
+_k=("Kansas Corporation Commission minutes, Nov 29, 2016","https://www.kcc.ks.gov/commission_meetings_files/minutes_20161129.pdf")
+D[-1].update(filed="2016-05",fsrc={"docket":_k,"date":_k})
+
+LABELS = {
+"Formula rates and annual adjusters": ["n/s (Oklahoma Natural Gas 2026 review)"],
+}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
