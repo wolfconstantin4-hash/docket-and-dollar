@@ -4,7 +4,7 @@ ISSUES = {
   "Unanimously approved a settlement that cut the 2026 increase from $1,545M to $945M and the 2027 increase from $927M to $705M.",
   "Created rates for new customers of 50 megawatts or more with steady use, including charges for the new power supply they need.",
   "Lets the company add solar and battery costs to rates later in the plan. Public Counsel and other consumer groups opposed the deal."],
- "MO|2025-09-03": [
+ "GR-2025-0107": [
   "Approved an unopposed agreement that cut the request by $79.5M.",
   "Added a critical needs program and a trial of a special customer charge for people with limited income."],
  "U-21973": [

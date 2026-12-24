@@ -3395,5 +3395,33 @@ D[-1].update(filed="2015-06")
 LABELS = {"Multi-year rate plan": ["19-E-0378","19-G-0379","19-E-0380","19-G-0381","15-E-0283","15-G-0284","15-E-0285","15-G-0286","16-G-0059","16-G-0058","16-G-0369","21-G-0577","15-G-0382"],
  "Settlement changed by commission": ["19-E-0378","19-E-0380"]}
 
+# Batch 44 (round 40), Dec 24, 2026: Missouri 2016-2017 and Mississippi yearly plans. LABELS at the end.
+_ef="https://efis.psc.mo.gov/Document/Display/"
+_m16=("Missouri PSC annual report, 2016","https://psc.mo.gov/CMSInternetData/Annual%20Reports/PSC%20Annual%20Reports%20-%20By%20Decade/Annual%20Reports%202010-2019/2016%20PSC%20Annual%20Report.pdf")
+pr("MO","Empire District Electric (Liberty, Missouri)","Algonquin Power & Utilities","Electric","ER-2016-0023","2016-08-10",33.4,20.39,None,None,None,None,"Settled","The increase is based on an ROE range of 9.5% to 9.9%, not one figure. Empire was still independent at the time.","Missouri PSC order, Aug 10, 2016",_ef+"353205","order")
+D[-1].update(filed="2015-10-16",fsrc=dict(req_rev=_m16))
+pr("MO","Evergy Missouri West (formerly KCP&L Greater Missouri Operations)","Evergy","Electric","ER-2016-0156","2016-09-28",59.3,3.0,9.9,None,None,None,"Settled","The increase is based on an ROE range of 9.5% to 9.75%, not one figure.","Missouri PSC order, Sep 28, 2016",_ef+"118512","order")
+D[-1].update(filed="2016-02-23")
+pr("MO","Ameren Missouri","Ameren","Electric","ER-2016-0179","2017-03-08",206.4,92.0,None,None,None,None,"Settled","The settlement names no ROE. The commission found that an implied 9.2% to 9.7% is reasonable.","Missouri PSC order, Mar 8, 2017",_ef+"118534","order")
+D[-1].update(filed="2016-07-01",fsrc=dict(filed=_m16))
+_sc=("Commission staff accounting schedules, filed May 5, 2017",_ef+"13296"); _jm=("Joint filing by commission staff and the company, May 5, 2017",_ef+"148284")
+pr("MO","Evergy Missouri Metro (formerly Kansas City Power & Light)","Evergy","Electric","ER-2016-0285","2017-05-03",90.1,32.531186,9.9,9.5,49.72,49.2,"Partly settled","The company lowered its request to $65.15M during the case. The order gives no total; the increase shown is the figure that the commission staff and the company worked out from it.","Missouri PSC Report and Order, May 3, 2017","https://psc.mo.gov/CMSInternetData/ON/Orders/2017/050317285.pdf","order")
+D[-1].update(filed="2016-07-01",req_cod=5.51,appr_cod=5.42,appr_ror=7.43,appr_rb=2525.954938,fsrc=dict(appr_rev=_jm,appr_ror=_sc,appr_rb=_sc))
+
+_f20=("Mississippi Public Utilities Staff annual report, fiscal year 2020","https://www.psc.ms.gov/sites/default/files/MPUS%20Annual%20Report%20Updated%20Edition%20December%202019.pdf")
+pr("MS","Entergy Mississippi","Entergy","Electric","2018-UN-205 (2020 plan)","2020-06-09",24.57646,23.827342,None,None,None,None,"Settled","Yearly formula plan. The target is a 6.82% return on rate base, not an ROE.",_f20[0],_f20[1],"release")
+D[-1].update(filed="2020-03-02",appr_ror=6.82)
+pr("MS","Atmos Energy (Mississippi)","Atmos Energy","Gas","2005-UN-503 (2019 review)","2019-10-24",11.447573,6.886198,None,None,None,None,"Settled","Yearly rate plan review. The plan's benchmark return for the year is 10.60%.",_f20[0],_f20[1],"release")
+D[-1].update(filed="2019-07-01",bill=1.75,bill_note="5 Mcf a month")
+pr("MS","CenterPoint Energy (Mississippi gas)","CenterPoint Energy","Gas","2012-UN-139 (2019 review)","2019-11-07",2.04747,1.588884,None,None,None,None,"Settled","Yearly rate plan review. The plan allows a 9.264% return, with no change inside one point either way.",_f20[0],_f20[1],"release")
+D[-1].update(filed="2019-05-01",bill=0.80)
+pr("MS","Spire Mississippi","Spire Inc.","Gas","2015-UN-109 (2019 review)","2019-12-11",0.362638,0.267479,9.73,None,None,None,"Settled","Yearly rate plan review. Rates change only when the earned ROE is more than one point from the target.",_f20[0],_f20[1],"release")
+D[-1].update(filed="2019-08-30",bill=0.58,bill_note="37 therms a month")
+_ag=("Mississippi PSC meeting agenda, Jun 13, 2024","https://psc.ms.gov/sites/default/files/2024-06/6-13-24-Agenda.pdf"); _ek=("Entergy 2024 annual report (10-K), regulatory note","https://www.sec.gov/Archives/edgar/data/7323/000006598425000012/R11.htm")
+pr("MS","Entergy Mississippi","Entergy","Electric","2023-UN-142 (2024 plan)","2024-06-13",63.4,64.6,None,None,None,None,"Settled","Yearly formula plan. About half had been in rates since April 2024. The target is a 7.10% return on rate base, not an ROE.","Mississippi Public Utilities Staff annual report, 2024","https://psc.ms.gov/sites/default/files/2024-MPUS-Annual-Report.pdf","release")
+D[-1].update(filed="2024-03",appr_ror=7.10,fsrc=dict(date=_ag,req_rev=_ek,filed=_ek,appr_ror=_ek,note=_ek))
+
+LABELS = {"Formula rates and annual adjusters": ["2018-UN-205 (2020 plan)","2005-UN-503 (2019 review)","2012-UN-139 (2019 review)","2015-UN-109 (2019 review)","2023-UN-142 (2024 plan)"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

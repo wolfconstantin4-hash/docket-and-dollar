@@ -22,7 +22,7 @@ ISSUES = {
   "Approved an unopposed settlement: $456.8M of the increase is for local distribution and $103.2M for transmission.",
   "Oncor must track what it spends on its plan to harden the grid against severe weather, and set money aside for customers if it spends less.",
   "The company may bill the difference between old and new rates back to January 1, 2026."],
- "ER-2024-0319 (to verify)": [
+ "ER-2024-0319": [
   "Approved two unopposed agreements that cut the request by $91M and kept the $9 monthly customer charge.",
   "Ameren agreed not to charge customers for pollution fixes ordered by a federal court in the Rush Island power plant case.",
   "Set funding and terms for several programs that help low-income customers."],
@@ -101,7 +101,7 @@ ISSUES = {
   "Cut the request by 52% but added $87M for DTE's stepped-up tree trimming program.",
   "Refused to charge customers for outage credits caused by weather, animals or car crashes, or for corporate jet travel.",
   "Raised the monthly low-income credit from $40 to $50."],
- "MO|2025-09-03": [
+ "GR-2025-0107": [
   "Approved an unopposed agreement that cut the request by $79.5M.",
   "Added a critical needs program and a trial of lower monthly charges for customers with limited income."],
  "RPU-2023-0002": [
