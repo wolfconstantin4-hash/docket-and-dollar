@@ -238,6 +238,10 @@ _T = {
         "16-G-0369",
         "21-G-0577",
         "15-G-0382",
+        "Case 9645 (final reconciliation)",
+        "Case 9645 (final reconciliation, gas)",
+        "Case 9655 (final reconciliation)",
+        "Case 9681 (2024 review)",
     ],
     "Future test year": [
         "5-UR-111",
@@ -572,6 +576,10 @@ _T = {
         "n/s (Spire Alabama 2018 RSE extension)",
         "n/s (Spire Gulf 2021 RSE extension)",
         "2012-UN-139 (2024 review)",
+        "Case 9645 (final reconciliation)",
+        "Case 9645 (final reconciliation, gas)",
+        "Case 9655 (final reconciliation)",
+        "Case 9681 (2024 review)",
     ],
     "Cost of capital only": [
         "A.25-03-010 et al. (D.25-12-043)",

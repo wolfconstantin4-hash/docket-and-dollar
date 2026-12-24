@@ -3580,5 +3580,20 @@ D[-1].update(filed="2019-09-30",fsrc={"filed":("Rhode Island PUC docket page","h
 
 LABELS = {"Formula rates and annual adjusters": ["2012-UN-139 (2024 review)"]}
 
+# Batch 51 (round 48): Maryland multi-year plan reconciliations, from commission orders and releases.
+_b=("Maryland PSC Order 92106, Case 9645, Dec 22, 2025","https://psc.maryland.gov/wp-content/uploads/2026/01/Order_PilotMYP_Final-Recon-9645.pdf")
+pr("MD","Baltimore Gas and Electric (electric)","Exelon","Electric","Case 9645 (final reconciliation)","2025-12-22",79.9,30.834091,None,None,None,None,"Fully litigated","Covers costs above the 2021 to 2023 plan. The commission refused the full ask as not just and reasonable.",_b[0],_b[1],"order")
+D[-1].update(filed="2024-04-24")
+pr("MD","Baltimore Gas and Electric (gas)","Exelon","Gas","Case 9645 (final reconciliation, gas)","2025-12-22",73.3,46.362983,None,None,None,None,"Fully litigated","Covers costs above the 2021 to 2023 plan. The commission refused the full ask as not just and reasonable.",_b[0],_b[1],"order")
+D[-1].update(filed="2024-04-24")
+_p=("Maryland PSC Order 92264, Case 9655, Mar 31, 2026","https://psc.maryland.gov/wp-content/uploads/2026/03/Order_Pepco-MYP-Final-Reconciliation-9655.pdf")
+pr("MD","Potomac Electric Power (Pepco)","Exelon","Electric","Case 9655 (final reconciliation)","2026-03-31",30.553651,13.360473,None,None,None,None,"Fully litigated","Covers costs above the last year of the first multi-year plan. The commission refused the full ask as not just and reasonable.",_p[0],_p[1],"order")
+D[-1].update(filed="2024-07-29")
+_d=("Maryland PSC news release, May 30, 2025","https://psc.maryland.gov/wp-content/uploads/MD-PSC-Issues-Orders-to-Mitigate-Rate-Increases-to-BGE-and-Delmarva-Customers_053025.pdf")
+pr("MD","Delmarva Power & Light (MD)","Exelon","Electric","Case 9681 (2024 review)","2025-05-29",-0.8,-0.8,None,None,None,None,"Not stated","Refund of about $0.8M collected above the 2024 plan amount, returned from July 2025 to June 2026.",_d[0],_d[1],"release")
+D[-1].update(bill=-0.30,bill_note="average residential credit")
+
+LABELS = {"Formula rates and annual adjusters": ["Case 9645 (final reconciliation)","Case 9645 (final reconciliation, gas)","Case 9655 (final reconciliation)","Case 9681 (2024 review)"], "Multi-year rate plan": ["Case 9645 (final reconciliation)","Case 9645 (final reconciliation, gas)","Case 9655 (final reconciliation)","Case 9681 (2024 review)"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
