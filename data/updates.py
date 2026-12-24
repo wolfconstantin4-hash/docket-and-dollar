@@ -2300,4 +2300,8 @@ dict(key=("LA","Electric","U-36959","2024-08-14"), utility="Entergy Louisiana", 
 dict(key=("OR","Gas","UG 527","2026-10-30"), utility="NW Natural", was=dict(req_rev=None), set=dict(req_rev=15.6), fsrc={"req_rev":_nw}),
 dict(key=("DE","Gas","24-1044","2026-01-01"), utility="Delmarva Power & Light (Delaware gas)", was=dict(date='2026-01-01',req_roe=None,req_eq=None,note='Date is when the new rates began. The settlement is for $29.5M, which includes money already collected through a system improvement charge; the company reports $21.5M without it.'), set=dict(date="2025-12-17",req_roe=10.65,req_eq=50.51,note="Rates began Jan 1, 2026. The settlement is for $29.5M, which includes money already collected through a system improvement charge; the company reports $21.5M without it."), fsrc={"date":_ex,"req_roe":_e3,"req_eq":_e3}),
 ]
+# Dec 24, 2026: APS 2026 docket number confirmed by the commission's own notice (azcc.gov/news/home/2026/12/14/...), so "(to verify)" can go.
+UPD += [
+ dict(key=("AZ","Electric","E-01345A-25-0105 (to verify)","2026-12-17"),was=dict(docket="E-01345A-25-0105 (to verify)"),set=dict(docket="E-01345A-25-0105")),
+]
 # ---- new updates go above this line ----
