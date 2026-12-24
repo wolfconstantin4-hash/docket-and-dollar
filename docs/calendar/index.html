@@ -252,7 +252,7 @@ table.cmp td.n small{display:block;color:var(--mute);font-size:12px}table.cmp td
 </div></section>
 <section class="band" id="decisions" data-pg="decisions"><div class="wrap">
  <h2>Decisions</h2>
- <p class="lede">Final orders from 2016 to 2026, largest utilities first. Money in $ millions per year (first year for multi-year plans). Home bill is the monthly change for a typical household where the source states it. Rows marked <span class="tag press">verify</span> rely on a news report or company summary and still need checking against the order. Gray tags mark hot topics the order deals with; click one to filter.</p>
+ <p class="lede">Final orders from 2016 to 2026, largest utilities first. Money in $ millions per year (first year for multi-year plans). Home bill is the monthly change for a typical household where the source states it. Rows labeled <span class="tag press">Source: company filing</span>, <span class="tag press">Source: news report</span> or similar rest on that source, not yet on the commission's own order; we are checking each one against the order. Gray tags mark hot topics the order deals with; click one to filter.</p>
  <div class="filters">
   <input type="search" id="q" placeholder="Search utility, state, docket" aria-label="Search decisions">
   <select id="fs" aria-label="Service"><option value="">All services</option><option>Electric</option><option>Gas</option></select>
@@ -342,7 +342,7 @@ table.cmp td.n small{display:block;color:var(--mute);font-size:12px}table.cmp td
 </div></section>
 <section class="band" id="exhibit" data-pg="tools"><div class="wrap">
  <h2>Exhibit builder: allowed ROE peer table</h2>
- <p class="lede">Build a peer group of decided cases and download it as a finished table with a citation for every row. Pick the states, service and years you want. Rows not yet checked against the commission's own order are left out unless you include them, and they are then marked †.</p>
+ <p class="lede">Build a peer group of decided cases and download it as a finished table with a citation for every row. Pick the states, service and years you want. Rows that rest on a company filing, news report or similar rather than the commission's own order are left out unless you include them, and they are then marked †.</p>
  <form id="xform" class="xform" novalidate>
   <label>State<select id="xst"><option value="">All states</option></select></label>
   <label>Region<select id="xrg"><option value="">Any region</option><option value="NE">Northeast</option><option value="SE">Southeast</option><option value="MW">Midwest</option><option value="SW">Southwest and Texas</option><option value="W">West</option></select></label>
@@ -350,7 +350,7 @@ table.cmp td.n small{display:block;color:var(--mute);font-size:12px}table.cmp td
   <label>From<select id="xy0"></select></label>
   <label>To<select id="xy1"></select></label>
   <label>Leave out utility<select id="xex"><option value="">None</option></select></label>
-  <label class="ck"><input type="checkbox" id="xpr"> Include rows not yet checked against the order (†)</label>
+  <label class="ck"><input type="checkbox" id="xpr"> Include rows that rest on a company filing, news report or similar, not yet on the order (†)</label>
  </form>
  <div class="xstats" id="xstats" role="status" aria-live="polite"></div>
  <div class="scroll xwrap"><table id="xtab"><thead><tr><th>Decision</th><th>Utility</th><th>State</th><th>Service</th><th>Docket</th><th class="n">Allowed ROE</th><th class="n">Equity ratio</th><th>Outcome</th><th>Source</th></tr></thead><tbody></tbody></table></div>
@@ -422,7 +422,7 @@ table.cmp td.n small{display:block;color:var(--mute);font-size:12px}table.cmp td
 <section class="band" id="method" data-pg="home decisions"><div class="wrap">
  <h2>How this is built</h2>
  <ul class="method">
-  <li>Figures are compiled from commission orders, commission press releases and company filings, each with a link to its source. Where only a news report or company summary was available, the row is marked <span class="tag press">verify</span> until checked against the order.</li>
+  <li>Figures are compiled from commission orders, commission press releases and company filings, each with a link to its source. Where only a company filing, news report or similar was available, the row says so, for example <span class="tag press">Source: company filing</span>, until we have checked it against the order.</li>
   <li>A dash (–) means the source does not state the figure, often because a settlement was "black box".</li>
   <li>Revenue is the first-year change for multi-year plans; later years are in the notes. Equity is the common equity share of the ratemaking capital structure.</li>
   <li>Home bill is the monthly change for a typical residential customer, shown only where the commission or utility states it, with the usage it assumes. We do not estimate it ourselves.</li>
@@ -438,10 +438,10 @@ table.cmp td.n small{display:block;color:var(--mute);font-size:12px}table.cmp td
 <footer><div class="wrap">
  <div id="data-terms"><h3>Docket &amp; Dollar</h3><p>© 2026 Docket &amp; Dollar. Free to use and quote with credit and a link to Docket &amp; Dollar. Please ask us before republishing the database, or a large part of it, or using it in a paid product.</p><p>Last updated December 24, 2026.</p></div>
  <div id="contact"><h3>Contact</h3><p>Questions, corrections, data requests or sponsorship: <a href="mailto:hello@docketanddollar.com">hello@docketanddollar.com</a></p><p>Spotted an error in a figure? Tell us the docket number and we will check it against the order.</p></div>
- <div><h3>Disclaimer</h3><p>This site is for information only and is not investment, legal or regulatory advice. Figures are compiled from public commission documents and may contain errors or omissions; rows marked verify have not yet been checked against the final order. Always rely on the official order before making any decision. We are not affiliated with any commission or utility.</p></div>
+ <div><h3>Disclaimer</h3><p>This site is for information only and is not investment, legal or regulatory advice. Figures are compiled from public commission documents and may contain errors or omissions; rows whose label names another source, such as a company filing or news report, are not yet confirmed against the final order. Always rely on the official order before making any decision. We are not affiliated with any commission or utility.</p></div>
 </div></footer>
 
-<script src="../assets/data.js?v=ca3c6f8a46"></script>
+<script src="../assets/data.js?v=7a3c06a108"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#cst,#ctp,#csv,#crev,#croe,#q,#fs,#fst,#fo,#ft,#rst,#rsv,#mm').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>
 (()=>{const nav=document.querySelector('header.top nav'),links=[...nav.querySelectorAll('a[data-spy]')],secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
@@ -502,7 +502,7 @@ const D=window.__D.DEC,by={};for(const x of D){const k=x.ukey+'|'+x.service;(by[
 const opts=Object.entries(by).map(([k,a])=>{a.sort((p,q)=>(q.date||'').localeCompare(p.date||''));const r=a.find(x=>x.appr_roe!=null);return r?{k,name:a[0].utility+' ('+a[0].state+', '+a[0].service.toLowerCase()+')',roe:r,eq:a.find(x=>x.appr_eq!=null)}:null}).filter(Boolean).sort((p,q)=>p.name.localeCompare(q.name));
 for(const o of opts){const e=document.createElement('option');e.value=o.k;e.textContent=o.name;$('rut').append(e)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const cite=(x,what)=>`${what} from the ${esc(x.date)} decision (<a href="${esc(x.url)}" target="_blank" rel="noopener">source</a>)${x.src_type==='press'?' <span class="tag press">verify</span>':''}`;
+const cite=(x,what)=>`${what} from the ${esc(x.date)} decision (<a href="${esc(x.url)}" target="_blank" rel="noopener">source</a>)${x.src_type==='press'?` <span class="tag press" title="Not yet confirmed by the commission's own order. We are checking it.">Source: ${esc(x.src_kind)}</span>`:''}`;
 $('rut').addEventListener('change',()=>{const o=opts.find(o=>o.k===$('rut').value);if(!o){$('rsrc').innerHTML='';calc();return}
 $('rr0').value=o.roe.appr_roe;const bits=[cite(o.roe,'Allowed ROE '+o.roe.appr_roe.toFixed(2)+'%')];
 const a=by[o.k],rbx=a.find(x=>x.appr_rb!=null);if(rbx){$('rrb').value=rbx.appr_rb;bits.push(cite(rbx,'Rate base $'+rbx.appr_rb.toLocaleString('en-US')+'M'))}
@@ -535,7 +535,7 @@ const SNm={};document.querySelectorAll('#fst option[value]').forEach(o=>{if(o.va
 const items=[],seen=new Set();
 for(const r of DEC){if(!seen.has(r.ukey)){seen.add(r.ukey);items.push({t:r.utility.replace(/\s*\(.*?\)/,''),k:'Utility · '+r.state,u:base('utilities')+'#u-'+r.ukey,s:(r.utility+' '+(r.holding||'')).toLowerCase()})}}
 for(const [c,n] of Object.entries(SNm))items.push({t:n,k:'State',u:base('states')+'#s-'+c,s:(n+' '+c).toLowerCase(),st:c.toLowerCase()});
-for(const r of DEC)if(r.docket&&r.docket!=='n/s')items.push({t:r.docket.replace(/\s*\(to verify\)/,''),k:r.utility+', '+r.date.slice(0,4),u:base('utilities')+'#u-'+r.ukey,s:r.docket.toLowerCase(),d:1});
+for(const r of DEC)if(r.docket&&r.docket!=='n/s')items.push({t:r.docket.replace(/\s*\((to verify|number unconfirmed)\)/,''),k:r.utility+', '+r.date.slice(0,4),u:base('utilities')+'#u-'+r.ukey,s:r.docket.toLowerCase(),d:1});
 for(const c of CAL)if(c.docket&&c.docket!=='n/s')items.push({t:c.docket,k:c.utility+', pending',u:base('calendar'),s:c.docket.toLowerCase(),d:1});
 const q=$('hq'),L=$('hql');let cur=[],sel=-1;
 const find=v=>{v=v.trim().toLowerCase();if(!v)return[];const sc=it=>it.st===v?0:it.s.startsWith(v)?1:it.s.includes(' '+v)?2:it.s.includes(v)?3:9;
@@ -626,7 +626,7 @@ const fd=s=>{if(!s)return '';const[y,m,d]=s.split('-');return new Date(y,m-1,d||
 const n=i=>{const v=parseFloat($(i).value);return isFinite(v)?v:null};
 const M=m=>{const a=Math.abs(m),s=m<0?'−':'';return s+(a>=1000?'$'+(a/1000).toFixed(2)+' billion':a>=1?'$'+a.toFixed(1)+' million':'$'+Math.round(a*1e6).toLocaleString('en-US'))};
 const D2=v=>(v<0?'−':'')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const cite=(x,what)=>`${what} (<a href="${esc(x.url)}" target="_blank" rel="noopener">source</a>)${x.src_type==='press'?' <span class="tag press">verify</span>':''}`;
+const cite=(x,what)=>`${what} (<a href="${esc(x.url)}" target="_blank" rel="noopener">source</a>)${x.src_type==='press'?` <span class="tag press" title="Not yet confirmed by the commission's own order. We are checking it.">Source: ${esc(x.src_kind)}</span>`:''}`;
 // ---------- bill impact ----------
 {const by={};for(const x of DEC){if(x.appr_rev==null)continue;const k=x.ukey+'|'+x.service;if(!by[k]||x.date>by[k].date)by[k]=x}
  const opts=[];for(const x of Object.values(by))opts.push({k:'d|'+x.ukey+'|'+x.service,t:`${x.utility} (${x.state}, ${x.service.toLowerCase()}): granted ${fd(x.date)}`,x,dec:1});

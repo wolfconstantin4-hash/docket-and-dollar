@@ -44,7 +44,7 @@ def write(path, dec, cal, coms, updated, site):
         ("req_ror", "Rate of return asked %"), ("appr_ror", "Rate of return allowed %"), ("req_cod", "Cost of debt asked %"), ("appr_cod", "Cost of debt allowed %"),
         ("eq_basis", "Equity basis"), ("roe_why", "What decided the ROE"),
         ("outcome", "Outcome"), (lambda r: "; ".join(r["tags"]), "Hot topics"), ("note", "Note"), (lambda r: " | ".join(r["issues"]), "Key issues"),
-        (lambda r: "verify" if r["src_type"] == "press" else r["src_type"], "Source type"), ("src", "Source"), ("url", "Source link"), (lambda r: "; ".join(f"{k}: {v[0]} {v[1]}" for k, v in r.get("fsrc", {}).items()) or None, "Other field sources")],
+        (lambda r: r["src_kind"] + (" (not yet confirmed by the commission's order)" if r["src_type"] == "press" else ""), "Source type"), ("src", "Source"), ("url", "Source link"), (lambda r: "; ".join(f"{k}: {v[0]} {v[1]}" for k, v in r.get("fsrc", {}).items()) or None, "Other field sources")],
         dec, {"What decided the ROE": 60, "Other field sources": 50, "Utility": 30, "Note": 60, "Key issues": 60, "Source": 40, "Source link": 50, "Hot topics": 30, "Bill basis": 30}, links=("Source link",))
     pos = [dict(date=r["date"], state=r["state"], utility=r["utility"], docket=r["docket"], party=p, roe=roe, eq=eq, witness=w, allowed=r["appr_roe"], url=r["url"])
            for r in dec for (p, roe, eq, w) in r["recs"]]

@@ -38,7 +38,7 @@ def _dec_table(rows, root, ix, show_utility=True, show_state=True):
         roe = f'{_p(r["req_roe"]) if r["req_roe"] is not None else "–"} / {_p(r["appr_roe"]) if r["appr_roe"] is not None else "–"}'
         eq = _p(r["appr_eq"]).replace(".00%", "%") if r.get("appr_eq") is not None else "–"
         src = f'<a href="{E(r["url"])}" rel="noopener">{E(r["src"])}</a>' if r.get("url") else E(r.get("src") or "–")
-        ver = " <small>Not yet checked against the order</small>" if r.get("src_type") == "press" else ""
+        ver = f" <small>Source: {E(r.get('src_kind', ''))}, not yet confirmed by the commission's order</small>" if r.get("src_type") == "press" else ""
         out.append("<tr><td>" + _d(r["date"]) + "</td>" +
                    (f'<td><a href="{root}utilities/{r["ukey"]}/{ix}">{E(r["utility"])}</a></td>' if show_utility else "") +
                    (f'<td><a href="{root}states/{_slug(r["_sn"])}/{ix}">{E(r["_sn"])}</a></td>' if show_state else "") +

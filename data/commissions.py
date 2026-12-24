@@ -113,7 +113,7 @@ R = {
  "WY": ["Mike Robinson*", "Chris Petrie", "Chris Boswell"],
 }
 # Alaska from the commission's own page (term start, term end).
-AK = [("John M. Espindola*", "2023-06-12", "listed as 2025-03-01: verify"), ("Steve D. DeVries", "2024-11-06", "2027-03-01"),
+AK = [("John M. Espindola*", "2023-06-12", "listed as 2025-03-01, not yet confirmed"), ("Steve D. DeVries", "2024-11-06", "2027-03-01"),
       ("Mark A. Johnston", "2024-12-03", "2028-03-01"), ("John C. Springsteen", "2024-07-01", "2030-03-01"), ("Julie C. Vogler", "2026-03-11", "2032-03-01")]
 AK_SRC = ("Regulatory Commission of Alaska, commissioners page", "https://rca.alaska.gov/RCAWeb/AboutRCA/Commissioners.aspx")
 # Term ends from commission pages.

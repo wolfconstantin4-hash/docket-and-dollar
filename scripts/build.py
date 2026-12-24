@@ -161,9 +161,23 @@ for code, (state, name, web, sel, seats) in sorted(CM.C.items(), key=lambda kv: 
                 people[-1].update(end_est=True, term_law=_t[4])
     coms.append(dict(code=code, state=state, name=name, web=web, sel=sel, seats=seats, people=people))
 
+import src_kinds as SK
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from src_kind import kind as _kind
+_sk_orph = sorted(k for k in SK.KINDS if k not in _keys)
+if _sk_orph:
+    sys.exit("Source labels in data/src_kinds.py have no matching decision (fix the key): " + ", ".join(_sk_orph))
+for r in dec:
+    _k = r["docket"] if r["docket"] != "n/s" else f"{r['state']}|{r['date']}"
+    r["src_kind"] = _kind(r["src"], r["url"], SK.KINDS.get(_k)) if r["src_type"] == "press" else ("commission order" if r["src_type"] == "order" else "commission release")
+    r["docket"] = r["docket"].replace(" (to verify)", " (number unconfirmed)")
+for c in CAL:
+    for _f in ("docket", "cur_docket"):
+        if isinstance(c.get(_f), str): c[_f] = c[_f].replace(" (to verify)", " (number unconfirmed)")
+
 def fsrc_text(r):
     return "; ".join(f"{k}: {v[0]} {v[1]}" for k, v in r.get("fsrc", {}).items())
-COLS = ["date", "state", "utility", "holding", "service", "docket", "req_rev", "appr_rev", "share", "req_roe", "appr_roe", "req_eq", "appr_eq", "bill", "bill_note", "filed", "months_to_decision", "req_rb", "appr_rb", "rb_basis", "req_ror", "appr_ror", "req_cod", "appr_cod", "eq_basis", "roe_why", "outcome", "topics", "note", "src_type", "src", "url", "field_sources"]
+COLS = ["date", "state", "utility", "holding", "service", "docket", "req_rev", "appr_rev", "share", "req_roe", "appr_roe", "req_eq", "appr_eq", "bill", "bill_note", "filed", "months_to_decision", "req_rb", "appr_rb", "rb_basis", "req_ror", "appr_ror", "req_cod", "appr_cod", "eq_basis", "roe_why", "outcome", "topics", "note", "src_type", "src_kind", "src", "url", "field_sources"]
 with open(os.path.join(docs, "downloads", "us-rate-case-decisions.csv"), "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, COLS, extrasaction="ignore"); w.writeheader(); w.writerows([{**r, "topics": "; ".join(r["tags"]), "months_to_decision": (("about " if r["months_approx"] else "") + str(r["months"])) if r["months"] else "", "field_sources": fsrc_text(r)} for r in dec])
 with open(os.path.join(docs, "downloads", "us-utility-commissioners.csv"), "w", newline="", encoding="utf-8") as f:
