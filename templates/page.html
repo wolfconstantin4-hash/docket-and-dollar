@@ -861,7 +861,7 @@ const M$=v=>{v=+v;const a=Math.abs(v);return (v<0?'-$':'$')+(a>=1000?(a/1000).to
 const fdt=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d||1).toLocaleDateString('en-US',d?{month:'short',day:'numeric',year:'numeric'}:{month:'short',year:'numeric'})};
 // one line under the headline, live counts
 {const n=new Set(DEC.map(r=>r.state)),ns=n.has('DC')?`${n.size-1} states and DC`:`${n.size} states`;
- $('hline').innerHTML=`Free US electric and gas rate case data: <b>${DEC.length} decisions</b> in ${ns} and <b>${CAL.length} pending cases</b>, each figure linked to its source.`}
+ $('hline').innerHTML=`Free US electric and gas rate case data: <b>${DEC.length.toLocaleString('en-US')} decisions</b> in ${ns} and <b>${CAL.length} pending cases</b>, each figure linked to its source.`}
 // asked vs got: latest decisions with both dollar figures, from commission documents
 {const rows=DEC.filter(r=>r.req_rev!=null&&r.appr_rev!=null&&r.req_rev>0&&r.src_type!=='press').sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0).slice(0,6);
  $('avg').innerHTML=rows.map(r=>{const sh=r.appr_rev/r.req_rev*100,w=Math.max(0,Math.min(100,sh));

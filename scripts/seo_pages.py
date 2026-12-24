@@ -71,10 +71,14 @@ def _brief(rows, name, pc):
     last = rows[0]; nm = E(name); out = []
     a, g = last["req_rev"], last["appr_rev"]
     s = f"The most recent decision we track came on {_d(last['date'])}, in {"an" if last['service'].lower()[0] in "aeiou" else "a"} {last['service'].lower()} case in {E(last['_sn'])}"
-    if g is not None and g < 0:
+    if g == 0 and a is not None and a > 0:
+        s += f": {nm} asked for {_dm(a)} a year and got no change in revenue"
+    elif g is not None and g < 0:
         s += f": revenue was cut by {_dm(abs(g))} a year" + (f", after {nm} had asked for {_dm(a)}" if a is not None and a > 0 else "")
     elif g is not None and a is not None and a > 0:
         s += f": {nm} asked for {_dm(a)} a year and was granted {_dm(g)}, or {round(g / a * 100)}% of the request"
+    elif g is not None and g == 0:
+        s += f": {nm} got no change in revenue"
     elif g is not None:
         s += f": {nm} was granted {_dm(g)} a year"
     elif a is not None:

@@ -36,7 +36,7 @@ def home(out, dec, cal, root):
     out = _set(out, "k3", str(len(dec)))
     out = _set(out, "k3s", "decisions in " + _states(dec))
     out = _set(out, "k4", str(len(cal)))
-    out = _set(out, "hline", f"Free US electric and gas rate case data: <b>{len(dec)} decisions</b> in {_states(dec)} and <b>{len(cal)} pending cases</b>, each figure linked to its source.")
+    out = _set(out, "hline", f"Free US electric and gas rate case data: <b>{len(dec):,} decisions</b> in {_states(dec)} and <b>{len(cal)} pending cases</b>, each figure linked to its source.")
     nx = sorted([c for c in cal if c.get("due")], key=lambda c: c["due"])[:5]
     out = _set(out, "hnext", "".join(
         f'<li><b><a href="{root}calendar/">{E(c["utility"])}</a></b><small>{E(c["state"])} · {E(c["service"])} · decision expected {_fd(c["due"])}'
