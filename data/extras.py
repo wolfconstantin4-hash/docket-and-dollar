@@ -363,6 +363,7 @@ _T = {
         "21-097-U",
         "GUD 10739",
         "GUD 10656",
+        "21-BHCG-418-RTS",
     ],
     "Formula rates and annual adjusters": [
         "E-01345A-25-0105",
@@ -465,6 +466,14 @@ _T = {
         "n/s (Entergy Mississippi 2022 plan)",
         "2022-UN-137 (2023 plan)",
         "23-SPEE-792-RTS",
+        "42959",
+        "42959 (2023 review)",
+        "42959 (2024 review)",
+        "34734 (2017 review)",
+        "34734 (2019 review)",
+        "40828 (2018 review)",
+        "42315 (2023 review)",
+        "42315 (2026 review)",
     ],
     "Cost of capital only": [
         "A.25-03-010 et al. (D.25-12-043)",

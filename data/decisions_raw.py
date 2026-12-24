@@ -3211,5 +3211,54 @@ LABELS = {
 "Settlement changed by commission": ["Case 9722"],
 }
 
+# Batch 39 (round 35), collected Dec 24, 2026: ND, KS, MO, DE, WI, AZ, AK, GA (GA yearly reviews 2017-2026).
+_nc=("Xcel Energy compliance filing, Dec 6, 2024, North Dakota PSC","https://www.psc.nd.gov/webdocs/case/23-0367/095-010.pdf")
+_na=("Xcel Energy application, Dec 29, 2023, North Dakota PSC","https://www.psc.nd.gov/webdocs/case/23-0367/001-010.pdf")
+_ns=("Settlement agreement, Aug 14, 2024, North Dakota PSC","https://www.psc.nd.gov/webdocs/case/23-0367/078-010.pdf")
+pr("ND","Northern States Power-Minnesota (North Dakota gas)","Xcel Energy","Gas","PU-23-367","2024-11-07",8.463,7.348,10.2,9.9,52.5,52.5,"Settled","The company later trimmed the increase to $7.2M once actual case costs were known. Temporary rates began Mar 1, 2024, and part was refunded.",*_nc,"press")
+D[-1].update(filed="2023-12-29",req_rb=167.970,appr_rb=164.918,req_ror=7.52,appr_ror=7.36,bill=4.81,bill_note="65 therms a month: $54.01 to $58.81",fsrc={"filed":_na,"req_rev":_na,"req_roe":_na,"req_eq":_na,"req_ror":_na,"appr_rev":_ns})
+_kn=("Kansas Corporation Commission public notice, Jun 2021","https://kcc.ks.gov/images/PDFs/your-opinion-matters/Black_Hills_Public_Notice_6-14-21_FINAL.pdf")
+_kc=("CURB newsletter, Oct 2021","https://www.curb.kansas.gov/curb_news/CURB_Newsletter_211029.pdf")
+_kk=("Kansas Corporation Commission news release, Dec 30, 2021","https://kcc.ks.gov/news-12-30-21")
+pr("KS","Black Hills Energy (Kansas gas)","Black Hills Corp.","Gas","21-BHCG-418-RTS","2021-12-30",5.3,0.0,None,None,None,None,"Settled","The ask is net of a pipeline charge customers already paid; it was $10.2M in full. About $6.6M of that charge moved into base rates. The fixed monthly charge rose from $16.94 to $18.50, and $9.1M in tax savings goes back over three years.",*_kk,"release")
+D[-1].update(filed="2021-05",fsrc={"docket":_kn,"req_rev":_kn,"appr_rev":_kc,"outcome":_kc,"note":_kc})
+_mr=("Missouri PSC news release, Jun 27, 2022","https://psc.mo.gov/NaturalGas/PSC_Approves_Agreement_Reached_in_Liberty_Natural_Gas_Rate_Case--pr-22-183")
+pr("MO","Empire District Gas (Liberty)","Algonquin Power & Utilities","Gas","GR-2021-0320","2022-06-23",1.36,1.0,None,None,None,None,"Settled","The parties settled all but some terms for schools that buy their own gas; the commission left those terms unchanged.","Missouri PSC Report and Order","https://efis.psc.mo.gov/Document/Display/111746","order")
+D[-1].update(filed="2021-08-23",bill=1.50,bill_note="Average home",fsrc={"req_rev":_mr})
+pr("DE","Delmarva Power & Light (Delaware gas)","Exelon","Gas","22-0002","2022-10-12",None,7.6,None,9.6,None,49.94,"Settled","New rates began Nov 1, 2022. The settlement does not set a rate base.","Exelon fourth quarter 2022 results slides","https://www.sec.gov/Archives/edgar/data/1109357/000110935723000016/exc-20230214ex992.htm","press")
+D[-1].update(filed="2022-01-14",appr_ror=6.57)
+pr("WI","Village of Bangor Electric","Village of Bangor","Electric","350-ER-108","2025-06-03",0.085352,0.049788,None,None,None,None,"Not stated","Village-owned, so there is no ROE; the 8.30% is the overall return.","Wisconsin PSC final decision","https://villageofbangorwi.gov/vertical/sites/%7B642DDB40-10DF-4666-AC6D-6B86A35F8FA5%7D/uploads/PSC_Rate_Case_-_Final_Decision.pdf","order")
+D[-1].update(filed="2024-07-20",appr_rb=2.502892,appr_ror=8.30)
+pr("AZ","Navopache Electric Cooperative","Member-owned cooperative","Electric","E-01787A-24-0278","2025-12-03",None,None,None,None,None,None,"Not stated","Member-owned, so there is no ROE. Decision No. 81585. New rates began Jan 1, 2026. The notice does not give the total increase.","Navopache Electric Cooperative customer notice, Dec 23, 2025","https://navopache.org/wp-content/uploads/2026/01/2025-12-23-NEC-Customer-Notice12177015.3.pdf","press")
+D[-1].update(bill=7.66,bill_note="520 kWh a month: $72.64 to $80.30")
+pr("AZ","Mohave Electric Cooperative","Member-owned cooperative","Electric","E-01750A-25-0203","2026-02-04",None,None,None,None,None,None,"Not stated","Member-owned, so there is no ROE. Decision No. 81645. The home fixed charge rose from $24.31 to $30.30 on Mar 1, 2026. The notice does not give the total increase.","Mohave Electric Cooperative member notice, Feb 12, 2026","https://www.mohaveelectric.com/wp-content/uploads/Rate-Change-Member-Notification_Combined.pdf","press")
+D[-1].update(bill=5.99,bill_note="974 kWh a month: $111.08 to $117.07")
+pr("AK","Goat Lake Hydro","Alaska Power & Telephone","Electric","TA7-521","2026-05-13",None,None,None,None,None,None,"Fully litigated","Sells power wholesale for Haines and Skagway. It asked for 69.92% more. The commission refused, leaving out the Lutak plant and a 1998 undersea cable. Customers get back part of a 40% temporary rise. The final rate was still to be set.","Juneau Independent, Jun 2026","https://www.juneauindependent.com/post/69-92-power-rate-hike-in-haines-rejected-residents-to-be-refunded-for-portion-of-increases","press")
+D[-1].update(fsrc={"docket":("State of Alaska public notice, Dec 23, 2024","https://aws.state.ak.us/OnlinePublicNotices/notices/View.aspx?id=217900")})
+def _ga(y): return ("Georgia PSC annual report %d"%y,"https://psc.ga.gov/site/downloads/annual_reports/%d_GAPSC_Annual_Report.pdf"%y)
+_ln="Liberty Utilities (Peach State Natural Gas)";_lh="Algonquin Power & Utilities"
+pr("GA",_ln,_lh,"Gas","42959","2020-07-21",3.2,1.382,10.5,10.2,56.0,None,"Settled","Also set up yearly rate reviews.",*_ga(2020),"release")
+D[-1].update(filed="2020-04-01")
+_yr="Yearly review under a formula, so no new ROE was set."
+pr("GA",_ln,_lh,"Gas","42959 (2023 review)","2023-01-24",None,1.69137,None,None,None,None,"Settled",_yr,*_ga(2022),"release")
+D[-1].update(filed="2022-10-01",bill=2.39,bill_note="Typical home")
+pr("GA",_ln,_lh,"Gas","42959 (2024 review)","2024-02-01",1.2,1.079813,None,None,None,None,"Settled",_yr,*_ga(2023),"release")
+D[-1].update(filed="2023-10-03",bill=0.70,bill_note="Typical home")
+pr("GA",_ln,_lh,"Gas","34734 (2017 review)","2017-01-31",1.239655,1.119666,None,None,None,None,"Not stated",_yr+" New rates began Feb 1, 2017.",*_ga(2017),"release")
+D[-1].update(filed="2016-09-30")
+pr("GA",_ln,_lh,"Gas","34734 (2019 review)","2019-01-31",0.749753,0.624674,None,None,None,None,"Settled",_yr+" New rates began Feb 1, 2019.",*_ga(2019),"release")
+D[-1].update(filed="2018-10-17")
+pr("GA","Atlanta Gas Light","Southern Company","Gas","40828 (2018 review)","2018-05-09",22.131824,None,None,None,None,55.0,"Settled","Yearly review under a formula, so no new ROE was set. After the 2017 federal tax cut, customers got a $16M credit instead of an increase, and rates were frozen through 2019. The equity share rose from 51%.",*_ga(2018),"release")
+D[-1].update(filed="2017-12-01")
+pr("GA","Atlanta Gas Light","Southern Company","Gas","42315 (2023 review)","2022-12-20",65.13,52.70686,None,None,None,None,"Settled",_yr+" The company lowered its ask to $62.89M in Dec 2022. New rates began Jan 1, 2023.",*_ga(2022),"release")
+D[-1].update(filed="2022-07-01")
+pr("GA","Atlanta Gas Light","Southern Company","Gas","42315 (2026 review)","2025-12-16",65.2,65.2,None,None,None,None,"Not stated","Second year of a three-year settlement; it took effect once staff confirmed that it kept to the terms. A home bill may rise by no more than $2.99 a month.","Georgia PSC staff statement of confirmation, Dec 16, 2025","https://services.psc.ga.gov/api/v1/External/Public/Get/Document/DownloadFile/224900/106129","order")
+D[-1].update(filed="2025-07-01")
+
+LABELS = {
+"Riders and surcharges": ["21-BHCG-418-RTS"],
+"Formula rates and annual adjusters": ["42959","42959 (2023 review)","42959 (2024 review)","34734 (2017 review)","34734 (2019 review)","40828 (2018 review)","42315 (2023 review)","42315 (2026 review)"],
+}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
