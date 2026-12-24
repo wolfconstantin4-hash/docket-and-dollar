@@ -571,6 +571,7 @@ _T = {
         "n/s (Mobile Gas October 2016 RSE review)",
         "n/s (Spire Alabama 2018 RSE extension)",
         "n/s (Spire Gulf 2021 RSE extension)",
+        "2012-UN-139 (2024 review)",
     ],
     "Cost of capital only": [
         "A.25-03-010 et al. (D.25-12-043)",

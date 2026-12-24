@@ -3549,5 +3549,36 @@ D[-1].update(filed="2015-09-18")
 
 LABELS = {}
 
+# Batch 50 (rounds 46 and 47): Pennsylvania, Mississippi and Rhode Island, from commission orders, releases and staff reports.
+_p17=("Pennsylvania PUC news release, Apr 6, 2017","https://www.puc.pa.gov/press-release/2017/puc-approves-lower-rate-increases-than-originally-requested-for-citizens-electric-and-wellsboro-electric-companies")
+pr("PA","Citizens' Electric Company of Lewisburg","Citizens' Electric Company","Electric","R-2016-2531550","2017-04-06",0.592,0.355,None,None,None,None,"Settled","Settlement approved 5-0. A 12.8% increase was asked and 7.6% approved.",_p17[0],_p17[1],"release")
+pr("PA","Wellsboro Electric","Wellsboro Electric","Electric","R-2016-2531551","2017-04-06",1.0,0.775,None,None,None,None,"Settled","Settlement approved 5-0. A 21.3% increase was asked and 17.31% approved.",_p17[0],_p17[1],"release")
+D[-1].update(filed="2016-08-31",fsrc={"filed":("Pennsylvania PUC docket page","https://www.puc.pa.gov/docket/R-2016-2531551")})
+pr("MS","CenterPoint Energy (Mississippi gas)","CenterPoint Energy","Gas","2012-UN-139 (2024 review)","2024-09-05",None,9.4,None,None,None,None,"Settled","Yearly rate plan review for the 12 months ended Dec 31, 2023, settled with the state utilities staff. The date is that of the commission meeting that took up the order.","Mississippi Public Utilities Staff 2025 annual report","https://www.psc.ms.gov/sites/default/files/Documents/MPUS-2025-Annual-Report.pdf","release")
+D[-1].update(bill=4.51,bill_note="typical residential customer",fsrc={"date":("Mississippi PSC meeting agenda, Sep 5, 2024","https://psc.ms.gov/sites/default/files/2024-08/September2024agenda.pdf")})
+
+_p21=("Pennsylvania PUC rate comparison report 2021","https://www.puc.pa.gov/media/1609/rate-comparison-report-2021.pdf")
+_p20=("Pennsylvania PUC 2019-20 annual report","https://www.puc.pa.gov/media/1244/19-20_puc_annual_reportv2.pdf")
+_p25=("Pennsylvania PUC rate comparison report 2025","https://www.puc.pa.gov/media/3429/2025_rate_comparison_report.pdf")
+_p24=("Pennsylvania PUC 2023-24 annual report","https://www.puc.pa.gov/media/3286/23_24_annual-report_12_31_24_final.pdf")
+_i19=("Pennsylvania PUC news release, Aug 29, 2019","https://www.puc.pa.gov/press-release/2019/puc-to-investigate-rate-increase-requests-by-wellsboro-electric-company-valley-energy-inc-and-citizens-electric-company-of-lewisburg")
+_wo=("Pennsylvania PUC order, R-2019-3008208","https://www.puc.pa.gov/pcdocs/1661708.docx")
+pr("PA","Citizens' Electric Company of Lewisburg","Citizens' Electric Company","Electric","R-2019-3008212","2020-04-16",0.792246,0.494749,None,None,None,None,"Fully litigated","Decided after a judge's recommended decision, together with the Wellsboro and Valley cases.",_p21[0],_p21[1],"release")
+D[-1].update(fsrc={"req_rev":_p20})
+pr("PA","Wellsboro Electric","Wellsboro Electric","Electric","R-2019-3008208","2020-04-16",0.999967,0.950243,10.3,None,None,None,"Fully litigated","First asked for $1,419,610, then cut the request to $999,967. An increase of about 18.15%.",_wo[0],_wo[1],"order")
+D[-1].update(filed="2019-07-01",req_ror=7.64,req_cod=4.98,fsrc={"filed":_i19})
+pr("PA","Valley Energy","Valley Energy","Gas","R-2019-3008209","2020-04-16",0.745079,0.469097,None,None,None,None,"Fully litigated","First asked for $1,034,186. The commission's 2019-20 annual report prints the amount approved as $496,097; the rate comparison report gives $469,097.",_p21[0],_p21[1],"release")
+D[-1].update(filed="2019-07-01",fsrc={"req_rev":_p20,"filed":_i19})
+pr("PA","Pine-Roe Natural Gas","Pine-Roe Natural Gas","Gas","R-2019-3014626","2020-02-27",0.025,0.025,None,None,None,None,"Not stated","A very small gas utility. An increase of 18.2%, approved in full.",_p21[0],_p21[1],"release")
+D[-1].update(fsrc={"req_rev":_p20})
+pr("PA","Kaib & Kaib Gas","Kaib & Kaib","Gas","R-2023-3043594","2024-06-13",0.029488,0.029488,None,None,None,None,"Not stated","A very small gas utility. An increase of 69.7%, approved in full.",_p25[0],_p25[1],"release")
+D[-1].update(fsrc={"req_rev":_p24})
+pr("PA","UGI Utilities (gas)","UGI Corp.","Gas","R-2018-3006814","2019-09-19",71.1,30.0,None,None,None,None,"Settled","Settlement of all issues. Decided at the Sep 19, 2019 meeting; the written order was entered on Oct 4, 2019.",_p20[0],_p20[1],"release")
+D[-1].update(filed="2019-01-28",fsrc={"date":("Pennsylvania PUC docket page","https://www.puc.pa.gov/docket/R-2018-3006814"),"filed":("Pennsylvania PUC news release, Feb 28, 2019","https://www.puc.pa.gov/press-release/by-id/4164")})
+pr("RI","Block Island Utility District","Block Island Utility District","Electric","4975","2020-05-26",0.0,0.0,None,None,None,None,"Settled","No increase was asked for. New rates with three pricing seasons collect the same total, $3,291,335 a year. The minutes state no ROE. Order 23875 followed on Aug 4, 2020.","Rhode Island PUC minutes, May 26, 2020","https://ripuc.ri.gov/sites/g/files/xkgbur841/files/eventsactions/minutes/Minutes-May-26%2C-2020.pdf","order")
+D[-1].update(filed="2019-09-30",fsrc={"filed":("Rhode Island PUC docket page","https://ripuc.ri.gov/eventsactions/docket/4975page.html")})
+
+LABELS = {"Formula rates and annual adjusters": ["2012-UN-139 (2024 review)"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
