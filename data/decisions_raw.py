@@ -3595,5 +3595,26 @@ D[-1].update(bill=-0.30,bill_note="average residential credit")
 
 LABELS = {"Formula rates and annual adjusters": ["Case 9645 (final reconciliation)","Case 9645 (final reconciliation, gas)","Case 9655 (final reconciliation)","Case 9681 (2024 review)"], "Multi-year rate plan": ["Case 9645 (final reconciliation)","Case 9645 (final reconciliation, gas)","Case 9655 (final reconciliation)","Case 9681 (2024 review)"]}
 
+# Batch 52 (round 49): Vermont, Idaho and Hawaii decisions of 2016 to 2020, from commission orders and reports.
+_v18=("Vermont PUC order, Case 18-0974-TF, Dec 21, 2018","https://greenmountainpower.com/wp-content/uploads/2019/02/Rate-Case-PUC-Decision-2018-12-21.pdf")
+_v20=("Vermont PUC order, Case 19-1932-TF, Aug 29, 2019","https://gmppreview.greenmountainpower.com/wp-content/uploads/2020/11/Order-Approving-2020-Rates.pdf")
+_v21=("Vermont PUC order, Case 20-1407-TF, Aug 27, 2020","https://gmppreview.greenmountainpower.com/wp-content/uploads/2020/11/FY21-BASE-RATE-Order-.pdf")
+_vd=("Vermont Department of Public Service report on the case, 2020","https://publicservice.vermont.gov/sites/dps/files/documents/2020%20Act%20130%20Public%20Advocacy%20Report%20for%20GMP%20and%20WEC%20Rate%20Cases.pdf")
+pr("VT","Green Mountain Power","Energir","Electric","18-0974-TF","2018-12-21",25.112,None,10.0,9.3,None,49.85,"Partly settled","Base rates rose about 5.43%, against 5.45% first asked. Credits of about $27.4M from federal tax savings more than offset it through Sep 2019. The order does not state the dollar amount granted.",_v18[0],_v18[1],"order")
+D[-1].update(filed="2018-04-13",roe_why="The 9.3% was part of an agreement with the state's Department of Public Service in the case before. The company had asked for 10%.",fsrc={"req_rev":_vd})
+pr("VT","Green Mountain Power","Energir","Electric","19-1932-TF","2019-08-29",None,None,9.16,9.06,None,None,"Not stated","The company asked for 2.92% more. The commission cut several cost forecasts and told it to refile the rates; the order gives no final amount.",_v20[0],_v20[1],"order")
+D[-1].update(filed="2019-06-13",fsrc={"appr_roe":_v21})
+pr("VT","Green Mountain Power","Energir","Electric","20-1407-TF","2020-08-27",0.0,0.0,None,8.2,None,None,"Not stated","Base rates stayed the same, as asked. The plan's formula lowered the ROE from 9.06%. A surplus of $346,000 went toward power supply and storm costs.",_v21[0],_v21[1],"order")
+_i=("Idaho PUC annual report, 2016","https://puc.idaho.gov/Fileroom/PublicFiles/annualreports/ar2016/electric.pdf")
+_ia=("Avista news release, Dec 28, 2016","https://investor.avistacorp.com/news-releases/news-release-details/avista-receives-approval-all-party-settlement-idaho-electric")
+pr("ID","Avista Utilities (Idaho)","Avista Corp.","Electric","AVU-E-16-03","2016-12-28",15.4,6.25,9.9,9.5,None,50.0,"Settled","Order 33682 approved the settlement. The commission's report describes the settlement; the approval date is from the company.",_i[0],_i[1],"release")
+D[-1].update(filed="2016-05-26",bill=2.64,bill_note="918 kWh a month, +3.1%",fsrc={"appr_eq":_ia,"filed":_ia,"bill":_ia,"date":_ia})
+_h=("Hawaii PUC annual report, fiscal 2019","https://data.capitol.hawaii.gov/sessions/session2020/Bills/DC383_.pdf")
+_hc=("Hawaii Supreme Court opinion, Jun 9, 2020","https://www.courthousenews.com/wp-content/uploads/2020/06/utilityrates.pdf")
+pr("HI","Hawaii Gas","Hawaii Gas","Gas","2017-0105","2018-12-21",14.962,8.896152,None,None,None,None,"Settled","Decision and Order No. 35969, +8.39%. The company lowered its ask to $13.5M after the 2017 federal tax cut. In June 2020 the state supreme court threw the decision out and sent the case back.",_h[0],_h[1],"release")
+D[-1].update(filed="2017-08-01",req_ror=7.51,fsrc={"appr_rev":_hc,"req_rev":_hc,"req_ror":_hc})
+
+LABELS = {"Multi-year rate plan": ["19-1932-TF","20-1407-TF"], "Formula rates and annual adjusters": ["19-1932-TF","20-1407-TF"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

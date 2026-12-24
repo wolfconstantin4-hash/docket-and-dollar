@@ -242,6 +242,8 @@ _T = {
         "Case 9645 (final reconciliation, gas)",
         "Case 9655 (final reconciliation)",
         "Case 9681 (2024 review)",
+        "19-1932-TF",
+        "20-1407-TF",
     ],
     "Future test year": [
         "5-UR-111",
@@ -580,6 +582,8 @@ _T = {
         "Case 9645 (final reconciliation, gas)",
         "Case 9655 (final reconciliation)",
         "Case 9681 (2024 review)",
+        "19-1932-TF",
+        "20-1407-TF",
     ],
     "Cost of capital only": [
         "A.25-03-010 et al. (D.25-12-043)",

@@ -88,13 +88,15 @@ def _brief(rows, name, pc):
         s += f": {nm} was granted {_bm(g)} a year"
     elif a is not None:
         s += f": {nm} asked for {_bm(a)} a year; the source does not state the amount granted"
+    elif last["appr_roe"] is None:
+        s += "; the source does not state the amounts asked or granted"
     if last["appr_roe"] is not None:
         s += f". The allowed ROE was {_p(last['appr_roe'])}" + (f", against {_p(last['req_roe'])} requested" if last["req_roe"] is not None else "")
     s += "."
     if last["outcome"] in ("Settled", "Partly settled", "Fully litigated"):
         s += {"Settled": " The case was settled.", "Partly settled": " The case was partly settled.", "Fully litigated": " The case was fully litigated."}[last["outcome"]]
     if last.get("src_type") == "press":
-        s += f" These figures come from a {E(last.get('src_kind') or 'non-commission source')} and are not yet confirmed by the commission's order."
+        s += f" This decision rests on a {E(last.get('src_kind') or 'non-commission source')} and is not yet confirmed by the commission's order."
     out.append(s)
     if len(rows) > 1:
         roes = [r["appr_roe"] for r in rows if r["appr_roe"] is not None]
