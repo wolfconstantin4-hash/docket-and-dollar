@@ -56,7 +56,7 @@ def _pend(cal, root, ix):
 def _figs(rows):
     roe = _avg([r["appr_roe"] for r in rows]); sh = _med([r.get("share") for r in rows])
     return (f'<div class="figs" style="max-width:720px"><div><span class="big">{_p(roe) if roe is not None else "–"}</span><small>average allowed ROE</small></div>'
-            f'<div><span class="big">{str(round(sh)) + "%" if sh is not None else "–"}</span><small>of requested revenue granted (median)</small></div>'
+            f'<div><span class="big">{"–" if sh is None else "Rate cut" if sh < 0 else str(round(sh)) + "%"}</span><small>{"typical result where both amounts are stated" if sh is not None and sh < 0 else "of requested revenue granted (median)"}</small></div>'
             f'<div><span class="big">{len(rows)}</span><small>decisions tracked</small></div></div>'), roe
 
 def _seat(p):
