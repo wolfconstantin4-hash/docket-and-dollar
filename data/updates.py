@@ -2382,4 +2382,86 @@ UPD += [
  dict(key=("AZ", "Electric", "n/s (SSVEC 2025 case)", "2025-12-03"), utility="Sulphur Springs Valley Electric Cooperative", set=dict(outcome="Settled"),
   was=dict(outcome="Not stated"), fsrc=dict(outcome=_acc, date=_acc)),
 ]
+# verify-08: 10 labels cleared, 3 rows filled or linked to official documents (label kept). Written against site-repo with verify-07 merged (1,095 decisions, 258 press); paste last.
+# No docket changes. One correction: NSTAR Electric 2017 showed the ask of one company next to the grant of two; the order sets them separately.
+_rr = "https://www.rrc.texas.gov/media/"
+_t28 = ("Texas Railroad Commission final order, GUD 10928, Aug 4, 2020", _rr + "gkjj3ug1/gud-10928-signed-ord-08-04-20.pdf")
+_t88 = ("Texas Railroad Commission final order, GUD 10488, May 3, 2016", _rr + "portalvhdskzlfb8q9lqr9/33577/10488-final-order-with-attachment-05-03-16.pdf")
+_t06 = ("Texas Railroad Commission final order, GUD 10506, Sep 27, 2016", _rr + "portalvhdskzlfb8q9lqr9/35907/10506-signed-final-order-09-27-16-with-tarriffs-and-schedules.pdf")
+_t26 = ("Texas Railroad Commission final order, GUD 10526, Nov 15, 2016", _rr + "portalvhdskzlfb8q9lqr9/36610/10526-final-order-attachments.pdf")
+_o20 = ("ONE Gas results release, third quarter 2020", "https://www.sec.gov/Archives/edgar/data/1587732/000158773220000070/ogsq32020earningsrelea.htm")
+_o16 = ("ONE Gas quarterly report, third quarter 2016", "https://www.sec.gov/Archives/edgar/data/1587732/000158773216000145/onegas10-qx9302016.htm")
+_o17 = ("ONE Gas quarterly report, first quarter 2017", "https://www.sec.gov/Archives/edgar/data/1587732/000158773217000023/onegas10-qx3312017.htm")
+_o35 = ("Oregon PUC Order No. 22-388, Oct 24, 2022", "https://apps.puc.state.or.us/orders/2022ords/22-388.pdf")
+_o90 = ("Oregon PUC Order No. 24-359, Oct 25, 2024", "https://apps.puc.state.or.us/orders/2024ords/24-359.pdf")
+_nw22 = ("NW Natural Holdings 8-K, Oct 24, 2022", "https://www.sec.gov/Archives/edgar/data/1733998/000173399822000042/nwn-20221024.htm")
+_ng = ("North Dakota PSC order, Case No. PU-21-381, Oct 27, 2022", "https://www.psc.nd.gov/webdocs/case/21-0381/146-020.pdf")
+_ngx = ("Xcel compliance filing on the order, Case PU-21-381", "https://www.psc.nd.gov/webdocs/case/21-0381/147-010.pdf")
+_ne = ("North Dakota PSC order on settlement, Case No. PU-20-441, Aug 18, 2021", "https://www.psc.nd.gov/webdocs/case/20-0441/178-020.pdf")
+_nex = ("Xcel compliance filing on the order, Case PU-20-441", "https://www.psc.nd.gov/webdocs/case/20-0441/185-010.pdf")
+_ny = ("NY PSC order, Cases 19-G-0309 and 19-G-0310, Aug 12, 2021", "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7BCC550437-3EC4-4F79-8F83-CFA85C572020%7D")
+_ngr = ("National Grid summary of the joint proposal, 2021", "https://nationalgrid.com/document/141696/download")
+_ma = ("Massachusetts DPU order, D.P.U. 17-05, Nov 30, 2017", "https://www.mass.gov/files/documents/2018/01/26/17-05_Final_Order_Revenue_Requirement_11-30-17.pdf")
+_es = ("Eversource 2017 annual report (10-K)", "https://www.sec.gov/Archives/edgar/data/13372/000007274118000028/a201710kdocument.htm")
+_lib = ("Massachusetts DPU order summary, D.P.U. 25-85", "https://www.mass.gov/doc/25-85-summary/download")
+_mo = ("Missouri PSC amended report and order, Nov 12, 2021", "https://efis.psc.mo.gov/Document/Display/140394")
+UPD += [
+ # cleared
+ dict(key=("TX", "Gas", "GUD 10928", "2020-08-04"), utility="Texas Gas Service (Central-Gulf)",
+  set=dict(src_type="order", src=_t28[0], url=_t28[1]), was=dict(src_type="press", src=_o20[0], url=_o20[1]),
+  fsrc=dict(appr_ror=_t28, appr_cod=_t28)),
+ dict(key=("TX", "Gas", "GUD 10488", "2016-05-03"), utility="Texas Gas Service (Gulf Coast)",
+  set=dict(appr_roe=9.5, appr_eq=60.2, note="Galveston and South Jefferson County, joined into one area by this case.", src_type="order", src=_t88[0], url=_t88[1]),
+  was=dict(note="Galveston and South Jefferson County, joined into one area by this case. The source gives no return.", src_type="press", src=_o16[0], url=_o16[1]),
+  fsrc=dict(req_rev=_o16, filed=_o16)),
+ dict(key=("TX", "Gas", "GUD 10506", "2016-09-27"), utility="Texas Gas Service (West Texas)",
+  set=dict(req_rev=13.24544, appr_rev=8.803936, appr_ror=7.28, appr_cod=3.95, src_type="order", src=_t06[0], url=_t06[1]),
+  was=dict(req_rev=12.8, appr_rev=8.8, src_type="press", src=_o16[0], url=_o16[1]), fsrc={}),
+ dict(key=("TX", "Gas", "GUD 10526", "2016-11-15"), utility="Texas Gas Service (Central Texas and South Texas)",
+  set=dict(src_type="order", src=_t26[0], url=_t26[1]), was=dict(src_type="press", src=_o17[0], url=_o17[1]),
+  fsrc=dict(req_rev=_o17, appr_roe=_t26, appr_eq=_t26, appr_ror=_t26, appr_cod=_t26)),
+ dict(key=("OR", "Gas", "UG 435", "2022-10-24"), utility="NW Natural",
+  set=dict(req_rev=73.5, appr_rev=62.654, req_roe=9.5, req_eq=50.0, req_ror=6.886, appr_cod=4.271,
+   note="The company raised its request to $78.0M during the case.", src_type="order", src=_o35[0], url=_o35[1]),
+  was=dict(appr_rev=62.65, src_type="press", src=_nw22[0], url=_nw22[1]),
+  fsrc=dict(docket=_o35, appr_rev=_o35, appr_rb=_nw22, rb_basis=_nw22)),
+ dict(key=("ND", "Gas", "PU-21-381", "2022-10-27"), utility="Northern States Power-Minnesota (North Dakota)",
+  set=dict(src_type="order", src=_ng[0], url=_ng[1]), was=dict(src_type="press", src=_ngx[0], url=_ngx[1]),
+  fsrc=dict(req_roe=_ngx, req_eq=_ngx, req_rb=_ngx, appr_rb=_ngx, req_ror=_ngx, appr_ror=_ngx, appr_cod=_ngx)),
+ dict(key=("ND", "Electric", "PU-20-441", "2021-08-18"), utility="Northern States Power-Minnesota (North Dakota)",
+  set=dict(src_type="order", src=_ne[0], url=_ne[1]), was=dict(src_type="press", src=_nex[0], url=_nex[1]),
+  fsrc=dict(appr_rev=_nex, req_roe=_nex, req_eq=_nex, req_rb=_nex, appr_rb=_nex)),
+ dict(key=("NY", "Gas", "19-G-0309", "2021-08-12"), utility="Brooklyn Union Gas (KEDNY, National Grid)",
+  set=dict(appr_rev=18.022, filed="2019-04-30", src_type="order", src=_ny[0], url=_ny[1],
+   note="Three-year plan; first-year amount, then $47.0M and $73.3M. It counts charges and credits that ended; without them the first year is a $4.7M cut. The first ask was $236.8M. The commission changed parts of the proposal and kept bills frozen in the first year."),
+  was=dict(appr_rev=18.0, src_type="press", src=_ngr[0], url=_ngr[1],
+   note="Three-year plan; first-year amount from the joint proposal, then $47M and $73M. The commission changed parts of the proposal and kept bills frozen in the first year."), fsrc={}),
+ dict(key=("NY", "Gas", "19-G-0310", "2021-08-12"), utility="KeySpan Gas East (KEDLI, National Grid)",
+  set=dict(appr_rev=-2.508, filed="2019-04-30", src_type="order", src=_ny[0], url=_ny[1],
+   note="Three-year plan; first-year amount, then $28.9M and $26.2M. It counts charges and credits that ended; without them the first year is a $22.8M cut. The first ask was $49.4M. The commission changed parts of the proposal and kept bills frozen in the first year."),
+  was=dict(appr_rev=-3.0, src_type="press", src=_ngr[0], url=_ngr[1],
+   note="Three-year plan; first-year amount from the joint proposal, then $29M and $26M. The commission changed parts of the proposal and kept bills frozen in the first year."), fsrc={}),
+ dict(key=("MA", "Electric", "D.P.U. 17-05", "2017-11-30"), utility="NSTAR Electric (Eversource)",
+  set=dict(req_rev=56.098325, appr_rev=12.244581, req_roe=10.5, req_eq=53.37, appr_eq=53.34, req_ror=7.42, appr_ror=7.33, appr_cod=4.27,
+   src_type="order", src=_ma[0], url=_ma[1],
+   note="NSTAR Electric only. The same order gave its sister company, Western Massachusetts Electric, $24.8M of the $34.7M it asked for. New rates started Feb 1, 2018."),
+  was=dict(req_rev=56.1, appr_rev=37.0, src_type="press", src=_es[0], url=_es[1], note="New rates started Feb 1, 2018."), fsrc=dict(note=_es)),
+ # label kept, official links added
+ dict(key=("MA", "Gas", "D.P.U. 25-85", "2026-03-27"), utility="Liberty Utilities (New England Natural Gas)", set={}, was={}, fsrc=dict(req_rev=_lib, appr_rev=_lib)),
+ dict(key=("OR", "Gas", "UG 490", "2024-10-25"), utility="NW Natural", set=dict(req_roe=10.1, req_eq=50.0), was={},
+  fsrc=dict(req_rev=_o90, req_roe=_o90, req_eq=_o90, appr_roe=_o90, appr_eq=_o90, appr_ror=_o90)),
+ dict(key=("MO", "Gas", "GR-2021-0108", "2021-11-12"), utility="Spire Missouri", set={}, was={}, fsrc=dict(appr_roe=_mo)),
+]
+# verify-09: 1 label cleared, 1 row linked to an official document (label kept). Paste after verify-08. No docket changes.
+_B = "https://mi-psc.my.site.com/sfc/servlet.shepherd/version/download/"
+_m55 = ("Michigan PSC order, Case No. U-18255, Apr 18, 2018", _B + "068t00000022KiYAAU")
+_m60 = ("Michigan PSC order, Case No. U-21860, Feb 19, 2026, on DTE Electric's past cases", _B + "068cs00001kHayeAAC")
+_dte = ("DTE summary of the MPSC order, Case U-18255 (8-K exhibit)", "https://www.sec.gov/Archives/edgar/data/936340/000093634018000117/ratecaseu-18255ordersummar.htm")
+UPD += [
+ dict(key=("MI", "Electric", "U-18255", "2018-04-18"), utility="DTE Electric",
+  set=dict(appr_rev=65.239, appr_rb=15259.409, appr_ror=5.34, appr_cod=4.42, src_type="order", src=_m55[0], url=_m55[1]),
+  was=dict(appr_rev=65.0, appr_rb=15259.0, src_type="press", src=_dte[0], url=_dte[1]),
+  fsrc=dict(req_eq=_dte, req_rb=_dte, note=_dte)),
+ dict(key=("MI", "Electric", "U-20561", "2020-05-08"), utility="DTE Electric", set={}, was={}, fsrc=dict(appr_roe=_m60)),
+]
 # ---- new updates go above this line ----
