@@ -3272,5 +3272,46 @@ D[-1].update(filed="2018-12",req_ror=7.63,appr_ror=7.16,bill=1.81,bill_note="57 
 
 LABELS = {}
 
+# Batch 41 (round 37), started Dec 24, 2026. Commission orders and releases only.
+pr("MA","Western Massachusetts Electric (Eversource)","Eversource Energy","Electric","D.P.U. 17-05","2017-11-30",34.676801,24.785725,10.5,10.0,53.34,54.51,"Fully litigated","Decided in the same order as its sister company NSTAR Electric. New rates started Feb 1, 2018.","Massachusetts DPU order, D.P.U. 17-05, Nov 30, 2017","https://www.mass.gov/files/documents/2018/01/26/17-05_Final_Order_Revenue_Requirement_11-30-17.pdf","order")
+D[-1].update(filed="2017-01-17",req_ror=7.50,appr_ror=7.26,appr_cod=3.97)
+
+# North Dakota, from the commission's own case files
+_ndc="https://www.psc.nd.gov/webdocs/case/"
+pr("ND","Otter Tail Power (North Dakota)","Otter Tail Corp.","Electric","PU-17-398","2018-09-26",13.1,4.6,None,9.77,None,52.5,"Settled","Both amounts are after moving some charges from separate riders into base rates. The company cut its request to $7.5M after the federal tax cut. The commission took $200,000 of economic development costs out of the settlement and kept the home customer charge at $14.00 a month or less. New rates started Feb 1, 2019.","North Dakota PSC order, Case PU-17-398, Sep 26, 2018",_ndc+"17-0398/226-020.pdf","order")
+D[-1].update(filed="2017-11-02",appr_ror=7.64,appr_cod=5.35)
+pr("ND","Montana-Dakota Utilities (North Dakota)","MDU Resources","Electric","PU-16-666","2017-06-16",13.381639,7.5,None,9.65,None,51.403,"Settled","A lower 9.45% ROE applies to the generation rider. AARP joined the settlement.","North Dakota PSC order, Case PU-16-666, Jun 16, 2017",_ndc+"16-0666/136-020.pdf","order")
+D[-1].update(filed="2016-10-14",appr_ror=7.364,appr_cod=5.245,bill=4.50,bill_note="Home using 980 kWh a month, average increase")
+pr("ND","Montana-Dakota Utilities (North Dakota gas)","MDU Resources","Gas","PU-17-295","2018-09-26",5.868389,2.5,None,9.4,None,50.996,"Settled","The company cut its request to $3.6M in January 2018. AARP did not join the settlement.","North Dakota PSC order, Case PU-17-295, Sep 26, 2018",_ndc+"17-0295/225-020.pdf","order")
+D[-1].update(filed="2017-07-21",appr_ror=7.236,appr_cod=5.282,bill=1.27,bill_note="Average home customer, a month")
+
+# Texas gas, from Railroad Commission final orders
+_rr="https://www.rrc.texas.gov/media/portalvhdskzlfb8q9lqr9/"
+pr("TX","CenterPoint Energy Texas Gas (Houston and Texas Coast)","CenterPoint Energy","Gas","GUD 10567","2017-05-23",31.357668,16.5,None,9.6,None,55.15,"Settled","The amount asked is from the company's corrected filing.","Railroad Commission of Texas final order, GUD 10567, May 23, 2017",_rr+"39962/10567-final-order-05-23-17.pdf","order")
+D[-1].update(filed="2016-11-16",appr_ror=8.0237,appr_cod=6.0853)
+pr("TX","CenterPoint Energy Texas Gas (Beaumont and East Texas)","CenterPoint Energy","Gas","GUD 10920","2020-06-16",None,4.0,None,9.65,None,56.95,"Settled","The order says the increase is about $2.8M less than the company first asked for. New rates started in October 2020.","Railroad Commission of Texas final order, GUD 10920, Jun 16, 2020",_rr+"58437/10920-order.pdf","order")
+D[-1].update(filed="2019-11-14",appr_ror=7.7377,appr_cod=5.2079)
+_p766=("Railroad Commission of Texas proposal for decision, GUD 10766",_rr+"49999/10766pfd.pdf")
+pr("TX","Texas Gas Service (Borger-Skellytown)","ONE Gas","Gas","GUD 10766","2019-02-05",0.128079,0.127088,None,9.75,None,62.16,"Settled","Covers customers outside city limits. Rates inside the cities fell by $147,088, so revenue for the whole area fell by $20,000.","Railroad Commission of Texas final order, GUD 10766, Feb 5, 2019",_rr+"50270/10766-ord-with-attachments.pdf","order")
+D[-1].update(filed="2018-08-30",appr_ror=7.55,appr_cod=3.94,fsrc=dict(req_rev=_p766))
+_p988=("Railroad Commission of Texas proposal for decision, GUD 10988","https://www.rrc.texas.gov/media/h2ofps4n/gud-10988-proposal-for-decision-11-18-2020.pdf")
+pr("TX","EPCOR Gas Texas","EPCOR","Gas","GUD 10988","2020-12-08",1.0759,0.870984,10.4,9.45,59.0,59.0,"Settled","","Railroad Commission of Texas final order, GUD 10988, Dec 8, 2020",_rr+"60791/gud-no10988-final-order.pdf","order")
+D[-1].update(filed="2020-06-29",req_ror=8.13,appr_ror=7.572,req_cod=4.87,appr_cod=4.87,fsrc=dict(req_rev=_p988,appr_rev=_p988,req_roe=_p988,req_eq=_p988,req_ror=_p988,req_cod=_p988))
+pr("TX","Atmos Energy (Mid-Tex, cities that appealed)","Atmos Energy","Gas","GUD 10779","2019-05-21",None,2.026653,None,9.8,None,60.18,"Partly settled","Covers the cities that turned down the company's 2018 request, such as Austin, Belton and Longview. The company and the cities settled the revenue; the commission decided the capital structure. The rate base is for the whole Mid-Tex division.","Railroad Commission of Texas final order, GUD 10779, May 21, 2019",_rr+"51850/gud-10779-final-order-with-attachments.pdf","order")
+D[-1].update(filed="2018-06-01",appr_rb=2572.769055,appr_ror=7.97,appr_cod=5.2)
+_p640=("Railroad Commission of Texas proposal for decision, GUD 10640",_rr+"43026/gud-10640-pfd-with-attachments.pdf")
+pr("TX","Atmos Energy (Mid-Tex, Dallas)","Atmos Energy","Gas","GUD 10640","2017-12-05",10.4,9.865187,None,None,None,58.51,"Fully litigated","Yearly rate review for customers in Dallas, appealed after the city turned it down. The review tariff fixes the ROE at 10.1%, so no new ROE was set.","Railroad Commission of Texas final order, GUD 10640, Dec 5, 2017",_rr+"43028/gud-10640-final-order.pdf","order")
+D[-1].update(filed="2017-01-13",appr_ror=8.38,appr_cod=5.95,fsrc=dict(req_rev=_p640,filed=_p640))
+pr("TX","Atmos Energy (Mid-Tex, Dallas)","Atmos Energy","Gas","GUD 10855","2019-12-17",8.75,8.5,None,None,None,None,"Settled","Yearly rate review for customers in Dallas, appealed after the city turned it down. No ROE is stated.","Railroad Commission of Texas final order, GUD 10855, Dec 17, 2019",_rr+"55550/10855-ord.pdf","order")
+D[-1].update(filed="2019-01-15")
+pr("TX","LDC (Montgomery, Texas)","LDC","Gas","GUD 10622","2017-09-19",0.219228,0.167668,None,9.5,None,50.0,"Settled","","Railroad Commission of Texas final order, GUD 10622, Sep 19, 2017",_rr+"41908/10622fo.pdf","order")
+D[-1].update(filed="2017-04-13",appr_ror=7.965,appr_cod=6.43)
+pr("TX","NatGas (Ozona, Texas)","NatGas","Gas","GUD 10498","2016-08-09",None,0.01,None,11.0,None,56.52,"Settled","","Railroad Commission of Texas final order, GUD 10498, Aug 9, 2016",_rr+"34911/10498-signed-order-and-settlement-agreement-08-09-16.pdf","order")
+D[-1].update(filed="2016-02-12",appr_cod=6.0)
+pr("TX","Onalaska Water & Gas Supply","Onalaska Water & Gas Supply","Gas","GUD 10617","2017-08-14",0.085382,0.06521,10.5,10.5,55.0,55.0,"Settled","The capital structure is an assumed one.","Railroad Commission of Texas final order, GUD 10617, Aug 14, 2017",_rr+"41911/10617finalorder.pdf","order")
+D[-1].update(filed="2017-03-24",req_ror=8.48,appr_ror=8.48,req_cod=6.0,appr_cod=6.0)
+
+LABELS = {"Formula rates and annual adjusters": ["GUD 10640", "GUD 10855"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

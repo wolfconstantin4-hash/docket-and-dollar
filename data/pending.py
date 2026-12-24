@@ -274,6 +274,7 @@ _S.update({
 })
 
 # Pending cases batch 3, collected Dec 22, 2026. Same placement as pending-01.
+_nd52 = ("North Dakota PSC scheduling order, Dec 2026", "https://www.psc.nd.gov/webdocs/case/26-0052/026-010.pdf")
 _xq = ("Xcel Energy third-quarter 2026 earnings report", "https://www.sec.gov/Archives/edgar/data/72903/000007290326000178/xcelearningsreleaseq32026.htm")
 _aq = ("AEP 10-Q, second quarter 2026", "https://www.sec.gov/Archives/edgar/data/4904/000000490426000059/R57.htm")
 _ap = ("Cardinal News, Oct 1, 2026", "https://cardinalnews.org/2026/10/01/regulators-prepare-to-hear-appalachian-powers-case-for-raising-rates/")
@@ -311,7 +312,10 @@ _S.update({
  "n/s|Southwestern Public Service (New Mexico)": dict(events=[_e("2026-10-23", "rec", "Hearing examiners recommended approving the settlement", *_xq)], sched_note="The last update we could read was from early November 2026."),
  "PUCT 58819": dict(events=[], sched_note="The settlement is awaiting a commission vote."),
  "PUCT 59642": dict(events=[_e("2026-08-01", "interim", "Interim rates start, refundable", *_aq)], sched_note="The hearing schedule was suspended in July 2026 because of the settlement."),
- "PU-26-52": dict(events=[_e("2026-04-01", "interim", "Interim rates start, refundable", *_xq)], sched_note="No hearing schedule found yet."),
+ "PU-26-52": dict(events=[_e("2026-04-01", "interim", "Interim rates start, refundable", *_xq),
+    _e("2027-02-05", "comment", "PSC staff testimony due", *_nd52), _e("2027-03-26", "comment", "Company rebuttal testimony due", *_nd52),
+    _e("2027-04-12", "comment", "Staff reply testimony due", *_nd52), _e("2027-04-30", "comment", "Company reply testimony due", *_nd52)],
+    sched_note="The scheduling order sets testimony dates through Apr 30, 2027; no hearing or decision date is set yet."),
 })
 
 # Pending cases batch 4, collected Dec 22, 2026. Same placement as pending-01.
