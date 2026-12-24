@@ -21,3 +21,17 @@ TICKERS = {
     "Southwest Gas Holdings": ("SWX", ""), "Spire Inc.": ("SR", ""), "TXNM Energy": ("TXNM", "PNM"), "PNM Resources": ("TXNM", "TXNM Energy"),
     "UGI Corp.": ("UGI", ""), "Unitil": ("UTL", ""), "Unitil Corp.": ("UTL", ""), "WEC Energy Group": ("WEC", ""), "Xcel Energy": ("XEL", ""),
 }
+TICKERS["AEP / Berkshire Hathaway Energy"] = ("AEP, BRK.B", "AEP BRK.B BRK American Electric Power Berkshire")
+TICKERS["Delta Utilities (Bernhard Capital)"] = None  # private
+del TICKERS["Delta Utilities (Bernhard Capital)"]
+
+# Current owner where a utility was sold after its latest decision in our data. Shown on cards and
+# utility pages (with its ticker); the owner in each decision row stays as it was at the time.
+CURRENT = {
+    "gulf-power": "NextEra Energy",                     # merged into Florida Power & Light, Jan 1, 2021
+    "florida-city-gas": "Chesapeake Utilities",         # bought from NextEra, closed Nov 2023 (CPK 8-K)
+    "centerpoint-energy-entex": "Delta Utilities (Bernhard Capital)",   # CenterPoint LA and MS gas sold Apr 1, 2025
+    "centerpoint-energy-arkla": "Delta Utilities (Bernhard Capital)",
+    "centerpoint-energy": "Delta Utilities (Bernhard Capital)",
+    "centerpoint-energy-ohio": "National Fuel Gas",     # sale closed 2026 (CenterPoint 8-K)
+}

@@ -207,7 +207,7 @@ elif SIGNUP_EMBED_URL:
 else:
     signup = ""
 contact = (f'<a href="mailto:{H.escape(CONTACT_EMAIL)}">{H.escape(CONTACT_EMAIL)}</a>' if CONTACT_EMAIL else "Contact address coming soon.")
-html = (html.replace("__CONTACT__", contact).replace("__SIGNUP_EMBED__", signup).replace("__DEC__", j(dec)).replace("__TAGS__", j(EX.TAG_ORDER)).replace("__MAP__", j({next(k for k,(st,*_) in CM.C.items() if st==n): v for n,v in json.load(open(os.path.join(ROOT,"data","us_states_albers.json"))).items() if any(st==n for st,*_ in CM.C.values())})).replace("__RAT__", j(RATINGS)).replace("__TK__", j({k: list(v) for k, v in __import__("tickers").TICKERS.items()})).replace("__CAL__", j(sorted(CAL, key=lambda c: c["due"] or "9999")))
+html = (html.replace("__CONTACT__", contact).replace("__SIGNUP_EMBED__", signup).replace("__DEC__", j(dec)).replace("__TAGS__", j(EX.TAG_ORDER)).replace("__MAP__", j({next(k for k,(st,*_) in CM.C.items() if st==n): v for n,v in json.load(open(os.path.join(ROOT,"data","us_states_albers.json"))).items() if any(st==n for st,*_ in CM.C.values())})).replace("__RAT__", j(RATINGS)).replace("__TK__", j({k: list(v) for k, v in __import__("tickers").TICKERS.items()})).replace("__CUR__", j(__import__("tickers").CURRENT)).replace("__CAL__", j(sorted(CAL, key=lambda c: c["due"] or "9999")))
         .replace("__COM__", j(coms)).replace("__UPDATED_LONG__", f"{d:%B} {d.day}, {d.year}").replace("__YEAR__", str(d.year)).replace("__SITE_URL__", SITE_URL).replace("__TSY__", j(__import__("treasury").TSY)))
 # One page per tool. PREVIEW=1 links to index.html files so the preview can browse them.
 PAGES = [

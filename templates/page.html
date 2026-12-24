@@ -399,7 +399,7 @@ table.cmp td.n small{display:block;color:var(--mute);font-size:12px}table.cmp td
 <section class="band" id="utilities" data-pg="utilities"><div class="wrap">
  <h2>Utilities</h2>
  <p class="lede">Each utility's case history, grouped by holding company, with credit ratings and outlooks where the company discloses them. Pick one to see every decision.</p>
- <div class="ufind"><label for="uq">Find a utility</label><input id="uq" type="search" placeholder="Utility, parent company or ticker, such as DUK" autocomplete="off"><small id="ucount" role="status"></small></div>
+ <div class="ufind"><label for="uq">Find a utility</label><input id="uq" type="search" placeholder="Name, parent or ticker" autocomplete="off"><small id="ucount" role="status"></small></div>
  <div class="grid" id="ul"></div>
  <details class="seol"><summary>A page for each utility, A to Z</summary><ul class="cols">__SEO_UL__</ul></details>
 </div></section>
@@ -450,7 +450,7 @@ table.cmp td.n small{display:block;color:var(--mute);font-size:12px}table.cmp td
 
 <script>
 {
-const DEC=__DEC__, TAGS=__TAGS__, RAT=__RAT__, TK=__TK__, CAL=__CAL__, COM=__COM__;window.__D={DEC,CAL,COM};
+const DEC=__DEC__, TAGS=__TAGS__, RAT=__RAT__, TK=__TK__, CUR=__CUR__, CAL=__CAL__, COM=__COM__;window.__D={DEC,CAL,COM};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=(v,d=1)=>v==null?'–':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -689,12 +689,12 @@ $('#sc').innerHTML=byState.map(x=>`<a class="card" href="#s-${x.s}"><h3>${esc(SN
  <div class="meter"><i style="width:${x.share??0}%"></i></div><small>${x.share==null?'Revenue share not available':x.shn===1?(x.share<0?'Rate cut ':Math.round(x.share)+'% ')+shTxt(x,''):x.share<0?'Typical result: rate cut':Math.round(x.share)+'% of requested revenue granted (median)'}</small><br><small>${x.n} decision${x.n>1?'s':''} · ${Math.round(x.settled)}% settled</small></a>`).join('');
 
 // utilities
-const U={};DEC.forEach(r=>{(U[r.ukey]??={key:r.ukey,name:r.utility.replace(/\s*\(.*?\)/,''),holding:r.holding,rows:[]}).rows.push(r)});
+const U={};DEC.forEach(r=>{(U[r.ukey]??={key:r.ukey,name:r.utility.replace(/\s*\(.*?\)/,''),holding:CUR[r.ukey]||r.holding,rows:[]}).rows.push(r)});
 const UL=Object.values(U).sort((a,b)=>a.holding.localeCompare(b.holding)||a.name.localeCompare(b.name));
-$('#ul').innerHTML=UL.map(u=>{const l=u.rows[0],tk=TK[u.holding];return `<a class="card" href="#u-${u.key}" data-k="${esc([u.name,u.holding,tk?tk[0]+' '+tk[1]:'',...new Set(u.rows.map(r=>r.utility))].join(' ').toLowerCase())}" data-t="${tk?esc(tk[0].replace(/^[A-Z]+: /,'')):''}"><small>${esc(u.holding)}${tk?` (${esc(tk[0])})`:''}</small><h3>${esc(u.name)}</h3><small>${u.rows.length} decision${u.rows.length>1?'s':''} · latest ${fmtD(l.date)}${l.appr_roe?' · ROE '+l.appr_roe+'%':''}</small>${RAT[u.key]?`<small class="rt">Moody's ${esc(RAT[u.key].moodys||'–')} · S&amp;P ${esc(RAT[u.key].sp||'–')} · Fitch ${esc(RAT[u.key].fitch||'–')}</small>`:''}</a>`}).join('');
-{const q=$('#uq'),cs=[...document.querySelectorAll('#ul .card')],T=new Set(cs.map(c=>c.dataset.t).filter(Boolean));
+$('#ul').innerHTML=UL.map(u=>{const l=u.rows[0],tk=TK[u.holding];return `<a class="card" href="#u-${u.key}" data-k="${esc([u.name,u.holding,tk?tk[0]+' '+tk[1]:'',...new Set(u.rows.map(r=>r.utility))].join(' ').toLowerCase())}" data-t="${tk?esc(tk[0].split(', ').map(x=>x.replace(/^[A-Z]+: /,'')).join(' ')):''}"><small>${esc(u.holding)}${tk?` (${esc(tk[0])})`:''}</small><h3>${esc(u.name)}</h3><small>${u.rows.length} decision${u.rows.length>1?'s':''} · latest ${fmtD(l.date)}${l.appr_roe?' · ROE '+l.appr_roe+'%':''}</small>${RAT[u.key]?`<small class="rt">Moody's ${esc(RAT[u.key].moodys||'–')} · S&amp;P ${esc(RAT[u.key].sp||'–')} · Fitch ${esc(RAT[u.key].fitch||'–')}</small>`:''}</a>`}).join('');
+{const q=$('#uq'),cs=[...document.querySelectorAll('#ul .card')],T=new Set(cs.flatMap(c=>c.dataset.t.split(' ')).filter(Boolean));
  const run=()=>{const v=q.value.trim(),lv=v.toLowerCase().replace(/^[a-z]+:\s*/,''),up=lv.toUpperCase();let n=0;
-  for(const c of cs){const ok=!v||(T.has(up)?c.dataset.t===up:c.dataset.k.includes(v.toLowerCase()));c.hidden=!ok;if(ok)n++}
+  for(const c of cs){const ok=!v||(T.has(up)?c.dataset.t.split(' ').includes(up):c.dataset.k.includes(v.toLowerCase()));c.hidden=!ok;if(ok)n++}
   $('#ucount').textContent=v?(n?`${n} of ${cs.length} utilities`:'No utility matches. Try a name, parent company or ticker.'):''};
  q.addEventListener('input',run);run()}
 

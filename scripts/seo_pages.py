@@ -142,7 +142,7 @@ def build(html, docs, dec, cal, coms, make_nav, site_url, signup_url, ix):
     U = {}
     for r in dec: U.setdefault(r["ukey"], []).append(r)
     for k, rows in U.items():
-        rows = sorted(rows, key=lambda r: r["date"], reverse=True); name = re.sub(r"\s*\(.*?\)", "", rows[0]["utility"]).strip(); hold = rows[0]["holding"]
+        rows = sorted(rows, key=lambda r: r["date"], reverse=True); name = re.sub(r"\s*\(.*?\)", "", rows[0]["utility"]).strip(); hold = __import__("tickers").CURRENT.get(k, rows[0]["holding"])
         states = sorted({r["_sn"] for r in rows}); first = min(r["date"] for r in rows)[:4]
         figs, roe = _figs(rows); last = rows[0]
         lastt = (f'Latest decision: {_d(last["date"])}, {last["service"].lower()}, {last["_sn"]}'
