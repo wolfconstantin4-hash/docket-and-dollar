@@ -2176,4 +2176,19 @@ UPD += [
  dict(key=("NC","Electric","E-2, Sub 1350","2026-11-17"),was=dict(docket="E-2, Sub 1350",note="Two-year plan total. Docket number to verify."),set=dict(docket="E-2, Sub 1380",note="Two-year plan total.")),
  dict(key=("CO","Gas","25AL-0538G","2026-09-04"),set=dict(req_rev=190.0),fsrc=dict(req_rev=_g)),
 ]
+# Dec 24, 2026: blanks and one basis correction found while writing the summaries.
+_n=("Nevada Power 2025 annual report to FERC (Form 1)","https://www.brkenergy.com/assets/upload/regulatory-filing/20251231_npc_annual_form1.pdf")
+_w=("Rocky Mountain Power testimony in its 2026 Wyoming case","https://www.rockymountainpower.net/content/dam/pcorp/documents/en/rockymountainpower/rates-regulation/wyoming/filings/docket-20000-710-er-26/03_Direct_Testimony_of_Joelle_R_Steward.pdf")
+_h=("City of Hurst, Texas, Resolution 1867 and staff report, Sept 2024","https://hursttx.gov/home/showpublisheddocument/13214/638614658527630000")
+_d=("Duke Energy summary of the order, filed with the SEC, July 2024","https://www.sec.gov/Archives/edgar/data/30371/000110465924078218/tm2419006d1_ex99-1.htm")
+_c=("Company release on the settlement, May 8, 2026","https://s205.q4cdn.com/611413639/files/doc_news/Dominion-Energy-South-Carolina-Files-Comprehensive-Settlements-of-General-Electric-Rate-Case-for-Approval-by-Public-Service-Commissio-UESOG.pdf")
+_s=("Duke Energy summary of the settlement, filed with the SEC","https://www.sec.gov/Archives/edgar/data/1326160/000110465925109638/tm2530955d1_ex99-1.htm")
+UPD += [
+ dict(key=("NV","Electric","25-02016","2025-09-16"),was=dict(note='Regulators cut more than a third of the ask; exact amount not stated. Also approved a daily demand charge from Apr 2026.'),set=dict(appr_rev=118.0,appr_roe=9.5,note="Also approved a daily demand charge from Apr 2026. A November 2025 order on reconsideration kept most of the decision."),fsrc=dict(appr_rev=_n,appr_roe=_n)),
+ dict(key=("WY","Electric","20000-671-ER-24","2025-04-15"),set=dict(appr_eq=47.5,appr_ror=7.269),fsrc=dict(appr_eq=_w,appr_ror=_w)),
+ dict(key=("SC","Electric","2023-388-E","2024-07-08"),was=dict(note='Settlement approved except recovery of some environmental compliance costs. Two-step increase (Aug 2024, Aug 2026). Granted dollar total not stated in the sources found. Date is the approval release.'),set=dict(appr_rev=234.0,appr_ror=7.32,note="Settlement approved except recovery of some environmental compliance costs. Granted is the base rate increase, compared with $323M asked; tax refunds cut the net increase to $150M a year for the first two years. Order dated Jul 3, 2024; date shown is the approval release."),fsrc=dict(appr_rev=_d,appr_ror=_d)),
+ dict(key=("SC","Electric","2025-325-E","2026-06-11"),set=dict(appr_eq=53.52),fsrc=dict(appr_eq=_c)),
+ dict(key=("SC","Electric","2025-172-E","2026-03-01"),set=dict(appr_ror=7.41),fsrc=dict(appr_ror=_s)),
+ dict(key=("TX","Gas","n/s (Atmos Cities 2024 rate review)","2024-10-01"),was=dict(appr_rev=112.144,note="Yearly rate review agreed with a group of cities, not decided by the state. The amount granted is the company's figure for added yearly operating income. Date is when new rates began."),set=dict(req_rev=196.8,appr_rev=164.7,note="Yearly rate review settled with a group of cities rather than decided by the state. Figures are system-wide. Date is when the new rates began."),fsrc=dict(req_rev=_h,appr_rev=_h)),
+]
 # ---- new updates go above this line ----
