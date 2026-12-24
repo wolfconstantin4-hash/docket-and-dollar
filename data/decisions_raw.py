@@ -3532,5 +3532,22 @@ _tx("Fayette Electric Cooperative",_co,"50204","41","2020-09-24","2019-11-20",No
 
 LABELS = {}
 
+# Batch 49 (round 45): Indiana gas and Maryland, from commission orders, reports and releases.
+pr("IN","Community Natural Gas","Community Natural Gas","Gas","Cause 46209","2025-09-24",1.293757,1.011846,None,10.1,None,79.09,"Settled","Settlement with the state consumer counselor. The equity share counts zero-cost items and customer deposits.","Indiana URC order, Cause 46209, Sep 24, 2025","https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/80fc6a1c-5899-f011-b4cc-001dd8084fd9/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_46209_092425.pdf","order")
+D[-1].update(filed="2025-03-07",appr_rb=18.027426,appr_ror=8.27,eq_basis="counts zero-cost items")
+pr("IN","Westfield Gas (Citizens Gas of Westfield)","Citizens Energy Group","Gas","Cause 44731","2017-04-26",0.361071,0.11172,None,None,None,None,"Settled","Settlement with the state consumer counselor. The 7.05% return is a fair return on a fair value rate base, so no usual ROE is set.","Indiana URC order, Cause 44731, Apr 26, 2017","https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/8103b409-5b2b-e711-8109-1458d04e8ff8/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=44731_Order_042617_201704261440.pdf","order")
+D[-1].update(filed="2015-12-30",appr_rb=10.8,appr_ror=7.05,rb_basis="fair value")
+
+_m20=("Maryland PSC 2020 annual report","https://psc.maryland.gov/wp-content/uploads/2025/11/2020-MD-PSC-Annual-Report.pdf")
+_ml={"date":("Maryland PSC list of rate cases","https://psc.maryland.gov/online-services/file-a-public-comment/utility-rate-cases/")}
+pr("MD","Easton Utilities (electric)","Town of Easton","Electric","Case 9634","2020-08-24",0.534461,0.485165,None,None,None,None,"Settled","Publicly owned, so no ROE. Filed under a Maryland law that lets small utilities ask for a simple \"make whole\" increase.",_m20[0],_m20[1],"release")
+D[-1].update(filed="2020-02-10",fsrc=_ml)
+pr("MD","Easton Utilities (gas)","Town of Easton","Gas","Case 9634 (gas)","2020-08-24",0.10899,0.081865,None,None,None,None,"Settled","Publicly owned, so no ROE. Filed under a Maryland law that lets small utilities ask for a simple \"make whole\" increase.",_m20[0],_m20[1],"release")
+D[-1].update(filed="2020-02-10",fsrc=_ml)
+pr("MD","Southern Maryland Electric Cooperative (SMECO)","Southern Maryland Electric Cooperative","Electric","Case 9396","2016-02-26",19.2,17.3,None,None,None,None,"Settled","Member-owned, so no ROE. Order 87417. The typical home bill rises 4.6%. The date is that of the commission's news release.","Maryland PSC news release, Feb 26, 2016","https://psc.maryland.gov/wp-content/uploads/PSC-Approves-SMECO-Rate-Case-Settlement.pdf","release")
+D[-1].update(filed="2015-09-18")
+
+LABELS = {}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

@@ -99,6 +99,12 @@ for c in CAL:
     elif not c.get("cur_date"):
         # current ROE given in the case file without a decision we hold: show it as a note, not a linked figure
         c.update(cur_note=c.get("cur_note") or f"{c['cur_roe']:g}% per the case notes", cur_roe=None)
+    # city-owned and member-owned utilities set no ROE, so no prediction (fix-05)
+    c["no_roe"] = bool(re.search(r"\b(city-owned|member-owned|municipally owned)\b", c.get("notes") or "", re.I)
+                       or re.search(r"Cooperative|Electric Association|Municipal", c["utility"]))
+    if c["no_roe"]:
+        c.update(pred=None, pred_lo=None, pred_hi=None, pred_basis="City-owned or member-owned utility: no ROE is set, so we make no prediction")
+        continue
     parts, notes = [], []
     lab, rows = pool_for(c, ["appr_roe"])
     if rows:
