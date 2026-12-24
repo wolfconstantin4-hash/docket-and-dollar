@@ -154,7 +154,7 @@ def build(html, docs, dec, cal, coms, make_nav, site_url, signup_url, ix):
                 + (f", average allowed ROE {_p(roe)}" if roe is not None else "") + f". {lastt} Free, with links to each order.")
         pc = [c for c in cal if _slug(re.sub(r"\s*\(.*?\)", "", c["utility"])) == k]
         body = (f'<p class="crumb"><a href="{root}utilities/{ix}">Utilities</a></p><h1>{E(name)}</h1>'
-                f'<p class="sub">{E(hold)} · {", ".join(f"<a href=\"{root}states/{_slug(s)}/{ix}\">{E(s)}</a>" for s in states)}</p>{figs}{_brief(rows, name, pc)}'
+                f'<p class="sub">{E(hold)}{" (" + E(__import__("tickers").TICKERS[hold][0]) + ")" if hold in __import__("tickers").TICKERS else ""} · {", ".join(f"<a href=\"{root}states/{_slug(s)}/{ix}\">{E(s)}</a>" for s in states)}</p>{figs}{_brief(rows, name, pc)}'
                 f'<h2>Rate case decisions</h2>{_dec_table(rows, root, ix, show_utility=len({r["utility"] for r in rows}) > 1, show_state=len(states) > 1)}{_pend(pc, root, ix)}'
                 f'<p style="margin-top:28px"><a href="{root}utilities/{ix}#u-{k}">Open {E(name)} in the interactive database, with credit ratings &rarr;</a></p>')
         canon = f"{site_url}utilities/{k}/"
