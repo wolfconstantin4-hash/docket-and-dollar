@@ -30,7 +30,7 @@ def write(path, dec, cal, coms, updated, site):
              ("Money is $ millions a year (first year for multi-year plans unless the note says totals). ROE and equity are percentages.", None),
              ("Source type: order or release = commission document; press = news or company report, still to verify against the order.", None),
              ("Predicted ROE is our own estimate, not advice.", None), ("", None),
-             (f"License: free to use, share and adapt with attribution to {site} and a link back.", None),
+             (f"Terms: free to use and quote with credit and a link to {site}. Please ask us before republishing the database, or a large part of it, or using it in a paid product.", None),
              ("Disclaimer: compiled from public sources and provided as is, without warranty. Check the cited order before relying on any figure.", None)]
     for t, f in lines:
         rm.append([t]);
