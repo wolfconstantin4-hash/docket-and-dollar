@@ -2816,4 +2816,35 @@ UPD += [
 {'key': ('TX', 'Gas', 'n/s (Atmos Cities 2021 rate review)', '2021-12-01'), 'utility': 'Atmos Energy (Mid-Tex)', 'was': {'req_rev': 43.4, 'src': 'City of Stephenville, Texas, council papers, 2021', 'url': 'https://mccmeetingspublic.blob.core.usgovcloudapi.net/stphnvlltx-meet-8d33d72a5fda4d718a352be88519f2a2/ITEM-Attachment-001-7d1ef6c97bd9444985a19a872d2a4b71.pdf', 'note': "Yearly rate review settled with a group of cities rather than decided by the state. Figures are system-wide. Date is when the new rates began. The cities' consultants had put the reasonable amount at $22.34M. The settlement sets no new ROE; the review rules agreed in 2018 fix it at 9.8%."}, 'set': {'req_rev': 29.3, 'src': 'City of Parker, Texas, Resolution 2021-674, Aug 3, 2021', 'url': 'https://www.parkertexas.us/DocumentCenter/View/3505/0803-Res-No-2021-674-2021-Atmos-Mid-Tex-RRM-Settlement-w-exhibits---signed', 'note': 'Yearly rate review settled with a group of cities rather than decided by the state. Figures are for the member cities only, not the whole system. Date is when the new rates began. For the whole system the company asked $40.5M, after first claiming $43.4M. The settlement sets no new ROE; the review rules agreed in 2018 fix it at 9.8%.'}, 'fsrc': {'req_rev': ('City of Stephenville, Texas, council papers, 2021', 'https://mccmeetingspublic.blob.core.usgovcloudapi.net/stphnvlltx-meet-8d33d72a5fda4d718a352be88519f2a2/ITEM-Attachment-001-7d1ef6c97bd9444985a19a872d2a4b71.pdf'), 'bill': ('City of Stephenville, Texas, council papers, 2021', 'https://mccmeetingspublic.blob.core.usgovcloudapi.net/stphnvlltx-meet-8d33d72a5fda4d718a352be88519f2a2/ITEM-Attachment-001-7d1ef6c97bd9444985a19a872d2a4b71.pdf')}},
 {'key': ('TX', 'Gas', 'n/s (Atmos Cities 2023 rate review)', '2023-10-01'), 'utility': 'Atmos Energy (Mid-Tex)', 'was': {'src': 'City of Stephenville, Texas, council papers, 2023', 'url': 'https://mccmeetingspublic.blob.core.usgovcloudapi.net/stphnvlltx-meet-42d17ab51ef840ecb9370358c95c803d/ITEM-Attachment-001-205bb905f15b4cabb537dfb234df2b85.pdf'}, 'set': {'src': 'City of DeSoto, Texas, Resolution 23-21, Aug 15, 2023', 'url': 'https://ecode360.com/DE6290/laws/LF1854912.pdf'}, 'fsrc': {'req_rev': ('City of Stephenville, Texas, council papers, 2023', 'https://mccmeetingspublic.blob.core.usgovcloudapi.net/stphnvlltx-meet-42d17ab51ef840ecb9370358c95c803d/ITEM-Attachment-001-205bb905f15b4cabb537dfb234df2b85.pdf'), 'bill': ('City of Stephenville, Texas, council papers, 2023', 'https://mccmeetingspublic.blob.core.usgovcloudapi.net/stphnvlltx-meet-42d17ab51ef840ecb9370358c95c803d/ITEM-Attachment-001-205bb905f15b4cabb537dfb234df2b85.pdf')}},
 ]
+# verify-21: 3 labels cleared (Entergy New Orleans electric and gas 2023, Black Hills Colorado Electric 2016). Paste after verify-20. No docket changes.
+# New Orleans: the City Council is the regulator, so its resolution is the order (as on the 2019 rows).
+_no = ("New Orleans City Council Resolution R-23-423, Sep 7, 2023", "https://council.nola.gov/council/media/Assets/Committees/Utility/R-23-423-FRP-AIP.pdf")
+_k23 = ("Entergy 10-K for 2023 (SEC)", "https://www.sec.gov/Archives/edgar/data/7323/000006598424000012/R11.htm")
+_r19 = ("New Orleans City Council Resolution R-19-457, Nov 7, 2019", "https://www.all4energy.org:443/uploads/1/0/5/6/105637723/2019_11_07_cno_r-19-457_res.___order_on_eno_rate_case.pdf")
+_dc = "https://www.dora.state.co.us/PUC/DocketsDecisions/decisions/"
+_c472 = ("Colorado PUC Decision C17-0472, June 9, 2017", _dc + "2017/C17-0472_16AL-0326E.doc")
+_c454 = ("Colorado PUC Decision C17-0454, June 7, 2017", _dc + "2017/C17-0454_16AL-0326E.doc")
+_c278 = ("Colorado PUC Decision C17-0278, Apr 10, 2017", _dc + "2017/C17-0278_16AL-0326E.doc")
+_r54 = ("Colorado PUC Decision R18-0054, Jan 23, 2018", _dc + "2018/R18-0054_17AL-0477E.doc")
+_k17 = ("Black Hills 2017 annual report (10-K)", "https://www.sec.gov/Archives/edgar/data/1130464/000113046418000014/bkh10k122017.htm")
+UPD += [
+ dict(key=("LA", "Electric", "UD-18-07 (2023 review)", "2023-09-07"), utility="Entergy New Orleans",
+  set=dict(src_type="order", src=_no[0], url=_no[1], outcome="Settled", filed="2023-04-28",
+   note="Yearly formula review for 2022, decided by the New Orleans City Council, which regulates this utility. The 9.35% ROE was set in 2019 and did not change. With bill credits and the end of other charges, the council put the net change in electric revenue at about $1.65M and expected no increase in typical home bills."),
+  was=dict(src_type="press", src=_k23[0], url=_k23[1], outcome="Not stated", filed="2023-04",
+   note="Yearly formula review for 2022 (Resolution R-23-423). The 9.35% ROE was set in 2019 and did not change. Credits lowered the first bills further."),
+  fsrc=dict(date=_no)),
+ dict(key=("LA", "Gas", "UD-18-07 (gas, 2023 review)", "2023-09-07"), utility="Entergy New Orleans (gas)",
+  set=dict(src_type="order", src=_no[0], url=_no[1], outcome="Settled", filed="2023-04-28",
+   note="Yearly formula review for 2022, decided by the New Orleans City Council, which regulates this utility. The 9.35% ROE was set in 2019 and did not change."),
+  was=dict(src_type="press", src=_k23[0], url=_k23[1], outcome="Not stated", filed="2023-04",
+   note="Yearly formula review for 2022 (Resolution R-23-423). The 9.35% ROE was set in 2019 and did not change."),
+  fsrc=dict(date=_no)),
+ dict(key=("CO", "Electric", "16AL-0326E", "2016-12-19"), utility="Black Hills Colorado Electric",
+  set=dict(src_type="order", src=_c472[0], url=_c472[1], outcome="Fully litigated", req_rev=14.811, appr_rev=1.2, filed="2016-05-03",
+   note="Decision C16-1140; the commission declined to rehear the case in June 2017. The $1.2M is about $0.6M in base rates and $0.5M through a separate rider for a new gas power plant. That plant has its own capital structure."),
+  was=dict(src_type="press", src=_k17[0], url=_k17[1], outcome="Not stated", req_rev=None, appr_rev=None, filed=None,
+   note="Decision C16-1140; new rates began in January 2017, and the company asked for a rehearing on Jan 9, 2017. A gas power plant recovered through a separate rider has its own capital structure, with 32.7% equity."),
+  fsrc=dict(req_rev=_c454, appr_rev=_r54, filed=_c278, date=_c472, appr_roe=_c472, note=_r54, outcome=_c278, appr_eq=_k17, appr_rb=_k17, appr_ror=_k17)),
+]
 # ---- new updates go above this line ----
