@@ -294,7 +294,7 @@ CAL += [
       notes="A June 2026 settlement would allow $90M (7.7%), a 9.5% ROE and 54.7% equity. Commission staff oppose parts of it. The hearing examiners recommended approval in October with minor changes.",
       src=_xq[0], url=_xq[1]),
  dict(state="TX", utility="Southwestern Electric Power (Texas)", holding="American Electric Power", service="Electric", docket="PUCT 58819", filed="2025-10-14", req_rev=95.0, req_roe=10.75,
-      due_basis="no date published", due=None, due_note="AEP expected an order by the end of 2026; none found yet",
+      due_basis="no date published", due=None, due_note="Proposed order published Dec 21, 2026; the commission's vote is still to come",
       notes="A settlement with staff and all intervenors would allow $47.5M net and a 9.53% ROE, raising a 1,000 kWh home's bill 7.7% to about $145.72 a month, plus a surcharge back to March 2026.",
       positions=[("Commission staff", 9.6)], src="Energy and Policy Institute report on the settlement", url="https://energyandpolicy.org/aep-swepco-customer-bills/"),
  dict(state="TX", utility="Electric Transmission Texas", holding="AEP / Berkshire Hathaway Energy", service="Electric", docket="PUCT 59642", filed="2026-04-20", req_rev=42.1, req_roe=10.5,
@@ -409,9 +409,6 @@ CAL += [
  dict(state="FL", utility="Florida City Gas", holding="Chesapeake Utilities", service="Gas", docket="20260026-GU", filed="2026-04-20", req_rev=46.9, req_roe=11.25,
       due_basis="company target", due=None, due_note="New rates planned for early 2027",
       notes="The total is $63.3M, of which $16.4M moves from an existing pipe replacement charge into base rates. The company asks for 50.14% equity. The average home would pay $13.57 more a month (24.29%).", src="Company notice to customers", url="https://www.floridacitygas.com/wp-content/uploads/FCG26-118-Rate-Case-Notice-to-Customers_ADA2.pdf"),
- dict(state="IN", utility="Anderson Municipal Light & Power", holding="City of Anderson", service="Electric", docket="Cause 46397", filed="2026-04-24", req_rev=12.037433, req_roe=None,
-      due_basis="no date published", due=None, due_note="Settled; final order not yet published",
-      notes="City-owned utility, so no ROE is asked. The city and the state consumer counselor settled on $10.05M (10.50%).", src="Consumer counselor settlement testimony, Aug 28, 2026", url="https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/ba4d9a93-56a5-f111-b8de-001dd80673f1/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=46397_OUCC%20Public%20Exhibit%20No%201-S_Settlement%20Testimony%20of%20OUCC%20Witness%20Thomas%20W%20Malan_08-28-2026.pdf"),
 ]
 # Pending cases batch 10, collected Dec 23, 2026. Same placement as pending-01.
 _txp="https://interchange.puc.texas.gov/Documents/"

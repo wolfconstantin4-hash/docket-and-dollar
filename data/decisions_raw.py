@@ -3867,5 +3867,21 @@ pr("IA","Interstate Power and Light (gas)","Alliant Energy","Gas","RPU-2019-0002
 D[-1].update(filed="2019-03-01")
 LABELS = {"Multi-year rate plan": ["15AL-0135G","17AL-0363G"], "Future test year": ["17AL-0363G"]}
 
+# Batch 65: Indiana: three small gas decisions of 2017-2019 and Anderson's Dec 16, 2026 order (was pending: remove Cause 46397 from pending.py).
+_ir="https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/"
+_iq="/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file="
+pr("IN","Anderson Municipal Light & Power","City of Anderson","Electric","Cause 46397","2026-12-16",12.037433,10.052018,None,None,None,None,"Settled","A 10.5% increase for a city-owned utility, which has no shareholders, so no ROE is set. The commission also approved up to $5.3 million of bonds.","Indiana Utility Regulatory Commission order, Dec 16, 2026","https://www.in.gov/iurc/files/ord_46397_121626.pdf","order")
+D[-1].update(filed="2026-04-24")
+_ov=("Consumer counselor's settlement testimony, Jun 23, 2017",_ir+"55e45951-4f58-e711-810c-1458d04e9f68"+_iq+"44891_OUCC+Publics+Exhibit+No.+6-S_Settlement+Testimony+of+Heather+R+Poole_062317.pdf")
+pr("IN","Ohio Valley Gas","Ohio Valley Gas","Gas","Cause 44891","2017-10-17",3.24596,2.167563,11.1,10.0,None,77.83,"Settled","The commission's 2024 order confirms the day and docket of this decision. The amounts and returns are from the settlement with the state consumer counselor; the rates that took effect follow it. The equity share counts customer deposits and deferred taxes.","Indiana Utility Regulatory Commission order, Nov 6, 2024, on Cause 44891",_ir+"1bb32dd2-5b9c-ef11-8a6a-001dd80bd98a"+_iq+"ord_46011_110624.pdf","order")
+D[-1].update(filed="2016-12-15",req_rb=51.716232,appr_rb=51.680466,rb_basis="original cost",req_ror=8.85,appr_ror=7.99,eq_basis="counts customer deposits and deferred taxes",fsrc={k:_ov for k in ("req_rev","appr_rev","req_roe","appr_roe","appr_eq","req_rb","appr_rb","req_ror","appr_ror")})
+_cn=("Company compliance filing, Jan 2, 2020",_ir+"99f3caa4-902d-ea11-a98d-001dd800ba25"+_iq+"45214+Community+Natural+Gas+Submission+of+Redline+Compliance+Tariff+and+Revenue+Proof+01022020.pdf")
+pr("IN","Community Natural Gas","Community Natural Gas","Gas","Cause 45214","2019-12-18",None,0.616412,None,None,None,None,"Not stated","The commission's later order confirms the day and docket of this decision. The amount is from the new rates the company filed to carry it out, an increase of 14.97%.","Indiana Utility Regulatory Commission order, Apr 21, 2021, on Cause 45214","https://www.in.gov/iurc/files/ord_37488GCA148_042121.pdf","order")
+D[-1].update(fsrc=dict(appr_rev=_cn))
+_sw=("Consumer counselor's testimony, Dec 2018",_ir+"eda48142-2709-e911-8269-1458d04e1b18"+_iq+"45117+IURC+PUBLIC+EXHIBIT+NO.+1+122118.pdf")
+pr("IN","Switzerland County Natural Gas","Switzerland County Natural Gas","Gas","Cause 45117","2019-04-17",0.083699,0.09462,None,9.9,None,67.47,"Fully litigated","The commission allowed slightly more than the company had asked for. The figures are from the state consumer counselor's schedules, which restate the commission's order. The equity share counts customer deposits and deferred taxes.","Indiana consumer counselor testimony, Feb 27, 2026, on the commission's order in Cause 45117",_ir+"16988cf8-f613-f111-8407-001dd80a623a"+_iq+"46335+OUCC+Public+Exhibit+No.+1+Testimony+of+OUCC+Witness+LaCresha+N.+Vaulx_02-27-2026.pdf","release")
+D[-1].update(req_rb=0.908098,appr_rb=0.908986,rb_basis="original cost",req_ror=7.42,appr_ror=7.19,appr_cod=4.28,eq_basis="counts customer deposits and deferred taxes",fsrc=dict(req_rev=_sw))
+LABELS = {}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
