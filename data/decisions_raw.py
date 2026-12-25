@@ -4027,5 +4027,23 @@ pr("LA","Southwest Louisiana Electric Membership Corporation (SLEMCO)","Member-o
 D[-1].update(filed="2023-12-28",fsrc=dict(req_rev=_sl,filed=("SLEMCO application, Dec 28, 2023",_lp+"t8g7BltTQ+Y%3D")))
 LABELS = {"Formula rates and annual adjusters": ["U-37196", "U-37211"]}
 
+# Batch 73: Louisiana 2025-2026: cooperatives, Delta North, Evangeline Gas (from commission minutes and bulletins).
+_lp="https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId="
+_co="Member-owned cooperative"
+_ma=("LPSC minutes, Apr 16, 2025","https://lpsc.louisiana.gov/docs/minutes/April-16-2025-Minutes.pdf","release")
+pr("LA","Jefferson Davis Electric Cooperative",_co,"Electric","U-37222","2025-04-16",7.192467,None,None,None,None,None,"Settled","The commission approved a joint settlement on rates, a formula rate plan and a storm rider. The minutes do not give the amount. The date is the commission vote.",*_ma)
+D[-1].update(filed="2024-05",fsrc=dict(req_rev=("Utility testimony, May 2024",_lp+"kuAn%2F0lNE7g%3D"),filed=("Utility testimony, May 2024",_lp+"kuAn%2F0lNE7g%3D")))
+pr("LA","Northeast Louisiana Power Cooperative",_co,"Electric","U-36992","2025-04-16",3.757404,None,None,None,None,None,"Settled","The commission accepted an uncontested settlement. The minutes do not give the amount. The date is the commission vote.",*_ma)
+D[-1].update(filed="2023-09-29",fsrc=dict(req_rev=("Utility application (U-36992)",_lp+"4GAQXPA+Ueg%3D"),filed=("Notice in docket U-36992, Oct 2023",_lp+"2CojUaN4nFg%3D")))
+pr("LA","Delta North Louisiana Gas","Delta Utilities","Gas","U-37741","2026-07-17",6.3,None,None,None,None,None,"Not stated","Yearly review under the rate stabilization plan. Rates were adjusted to earn the 9.95% midpoint ROE, which did not change. The bulletin does not give the amount. The amount asked is approximate.","LPSC bulletin, Jul 31, 2026",_lp+"rjXDxSNamMc%3D","release")
+_dn=("Delta North yearly filing, Oct 1, 2025",_lp+"g3KrIjibOow%3D")
+D[-1].update(filed="2025-10-01",fsrc=dict(req_rev=_dn,filed=_dn))
+pr("LA","Evangeline Gas","","Gas","U-37763","2026-07-09",0.421649,None,None,None,None,None,"Settled","The commission accepted an uncontested settlement that raised rates. Its bulletin does not give the amount.","LPSC bulletin, Jul 17, 2026",_lp+"8Er0Z6REL+g%3D","release")
+D[-1].update(fsrc=dict(req_rev=("Evangeline Gas testimony",_lp+"iTsN1GhctoM%3D")))
+_o26=("LPSC bulletin, Oct 23, 2026",_lp+"Fzot68OoV3k%3D","release")
+pr("LA","Claiborne Electric Cooperative",_co,"Electric","U-37859","2026-10-14",None,0.0,None,None,None,None,"Not stated","Yearly formula rate review for 2025. The commission recognized no change in rates.",*_o26)
+pr("LA","Washington-St. Tammany Electric Cooperative",_co,"Electric","U-37927","2026-10-12",None,0.0,None,None,None,None,"Not stated","Yearly formula rate review for 2025. No rate change was necessary.",*_o26)
+LABELS = {"Formula rates and annual adjusters": ["U-37222", "U-37741", "U-37859", "U-37927"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

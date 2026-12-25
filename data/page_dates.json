@@ -1,6 +1,6 @@
 {
 "https://docketanddollar.com/": [
-"8bfcbc3bb16c4507",
+"784f9b0814b944e9",
 "2026-12-25"
 ],
 "https://docketanddollar.com/allowed-roe/": [
@@ -8,19 +8,19 @@
 "2026-12-25"
 ],
 "https://docketanddollar.com/calendar/": [
-"3dc6f66e381938dc",
+"4b36b714248a3400",
 "2026-12-25"
 ],
 "https://docketanddollar.com/decisions/": [
-"5afacf65c2e1d0c2",
+"98c4f0e0a51a5a9b",
 "2026-12-25"
 ],
 "https://docketanddollar.com/methodology/": [
-"4772a146151b0661",
+"ee0d8474e2211e21",
 "2026-12-25"
 ],
 "https://docketanddollar.com/states/": [
-"2125de39e5dfc3b8",
+"10d04925e5ef5a04",
 "2026-12-25"
 ],
 "https://docketanddollar.com/states/alabama/": [
@@ -96,7 +96,7 @@
 "2026-12-25"
 ],
 "https://docketanddollar.com/states/louisiana/": [
-"5ce454806683e6c2",
+"36f94396b0680b60",
 "2026-12-25"
 ],
 "https://docketanddollar.com/states/maine/": [
@@ -228,11 +228,11 @@
 "2026-12-25"
 ],
 "https://docketanddollar.com/tools/": [
-"ea89f6be714bea19",
+"c3d1636a51e15289",
 "2026-12-25"
 ],
 "https://docketanddollar.com/utilities/": [
-"6be3c80b38f8d920",
+"4bf61a0126b86b8e",
 "2026-12-25"
 ],
 "https://docketanddollar.com/utilities/a-n-electric-cooperative/": [
@@ -476,8 +476,8 @@
 "2026-12-23"
 ],
 "https://docketanddollar.com/utilities/claiborne-electric-cooperative/": [
-"d57c2bac960e8203",
-"2026-12-23"
+"fece620c066b3d95",
+"2026-12-25"
 ],
 "https://docketanddollar.com/utilities/clark-energy-cooperative/": [
 "fa1da963ef7bdb3b",
@@ -578,6 +578,10 @@
 "https://docketanddollar.com/utilities/delta-natural-gas/": [
 "2b8a10ad6b4cd477",
 "2026-12-24"
+],
+"https://docketanddollar.com/utilities/delta-north-louisiana-gas/": [
+"d9a0f2592233bea9",
+"2026-12-23"
 ],
 "https://docketanddollar.com/utilities/delta-south-louisiana-gas/": [
 "c0bf8df35d24a641",
@@ -722,6 +726,10 @@
 "https://docketanddollar.com/utilities/epcor-gas-texas/": [
 "8d184eb97e296ce0",
 "2026-12-24"
+],
+"https://docketanddollar.com/utilities/evangeline-gas/": [
+"9a3023a0872b09b7",
+"2026-12-23"
 ],
 "https://docketanddollar.com/utilities/evergy-kansas-central/": [
 "d7158395e58bafed",
@@ -892,8 +900,8 @@
 "2026-12-23"
 ],
 "https://docketanddollar.com/utilities/jefferson-davis-electric-cooperative/": [
-"74297713130308e1",
-"2026-12-24"
+"900d2c6fc23e3d82",
+"2026-12-25"
 ],
 "https://docketanddollar.com/utilities/jersey-central-power-light/": [
 "0820282ab430697a",
@@ -1114,6 +1122,10 @@
 "https://docketanddollar.com/utilities/north-shore-gas/": [
 "4e1e6024d47903be",
 "2026-12-24"
+],
+"https://docketanddollar.com/utilities/northeast-louisiana-power-cooperative/": [
+"c906b659f6315210",
+"2026-12-23"
 ],
 "https://docketanddollar.com/utilities/northeast-ohio-natural-gas/": [
 "74b413a1e8642ab2",
@@ -1680,7 +1692,7 @@
 "2026-12-24"
 ],
 "https://docketanddollar.com/utilities/washington-st-tammany-electric-cooperative/": [
-"528fe69d892e2aa5",
+"b264386ae8c954f5",
 "2026-12-25"
 ],
 "https://docketanddollar.com/utilities/wellsboro-electric/": [
