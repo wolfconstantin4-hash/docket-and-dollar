@@ -460,6 +460,12 @@ CAL += [
       notes="About $11 a month more on average in delivery charges. The ROE allowed today is 9.35%.", src=_ut[0], url=_ut[1]),
 ]
 
+CAL += [
+ dict(state="KY", utility="Navitas KY NG", holding="Navitas Utility", service="Gas", docket="2025-00332", filed="2026-08-26", req_rev=0.575149, req_roe=None,
+      due_basis="commission deadline", due="2027-02-26", due_note="New rates can start on this day if the commission has not ruled",
+      notes="First filed in October 2025 and amended on Aug 26, 2026. Commission staff found a need for $697,660. Interim rates approved Dec 22, 2025, refundable.", src="Kentucky PSC order, Oct 21, 2026", url="https://psc.ky.gov/pscscf/2025%20Cases/2025-00332//20261021_PSC_ORDER.pdf"),
+]
+
 for _c in CAL:
     _k = _c["docket"] if _c["docket"] != "n/s" else "n/s|" + _c["utility"]
     _c.update(sched_checked="2026-12-22", events=[], sched_note="")

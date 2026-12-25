@@ -433,5 +433,12 @@
   "lo": 9.4,
   "hi": 9.8,
   "basis": "recent allowed ROE, US gas: 9.55% (last 5 decisions)"
+ },
+ "KY|Navitas KY NG|2025-00332": {
+  "made": "2026-12-25",
+  "pred": 9.75,
+  "lo": 9.36,
+  "hi": 9.9,
+  "basis": "recent allowed ROE, KY gas: 9.75% (last 5 decisions)"
  }
 }

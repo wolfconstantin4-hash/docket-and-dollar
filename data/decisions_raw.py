@@ -3742,5 +3742,28 @@ for _y,_dt,_f,_r,_g,_n,_l,_u,_x in(
 
 LABELS = {"Formula rates and annual adjusters": ["n/s (Atmos West Texas Cities %d rate review)"%y for y in (2019,2020,2023)]}
 
+# Batch 59: small Kentucky gas utilities 2017-2025 and two Oklahoma decisions, found by comparing commission case lists.
+_k="https://psc.ky.gov/pscscf/"
+_or="Set with an 88% operating ratio, as is usual for small Kentucky gas utilities, so there is no ROE. "
+def _kg(u,h,dk,dt,rq,ap,out,note,path,lab,**x):
+    pr("KY",u,h,"Gas",dk,dt,rq,ap,None,None,None,None,out,note,"Kentucky PSC order, "+lab,_k+path,"order")
+    D[-1].update(**x)
+_kg("Sentra Corporation","Sentra Corporation","2016-00384","2017-09-14",0.132191,0.067791,"Fully litigated",_or+"The increase is 87.3% of base-rate revenue for a utility with about 206 customers. Office rent and shared costs charged by a related company were refused for lack of proof.","2016%20Cases/2016-00384/20170914_PSC_ORDER.pdf","Sep 14, 2017",filed="2016-11-16")
+_kg("Sentra Corporation","Sentra Corporation","2020-00102","2021-02-12",0.181621,0.363205,"Fully litigated",_or+"The commission found an error in its staff's report that had understated what the utility needed. The increase comes in two steps: $155,178 for the first year, then the full amount.","2020%20Cases/2020-00102/20210212_PSC_ORDER.pdf","Feb 12, 2021",filed="2020-04")
+_kg("Martin Gas","Martin Gas","2016-00332","2017-04-06",0.266449,0.097748,"Fully litigated",_or+"The utility said it wanted $150,016, but the rates it proposed would have raised $266,449. The increase is 26.7% of base-rate revenue.","2016%20Cases/2016-00332/20170406_PSC_ORDER.pdf","Apr 6, 2017",filed="2016-10-10")
+_kg("CitiPower","CitiPower","2017-00160","2017-10-27",0.245085,0.134051,"Fully litigated",_or+"The commission refused an $84,000 management fee paid to a related company. On Nov 14, 2017 it added $8,161 a year for rate case costs it had left out by mistake; that is not in the amount shown.","2017%20Cases/2017-00160/20171027_PSC_ORDER.pdf","Oct 27, 2017",filed="2017-04-28")
+_kg("CitiPower","CitiPower","2019-00109","2020-03-25",0.355951,0.226372,"Fully litigated",_or+"The commission refused a $72,000 management fee paid to a related company. The ask was figured on revenue that included gas costs; the grant was not.","2019%20Cases/2019-00109//20200325_PSC_ORDER.pdf","Mar 25, 2020",filed="2019-05-31",bill=10.16,bill_note="2.97 Mcf a month: $31.31 to $41.48")
+_kg("Peoples Gas KY","Essential Utilities","2020-00346","2021-02-22",None,None,"Fully litigated","Approved with the transfer of the utility to its sister company, Delta Natural Gas. Rates moved to Delta's farm-tap rate, taking the average bill from $37.77 to $59.93 (59%). The order gives no yearly dollar total or ROE.","2020%20Cases/2020-00346//20210222_PSC_ORDER.pdf","Feb 22, 2021",filed="2020-10-27")
+_kg("B&H Gas","B&H Gas","2020-00364","2021-09-10",0.190984,None,"Fully litigated","First base rate change since 1992. The commission found a need for $148,975 more a year, but refused the proposed rates and set those of nearby Johnson County Gas instead, from the day the system passed to Navitas. It gives no yearly total for them.","2020%20Cases/2020-00364/20210910_PSC_ORDER.pdf","Sep 10, 2021",filed="2020-11-12")
+_kg("Navitas KY NG","Navitas Utility","2024-00252","2025-03-26",0.890177,0.0,"Fully litigated","The commission refused the new rates: customer numbers and gas sales did not match the utility's yearly report, and shared costs were not supported. The increase asked was 76.2%, phased in over four years.","2024%20Cases/2024-00252//20250326_PSC_ORDER.pdf","Mar 26, 2025",filed="2024-09-17")
+_a="https://oklahoma.gov/content/dam/ok/en/occ/documents/ajls/"
+_r22=("Oklahoma Corporation Commission annual report, fiscal year 2022",_a+"about/annual-reports/FY2022-annual-report.pdf")
+_m=_a+"jls-courts/court-clerk/meetings/minutes-commission-meetings/2022-archive-minutes/2022-"
+pr("OK","Arkansas Oklahoma Gas (Oklahoma)","Summit Utilities","Gas","PUD 202100081","2022-02-01",1.6,1.466334,None,None,None,None,"Not stated","Yearly rate review for 2020. The amount is the judge's recommendation, which left out half of short-term bonus pay ($296,015); the commission then approved the review. The report gives no ROE.",_r22[0],_r22[1],"release")
+D[-1].update(filed="2021-04-30",fsrc=dict(date=("Oklahoma Corporation Commission minutes, Feb 1, 2022",_m+"february/2022-02-01.pdf")))
+pr("OK","Empire District Electric (Liberty, Oklahoma)","Algonquin Power & Utilities","Electric","PUD 202100163","2022-12-29",6.21366,None,10.0,None,None,None,"Settled","The commission approved a settlement. Its report does not give the increase or the ROE.",_r22[0],_r22[1],"release")
+D[-1].update(filed="2022-02-28",fsrc=dict(date=("Oklahoma Corporation Commission minutes, Dec 29, 2022",_m+"december/2022-12-29.pdf")))
+LABELS = {"Formula rates and annual adjusters": ["PUD 202100081"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

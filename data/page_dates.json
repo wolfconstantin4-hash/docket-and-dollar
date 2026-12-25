@@ -1,22 +1,22 @@
 {
 "https://docketanddollar.com/": [
-"7c733a25b405102c",
+"68e39852d69a6fb3",
 "2026-12-25"
 ],
 "https://docketanddollar.com/calendar/": [
-"dbf89daeba7bde80",
+"9c0c4b36568c5158",
 "2026-12-25"
 ],
 "https://docketanddollar.com/decisions/": [
-"1f39d681c1f1d9f6",
+"ee4a825698e06179",
 "2026-12-25"
 ],
 "https://docketanddollar.com/methodology/": [
-"073dfbef8a0cebbb",
+"cae990cb6a43165a",
 "2026-12-25"
 ],
 "https://docketanddollar.com/states/": [
-"d4e11e1e019d07c3",
+"379529be83e44c35",
 "2026-12-25"
 ],
 "https://docketanddollar.com/states/alabama/": [
@@ -88,8 +88,8 @@
 "2026-12-23"
 ],
 "https://docketanddollar.com/states/kentucky/": [
-"2ed9e1966593e1e5",
-"2026-12-23"
+"d4337e4d0ccf5e22",
+"2026-12-25"
 ],
 "https://docketanddollar.com/states/louisiana/": [
 "44f8b690990f2ec5",
@@ -164,8 +164,8 @@
 "2026-12-23"
 ],
 "https://docketanddollar.com/states/oklahoma/": [
-"bddb24562ae7085f",
-"2026-12-23"
+"da8567ea19d9887e",
+"2026-12-25"
 ],
 "https://docketanddollar.com/states/oregon/": [
 "3065b224889b8278",
@@ -224,11 +224,11 @@
 "2026-12-25"
 ],
 "https://docketanddollar.com/tools/": [
-"651344ff8767baf6",
+"65c60f87f3b558f7",
 "2026-12-25"
 ],
 "https://docketanddollar.com/utilities/": [
-"402d523b06bcb25c",
+"ea495e3f6a5ab4f5",
 "2026-12-25"
 ],
 "https://docketanddollar.com/utilities/a-n-electric-cooperative/": [
@@ -283,6 +283,10 @@
 "6cae1a3c4054d2de",
 "2026-12-23"
 ],
+"https://docketanddollar.com/utilities/arkansas-oklahoma-gas/": [
+"55d4e07e341a851f",
+"2026-12-23"
+],
 "https://docketanddollar.com/utilities/ashley-chicot-electric-cooperative/": [
 "a7c3c603637c1dba",
 "2026-12-24"
@@ -308,8 +312,8 @@
 "2026-12-25"
 ],
 "https://docketanddollar.com/utilities/b-h-gas/": [
-"9fcdfc182b8dc395",
-"2026-12-24"
+"4b3cc6d3f6ecd0d0",
+"2026-12-25"
 ],
 "https://docketanddollar.com/utilities/baltimore-gas-and-electric/": [
 "2f90391b707a3d89",
@@ -452,8 +456,8 @@
 "2026-12-24"
 ],
 "https://docketanddollar.com/utilities/citipower/": [
-"75163b64fb59fcae",
-"2026-12-24"
+"7eb7b75218527e8f",
+"2026-12-25"
 ],
 "https://docketanddollar.com/utilities/citizens-electric-company-of-lewisburg/": [
 "4cb19ff12b9351ef",
@@ -652,8 +656,8 @@
 "2026-12-24"
 ],
 "https://docketanddollar.com/utilities/empire-district-electric/": [
-"ee1786895d7db56d",
-"2026-12-24"
+"65c963d49603711d",
+"2026-12-25"
 ],
 "https://docketanddollar.com/utilities/empire-district-gas/": [
 "879419c10f932211",
@@ -963,6 +967,10 @@
 "578b02655dde75fc",
 "2026-12-24"
 ],
+"https://docketanddollar.com/utilities/martin-gas/": [
+"ebc10d0a8f99478a",
+"2026-12-23"
+],
 "https://docketanddollar.com/utilities/massachusetts-electric/": [
 "81dd710884def4b7",
 "2026-12-25"
@@ -1040,8 +1048,8 @@
 "2026-12-24"
 ],
 "https://docketanddollar.com/utilities/navitas-ky-ng/": [
-"7450968f41de745d",
-"2026-12-24"
+"b944240a6a45d5ce",
+"2026-12-25"
 ],
 "https://docketanddollar.com/utilities/navopache-electric-cooperative/": [
 "4d4546993916e36f",
@@ -1195,6 +1203,10 @@
 "3913589fe643fa30",
 "2026-12-24"
 ],
+"https://docketanddollar.com/utilities/peoples-gas-ky/": [
+"3d57d700b2206fdb",
+"2026-12-23"
+],
 "https://docketanddollar.com/utilities/peoples-gas-light-coke/": [
 "935669715ec7d281",
 "2026-12-24"
@@ -1330,6 +1342,10 @@
 "https://docketanddollar.com/utilities/semco-energy-gas/": [
 "d12e20bdbb2b3b2e",
 "2026-12-24"
+],
+"https://docketanddollar.com/utilities/sentra-corporation/": [
+"79cc057a1a015e51",
+"2026-12-23"
 ],
 "https://docketanddollar.com/utilities/sharyland-utilities/": [
 "40b71ee41847953b",
