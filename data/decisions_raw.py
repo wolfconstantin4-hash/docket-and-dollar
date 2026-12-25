@@ -4017,5 +4017,15 @@ pr("IN","Crawfordsville Electric Light & Power","City of Crawfordsville","Electr
 D[-1].update(fsrc=dict(note=_go))
 LABELS = {}
 
+# Batch 72: Louisiana cooperatives, Dec 2024 (more rows to come from the commission's bulletins).
+_lp="https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/ViewFile?fileId="
+_b39=("LPSC bulletin, Dec 20, 2024",_lp+"dMnzFgSed70%3D","release")
+pr("LA","Washington-St. Tammany Electric Cooperative","Member-owned cooperative","Electric","U-37196","2024-12-10",None,2.253469,None,None,None,None,"Not stated","Yearly formula rate review for 2023.",*_b39)
+pr("LA","Dixie Electric Membership Corporation (DEMCO)","Member-owned cooperative","Electric","U-37211","2024-12-10",None,8.381769,None,None,None,None,"Not stated","Yearly formula rate review for 2023.",*_b39)
+_sl=("SLEMCO testimony, Dec 27, 2023",_lp+"+Tu9YRCytQM%3D")
+pr("LA","Southwest Louisiana Electric Membership Corporation (SLEMCO)","Member-owned cooperative","Electric","U-37087","2024-12-13",13.28,None,None,None,None,None,"Settled","The commission accepted an uncontested settlement that raised base rates. Its bulletin does not give the amount.",*_b39)
+D[-1].update(filed="2023-12-28",fsrc=dict(req_rev=_sl,filed=("SLEMCO application, Dec 28, 2023",_lp+"t8g7BltTQ+Y%3D")))
+LABELS = {"Formula rates and annual adjusters": ["U-37196", "U-37211"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
