@@ -2851,4 +2851,28 @@ UPD += [
 UPD += [
  dict(key=("WI","Gas","5-UR-111 (Wisconsin Gas)","2024-12-19"),utility="Wisconsin Gas",was={"appr_ror":None},set={"appr_ror":7.39},fsrc={}),
 ]
+# verify-22: 1 label cleared (PNM New Mexico 2018), 3 rows improved (PNM 2016, Rocky Mountain Power Wyoming 2021, Midwest Natural Gas Indiana 2017). Paste after verify-21.
+# DOCKET CHANGES: "n/s (PNM 2016 case)" -> "16-00276-UT"; "n/s (PNM 2015 case)" -> "15-00261-UT". Neither is used as a key in extras.py or summaries.
+# PNM 2018: the grant is now the commission's own figure, $57.9M before the 2017 federal tax cut; the company's $10.3M (after the tax cut) moves to the note.
+_nm = ("New Mexico PRC, decision of its hearing examiners in Case 22-00270-UT, Dec 2023, pages 42, 43, 256 and 288", "https://www.prc.nm.gov/wp-content/uploads/2023/12/prs10051295doc.pdf")
+_pn = ("PNM Resources quarterly report, 2020", "https://www.sec.gov/Archives/edgar/data/81023/000110842620000067/R20.htm")
+_wy = ("Wyoming PSC order in Docket 20000-633-ER-23, Jan 2, 2024, paragraph 58", "https://pscdocs.utah.gov/electric/24docs/2403501/336977UAEExhbt1.2WYPSCOrdr12-6-2024.pdf")
+_in = ("Indiana commission order in Cause 45888, Jan 10, 2024", "https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/6f5bbcf3-ccaf-ee11-a569-001dd80655bd/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file=ord_45888_011024.pdf")
+UPD += [
+ dict(key=("NM", "Electric", "n/s (PNM 2016 case)", "2018-01-10"), utility="Public Service Co. of New Mexico (PNM)",
+  set=dict(docket="16-00276-UT", src_type="order", src=_nm[0], url=_nm[1], appr_rev=57.9, appr_eq=49.61,
+   note="The $57.9M is before the 2017 federal tax cut; after it, the company puts the increase at $10.3M. The commission cut the settled $62.3M further. The company earns only a debt return on about $148M spent at the Four Corners coal plant."),
+  was=dict(docket="n/s (PNM 2016 case)", src_type="press", src=_pn[0], url=_pn[1], appr_rev=10.3, appr_eq=None,
+   note="The amount granted reflects the federal tax cut. The company earns only a debt return on about $148.1M spent at the Four Corners coal plant."),
+  fsrc=dict(req_roe=_pn, filed=_pn)),
+ dict(key=("NM", "Electric", "n/s (PNM 2015 case)", "2016-09-28"), utility="Public Service Co. of New Mexico (PNM)",
+  set=dict(docket="15-00261-UT", appr_eq=49.61), was=dict(docket="n/s (PNM 2015 case)", appr_eq=None),
+  fsrc=dict(docket=_nm, appr_eq=_nm, date=_nm)),
+ dict(key=("WY", "Electric", "20000-578-ER-20", "2021-07-15"), utility="Rocky Mountain Power (Wyoming)",
+  set=dict(appr_roe=9.5, note="The sources we could read do not clearly state the amount granted. The ROE is from the commission's order in the company's next case."),
+  was=dict(appr_roe=None, note="The sources we could read do not clearly state the amount granted or the ROE."),
+  fsrc=dict(appr_roe=_wy, note=_wy)),
+ dict(key=("IN", "Gas", "Cause 44880", "2017-08-16"), utility="Midwest Natural Gas (Indiana)",
+  set=dict(), was=dict(), fsrc=dict(date=_in, appr_roe=_in)),
+]
 # ---- new updates go above this line ----
