@@ -102,3 +102,59 @@ def sitemap(root_dir, docs, site, urls, updated, seed):
     json.dump(new, open(fn, "w"), indent=0, sort_keys=True)
     open(os.path.join(docs, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{u}</loc><lastmod>{new[u][1]}</lastmod></url>" for u in urls) + "</urlset>\n")
+
+def roe_page(html, docs, dec, make_nav, site, signup_url, ix, updated):
+    """Average allowed ROE by year, electric and gas, as a plain table."""
+    root = "../"
+    rows = [r for r in dec if r.get("appr_roe") is not None and r["service"] in ("Electric", "Gas")]
+    yrs = sorted({r["date"][:4] for r in rows}, reverse=True)
+    cur = updated[:4]
+    def cell(xs):
+        if not xs: return '<td class="n">–</td>'
+        return f'<td class="n"><b>{sum(xs)/len(xs):.2f}%</b><small>{len(xs)} decisions</small></td>'
+    trs, data = [], []
+    for y in yrs:
+        e = [r["appr_roe"] for r in rows if r["date"][:4] == y and r["service"] == "Electric"]
+        g = [r["appr_roe"] for r in rows if r["date"][:4] == y and r["service"] == "Gas"]
+        trs.append(f'<tr><td>{y}{" (so far)" if y == cur else ""}</td>{cell(e)}{cell(g)}{cell(e + g)}</tr>')
+        data.append((y, e, g))
+    y0, e0, g0 = data[0]
+    d = datetime.date.fromisoformat(updated)
+    lead = (f"In {y0}{' so far' if y0 == cur else ''}, US utility commissions allowed an average return on equity of "
+            + (f"{sum(e0)/len(e0):.2f}% in electric rate cases ({len(e0)} decisions)" if e0 else "")
+            + (" and " if e0 and g0 else "")
+            + (f"{sum(g0)/len(g0):.2f}% in gas rate cases ({len(g0)} decisions)" if g0 else "") + ".")
+    if len(data) > 1:
+        y1, e1, g1 = data[1]
+        if e0 and e1:
+            dif = sum(e0)/len(e0) - sum(e1)/len(e1)
+            lead += f" The electric average is {abs(dif):.2f} points {'higher' if dif > 0 else 'lower'} than in {y1}." if abs(dif) >= 0.005 else f" The electric average is the same as in {y1}."
+    press = sum(1 for r in rows if r.get("src_type") == "press")
+    body = f"""<p class="crumb"><a href="{root}decisions/{ix}">Decisions</a></p>
+<h1>Average allowed ROE by year</h1>
+<p class="sub">US electric and gas rate case decisions, {yrs[-1]} to {yrs[0]}. Last updated {d:%B} {d.day}, {d.year}.</p>
+<p>{lead}</p>
+<div class="scroll"><table class="roet"><thead><tr><th>Year</th><th class="n">Electric</th><th class="n">Gas</th><th class="n">All</th></tr></thead>
+<tbody>{"".join(trs)}</tbody></table></div>
+<p class="fn"><small>Average ROE is the simple average of the return on equity allowed in each decision that sets one, by the year of the decision. Decisions that state no ROE, such as many "black box" settlements and city-owned or member-owned utilities, are left out. {press} of the {len(rows):,} decisions counted rest on a source other than the commission's own documents, such as a company filing or news report, and are labeled as such in the <a href="{root}decisions/{ix}">Decisions table</a>. Figures change as we add decisions. <a href="{root}methodology/{ix}">How the data is built</a> · <a href="{root}downloads/us-rate-case-decisions.csv">Download every decision (CSV)</a></small></p>
+<h2>More on allowed returns</h2>
+<ul><li><a href="{root}decisions/{ix}#roe">Allowed ROE over time, by quarter, with the gap to the 10-year Treasury</a></li>
+<li><a href="{root}states/{ix}#scorecards">Average allowed ROE by state, on a map</a></li>
+<li><a href="{root}tools/{ix}#exhibit">Build a peer table of allowed ROEs</a></li></ul>"""
+    title = f"Average allowed ROE by year: US electric and gas rate cases | Docket & Dollar"
+    desc = (f"Average return on equity allowed in US electric and gas rate cases each year from {yrs[-1]} to {yrs[0]}, with the number of decisions. "
+            + (f"{y0}: electric {sum(e0)/len(e0):.2f}%" if e0 else "") + (f", gas {sum(g0)/len(g0):.2f}%." if g0 else "."))
+    canon = site + "allowed-roe/"
+    org = {"@type": "Organization", "name": "Docket & Dollar", "url": site, "logo": site + "assets/icon-192.png"}
+    ld = seo_meta._ld({"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docket & Dollar", "item": site},
+                                                                       {"@type": "ListItem", "position": 2, "name": "Decisions", "item": site + "decisions/"},
+                                                                       {"@type": "ListItem", "position": 3, "name": "Average allowed ROE by year", "item": canon}]},
+                      {"@type": "Dataset", "name": "Average allowed ROE by year, US electric and gas rate cases", "description": desc, "url": canon,
+                       "isAccessibleForFree": True, "license": site + "#data-terms", "creator": org, "publisher": org, "dateModified": updated,
+                       "spatialCoverage": "United States", "temporalCoverage": f"{yrs[-1]}/{yrs[0]}",
+                       "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": site + "downloads/us-rate-case-decisions.csv"}]})
+    out = seo_pages._shell(html, title, desc, canon, make_nav(root, "decisions"), root + ix, body, signup_url, root, ix, ld=ld)
+    out = out.replace("</style>\n</head>", ".seo .roet{max-width:760px}.seo .roet td,.seo .roet th{padding:10px 12px}.seo .roet td b{font-size:18px}.seo .roet td:first-child{white-space:nowrap}.seo .fn{margin-top:10px;color:var(--mute)}</style>\n</head>", 1)
+    dd = os.path.join(docs, "allowed-roe"); os.makedirs(dd, exist_ok=True)
+    open(os.path.join(dd, "index.html"), "w", encoding="utf-8").write(out)
+    return [canon]

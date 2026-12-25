@@ -301,6 +301,7 @@ open(os.path.join(docs, "CNAME"), "w").write(urlparse(SITE_URL).netloc + "\n")
 open(os.path.join(docs, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n")
 import site_extras
 pages_out += site_extras.methodology(html, docs, dec, CAL, coms, make_nav, SITE_URL, SIGNUP_PAGE_URL, IX, UPDATED)
+pages_out += site_extras.roe_page(html, docs, dec, make_nav, SITE_URL, SIGNUP_PAGE_URL, IX, UPDATED)
 site_extras.llms(docs, SITE_URL, dec, CAL, UPDATED)
 # First sitemap date for a page not seen before: the newest decision or filing it shows, but not before launch (Dec 23, 2026).
 def _seed(u):
