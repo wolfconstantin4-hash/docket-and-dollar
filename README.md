@@ -26,3 +26,7 @@ DNS at Namecheap (Domain List > Manage > Advanced DNS). Remove only the @ URL re
 | CNAME | www | wolfconstantin4-hash.github.io. |
 
 Then in the repo: Settings > Pages > Source "Deploy from a branch", main, /docs. Custom domain "docketanddollar.com", and tick "Enforce HTTPS" once the certificate is issued (can take up to an hour). Optionally verify the domain under GitHub account Settings > Pages to stop anyone else claiming it.
+
+## IndexNow
+
+`.github/workflows/indexnow.yml` runs `scripts/indexnow.py` after each push that changes `data/page_dates.json`, and reports the changed pages to Bing and other IndexNow search engines. The key is the 32-character `.txt` file in `docs/`: do not delete it. To report every page, use Actions > Tell Bing about changed pages > Run workflow.
