@@ -3996,5 +3996,26 @@ pr("FL",_u,_h,"Electric","20250134-EI","2026-03-18",53.0,53.0,None,None,None,Non
 D[-1].update(filed="2025-11-06",appr_rb=573.2,fsrc=dict(date=_ty,note=_ty))
 LABELS = {}
 
+# Batch 71: Oklahoma: Public Service Co. of Oklahoma 2018, Empire District Electric 2019. Indiana: NIPSCO electric 2016, Crawfordsville 2016.
+_ar="https://oklahoma.gov/content/dam/ok/en/occ/documents/ajls/about/annual-reports/FY%d-annual-report.pdf"
+_f=("Public Utilities Fortnightly, on the commission's order","http://spark.fortnightly.com/regulatory-decisions/oklahoma-recognizes-post-test-year-payments-spp")
+pr("OK","Public Service Co. of Oklahoma","American Electric Power","Electric","PUD 201700151","2018-01-31",156.0,76.6,10.0,9.3,None,None,"Fully litigated","The commission raised the ROE to 9.3% from the 9.0% its judge had recommended. The commission's annual report gives the increase as nearly $76.6 million and dates the order Feb 28, 2018; the trade press report on Order No. 672864 dates it Jan 31, 2018.","Oklahoma Corporation Commission annual report, fiscal 2018",_ar%2018,"release")
+D[-1].update(filed="2017-06-30",fsrc=dict(date=_f,req_roe=_f,appr_roe=_f,note=_f))
+_t=("Liberty-Empire Oklahoma tariff sheet 9","https://central.libertyutilities.com/uploads/OK_9_LS%2001-2024.pdf")
+pr("OK","Empire District Electric (Liberty, Oklahoma)","Algonquin Power & Utilities","Electric","PUD 201800133","2019-10-09",2.3,None,10.2,None,None,None,"Settled","The commission adopted a settlement reached by all parties. The date is the day the new rates began under Order No. 703403. The commission's report does not restate the amount granted.","Oklahoma Corporation Commission annual report, fiscal 2019",_ar%2019,"release")
+D[-1].update(filed="2019-03-29",fsrc=dict(date=_t))
+_iu="https://iurc.portal.in.gov/_entity/sharepointdocumentlocation/"
+_it="/bb9c6bba-fd52-45ad-8e64-a444aef13c39?file="
+_se=("NIPSCO settlement testimony, Mar 4, 2016","http://www.indianadg.net/wp-content/uploads/2015/10/44688-NIPSCO-Settlement-Testimony-by-Frank-Shambo_2016-03-04.pdf")
+_fs=("Indiana consumer counselor fact sheet, Dec 14, 2015","https://www.in.gov/oucc/files/NIPSCO_PFH_FS_12-14-15.pdf")
+_ca=("Indiana Court of Appeals opinion, Apr 19, 2017",_iu+"d35a3499-0126-e711-8102-1458d04e2f50"+_it+"2017-04-19+COA+order+re+CAC+v+NIPSCO+44688.pdf")
+pr("IN","NIPSCO","NiSource","Electric","Cause 44688","2016-07-18",126.6,72.5,None,9.975,None,47.42,"Settled","The commission approved the settlement without changes. The state consumer counselor puts the cut to the original request at $54 million. The figures are from the settlement; investor money alone gives an equity share of 58.44%. New rates began Sep 29, 2016.","Indiana Utility Regulatory Commission order, Dec 4, 2019 (Cause 45159)",_iu+"ac4c36e7-ae16-ea11-a997-001dd800b582"+_it+"45159%20ORDER%2020191204101716836.pdf","order")
+D[-1].update(filed="2015-10-01",appr_ror=6.74,appr_rb=3221.417882,eq_basis="share of all capital",rb_basis="original cost",
+ fsrc=dict(req_rev=_fs,appr_rev=_se,appr_roe=_se,appr_eq=_se,appr_ror=_se,appr_rb=_se,outcome=_ca,note=_ca))
+_go=("Utility testimony, Sep 9, 2020 (Cause 45420)",_iu+"2932d11d-58a5-ec11-b3fe-001dd80227e3"+_it+"45420+PETITIONER+EXHIBIT+NO+1+021621.pdf")
+pr("IN","Crawfordsville Electric Light & Power","City of Crawfordsville","Electric","Cause 44684","2016-04-13",None,None,None,None,None,None,"Settled","City-owned utility, so no ROE is set. The increase was 10.77%, against 11.77% asked; the papers do not give it in dollars. An error in the rate design later left the utility short of the approved revenue.","Indiana consumer counselor testimony, Dec 23, 2020 (Cause 45420)",_iu+"021904b7-58a5-ec11-b3fe-001dd80227e3"+_it+"45420+PUBLIC+EXHIBIT+NO+3+021621.pdf","release")
+D[-1].update(fsrc=dict(note=_go))
+LABELS = {}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
