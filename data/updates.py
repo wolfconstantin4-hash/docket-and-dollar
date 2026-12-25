@@ -2744,4 +2744,38 @@ UPD += [
   was=dict(docket="n/s (Nevada Power 2017 case)", note="ROE cut from 9.8%. The order lowered what the company collects through usage charges by $30M; earnings above a set level are shared with customers."),
   fsrc=dict(docket=_nv, appr_rev=_nv, date=_nv, note=_nv)),
 ]
+# verify-19: 2 labels cleared (SPS New Mexico 2018, Entergy Mississippi 2022), 3 rows get their docket number (labels kept). Paste after verify-18.
+# DOCKETS CHANGE on 4 rows: SPS NM 2017 case, SPS NM 2019 case, Atmos Colorado 2022 case, Black Hills Colorado gas 2023 case.
+_a18 = ("New Mexico PRC annual report, fiscal 2018, page 13", "https://www.prc.nm.gov/wp-content/uploads/2023/06/2018_PRC-AnnualReport.pdf")
+_a19 = ("New Mexico PRC annual report, 2019", "https://www.prc.nm.gov/wp-content/uploads/2023/06/2019_PRC_Annual_Report.pdf")
+_xq = ("Xcel Energy earnings release, third quarter 2018", "https://www.sec.gov/Archives/edgar/data/0000072903/000007290318000053/xcelearningsreleaseq32018.htm")
+_ms = ("Mississippi PSC commissioner newsletter, July 13, 2022", "https://www.psc.ms.gov/sites/default/files/2022-07/FromtheDeskOfBB_HighlightsJuly12Docket.pdf")
+_mu = ("Mississippi Public Utilities Staff report, 2022", "https://www.psc.ms.gov/sites/default/files/MPUS%202022%20Annual%20Report.pdf")
+_mc = ("Mississippi Supreme Court opinion, 2022-UR-00803-SCT", "https://caselaw.findlaw.com/court/ms-supreme-court/116588306.html")
+_uc = ("Colorado Office of the Utility Consumer Advocate report, FY 2024", "https://dora.colorado.gov/sites/dora/files/documents/FY2024-UCA-SMART-Act-Report.pdf")
+_ts = ("Filing in Texas PUC docket 52485, citing the case", "https://interchange.puc.texas.gov/Documents/52485_175_1204242.PDF")
+_n = "The company lowered its request to $27M during the case and appealed the order. "
+UPD += [
+ dict(key=("NM", "Electric", "n/s (SPS New Mexico 2017 case)", "2018-09-05"), utility="Southwestern Public Service (New Mexico)",
+  set=dict(docket="17-00255-UT", req_rev=42.5, appr_rev=8.1, filed="2017-10-27", src_type="release", src=_a18[0], url=_a18[1],
+   note=_n + "In a 2019 settlement of the appeals, the commission changed its order to a 9.56% ROE and 53.97% equity. During the case the company also asked for 58% equity."),
+  was=dict(docket="n/s (SPS New Mexico 2017 case)", req_rev=43.0, appr_rev=8.0, filed="2017-10", src_type="press", src=_xq[0], url=_xq[1],
+   note=_n + "In February 2019 it agreed with the commission to seek a revised order at a 9.56% ROE and 53.97% equity."),
+  fsrc=dict(docket=_a19, date=_a18, filed=_a18, req_rev=_a18, req_roe=_a18, appr_rev=_a18, appr_roe=_a18, appr_eq=_a18, note=_a19, req_eq=_xq, req_rb=_xq, rb_basis=_xq)),
+ dict(key=("MS", "Electric", "2018-UN-205 (2022 plan)", "2022-07-12"), utility="Entergy Mississippi",
+  set=dict(outcome="Settled", src_type="release", src=_ms[0], url=_ms[1],
+   note="Yearly formula plan. The commission approved $83M in total, which also covers $34.1M for 2021. A 4% limit cut the first figure of about $70M. The state supreme court upheld the order in September 2024."),
+  was=dict(outcome="Not stated", src_type="press", src=_mc[0], url=_mc[1],
+   note="Yearly formula plan. A 4% limit cut the first figure of about $70M. The state supreme court upheld the order in September 2024."),
+  fsrc=dict(date=_ms, outcome=_ms, appr_rev=_mu, filed=_mc, note=_mc)),
+ # label kept, docket numbers added
+ dict(key=("NM", "Electric", "n/s (SPS New Mexico 2019 case)", "2020-05-20"), utility="Southwestern Public Service (New Mexico)",
+  set=dict(docket="19-00170-UT"), was=dict(docket="n/s (SPS New Mexico 2019 case)"), fsrc=dict(docket=_ts)),
+ dict(key=("CO", "Gas", "n/s (Atmos Colorado 2022 case)", "2023-05-14"), utility="Atmos Energy (Colorado)",
+  set=dict(docket="22AL-0348G", note="The company asked for $8.65M. The amount granted is the company's figure for added yearly operating income. The company gives ranges only: ROE 9.3% to 9.6%, equity share 55% to 58%. Date is when new rates began."),
+  was=dict(docket="n/s (Atmos Colorado 2022 case)", note="The amount granted is the company's figure for added yearly operating income. The company gives ranges only: ROE 9.3% to 9.6%, equity share 55% to 58%. Date is when new rates began."),
+  fsrc=dict(docket=_uc, note=_uc)),
+ dict(key=("CO", "Gas", "n/s (Black Hills Colorado gas 2023 case)", "2024-02-13"), utility="Black Hills Energy (Colorado gas)",
+  set=dict(docket="23AL-0231G"), was=dict(docket="n/s (Black Hills Colorado gas 2023 case)"), fsrc=dict(docket=_uc)),
+]
 # ---- new updates go above this line ----
