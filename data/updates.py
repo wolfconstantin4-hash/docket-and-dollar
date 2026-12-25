@@ -2778,4 +2778,32 @@ UPD += [
  dict(key=("CO", "Gas", "n/s (Black Hills Colorado gas 2023 case)", "2024-02-13"), utility="Black Hills Energy (Colorado gas)",
   set=dict(docket="23AL-0231G"), was=dict(docket="n/s (Black Hills Colorado gas 2023 case)"), fsrc=dict(docket=_uc)),
 ]
+# verify-20: 3 labels cleared (Atmos Mid-Tex city rate reviews 2022, 2024, 2025). Paste after verify-19. No docket changes.
+# In these reviews the cities are the regulator, so a city's ordinance is the order (as on the 2026 row). The review tariff on file with the Railroad Commission fixes the 9.8% ROE.
+# 2022: the grant is CORRECTED from $81.4M (the company's added operating income) to $115M (system-wide increase in base rates, as on the 2024 to 2026 rows).
+_t = ("Rate Review Mechanism tariff on file with the Railroad Commission of Texas, page 50", "https://www.rrc.texas.gov/media/gastariffs/gftr0049b_6776.pdf")
+_s24 = ("City of Seymour, Texas, Ordinance 2024-11, Aug 22, 2024", "https://cityofseymour.org/?p=9258")
+_s22 = ("City of Seymour, Texas, Resolution 1533, Sep 15, 2022", "https://cityofseymour.org/?p=8398")
+_b25 = ("City of Bellmead, Texas, Ordinance 2025-009", "https://bellmeadtx.gov/DocumentCenter/View/2022/Ordinance-2025-009---Atmos-Steering")
+_q22 = ("Texas city council presentation on the settlement, 2022", "https://mccmeetingspublic.blob.core.usgovcloudapi.net/burlesontx-meet-222cec07cc4d42cbabd0b3ddfac13086/ITEM-Attachment-001-4bcd00f26caf4a76a9bf6b727b5b2f0c.pdf")
+_a25 = ("Atmos Energy 2025 annual report", "https://s201.q4cdn.com/158157484/files/doc_financials/2025/ar/2025-Annual-Report.pdf")
+_a23 = ("Atmos Energy 2023 annual report (10-K)", "https://atmosenergy.com/static/142f792d07021286793599a2372f39e4/Atmos%20Energy%2010-K%202023.pdf")
+_hu = ("City of Hurst, Texas, Resolution 1867 and staff report, Sept 2024", "https://hursttx.gov/home/showpublisheddocument/13214/638614658527630000")
+_sum = " The tariff the cities adopted fixes the ROE at 9.8% and caps equity at 58%. Figures are system-wide. Date is when the new rates began."
+_n25 = "Yearly rate review settled with a group of cities rather than decided by the state. Figures are system-wide. Date is when the new rates began."
+_new = "Yearly rate review settled with a group of cities rather than decided by the state; each city passes its own ordinance." + _sum
+UPD += [
+ dict(key=("TX", "Gas", "n/s (Atmos Cities 2025 rate review)", "2025-10-01"), utility="Atmos Energy (Mid-Tex)",
+  set=dict(src_type="order", src=_b25[0], note=_new), was=dict(src_type="press", src="City of Bellmead ordinance, 2025", note=_n25),
+  fsrc=dict(appr_roe=_t, note=_t)),
+ dict(key=("TX", "Gas", "n/s (Atmos Cities 2024 rate review)", "2024-10-01"), utility="Atmos Energy (Mid-Tex)",
+  set=dict(src_type="order", src=_s24[0], url=_s24[1], outcome="Settled", note=_new),
+  was=dict(src_type="press", src=_a25[0], url=_a25[1], outcome="Not stated", note=_n25),
+  fsrc=dict(appr_rev=_s24, date=_s24, appr_roe=_t, note=_t, appr_eq=_a25, appr_rb=_a25)),
+ dict(key=("TX", "Gas", "n/s (Atmos Cities 2022 rate review)", "2022-10-01"), utility="Atmos Energy (Mid-Tex)",
+  set=dict(src_type="order", src=_s22[0], url=_s22[1], outcome="Settled", req_rev=141.3, appr_rev=115.0, bill=4.60, bill_note="average home, +6.7%", filed="2022-04-01", note=_new),
+  was=dict(src_type="press", src=_a23[0], url=_a23[1], outcome="Not stated", appr_rev=81.402,
+   note="Yearly rate review agreed with a group of cities, not decided by the state. The amount granted is the company's figure for added yearly operating income. Date is when new rates began."),
+  fsrc=dict(req_rev=_q22, bill=_q22, filed=_q22, appr_roe=_t, note=_t, appr_eq=_a23, appr_rb=_a23, appr_ror=_a23)),
+]
 # ---- new updates go above this line ----
