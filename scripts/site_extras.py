@@ -67,6 +67,7 @@ def llms(docs, site, dec, cal, updated):
 
 ## Main pages
 - [Decisions]({site}decisions/): every decision in one table, with ROE charts
+- [Average allowed ROE by year]({site}allowed-roe/): electric and gas, one row per year
 - [Rate case calendar]({site}calendar/): pending cases, expected decision dates and predicted ROE
 - [States]({site}states/): scorecards, how commissions compare and commissioners
 - [Utilities]({site}utilities/): each utility's rate case history

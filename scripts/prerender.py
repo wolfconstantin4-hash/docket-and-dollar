@@ -27,6 +27,15 @@ def _set(out, el_id, inner, tag=None):
     assert m, ("prerender: element not found", el_id)
     return out[:m.start(3)] + inner + out[m.end(3):]
 
+def latest_roe(dec):
+    """Newest year with at least 10 decisions that set an ROE: (year, average, is it the current year)."""
+    from settings import UPDATED
+    by = {}
+    for r in dec:
+        if r.get("appr_roe") is not None and r["service"] in ("Electric", "Gas"): by.setdefault(r["date"][:4], []).append(r["appr_roe"])
+    y = max(k for k, v in by.items() if len(v) >= 10)
+    return y, sum(by[y]) / len(by[y]), y == UPDATED[:4]
+
 def home(out, dec, cal, root):
     sh = [r["share"] for r in dec if r.get("share") is not None]
     ro = [r["appr_roe"] for r in dec if r.get("appr_roe") is not None]
@@ -36,7 +45,11 @@ def home(out, dec, cal, root):
     out = _set(out, "k3", str(len(dec)))
     out = _set(out, "k3s", "decisions in " + _states(dec))
     out = _set(out, "k4", str(len(cal)))
-    out = _set(out, "hline", f"Free US electric and gas rate case data: <b>{len(dec):,} decisions</b> in {_states(dec)} and <b>{len(cal)} pending cases</b>, each figure linked to its source.")
+    first = min(r["date"] for r in dec)[:4]
+    yr, avg, cur = latest_roe(dec)
+    out = _set(out, "hline", f"See what utilities asked for, and what they got: <b>{len(dec):,} electric and gas decisions</b> since {first} and <b>{len(cal)} pending cases</b>, in {_states(dec)}. "
+               f"The average allowed ROE in {yr}{' so far' if cur else ''} is <b>{avg:.2f}%</b>. Each figure links to its source.")
+    out = _set(out, "k2s", f"average allowed ROE, {first} to {max(r['date'] for r in dec)[:4]} ({avg:.2f}% in {yr}{' so far' if cur else ''})")
     nx = sorted([c for c in cal if c.get("due")], key=lambda c: c["due"])[:5]
     out = _set(out, "hnext", "".join(
         f'<li><b><a href="{root}calendar/">{E(c["utility"])}</a></b><small>{E(c["state"])} · {E(c["service"])} · decision expected {_fd(c["due"])}'

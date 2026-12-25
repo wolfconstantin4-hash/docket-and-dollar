@@ -105,7 +105,7 @@ def _brief(rows, name, pc):
         first = min(r["date"] for r in rows)[:4]
         t = f"Across the {len(rows)} {nm} decisions we track since {first}"
         bits = []
-        if len(roes) > 1: bits.append(f"the allowed ROE averaged {_p(_avg(roes))}, ranging from {_p(min(roes))} to {_p(max(roes))}")
+        if len(roes) > 1: bits.append(f"the allowed ROE was {_p(roes[0])} each time one was set" if _p(min(roes)) == _p(max(roes)) else f"the allowed ROE averaged {_p(_avg(roes))}, ranging from {_p(min(roes))} to {_p(max(roes))}")
         elif len(roes) == 1: bits.append(f"one set an ROE, at {_p(roes[0])}")
         if len(shs) > 1 and _med(shs) >= 0: bits.append(f"the median share of the requested increase granted was {round(_med(shs))}%")
         st = sum(1 for r in rows if r["outcome"] in ("Settled", "Partly settled"))
@@ -127,6 +127,30 @@ def _brief(rows, name, pc):
         li = ("<h3>What the latest decision covered</h3><ul>" + "".join(f"<li>{E(i)}</li>" for i in iss) + "</ul>"
               + f'<p><small>Written by Docket &amp; Dollar from the <a href="{E(src[1] if src else last["url"])}" rel="noopener">{E(src[0]) if src else "cited source"}</a>.</small></p>')
     return '<h2>In brief</h2><p>' + " ".join(out) + "</p>" + li
+
+def _state_brief(rows, st, pc):
+    """A short plain-English summary of a state's record, from the figures shown on the page."""
+    if not rows: return ""
+    rows = sorted(rows, key=lambda r: r["date"], reverse=True); last = rows[0]; first = min(r["date"] for r in rows)[:4]
+    out = [f"We track {_pl(len(rows), 'electric and gas rate case decision')} in {'the ' if st == 'District of Columbia' else ''}{E(st)} since {first}."]
+    roes = [r["appr_roe"] for r in rows if r["appr_roe"] is not None]
+    if len(roes) == 1: out.append(f"One of them set a return on equity (ROE), at {_p(roes[0])}.")
+    elif roes:
+        by = [(n, [r["appr_roe"] for r in rows if r["service"] == s and r["appr_roe"] is not None]) for s, n in (("Electric", "electric"), ("Gas", "gas"))]
+        parts = [f"{_p(_avg(v))} in {n} cases ({_pl(len(v), 'decision')})" for n, v in by if v]
+        out.append(f"The average allowed return on equity (ROE) is {_p(_avg(roes))}" + (f": {' and '.join(parts)}" if len(parts) == 2 else f", from {_pl(len(roes), 'decision')} that set one") + ".")
+    shs = [r["share"] for r in rows if r.get("share") is not None]
+    if len(shs) > 1 and _med(shs) >= 0: out.append(f"Utilities were granted a median {round(_med(shs))}% of the increase they asked for.")
+    a, g = last["req_rev"], last["appr_rev"]; s = f"The most recent decision came on {_d(last['date'])}: {E(re.sub(r'\s*\(.*?\)', '', last['utility']).strip())} ({last['service'].lower()})"
+    if g is None: s += "; the source does not state the amount granted"
+    elif g == 0: s += " got no change in revenue"
+    elif g < 0: s += f" had its revenue cut by {_bm(abs(g))} a year"
+    else: s += f" was granted {_bm(g)} a year" + (f" of the {_bm(a)} it asked for" if a is not None and a > 0 else "")
+    if last["appr_roe"] is not None: s += f", with an allowed ROE of {_p(last['appr_roe'])}"
+    if last.get("src_type") == "press": s += ". This rests on " + ("an " if (last.get("src_kind") or "non")[0] in "aeiou" else "a ") + E(last.get("src_kind") or "non-commission source") + " and is not yet confirmed by the commission's order"
+    out.append(s + ".")
+    if pc: out.append(f"{_pl(len(pc), 'rate case')} {'is' if len(pc) == 1 else 'are'} pending.")
+    return "<h2>In brief</h2><p>" + " ".join(out) + "</p>"
 
 def _seat(p):
     if p["name"] == "Vacant": return "Seat vacant"
@@ -150,8 +174,8 @@ def build(html, docs, dec, cal, coms, make_nav, site_url, signup_url, ix):
         figs, roe = _figs(rows); last = rows[0]
         lastt = (f'Latest decision: {_d(last["date"])}, {last["service"].lower()}, {last["_sn"]}'
                  + (f', allowed ROE {_p(last["appr_roe"])}' if last["appr_roe"] is not None else "")
-                 + (f', {_dm(last["appr_rev"])} granted' if last["appr_rev"] is not None else "")
-                 + (f' of {_dm(last["req_rev"])} asked' if last["appr_rev"] is not None and last["req_rev"] is not None else "") + ".")
+                 + ("" if last["appr_rev"] is None else ", no change in revenue" if last["appr_rev"] == 0 else f', {_bm(last["appr_rev"])} granted')
+                 + (f' of {_bm(last["req_rev"])} asked' if last["appr_rev"] and last["req_rev"] is not None else "") + ".")
         title = f"{name} rate cases: allowed ROE and decisions | Docket & Dollar"
         desc = (f"{name} rate case history: {len(rows)} decision{'s' if len(rows) > 1 else ''} since {first}"
                 + (f", average allowed ROE {_p(roe)}" if roe is not None else "") + f". {lastt} Free, with links to each order.")
@@ -175,7 +199,7 @@ def build(html, docs, dec, cal, coms, make_nav, site_url, signup_url, ix):
         ppl = "".join(f'<tr><td>{E(p["name"])}{" (chair)" if p["chair"] else ""}</td><td>{E(_seat(p))}</td><td>{E(("Term ends " + _d(p["end"])) if p.get("end") and re.match(r"^\d{4}-\d{2}-\d{2}$", p["end"]) else (("Term ends " + _ym(p["end"]) + (" (est.)" if p.get("end_est") else "")) if p.get("end") else "–"))}</td></tr>' for p in c["people"])
         body = (f'<p class="crumb"><a href="{root}states/{ix}">States</a></p><h1>{E(st)} utility rate cases</h1>'
                 f'<p class="sub">{E(c["name"])} · {E(c["sel"])} · {c["seats"]} seats · <a href="{E(c["web"])}" rel="noopener">commission website</a></p>'
-                + (figs + f'<h2>Rate case decisions</h2>{_dec_table(rows, root, ix, show_state=False)}' if rows else "<p>No decisions in our database yet for this state.</p>")
+                + (figs + _state_brief(rows, st, [k for k in cal if k["state"] == code]) + f'<h2>Rate case decisions</h2>{_dec_table(rows, root, ix, show_state=False)}' if rows else "<p>No decisions in our database yet for this state.</p>")
                 + _pend([k for k in cal if k["state"] == code], root, ix)
                 + (f'<h2>Utilities</h2><ul class="cols">{"".join(f"<li><a href=\"{root}utilities/{k}/{ix}\">{E(n)}</a></li>" for n, k in ut)}</ul>' if ut else "")
                 + f'<h2>Commissioners</h2><div class="scroll"><table class="stack"><thead><tr><th>Commissioner</th><th>How they got the seat</th><th>Term</th></tr></thead><tbody>{ppl}</tbody></table></div>'

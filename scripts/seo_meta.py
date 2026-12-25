@@ -36,7 +36,7 @@ def page(html, slug, title, desc, canon, site):
         ld = _ld(*items)
         a = f"<h2>{HEAD[slug]}</h2>"
         assert html.count(a) == 1, ("h1 heading not found", slug)
-        html = re.sub(r"<h1>(See what utilities asked for[^<]*)</h1>", r"<p>\1</p>", html, count=1)
+        html = re.sub(r"<h1>(Free US utility rate case data[^<]*)</h1>", r"<p>\1</p>", html, count=1)
         html = html.replace(a, f'<h1 class="ph">{HEAD[slug]}</h1>')
     return html.replace("__LD__", ld)
 
@@ -55,3 +55,15 @@ def move_data(out, docs, root):
     open(os.path.join(docs, "assets", "data.js"), "w", encoding="utf-8").write(js)
     v = hashlib.sha256(js.encode()).hexdigest()[:10]   # new address whenever the data changes, so nobody sees an old copy
     return out[:i] + f'<script src="{root}assets/data.js?v={v}">' + out[j:]
+
+def park_hidden(out, slug):
+    """Every main page is built from one template. The sections that belong to other pages are parked as inert
+    script text, so crawlers read only this page's content; a one-line script puts them back in place for the page's tools."""
+    def park(m):
+        if set(m.group(1).split()) & {slug, "all"}: return m.group(0)
+        assert "<script" not in m.group(0), ("script inside a parked section", m.group(0)[:80])
+        return '<script type="text/html" class="px">' + m.group(0) + "</script>"
+    out, n = re.subn(r'<section\b[^>]*\bdata-pg="([^"]*)"[^>]*>.*?</section>', park, out, flags=re.S)
+    assert n > 10, ("park_hidden: sections not found", slug, n)
+    i = re.search(r"<script>\s*\{\s*const DEC=", out).start()
+    return out[:i] + "<script>document.querySelectorAll('script.px').forEach(s=>{s.outerHTML=s.textContent})</script>\n" + out[i:]

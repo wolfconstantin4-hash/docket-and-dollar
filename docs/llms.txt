@@ -6,6 +6,7 @@
 
 ## Main pages
 - [Decisions](https://docketanddollar.com/decisions/): every decision in one table, with ROE charts
+- [Average allowed ROE by year](https://docketanddollar.com/allowed-roe/): electric and gas, one row per year
 - [Rate case calendar](https://docketanddollar.com/calendar/): pending cases, expected decision dates and predicted ROE
 - [States](https://docketanddollar.com/states/): scorecards, how commissions compare and commissioners
 - [Utilities](https://docketanddollar.com/utilities/): each utility's rate case history

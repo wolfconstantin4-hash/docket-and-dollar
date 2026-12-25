@@ -280,6 +280,7 @@ for slug, label, title, desc in PAGES:
     d_ = docs if slug == "home" else os.path.join(docs, slug)
     os.makedirs(d_, exist_ok=True)
     out = __import__("prerender").fill(out, slug, dec, CAL, root)
+    out = seo_meta.park_hidden(out, slug)
     if not PREVIEW: out = seo_meta.move_data(out, docs, root)
     open(os.path.join(d_, "index.html"), "w", encoding="utf-8").write(out)
     pages_out.append(canon)
