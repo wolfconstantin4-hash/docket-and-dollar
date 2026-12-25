@@ -1,23 +1,23 @@
 {
 "https://docketanddollar.com/": [
-"91a61100fe6ff3d9",
-"2026-12-24"
+"1d73688880c18545",
+"2026-12-25"
 ],
 "https://docketanddollar.com/calendar/": [
-"ab358dfc618e3dfc",
-"2026-12-24"
+"58c5b3fd959bd504",
+"2026-12-25"
 ],
 "https://docketanddollar.com/decisions/": [
-"b86c950a91d675da",
-"2026-12-24"
+"0fe69dc5cd325731",
+"2026-12-25"
 ],
 "https://docketanddollar.com/methodology/": [
-"0cae2d3d705cda74",
-"2026-12-24"
+"6838e01d26f30ee2",
+"2026-12-25"
 ],
 "https://docketanddollar.com/states/": [
-"75c4181602ce92f1",
-"2026-12-24"
+"ad1afdb9060c3485",
+"2026-12-25"
 ],
 "https://docketanddollar.com/states/alabama/": [
 "b8d0fe6c821a08d4",
@@ -132,8 +132,8 @@
 "2026-12-23"
 ],
 "https://docketanddollar.com/states/nevada/": [
-"84e16cb7e0661c95",
-"2026-12-23"
+"4452f591f3acd372",
+"2026-12-25"
 ],
 "https://docketanddollar.com/states/new-hampshire/": [
 "869db80b2e34a647",
@@ -204,16 +204,16 @@
 "2026-12-24"
 ],
 "https://docketanddollar.com/states/virginia/": [
-"9192721649b441c0",
-"2026-12-23"
+"23d4d0079043af39",
+"2026-12-25"
 ],
 "https://docketanddollar.com/states/washington/": [
 "22805413a21b031a",
 "2026-12-23"
 ],
 "https://docketanddollar.com/states/west-virginia/": [
-"4643da3136a06d95",
-"2026-12-23"
+"b88e407c04ded1d9",
+"2026-12-25"
 ],
 "https://docketanddollar.com/states/wisconsin/": [
 "5b809477a2d21add",
@@ -224,12 +224,16 @@
 "2026-12-23"
 ],
 "https://docketanddollar.com/tools/": [
-"6442cc6c009c5838",
-"2026-12-24"
+"bb08f07c4cf7a5bf",
+"2026-12-25"
 ],
 "https://docketanddollar.com/utilities/": [
-"210f32c19d9cc3c7",
-"2026-12-24"
+"fd39e36c8bd20790",
+"2026-12-25"
+],
+"https://docketanddollar.com/utilities/a-n-electric-cooperative/": [
+"0128ff377e88e6e1",
+"2026-12-23"
 ],
 "https://docketanddollar.com/utilities/aep-texas/": [
 "866097b48d8ffb07",
@@ -264,12 +268,12 @@
 "2026-12-24"
 ],
 "https://docketanddollar.com/utilities/appalachian-power-wheeling-power/": [
-"fe054a5ca754a89c",
-"2026-12-24"
+"16b8e48b53381135",
+"2026-12-25"
 ],
 "https://docketanddollar.com/utilities/appalachian-power/": [
-"9ea0ae94c2139824",
-"2026-12-24"
+"e44379e9207915b0",
+"2026-12-25"
 ],
 "https://docketanddollar.com/utilities/arizona-public-service/": [
 "ba9c81e4df7ea4ea",
@@ -427,6 +431,10 @@
 "8388160391812184",
 "2026-12-24"
 ],
+"https://docketanddollar.com/utilities/central-virginia-electric-cooperative/": [
+"f170344169b612ae",
+"2026-12-23"
+],
 "https://docketanddollar.com/utilities/chattanooga-gas/": [
 "6ec3f688c05b3a2c",
 "2026-12-24"
@@ -519,6 +527,10 @@
 "dd058b98052c8a2d",
 "2026-12-24"
 ],
+"https://docketanddollar.com/utilities/craig-botetourt-electric-cooperative/": [
+"bc2684af81c7ad10",
+"2026-12-23"
+],
 "https://docketanddollar.com/utilities/crawfordsville-electric-light-power/": [
 "588f82917dbc9fa6",
 "2026-12-23"
@@ -568,8 +580,8 @@
 "2026-12-24"
 ],
 "https://docketanddollar.com/utilities/dominion-energy-virginia/": [
-"ac7edf233756eed7",
-"2026-12-24"
+"cba542788d402614",
+"2026-12-25"
 ],
 "https://docketanddollar.com/utilities/dte-electric/": [
 "55f6421925e9d140",
@@ -892,8 +904,8 @@
 "2026-12-24"
 ],
 "https://docketanddollar.com/utilities/kentucky-utilities/": [
-"ddb05c2d3c6cf7df",
-"2026-12-24"
+"100413154390c0db",
+"2026-12-25"
 ],
 "https://docketanddollar.com/utilities/kerrville-public-utility-board/": [
 "6ac7ba93828f94c2",
@@ -1008,8 +1020,8 @@
 "2026-12-24"
 ],
 "https://docketanddollar.com/utilities/mountaineer-gas/": [
-"78fbe08cf389cfca",
-"2026-12-24"
+"e50d83828bb9d8af",
+"2026-12-25"
 ],
 "https://docketanddollar.com/utilities/mt-carmel-public-utility/": [
 "6177b6a15edf9447",
@@ -1032,8 +1044,8 @@
 "2026-12-24"
 ],
 "https://docketanddollar.com/utilities/nevada-power/": [
-"7b3f86a71d1144f5",
-"2026-12-24"
+"670bf633d9f2a1ed",
+"2026-12-25"
 ],
 "https://docketanddollar.com/utilities/new-braunfels-utilities/": [
 "b88c401a6a04dd64",
@@ -1078,6 +1090,10 @@
 "https://docketanddollar.com/utilities/northeast-ohio-natural-gas/": [
 "74b413a1e8642ab2",
 "2026-12-24"
+],
+"https://docketanddollar.com/utilities/northern-neck-electric-cooperative/": [
+"d4746cdc6753add0",
+"2026-12-23"
 ],
 "https://docketanddollar.com/utilities/northern-states-power-minnesota/": [
 "d29d9d1f2a93dada",
@@ -1255,6 +1271,10 @@
 "0af88589db346607",
 "2026-12-23"
 ],
+"https://docketanddollar.com/utilities/rappahannock-electric-cooperative/": [
+"973aff06a184b5a8",
+"2026-12-23"
+],
 "https://docketanddollar.com/utilities/rayburn-country-electric-cooperative/": [
 "4b158c845ef368de",
 "2026-12-24"
@@ -1315,13 +1335,17 @@
 "ebcc62f5032dac46",
 "2026-12-23"
 ],
+"https://docketanddollar.com/utilities/shenandoah-valley-electric-cooperative/": [
+"d7b30fa8b4e335c6",
+"2026-12-23"
+],
 "https://docketanddollar.com/utilities/sienergy/": [
 "a8a961e26f4c1f5b",
 "2026-12-24"
 ],
 "https://docketanddollar.com/utilities/sierra-pacific-power/": [
-"bcf9f6dd7c72b629",
-"2026-12-24"
+"3e32d4f8b9096754",
+"2026-12-25"
 ],
 "https://docketanddollar.com/utilities/south-coast-gas/": [
 "3535f04cd42a50ae",
@@ -1367,9 +1391,13 @@
 "44d38f94ba1d8e32",
 "2026-12-23"
 ],
+"https://docketanddollar.com/utilities/southside-electric-cooperative/": [
+"008148d4b0bc5804",
+"2026-12-23"
+],
 "https://docketanddollar.com/utilities/southwest-gas/": [
-"6da3a55b23536d43",
-"2026-12-24"
+"872a1d1d33c2f19f",
+"2026-12-25"
 ],
 "https://docketanddollar.com/utilities/southwestern-electric-power/": [
 "a3b2cd3630710540",

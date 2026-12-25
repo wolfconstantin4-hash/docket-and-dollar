@@ -3616,5 +3616,47 @@ D[-1].update(filed="2017-08-01",req_ror=7.51,fsrc={"appr_rev":_hc,"req_rev":_hc,
 
 LABELS = {"Multi-year rate plan": ["19-1932-TF","20-1407-TF"], "Formula rates and annual adjusters": ["19-1932-TF","20-1407-TF"]}
 
+# Batch 53 (round 50): Virginia, Nevada and West Virginia decisions, from the commissions' reports to their state legislatures.
+_R="https://rga.lis.virginia.gov/Published/"
+_a=("Virginia SCC report to the General Assembly, 2022 (RD595)",_R+"2022/RD595/PDF")
+_16=("Virginia SCC report to the General Assembly, 2016 (RD272)",_R+"2016/RD272/PDF")
+_17=("Virginia SCC report to the General Assembly, 2017 (RD262)",_R+"2017/RD262/PDF")
+_18=("Virginia SCC report to the General Assembly, 2018 (RD274)",_R+"2018/RD274/PDF")
+_19=("Virginia SCC report to the General Assembly, 2019 (RD320)",_R+"2019/RD320/PDF")
+_23=("Virginia SCC report to the General Assembly, 2023 (RD572)",_R+"2023/RD572/PDF")
+def _co(n,d,date,a,g,out,note,filed=None,fs=None):
+    pr("VA",n,n,"Electric",d,date,a,g,None,None,None,None,out,note,_a[0],_a[1],"release")
+    if filed: D[-1].update(filed=filed)
+    if fs: D[-1].update(fsrc=fs)
+pr("VA","Kentucky Utilities (Old Dominion Power, Virginia)","PPL Corp.","Electric","PUE-2015-00063","2016-02-02",7.16,5.5,None,None,None,None,"Settled","New rates from February 15, 2016. The report states no ROE.",_16[0],_16[1],"release")
+D[-1].update(filed="2015-06-30")
+pr("VA","Appalachian Power","American Electric Power","Electric","PUE-2016-00038","2016-10-06",None,None,10.43,9.4,None,None,"Not stated","A case to set the ROE for the company's riders only, so there is no base rate change.",_17[0],_17[1],"release")
+D[-1].update(filed="2016-03-31",fsrc={"req_roe":_16,"filed":_16})
+pr("VA","Dominion Energy Virginia","Dominion Energy","Electric","PUR-2017-00038","2017-11-29",None,None,10.5,9.2,None,None,"Not stated","A case to set the ROE for the company's riders only, so there is no base rate change.",_18[0],_18[1],"release")
+D[-1].update(fsrc={"req_roe":_17})
+pr("VA","Appalachian Power","American Electric Power","Electric","PUR-2018-00048","2018-11-07",None,None,10.22,9.42,None,None,"Not stated","A case to set the ROE only, for riders and the first three-year review, so there is no base rate change.",_19[0],_19[1],"release")
+D[-1].update(roe_why="The commission found 9.2% fair, but state law set a floor based on similar utilities, which came to 9.42%.")
+_m="Member-owned cooperative, so no ROE is set."
+_co("Rappahannock Electric Cooperative","PUR-2017-00044","2018-01-09",22.0,18.0,"Settled",_m+" Both figures are approximate. New rates from March 1, 2018.","2017-05-23",{"req_rev":_17,"date":("Rappahannock Electric Cooperative annual financial report, 2018","https://www.myrec.coop/sites/myrec/files/documents/Document%20Center/2018_Annual_Bus_Fin_Report_FINAL.pdf")})
+_co("Northern Neck Electric Cooperative","PUR-2017-00101","2018-05-11",None,1.8,"Not stated",_m+" The amount is approximate.")
+_co("A&N Electric Cooperative","PUR-2018-00031","2018-09-13",None,2.6,"Settled",_m,"2018-02-20")
+_co("Central Virginia Electric Cooperative","PUR-2018-00125","2019-06-11",5.0,5.0,"Settled",_m+" Both figures are approximate. The rates had been in effect, subject to refund, since November 1, 2018.","2018-08-06",{"req_rev":("Central Virginia Electric Cooperative rate case notice","https://www.mycvec.com/rate-case-filing/")})
+_co("Southside Electric Cooperative","PUR-2019-00090","2020-04-22",None,8.019,"Not stated",_m+" The order also approved demand charges.","2019-07-19")
+_co("Northern Neck Electric Cooperative","PUR-2020-00083","2021-06-01",None,1.5,"Settled",_m+" The amount is approximate.","2020-07-16")
+_co("Craig-Botetourt Electric Cooperative","PUR-2020-00131","2021-08-11",None,0.72974,"Not stated",_m+" New rates from July 1, 2021.")
+_co("Shenandoah Valley Electric Cooperative","PUR-2021-00054","2022-03-11",5.3,None,"Fully litigated",_m+" The commission approved the increase in part and refused a demand charge for homes. The sources give no amount granted.","2021-03-16",{"req_rev":("ReisingerGooch law firm update, Mar 2022","https://reisingergooch.com/virginia-energy-regulatory-updates-march-2022/")})
+pr("VA","Appalachian Power","American Electric Power","Electric","PUR-2020-00015 (after appeal)","2022-12-21",None,28.4,None,None,None,None,"Fully litigated","The state supreme court sent the 2020 review back in August 2022. The commission then found the company had earned 7.945% in 2017 to 2019 and allowed this yearly increase.",_23[0],_23[1],"release")
+_w=("West Virginia PSC yearly report to the Legislature, 2019","https://www.wvlegislature.gov/legisdocs/reports/agency/P09_CY_2020_14678.pdf")
+pr("WV","Mountaineer Gas","UGI Corp.","Gas","19-0316-G-42T","2020-01-01",13.1,12.4,None,9.75,None,None,"Settled","Date is when new rates began. The company first asked for $19.3M; moving pipe replacement costs from a surcharge into base rates brought that to $13.1M.",_w[0],_w[1],"release")
+_n=("Nevada PUC biennial report to the Legislature, 2019","https://www.leg.state.nv.us/Division/Research/Library/Documents/ReportsToLeg/2017-2019/337-19.pdf")
+_n7=("Nevada PUC biennial report to the Legislature, 2017","https://www.leg.state.nv.us/Division/Research/Library/Documents/ReportsToLeg/2015-2017/348-17.pdf")
+pr("NV","Sierra Pacific Power (gas)","Berkshire Hathaway Energy","Gas","16-06007","2016-12-28",-0.008,-2.4,9.81,None,None,None,"Settled","Rates fell 4.28% from January 1, 2017. The company's updated filing supported a cut of 2.75%. The reports state no ROE granted.",_n[0],_n[1],"release")
+D[-1].update(filed="2016-06-06",req_ror=6.24,fsrc={k:_n7 for k in("req_rev","req_roe","filed","req_ror")})
+for _x,_dk,_a1,_c in(("Southern","18-05031",29.5,28.2),("Northern","18-05031 (north)",3.0,1.4)):
+    pr("NV","Southwest Gas (%s Nevada)"%_x,"Southwest Gas Holdings","Gas",_dk,"2018-12-24",_a1,None,10.3,9.25,None,None,"Fully litigated","Granted in part and denied in part; the report states no amount granted. The company's updated filing supported $%sM."%_c,_n[0],_n[1],"release")
+    D[-1].update(filed="2018-05")
+
+LABELS = {"Cost of capital only": ["PUE-2016-00038","PUR-2017-00038","PUR-2018-00048"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

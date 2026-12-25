@@ -2721,4 +2721,27 @@ UPD += [
   set=dict(note="Final Order 7968t. Base-rate figures; lower supply costs offset most of the increase. Part of the Yellowstone County gas plant's cost was disallowed; on Dec 18, 2026 the commission raised the amount allowed to $265.9M, and the new rates are not set yet. Dollar and equity figures from the company."),
   was=dict(note="Final Order 7968t. Base-rate figures; lower supply costs offset most of the increase. Part of the Yellowstone County gas plant's cost was disallowed. Dollar and equity figures from the company."), fsrc=dict(note=_mt)),
 ]
+# Round 50, Dec 25, 2026: Virginia asks and filing dates.
+UPD += [
+{'key': ('VA', 'Electric', 'PUR-2020-00015', '2020-11-24'), 'utility': 'Appalachian Power', 'was': {'req_rev': None, 'appr_rev': None, 'req_roe': None, 'filed': None, 'note': '2020 triennial review (2017-19); partly reversed by the Supreme Court of Virginia in Aug 2022.'}, 'set': {'req_rev': 65.0, 'appr_rev': 0.0, 'req_roe': 9.9, 'filed': '2020-03-31', 'note': '2020 review of 2017 to 2019. The commission refused any increase; the ask is rounded. The Supreme Court of Virginia partly reversed this in Aug 2022, and a $28.4M increase followed.'}, 'fsrc': {'req_rev': ('Supreme Court of Virginia opinion, Aug 18, 2022', 'https://vacourts.gov/opinions/opnscvwp/1210391.pdf'), 'appr_rev': ('Supreme Court of Virginia opinion, Aug 18, 2022', 'https://vacourts.gov/opinions/opnscvwp/1210391.pdf'), 'req_roe': ('Supreme Court of Virginia opinion, Aug 18, 2022', 'https://vacourts.gov/opinions/opnscvwp/1210391.pdf'), 'filed': ('Supreme Court of Virginia opinion, Aug 18, 2022', 'https://vacourts.gov/opinions/opnscvwp/1210391.pdf')}},
+{'key': ('VA', 'Electric', 'PUR-2019-00050', '2019-11-21'), 'utility': 'Dominion Energy Virginia', 'was': {'filed': None}, 'set': {'filed': '2019-03-29'}, 'fsrc': {'filed': ('Virginia SCC report to the General Assembly, 2019 (RD320)', 'https://rga.lis.virginia.gov/Published/2019/RD320/PDF')}},
+{'key': ('VA', 'Electric', 'PUR-2023-00002', '2023-11-30'), 'utility': 'Appalachian Power', 'was': {'req_roe': None}, 'set': {'req_roe': 10.6}, 'fsrc': {'req_roe': ('Virginia SCC report to the General Assembly, 2024 (RD717)', 'https://rga.lis.virginia.gov/Published/2024/RD717/PDF')}},
+]
+# verify-18: 1 label cleared (Appalachian Power WV 2019), 1 row improved (Nevada Power 2017, label kept). Paste after verify-17.
+# DOCKETS CHANGE on both rows (from "n/s ..."); neither old docket is used in extras.py or data/summaries.
+_wv = ("West Virginia PSC 2019 management summary report (legislature copy)", "https://www.wvlegislature.gov/legisdocs/reports/agency/P09_CY_2020_14678.pdf")
+_wo = ("WV MetroNews, Feb 28, 2019", "https://wvmetronews.com/2019/02/28/psc-approves-base-rate-hikes-for-appalachian-power-wheeling-power/")
+_nv = ("Nevada PUC 2019 biennial report (legislature copy)", "https://www.leg.state.nv.us/Division/Research/Library/Documents/ReportsToLeg/2017-2019/337-19.pdf")
+UPD += [
+ dict(key=("WV", "Electric", "n/s (Appalachian Power 2018 West Virginia case)", "2019-02-28"), utility="Appalachian Power / Wheeling Power",
+  set=dict(docket="18-0646-E-42T", req_rev=114.6, appr_rev=44.2, appr_roe=9.75, appr_ror=7.28, note="The commission approved a settlement in February 2019. The exact day is from a news report.",
+   src_type="release", src=_wv[0], url=_wv[1]),
+  was=dict(docket="n/s (Appalachian Power 2018 West Virginia case)", req_rev=114.0, appr_rev=44.0, note="Date is the news report. The ask is described as upwards of $114M.",
+   src_type="press", src=_wo[0], url=_wo[1]),
+  fsrc=dict(docket=_wv, req_rev=_wv, appr_rev=_wv, appr_roe=_wv, appr_ror=_wv, date=_wo, filed=_wo, bill=_wo)),
+ dict(key=("NV", "Electric", "n/s (Nevada Power 2017 case)", "2017-12-29"), utility="Nevada Power (NV Energy)",
+  set=dict(docket="17-06003", appr_rev=-26.0, note="ROE cut from 9.8%. The company's filing supported a $29M increase, but it asked to keep revenue unchanged. Earnings above a 9.7% ROE are shared half and half with customers."),
+  was=dict(docket="n/s (Nevada Power 2017 case)", note="ROE cut from 9.8%. The order lowered what the company collects through usage charges by $30M; earnings above a set level are shared with customers."),
+  fsrc=dict(docket=_nv, appr_rev=_nv, date=_nv, note=_nv)),
+]
 # ---- new updates go above this line ----

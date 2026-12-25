@@ -1,4 +1,4 @@
-UPDATED = "2026-12-24"  # bump on every refresh
+UPDATED = "2026-12-25"  # bump on every refresh
 # Email sign-up. beehiiv v3 form: SIGNUP_FORM_ID is the data-beehiiv-form value of its script tag.
 # SIGNUP_PAGE_URL is the plain fallback link shown under the form. Both empty = the box shows "opening soon".
 SIGNUP_FORM_ID = "134be576-9c02-4f89-8698-acc04bb10f1e"
