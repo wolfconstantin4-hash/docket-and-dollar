@@ -610,6 +610,10 @@ _T = {
         "n/s (Atmos West Texas Cities 2024 rate review)",
         "n/s (Dallas 2021 rate review)",
         "n/s (Atmos West Texas Cities 2026 rate review)",
+        "PUD 202000022",
+        "PUD 2022-000023",
+        "PUD 2024-000010",
+        "2005-UN-503 (2021 review)",
     ],
     "Cost of capital only": [
         "PUR-2019-00050",

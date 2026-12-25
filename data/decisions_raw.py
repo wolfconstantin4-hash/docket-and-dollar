@@ -3816,5 +3816,33 @@ pr("TX","Atmos Energy (West Texas)","Atmos Energy","Gas","n/s (Atmos West Texas 
 D[-1].update(filed="2026-04",bill=5.17,bill_note="average home")
 LABELS = {"Formula rates and annual adjusters": ["n/s (Dallas 2021 rate review)","n/s (Atmos West Texas Cities 2026 rate review)"]}
 
+# Batch 63: gaps found utility by utility: AZ 4 (commission papers that restate the last decision), OK 3 (Oklahoma Natural Gas yearly reviews), MS 1, NM 1.
+_rf="https://azcc.gov/docs/default-source/utilities-files/request-for-proposals/"
+_aq=("Pinnacle West quarterly report, Q3 2017","https://www.sec.gov/Archives/edgar/data/764622/000076462217000074/pnw-9301710q.htm")
+pr("AZ","Arizona Public Service","Pinnacle West Capital","Electric","E-01345A-16-0036","2017-08-15",165.9,94.6,None,10.0,None,55.8,"Settled","The amount leaves out sums moved into base rates from separate charges. The commission approved the settlement 4 to 1 and new rates began Aug 19, 2017. The commission's release gives the request and the bill change; the granted amount, ROE and equity share are from the company's report.","Arizona Corporation Commission release, Aug 16, 2017","https://azcc.gov/docs/default-source/news-release-files/2017/2017-08-16-commission-approves-aps-rate-application.pdf?sfvrsn=49494a6a_2","release")
+D[-1].update(filed="2016-06-01",bill=6.0,bill_note="average home",fsrc=dict(date=_aq,filed=_aq,appr_rev=_aq,appr_roe=_aq,appr_eq=_aq))
+_t8=("Tucson Electric Power 8-K, Dec 22, 2020","https://www.sec.gov/Archives/edgar/data/100122/000010012220000034/tep-20201222.htm")
+pr("AZ","Tucson Electric Power","Fortis","Electric","E-01933A-19-0028","2020-12-22",None,57.91,None,9.15,None,53.08,"Not stated","New rates began Jan 1, 2021. The ROE and overall return are the ones the company reported; a later commission staff paper lists a 9.35% ROE and 7.14% return for the same decision.","Arizona Corporation Commission staff paper, 2022, on Decision No. 77856",_rf+"tep-rate-case-22-0107-rfp.pdf?sfvrsn=173aea92_3","release")
+D[-1].update(filed="2019-04",appr_rb=2704.0,rb_basis="original cost",appr_ror=7.04,appr_cod=4.65,fsrc=dict(date=_t8,filed=_t8,appr_roe=_t8,appr_ror=_t8))
+pr("AZ","UNS Electric","Fortis","Electric","E-04204A-15-0142","2016-08-18",None,15.1058,None,9.5,None,None,"Not stated","Date is when the new rates began.","Arizona Corporation Commission staff paper, 2022, on Decision No. 75697",_rf+"unse-rfp-(22-0251)-.pdf?sfvrsn=1971ed4f_1","release")
+D[-1].update(appr_rb=270.293,rb_basis="original cost",appr_ror=7.22)
+pr("AZ","Arizona Electric Power Cooperative","Member-owned cooperative","Electric","E-01773A-21-0298","2023-05-09",None,16.233771,None,None,None,None,"Not stated","A 9.1% increase for a cooperative that supplies power to other cooperatives. Cooperatives have no shareholders, so no ROE is set.","Arizona Corporation Commission staff paper, 2024, on Decision No. 78965",_rf+"aepco-rfp-(24-0220).pdf?sfvrsn=27ed9a67_3","release")
+_om="https://oklahoma.gov/content/dam/ok/en/occ/documents/ajls/jls-courts/court-clerk/meetings/minutes-commission-meetings/"
+_ow="Yearly rate review that sets no new ROE. "
+pr("OK","Oklahoma Natural Gas","ONE Gas","Gas","PUD 202000022","2020-06-26",None,9.65,None,None,None,None,"Settled",_ow+"Date is when the new rates began; they were subject to refund until the commission's final order in the weeks after.","Oklahoma Corporation Commission annual report, fiscal year 2020","https://oklahoma.gov/content/dam/ok/en/occ/documents/ajls/about/annual-reports/FY2020-annual-report.pdf","release")
+D[-1].update(filed="2020-02-26")
+_o22=("ONE Gas 2022 annual report","https://www.sec.gov/Archives/edgar/data/1587732/000158773223000015/ogs-20221231.htm")
+pr("OK","Oklahoma Natural Gas","ONE Gas","Gas","PUD 2022-000023","2022-11-29",19.7,19.6,None,None,None,None,"Settled",_ow+"New rates had begun July 13, 2022, subject to refund. The commission's minutes record the 2 to 1 vote; the amounts are from the company's report.","Oklahoma Corporation Commission minutes, Nov 29, 2022",_om+"2022-archive-minutes/2022-november/2022-11-29.pdf","release")
+D[-1].update(filed="2022-03",fsrc={k:_o22 for k in ("req_rev","appr_rev","filed")})
+_o24=("ONE Gas results release, third quarter 2024","https://www.sec.gov/Archives/edgar/data/1587732/000158773224000058/ogs2024q3earningsrelease.htm")
+pr("OK","Oklahoma Natural Gas","ONE Gas","Gas","PUD 2024-000010","2024-08-27",31.8,31.4,None,None,None,None,"Settled",_ow+"New rates had begun in June 2024. The commission's minutes record the vote; the amounts are from the company's release.","Oklahoma Corporation Commission minutes, Aug 27, 2024",_om+"2024-archive-minutes/2024-august/2024-08-27.pdf","release")
+D[-1].update(filed="2024-02",fsrc={k:_o24 for k in ("req_rev","appr_rev","filed")})
+_ma=("Mississippi PSC meeting agenda, Oct 14, 2021","https://www.psc.ms.gov/sites/default/files/2021-10/AgendaforOct1420201meeting.pdf")
+pr("MS","Atmos Energy (Mississippi)","Atmos Energy","Gas","2005-UN-503 (2021 review)","2021-10-14",None,-5.6,None,None,None,None,"Settled","Yearly rate review for the 12 months to March 31, 2021, settled with the state's utility staff. Date is the commission meeting that took up the order adopting the settlement. The papers state no ROE.","Mississippi PSC commissioner newsletter, Oct 13, 2021","https://psc.ms.gov/sites/default/files/2022-01/FromtheDeskOfBB_NaturalGasPricesConcernforConsumers.pdf","release")
+D[-1].update(fsrc=dict(date=_ma,note=_ma))
+pr("NM","Socorro Electric Cooperative","Member-owned cooperative","Electric","18-00383-UT","2019-09-11",1.249993,0.0,None,None,None,None,"Fully litigated","The commission allowed no overall increase and moved some costs between customer groups. The cooperative did not put the ordered rates into effect; the state supreme court upheld the order in 2024. Cooperatives have no shareholders, so no ROE is set.","New Mexico PRC hearing examiner's report, Jan 12, 2026 (copy hosted by the cooperative)","https://socorroelectric.com/sites/default/files/downloads/your-coop/18-00383-UT-01-12-2026%20-%20CR%20-JB%20-Certification%20of%20Stipulation.pdf","order")
+D[-1].update(filed="2018-12-03")
+LABELS = {"Formula rates and annual adjusters": ["PUD 202000022","PUD 2022-000023","PUD 2024-000010","2005-UN-503 (2021 review)"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

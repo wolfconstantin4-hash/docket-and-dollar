@@ -1,26 +1,26 @@
 {
 "https://docketanddollar.com/": [
-"bc491c5ea47ee458",
+"b426f4139d451665",
 "2026-12-25"
 ],
 "https://docketanddollar.com/allowed-roe/": [
-"1e28c9a367fe2b51",
+"70f69d0069f4fc2c",
 "2026-12-25"
 ],
 "https://docketanddollar.com/calendar/": [
-"85f39aa23c3566e6",
+"8268a04c5786dfaf",
 "2026-12-25"
 ],
 "https://docketanddollar.com/decisions/": [
-"29256338ce3495ba",
+"12f946b3d53d8ba5",
 "2026-12-25"
 ],
 "https://docketanddollar.com/methodology/": [
-"8854dc5f949b1ea6",
+"3337746057d81abc",
 "2026-12-25"
 ],
 "https://docketanddollar.com/states/": [
-"71caf1744448b7d6",
+"54e64730f2e05ac6",
 "2026-12-25"
 ],
 "https://docketanddollar.com/states/alabama/": [
@@ -32,8 +32,8 @@
 "2026-12-23"
 ],
 "https://docketanddollar.com/states/arizona/": [
-"72c3d197148f26c6",
-"2026-12-23"
+"6a8e8a492727250b",
+"2026-12-25"
 ],
 "https://docketanddollar.com/states/arkansas/": [
 "7afb7d12409aeb04",
@@ -120,7 +120,7 @@
 "2026-12-25"
 ],
 "https://docketanddollar.com/states/mississippi/": [
-"a0df2be792310ad8",
+"19f12b3359730d7d",
 "2026-12-25"
 ],
 "https://docketanddollar.com/states/missouri/": [
@@ -148,7 +148,7 @@
 "2026-12-23"
 ],
 "https://docketanddollar.com/states/new-mexico/": [
-"257f5d7f794f4969",
+"9dcb367c37981b40",
 "2026-12-25"
 ],
 "https://docketanddollar.com/states/new-york/": [
@@ -168,7 +168,7 @@
 "2026-12-23"
 ],
 "https://docketanddollar.com/states/oklahoma/": [
-"da8567ea19d9887e",
+"9c2eefc6ce97e731",
 "2026-12-25"
 ],
 "https://docketanddollar.com/states/oregon/": [
@@ -228,11 +228,11 @@
 "2026-12-25"
 ],
 "https://docketanddollar.com/tools/": [
-"b16fcedca52502b5",
+"d7772265fa2aab36",
 "2026-12-25"
 ],
 "https://docketanddollar.com/utilities/": [
-"67718987f2ff017b",
+"6d3c33020eb078e8",
 "2026-12-25"
 ],
 "https://docketanddollar.com/utilities/a-n-electric-cooperative/": [
@@ -279,9 +279,13 @@
 "e44379e9207915b0",
 "2026-12-25"
 ],
+"https://docketanddollar.com/utilities/arizona-electric-power-cooperative/": [
+"bbaa1d15cba6226e",
+"2026-12-23"
+],
 "https://docketanddollar.com/utilities/arizona-public-service/": [
-"ba9c81e4df7ea4ea",
-"2026-12-24"
+"da21f84c56e79a9f",
+"2026-12-25"
 ],
 "https://docketanddollar.com/utilities/arkansas-electric-cooperative-corporation/": [
 "6cae1a3c4054d2de",
@@ -304,7 +308,7 @@
 "2026-12-24"
 ],
 "https://docketanddollar.com/utilities/atmos-energy/": [
-"0360c49151dc489f",
+"581a46b4577a471c",
 "2026-12-25"
 ],
 "https://docketanddollar.com/utilities/atmos-pipeline-texas/": [
@@ -1156,8 +1160,8 @@
 "2026-12-24"
 ],
 "https://docketanddollar.com/utilities/oklahoma-natural-gas/": [
-"0a72284e7e48ff57",
-"2026-12-24"
+"8364f6742eaae031",
+"2026-12-25"
 ],
 "https://docketanddollar.com/utilities/onalaska-water-gas-supply/": [
 "c6f7fd4047c4f869",
@@ -1371,6 +1375,10 @@
 "3e32d4f8b9096754",
 "2026-12-25"
 ],
+"https://docketanddollar.com/utilities/socorro-electric-cooperative/": [
+"eb5ab2ef27830d5e",
+"2026-12-23"
+],
 "https://docketanddollar.com/utilities/south-coast-gas/": [
 "3535f04cd42a50ae",
 "2026-12-23"
@@ -1516,8 +1524,8 @@
 "2026-12-24"
 ],
 "https://docketanddollar.com/utilities/tucson-electric-power/": [
-"3d6a1cea25b452f2",
-"2026-12-24"
+"d96d2e194e6ae81c",
+"2026-12-25"
 ],
 "https://docketanddollar.com/utilities/ugi-electric/": [
 "3834b2907ec1467b",
@@ -1540,8 +1548,8 @@
 "2026-12-24"
 ],
 "https://docketanddollar.com/utilities/uns-electric/": [
-"a1e9e8e79832b375",
-"2026-12-24"
+"58a664539817bed6",
+"2026-12-25"
 ],
 "https://docketanddollar.com/utilities/uns-gas/": [
 "2e9ae30cf5961fc4",
