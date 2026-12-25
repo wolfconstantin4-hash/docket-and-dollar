@@ -587,6 +587,13 @@ _T = {
         "20-1407-TF",
         "2019-UN-219 (2022 plan)",
         "2015-UN-109 (2022 review)",
+        "n/s (Atmos Cities 2016 rate review)",
+        "n/s (Atmos Cities 2017 rate review)",
+        "n/s (Atmos Cities 2018 rate review)",
+        "n/s (Atmos Cities 2019 rate review)",
+        "n/s (Atmos Cities 2020 rate review)",
+        "n/s (Atmos Cities 2021 rate review)",
+        "n/s (Atmos Cities 2023 rate review)",
     ],
     "Cost of capital only": [
         "PUR-2019-00050",

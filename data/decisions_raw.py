@@ -3707,5 +3707,26 @@ D[-1].update(filed="2023-03-01",req_ror=7.28,req_cod=4.07)
 
 LABELS = {}
 
+# Batch 57: Atmos Mid-Tex yearly rate reviews settled with Texas cities, from city ordinances and resolutions.
+_ad="https://agendas.addisontx.gov/docs/"
+_mc="https://mccmeetingspublic.blob.core.usgovcloudapi.net/stphnvlltx-meet-"
+_q=("Atmos Cities Steering Committee summary, posted by the Town of Addison, Texas, 2020",_ad+"2020/CM/20200908_6762/3687%5F3262%5F2019%20Atmos%20RRM%20FAQ%2Epdf")
+_s1=("City of Stephenville, Texas, council papers, 2021",_mc+"8d33d72a5fda4d718a352be88519f2a2/ITEM-Attachment-001-7d1ef6c97bd9444985a19a872d2a4b71.pdf")
+_base="Yearly rate review settled with a group of cities rather than decided by the state. Figures are system-wide. Date is when the new rates began. "
+_98="The settlement sets no new ROE; the review rules agreed in 2018 fix it at 9.8%."
+_10="The settlement sets no new ROE."
+for _y,_dt,_f,_r,_g,_n,_l,_u,_x in(
+ (2016,"2016-06-01","2016-03-01",35.4,29.9,_10,"Town of Addison, Texas, council paper, May 24, 2016",_ad+"2016/CM/20160524_936/1659%5FAtmos%20Rate%20Increase%20Agenda%20Description%2Epdf",dict(bill=1.26,bill_note="typical home, about +2.43%")),
+ (2017,"2017-06-01","2017-03",57.4,48.0,_10,"City of Cameron, Texas, resolution, 2017","https://www.camerontexas.net/upload/page/0089/docs/2-Atmos%20MidTex-2017%20RRM-Resolution-1-Approving%20Settlement-FINAL-050617.pdf",{}),
+ (2018,"2018-10-01","2018-04",27.4,24.9,_98,"City of Terrell, Texas, Resolution 891, Sep 18, 2018","https://www.cityofterrell.org/DocumentCenter/View/1395/891-PDF",dict(fsrc=dict(req_rev=_q))),
+ (2019,"2019-10-01","2019-04",54.0,35.4,_98,"City of Richardson, Texas, resolution, 2019","https://www.cor.net/home/showpublisheddocument/27003/637039887446900000",dict(fsrc=dict(req_rev=_q))),
+ (2020,"2020-12-01","2020-03",None,90.0,"The cities' consultants had put the reasonable amount at $81M. "+_98,"Town of Addison, Texas, resolution, Sep 22, 2020",_ad+"2020/CM/20200922_6766/3687%5FResolution%20%2D%20Atmos%20RRM%202020%20%28final%29%2Epdf",{}),
+ (2021,"2021-12-01","2021-04",43.4,22.78,"The cities' consultants had put the reasonable amount at $22.34M. "+_98,_s1[0],_s1[1],dict(bill=1.28,bill_note="average home, +2.2%")),
+ (2023,"2023-10-01","2023-03-31",165.9,142.0,"The cities' consultants had put the reasonable amount at $130.9M. "+_98,"City of Stephenville, Texas, council papers, 2023",_mc+"42d17ab51ef840ecb9370358c95c803d/ITEM-Attachment-001-205bb905f15b4cabb537dfb234df2b85.pdf",dict(bill=6.47,bill_note="average home, +7.31%"))):
+    pr("TX","Atmos Energy (Mid-Tex)","Atmos Energy","Gas","n/s (Atmos Cities %d rate review)"%_y,_dt,_r,_g,None,None,None,None,"Settled",_base+_n,_l,_u,"order")
+    D[-1].update(filed=_f,**_x)
+
+LABELS = {"Formula rates and annual adjusters": ["n/s (Atmos Cities %d rate review)"%y for y in (2016,2017,2018,2019,2020,2021,2023)]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
