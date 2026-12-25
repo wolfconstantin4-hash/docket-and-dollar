@@ -3960,5 +3960,41 @@ pr("FL","Duke Energy Florida","Duke Energy","Electric","20180084-EI","2018-07-25
 D[-1].update(fsrc=dict(date=_c,note=_c))
 LABELS = {"Formula rates and annual adjusters":["40828 (2017 review)","42315 (2021 review)","42315 (2022 review)"]}
 
+# Batch 70: Florida: Florida City Gas (Dec 1, 2026) and base rate steps for new plants, Duke Energy Florida and Tampa Electric, 2016 to 2026.
+_fl="https://www.floridapsc.com/pscfiles/website-files/PDF/Agendas/archive/"
+_o="https://floridapsc.com/library/Orders/"
+_rec=("Florida PSC staff recommendation, Dec 1, 2026",_fl+"261201cc/26120101.html")
+pr("FL","Florida City Gas","Chesapeake Utilities","Gas","20260026-GU","2026-12-01",46.870932,29.770825,11.25,10.5,50.14,50.14,"Fully litigated","The commission approved $46.2M in total: $29.8M of new revenue plus $16.4M moved from an existing pipe safety surcharge into base rates. The ask of $46.9M is on the same basis as the $29.8M. The ROE, equity ratio, rate base and overall return are those in the commission staff's recommendation, before the final order is published. New rates start January 2027.","Florida PSC staff paper, Dec 10, 2026",_fl+"261215cc/26121501.html","release")
+D[-1].update(filed="2026-04-20",req_rb=742.412956,appr_rb=701.147491,req_ror=8.31,appr_ror=7.37,appr_cod=5.15,eq_basis="investor sources",bill=10.45,bill_note="residential customer using 20 therms a month",
+ fsrc=dict(req_rev=_rec,req_roe=_rec,appr_roe=_rec,req_eq=_rec,appr_eq=_rec,req_rb=_rec,appr_rb=_rec,req_ror=_rec,appr_ror=_rec,appr_cod=_rec))
+_s="Base rate step for one plant, not a full rate case. "
+_ss="Base rate step for new solar plants, not a full rate case. "
+_u="Duke Energy Florida"; _h="Duke Energy"
+_nd="Not stated"
+pr("FL",_u,_h,"Electric","160178-EI","2016-11-21",47.982181,47.836801,None,None,None,None,_nd,_s+"Covers the purchase of the Osprey gas power plant, as the 2013 settlement allowed. The step sets no new ROE.","Florida PSC order PSC-16-0521-TRF-EI",_o+"2016/08906-2016.pdf","order")
+D[-1].update(filed="2016-08-02",bill=1.41,bill_note="residential customer using 1,000 kWh a month, before gross receipts tax")
+pr("FL",_u,_h,"Electric","170030-EI","2017-03-28",19.363385,19.33556,None,None,None,None,_nd,_s+"Covers new chillers at the Hines gas power plant, as the 2013 settlement allowed. The step sets no new ROE.","Florida PSC order PSC-17-0114-TRF-EI",_o+"2017/03866-2017.pdf","order")
+D[-1].update(appr_rb=135.234,bill=0.56,bill_note="residential customer using 1,000 kWh a month, before gross receipts tax")
+_wk=("Florida PSC summary of orders, Nov 14 to 18, 2016","https://floridapsc.com/pscfiles/website-files/PDF/Dockets/WeeklyReport/sum--nov_14_2016-nov_18_2016.pdf")
+pr("FL","Tampa Electric","Emera","Electric","160204-EI","2016-11-18",110.0,110.0,None,None,None,None,_nd,_s+"Covers the Polk plant conversion, the last increase set by the 2013 rate case settlement, from January 2017 or when the plant entered service if later. The step sets no new ROE.","Florida PSC staff paper, Oct 20, 2016",_fl+"161101cc/16110109.html","release")
+D[-1].update(filed="2016-09-07",bill=6.68,bill_note="base rate part of the bill, residential customer using 1,000 kWh a month",fsrc=dict(date=_wk))
+_p21=("Florida PSC staff paper, Feb 2021",_fl+"210202cc/21020202.html")
+_n1=("Daily Energy Insider, Apr 5, 2019","https://dailyenergyinsider.com/news/18619-florida-public-service-commission-approves-cost-recovery-for-two-duke-energy-florida-solar-projects/")
+_n2=("Daily Energy Insider, Jul 11, 2019","https://dailyenergyinsider.com/news/20390-florida-public-service-commission-approves-cost-recovery-for-three-duke-energy-florida-solar-projects/")
+pr("FL",_u,_h,"Electric","20180149-EI","2019-04-30",29.2,None,None,None,None,None,_nd,_ss+"First step under the 2017 settlement (Hamilton and Columbia). The commission's paper does not restate the amount.",*_p21,"release")
+D[-1].update(fsrc=dict(req_rev=_n1))
+pr("FL",_u,_h,"Electric","20190072-EI","2019-07-22",32.0,None,None,None,None,None,_nd,_ss+"Second step under the 2017 settlement (Trenton, Lake Placid and DeBary). The commission's paper does not restate the amount.",*_p21,"release")
+D[-1].update(fsrc=dict(req_rev=_n2))
+_ty=("Duke Energy Florida answers to Florida PSC staff, May 6, 2026","https://floridapsc.com/library/FILINGS/2026/02631-2026/02631-2026.pdf")
+pr("FL",_u,_h,"Electric","20200245-EI","2021-02-22",62.543,62.543,None,None,None,None,_nd,_ss+"Third and last step under the 2017 settlement (five plants). The amount is from the commission staff's recommendation; the order day is from the company's list of approved plants.",*_p21,"release")
+D[-1].update(filed="2020-05-29",fsrc=dict(date=_ty,note=_ty))
+pr("FL","Tampa Electric","Emera","Electric","20200064-EI","2020-11-20",None,7.534,None,None,None,None,_nd,_ss+"Fourth and last step under the 2017 settlement (part of the Durrance plant). The step sets no new ROE.","Florida PSC order PSC-2020-0448-TRF-EI",_o+"2020/12614-2020.pdf","order")
+D[-1].update(filed="2020-07-31")
+pr("FL",_u,_h,"Electric","20250034-EI","2025-06-18",73.3,73.3,None,None,None,None,_nd,_ss+"First step under the 2024 settlement (Sundance, Rattler, Half Moon and Bailey Mill), phased in as each plant enters service. The step sets no new ROE.","Florida PSC order PSC-2025-0212-PAA-EI","https://www.floridapsc.com/pscfiles/library/filings/2025/04652-2025/04652-2025.pdf","order")
+D[-1].update(filed="2025-02-21",appr_rb=498.4)
+pr("FL",_u,_h,"Electric","20250134-EI","2026-03-18",53.0,53.0,None,None,None,None,_nd,_ss+"Second step under the 2024 settlement (Jumper Creek, Turnpike, Lonesome Camp and Banner), phased in as each plant enters service. The amount is from the commission staff's recommendation; the order day is from the company's list of approved plants.","Florida PSC staff paper, Mar 2026",_fl+"260303cc/26030304.html","release")
+D[-1].update(filed="2025-11-06",appr_rb=573.2,fsrc=dict(date=_ty,note=_ty))
+LABELS = {}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

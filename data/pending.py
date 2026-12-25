@@ -406,9 +406,6 @@ _S.update({
 })
 # Pending cases batch 9, collected Dec 23, 2026. Same placement as pending-01.
 CAL += [
- dict(state="FL", utility="Florida City Gas", holding="Chesapeake Utilities", service="Gas", docket="20260026-GU", filed="2026-04-20", req_rev=46.9, req_roe=11.25,
-      due_basis="company target", due=None, due_note="New rates planned for early 2027",
-      notes="The total is $63.3M, of which $16.4M moves from an existing pipe replacement charge into base rates. The company asks for 50.14% equity. The average home would pay $13.57 more a month (24.29%).", src="Company notice to customers", url="https://www.floridacitygas.com/wp-content/uploads/FCG26-118-Rate-Case-Notice-to-Customers_ADA2.pdf"),
 ]
 # Pending cases batch 10, collected Dec 23, 2026. Same placement as pending-01.
 _txp="https://interchange.puc.texas.gov/Documents/"

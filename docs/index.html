@@ -187,7 +187,7 @@ table.cmp td.n small{display:block;color:var(--mute);font-size:12px}table.cmp td
 
 <main id="home" class="view on">
 <section class="band lead" id="lead" data-pg="home"><div class="wrap">
- <div class="lcol"><div class="htxt"><h1>Free US utility rate case data and allowed ROEs</h1><p class="hline" id="hline">See what utilities asked for, and what they got: <b>1,349 electric and gas decisions</b> since 2016 and <b>63 pending cases</b>, in 50 states and DC. The average allowed ROE in 2026 so far is <b>9.63%</b>. Each figure links to its source.</p></div>
+ <div class="lcol"><div class="htxt"><h1>Free US utility rate case data and allowed ROEs</h1><p class="hline" id="hline">See what utilities asked for, and what they got: <b>1,359 electric and gas decisions</b> since 2016 and <b>62 pending cases</b>, in 50 states and DC. The average allowed ROE in 2026 so far is <b>9.64%</b>. Each figure links to its source.</p></div>
  <p class="sub">US electric and gas rate case decisions, pending cases and the commissioners who decide them, each figure linked to the order or release behind it.</p>
  <form class="hsearch" id="hsf" role="search" autocomplete="off">
   <label for="hq" class="vh">Search a utility, state or docket</label>
@@ -195,10 +195,10 @@ table.cmp td.n small{display:block;color:var(--mute);font-size:12px}table.cmp td
   <ul id="hql" role="listbox" aria-label="Matches" hidden></ul>
  </form></div>
  <div class="kstrip">
-  <div><b id="k1">60%</b><small id="k1s">median share of the ask granted (992 decisions)</small></div>
-  <div><b id="k2">9.62%</b><small id="k2s">average allowed ROE, 2016 to 2026 (9.63% in 2026 so far)</small></div>
-  <div><b id="k3">1349</b><small id="k3s">decisions in 50 states and DC</small></div>
-  <div><b id="k4">63</b><small>pending cases tracked</small></div>
+  <div><b id="k1">60%</b><small id="k1s">median share of the ask granted (999 decisions)</small></div>
+  <div><b id="k2">9.62%</b><small id="k2s">average allowed ROE, 2016 to 2026 (9.64% in 2026 so far)</small></div>
+  <div><b id="k3">1359</b><small id="k3s">decisions in 50 states and DC</small></div>
+  <div><b id="k4">62</b><small>pending cases tracked</small></div>
  </div>
 </div></section>
 <section class="band signup" id="email" data-pg="all"><div class="wrap">
@@ -452,7 +452,7 @@ table.cmp td.n small{display:block;color:var(--mute);font-size:12px}table.cmp td
 </div></footer>
 
 <script>document.querySelectorAll('script.px').forEach(s=>{s.outerHTML=s.textContent})</script>
-<script src="assets/data.js?v=258a15616e"></script>
+<script src="assets/data.js?v=10a1d9e10f"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#cst,#csv2,#ctp,#csv,#crev,#croe,#q,#fs,#fst,#fo,#ft,#rst,#rsv,#mm').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>
 (()=>{const nav=document.querySelector('header.top nav'),links=[...nav.querySelectorAll('a[data-spy]')],secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
