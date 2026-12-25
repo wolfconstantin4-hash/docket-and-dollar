@@ -3883,5 +3883,13 @@ pr("IN","Switzerland County Natural Gas","Switzerland County Natural Gas","Gas",
 D[-1].update(req_rb=0.908098,appr_rb=0.908986,rb_basis="original cost",req_ror=7.42,appr_ror=7.19,appr_cod=4.28,eq_basis="counts customer deposits and deferred taxes",fsrc=dict(req_rev=_sw))
 LABELS = {}
 
+# Batch 66: Michigan: Alpena Power 2021 and Northern States Power-Wisconsin electric 2018.
+_cub=("Citizens Utility Board of Michigan case page","https://cubofmichigan.org/rate-cases/alpena-power-co-electric-rate-case-u-21045/")
+pr("MI","Alpena Power","Alpena Power","Electric","U-21045","2021-12-22",2.27,1.25,11.5,9.85,None,None,"Settled","A typical home using 500 kWh a month pays $3.99 (6.03%) more. The amount and return asked for are from the state's consumer group.","Michigan PSC newsletter, Jan 18, 2022","https://content.govdelivery.com/accounts/MILARA/bulletins/3065cf8","release")
+D[-1].update(appr_ror=5.52,fsrc=dict(req_rev=_cub,req_roe=_cub))
+pr("MI","Northern States Power-Wisconsin (Michigan)","Xcel Energy","Electric","U-18462","2018-04-12",None,0.3,None,None,None,None,"Settled","The increase is after $513,313 of savings from the 2017 federal tax cut. The commission's 2019 order restates this decision; it gives no ROE.","Michigan PSC order, Apr 18, 2019, on Case U-20313","https://mi-psc.my.site.com/sfc/servlet.shepherd/version/download/068t0000004RCkvAAG","order")
+D[-1].update(filed="2017-11-17",fsrc=dict(filed=("Michigan PSC order on the 2017 federal tax cut","https://mi-psc.my.site.com/sfc/servlet.shepherd/version/download/068t00000016Yn3AAE")))
+LABELS = {}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
