@@ -69,10 +69,20 @@ def main():
     wait_until_live(urls)
     body = json.dumps({"host": HOST, "key": key, "keyLocation": f"{SITE}{key}.txt", "urlList": urls[:10000]}).encode()
     req = urllib.request.Request(ENDPOINT, body, {"Content-Type": "application/json; charset=utf-8"})
-    try:
-        print("IndexNow answered", urllib.request.urlopen(req, timeout=60).status)
-    except urllib.error.HTTPError as e:
-        sys.exit(f"IndexNow refused: {e.code} {e.read().decode(errors='replace')[:500]}")
+    # A new key can take a few minutes to be checked, so retry that and temporary errors.
+    for attempt in range(1, 7):
+        try:
+            print("IndexNow answered", urllib.request.urlopen(req, timeout=60).status)
+            return
+        except urllib.error.HTTPError as e:
+            msg = f"{e.code} {e.read().decode(errors='replace')[:500]}"
+            retry = "SiteVerificationNotCompleted" in msg or e.code >= 500
+        except OSError as e:
+            msg, retry = str(e), True
+        print(f"Attempt {attempt} failed: {msg}")
+        if not retry or attempt == 6:
+            sys.exit("IndexNow did not accept the pages")
+        time.sleep(150)
 
 
 main()
