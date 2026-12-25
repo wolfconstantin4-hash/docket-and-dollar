@@ -584,6 +584,8 @@ _T = {
         "Case 9681 (2024 review)",
         "19-1932-TF",
         "20-1407-TF",
+        "2019-UN-219 (2022 plan)",
+        "2015-UN-109 (2022 review)",
     ],
     "Cost of capital only": [
         "PUR-2019-00050",

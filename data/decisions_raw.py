@@ -3658,5 +3658,14 @@ for _x,_dk,_a1,_c in(("Southern","18-05031",29.5,28.2),("Northern","18-05031 (no
 
 LABELS = {"Cost of capital only": ["PUE-2016-00038","PUR-2017-00038","PUR-2018-00048"]}
 
+# Batch 54 (round 51): Mississippi yearly reviews of 2022 and a Minnesota gas case of 2016.
+pr("MS","Mississippi Power","Southern Company","Electric","2019-UN-219 (2022 plan)","2022-06-07",None,18.0,None,None,None,None,"Settled","Yearly performance-based rate plan, settled with the state utilities staff. About +$3.30 a month for an average home.","Mississippi Public Utilities Staff annual report, 2022","https://www.psc.ms.gov/sites/default/files/MPUS%202022%20Annual%20Report.pdf","release")
+D[-1].update(fsrc={"date":("Mississippi PSC meeting agenda, Jun 7, 2022","https://www.psc.ms.gov/sites/default/files/2022-06/6-7-22-Agenda.pdf")})
+pr("MS","Spire Mississippi","Spire Inc.","Gas","2015-UN-109 (2022 review)","2022-12-06",1.262333,0.809155,None,None,None,None,"Settled","Yearly rate plan review. The company accepted the state staff's changes. About +$1.60 a month for an average home from January 2023.","Mississippi PSC commissioner's newsletter, Dec 2022","https://www.psc.ms.gov/sites/default/files/2022-12/FromtheDeskOfBB_HighlightsfromDec2022DocketMeeting.pdf","release")
+pr("MN","Great Plains Natural Gas (Minnesota)","MDU Resources","Gas","G-004/GR-15-879","2016-09-06",None,1.14,None,None,None,None,"Not stated","About +5.2% overall. New rates from January 1, 2017. The report states no ROE.","State judge's report to the Minnesota PUC, 2020 (GR-19-511)","https://mn.gov/cah/assets/2500-36528-great-plains-puc-rate-increase-report_tcm19-439099.pdf","release")
+D[-1].update(filed="2015-09-30",fsrc={"date":("Minnesota PUC report to the Legislature, Mar 2021","https://www.lrl.mn.gov/docs/2021/mandated/210387.pdf")})
+
+LABELS = {"Formula rates and annual adjusters": ["2019-UN-219 (2022 plan)","2015-UN-109 (2022 review)"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
