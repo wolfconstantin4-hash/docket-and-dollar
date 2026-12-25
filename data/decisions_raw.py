@@ -3765,5 +3765,15 @@ pr("OK","Empire District Electric (Liberty, Oklahoma)","Algonquin Power & Utilit
 D[-1].update(filed="2022-02-28",fsrc=dict(date=("Oklahoma Corporation Commission minutes, Dec 29, 2022",_m+"december/2022-12-29.pdf")))
 LABELS = {"Formula rates and annual adjusters": ["PUD 202100081"]}
 
+# Batch 60: two Colorado gas decisions of 2018 (commission decision files, opened to us on Dec 25, 2026).
+_cd="https://www.dora.state.co.us/PUC/DocketsDecisions/decisions/2018/"
+_ra=("Colorado PUC Decision R18-0014, Jan 8, 2018",_cd+"R18-0014_17AL-0429G.doc")
+pr("CO","Atmos Energy (Colorado)","Atmos Energy","Gas","17AL-0429G","2018-05-03",2.915603,None,10.5,9.45,55.58,55.58,"Partly settled","The commission changed the judge's January 2018 decision: it cut the ROE from the company's earlier 9.6% and took a pension asset out of rate base. It also lowered yearly revenue by $2.1M for the 2017 federal tax cut. The decision does not state the final dollar change. The ask leaves out about $472,000 of one-time rate case costs.","Colorado PUC Decision C18-0311, May 3, 2018",_cd+"C18-0311_17AL-0429G.doc","order")
+D[-1].update(filed="2017-06-26",req_ror=8.14,appr_ror=7.55,appr_cod=5.17,fsrc={k:_ra for k in("req_rev","req_roe","req_ror")})
+_rb=("Settlement attached to Colorado PUC Decision R18-0263",_cd+"R18-0263A_17AL-0654G.pdf")
+pr("CO","Rocky Mountain Natural Gas (Black Hills)","Black Hills Corp.","Gas","17AL-0654G","2018-04-16",5.025953,0.162188,12.25,9.9,46.63,46.63,"Settled","A judge's decision approving the settlement; the commission's 2018 decision files through August show no later order changing it. About $3.05M of the ask was already being collected through a pipeline safety charge. The ROE fell from 10.6%. New rates were set to begin on June 1, 2018.","Colorado PUC Decision R18-0263, Apr 16, 2018",_cd+"R18-0263_17AL-0654G.doc","order")
+D[-1].update(filed="2017-10-03",req_cod=3.92,appr_cod=3.92,appr_ror=6.71,fsrc=dict(appr_ror=_rb))
+LABELS = {}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
