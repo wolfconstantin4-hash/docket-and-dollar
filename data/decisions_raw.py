@@ -3808,5 +3808,13 @@ pr("TX","SiEnergy","NW Natural Holdings","Gas","OS-23-00013504","2023-09-05",9.6
 D[-1].update(filed="2023-05-05",fsrc=dict(req_rev=_so,appr_rev=_sf,filed=_so,note=_sf))
 LABELS = {"Formula rates and annual adjusters": ["n/s (Dallas %d rate review)"%y for y in (2016,2020,2022,2023,2024,2025,2026)]+["n/s (Atmos West Texas Cities %d rate review)"%y for y in (2021,2022,2024)]}
 
+# Batch 62: Texas gas rate reviews decided by cities: Dallas 2021, Atmos West Texas Cities 2026.
+_h=("City of Dallas staff paper on the 2026 filing, with amounts by year","https://dallascityhall.com/government/citymanager/Documents/Council%20Materials/Atmos%20Dallas%20Annual%20Rate%20Review%20Filing%20for%202026.pdf")
+pr("TX","Atmos Energy (Mid-Tex, Dallas)","Atmos Energy","Gas","n/s (Dallas 2021 rate review)","2021-06-09",17.04,1.9,None,None,None,None,"Settled","Yearly rate review for customers in Dallas, decided by the city council. It turned down the company's filing and set the lower rates agreed with city staff. No new ROE is set in these reviews.","Dallas City Council minutes, June 9, 2021 (Ordinance 31885)","https://citysecretary2.dallascityhall.com/pdf/CC2021/060921Min.pdf","order")
+D[-1].update(filed="2021-01-15",fsrc={k:_h for k in ("req_rev","appr_rev")})
+pr("TX","Atmos Energy (West Texas)","Atmos Energy","Gas","n/s (Atmos West Texas Cities 2026 rate review)","2026-10-01",13.3,10.8,None,None,None,None,"Settled","Yearly rate review settled with a group of 68 cities rather than decided by the state. The review rules cut the ask to $11.8M. The approved amount is before revenue-related taxes. Date is when the new rates began; Levelland gave its final vote on Aug 17, 2026. The settlement sets no new ROE.","City of Levelland, Texas, council minutes, Aug 17, 2026 (Ordinance 1120)","https://www.levellandtexas.org/DocumentCenter/View/6980/08-17-26-Minutes","order")
+D[-1].update(filed="2026-04",bill=5.17,bill_note="average home")
+LABELS = {"Formula rates and annual adjusters": ["n/s (Dallas 2021 rate review)","n/s (Atmos West Texas Cities 2026 rate review)"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

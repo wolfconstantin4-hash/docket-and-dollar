@@ -2847,4 +2847,8 @@ UPD += [
    note="Decision C16-1140; new rates began in January 2017, and the company asked for a rehearing on Jan 9, 2017. A gas power plant recovered through a separate rider has its own capital structure, with 32.7% equity."),
   fsrc=dict(req_rev=_c454, appr_rev=_r54, filed=_c278, date=_c472, appr_roe=_c472, note=_r54, outcome=_c278, appr_eq=_k17, appr_rb=_k17, appr_ror=_k17)),
 ]
+# Updates 35, Dec 25, 2026: Wisconsin Gas 2024 order, overall return filled (weighted average cost of capital, 2025; same source as the row).
+UPD += [
+ dict(key=("WI","Gas","5-UR-111 (Wisconsin Gas)","2024-12-19"),utility="Wisconsin Gas",was={"appr_ror":None},set={"appr_ror":7.39},fsrc={}),
+]
 # ---- new updates go above this line ----
