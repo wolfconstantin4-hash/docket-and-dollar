@@ -3689,5 +3689,23 @@ for _s,_d,_r,_g,_n in(("Electric","UE-180899",18.9,0.0,"The increase was fully o
 
 LABELS = {"Multi-year rate plan": ["UE-152253"]}
 
+# Batch 56 (round 53): Massachusetts orders of 2016 and a South Dakota gas settlement that were missing.
+_m=("Massachusetts DPU order, D.P.U. 15-155, Sep 30, 2016","https://www.mass.gov/files/documents/2017/08/30/15-155.pdf")
+pr("MA","Massachusetts Electric (National Grid)","National Grid","Electric","D.P.U. 15-155","2016-09-30",133.2,101.000617,10.5,9.9,51.98,50.7,"Fully litigated","Covers Massachusetts Electric and Nantucket Electric. The figures leave out $68.7M that only moved from separate charges into base rates. The amount asked is the company's final updated request, about 20.3% more delivery revenue.",_m[0],_m[1],"order")
+D[-1].update(filed="2015-11-06",req_rb=1794.33354,appr_rb=1783.120647,req_ror=8.13,appr_ror=7.58,req_cod=5.56,appr_cod=5.21)
+_f=("Massachusetts DPU order, D.P.U. 15-80 and 15-81, Apr 29, 2016","https://www.mass.gov/files/1581-order.pdf")
+for _u,_s,_d,_r,_g,_q,_b in(("Fitchburg Gas and Electric (Unitil)","Electric","D.P.U. 15-80",3.812121,2.134853,57.252284,57.158872),("Fitchburg Gas and Electric (Unitil gas)","Gas","D.P.U. 15-81",2.985032,1.634688,57.541525,57.151448)):
+    pr("MA",_u,"Unitil",_s,_d,"2016-04-29",_r,_g,10.25,9.8,52.92,52.17,"Fully litigated","One order decided the electric and gas cases together.",_f[0],_f[1],"order")
+    D[-1].update(filed="2015-06-16",req_rb=_q,appr_rb=_b,req_ror=8.72,appr_ror=8.46,req_cod=7.02,appr_cod=7.01)
+_n=("South Dakota PUC release, Jun 7, 2016","https://puc.sd.gov/News/2016/06072016.aspx")
+_k=("South Dakota PUC staff memo, NG15-005","https://puc.sd.gov/commission/dockets/naturalgas/2015/NG15-005/memo/memo.pdf")
+pr("SD","Montana-Dakota Utilities (South Dakota gas)","MDU Resources","Gas","NG15-005","2016-06-15",1.5,1.206944,10.0,None,49.515,None,"Settled","The commission voted on June 7, 2016 and new rates began on July 1, 2016. The settled ROE was kept confidential. The approved amount includes gross receipts tax.",_n[0],_n[1],"release")
+D[-1].update(filed="2015-06-30",appr_rb=44.124521,req_ror=7.588,appr_ror=7.216,req_cod=5.949,appr_cod=5.949,bill=1.49,bill_note="typical residential customer",fsrc={f:_k for f in("appr_rev","req_roe","req_eq","appr_rb","req_ror","appr_ror","req_cod","appr_cod")})
+_w=("Wyoming PSC annual report, fiscal year 2024","https://wyomingdigitalcollections.ptfs.com/aw-server/rest/product/purl/WSL/s/5a384c13-ca39-4922-bf04-8150581ecf09")
+pr("WY","Enbridge Gas Wyoming (formerly Dominion Energy Wyoming)","Enbridge","Gas","n/s (Dominion Wyoming 2023)","2023-11-07",2.07,1.64,10.3,9.65,51.56,None,"Settled","The commission approved the settlement right after the November 7, 2023 hearing. Dominion Energy owned the utility then.",_w[0],_w[1],"release")
+D[-1].update(filed="2023-03-01",req_ror=7.28,req_cod=4.07)
+
+LABELS = {}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
