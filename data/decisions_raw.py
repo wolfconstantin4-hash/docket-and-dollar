@@ -3844,5 +3844,28 @@ pr("NM","Socorro Electric Cooperative","Member-owned cooperative","Electric","18
 D[-1].update(filed="2018-12-03")
 LABELS = {"Formula rates and annual adjusters": ["PUD 202000022","PUD 2022-000023","PUD 2024-000010","2005-UN-503 (2021 review)"]}
 
+# Batch 64: Colorado 2016-2020 (commission newsletters in the state library, commission decision files), Iowa gas 2019.
+_nl="https://spl.cde.state.co.us/artemis/regserials/reg711internet/reg711%sinternet.pdf"
+_x16=("Xcel Energy 2015 annual report","https://www.sec.gov/Archives/edgar/data/72903/000007290316000123/R42.htm")
+_n16=("Colorado PUC newsletter, January 2016",_nl%"201601")
+_n18=("Colorado PUC newsletter, January 2018",_nl%"201801")
+pr("CO","Public Service Co. of Colorado","Xcel Energy","Gas","15AL-0135G","2016-02-16",109.1,18.7,10.1,9.5,None,None,"Fully litigated","The company asked for increases over three years; the granted amount is the overall base rate increase in the written order. The commission voted on Jan 27, 2016. The requested ROE is for 2015 and 2016 (10.3% for 2017). An interim increase of $40.5 million had begun Oct 1, 2015, subject to refund.","Colorado PUC decision log, Decision C16-0123","https://www.dora.state.co.us/PUC/DocketsDecisions/decisions/2016DecisionsLOG.pdf","release")
+D[-1].update(fsrc=dict(req_rev=_n16,req_roe=_n16,note=_n16,appr_rev=_x16,appr_roe=_n18))
+pr("CO","Public Service Co. of Colorado","Xcel Energy","Gas","17AL-0363G","2018-08-29",139.0,None,10.0,9.35,55.25,54.6,"Fully litigated","The company asked for increases over three years, not counting $93.9 million of pipeline safety costs it wanted moved into base rates. The commission turned down the three-year plan and used 2016 costs. This decision set the ROE and equity share; it gives no total for the increase. Final rates came later, after a hearing on the 2017 federal tax cut.","Colorado PUC Decision C18-0736-I","https://www.dora.state.co.us/PUC/DocketsDecisions/decisions/2018/C18-0736-I_17AL-0363G.doc","order")
+D[-1].update(filed="2017-06-02",appr_ror=7.12,appr_cod=4.42,roe_why="The commission found 9.0% to 10.0% reasonable and chose the lower end, citing the company's low risk and its control over its own spending.",fsrc=dict(req_rev=_n18,req_roe=_n18))
+pr("CO","Colorado Natural Gas","Summit Utilities","Gas","18AL-0305G","2018-12-01",3.8,2.98,11.9,10.3,None,None,"Settled","The commission approved the settlement in November 2018; the date is when the new rates began. The ROE had been 10.95%.","Colorado PUC newsletter, January 2019",_nl%"201901","release")
+D[-1].update(filed="2018-05-15",fsrc=dict(req_roe=("Colorado PUC newsletter, September 2018",_nl%"201809"),filed=("Colorado PUC Decision C18-0430","https://www.dora.state.co.us/PUC/DocketsDecisions/decisions/2018/C18-0430_18AL-0305G.doc")))
+_q1=("Xcel Energy results release, first quarter 2020","https://www.businesswire.com/news/home/20200507005245/en/Xcel-Energy-First-Quarter-2020-Earnings-Report")
+_n919=("Colorado PUC newsletter, September 2019",_nl%"201909")
+pr("CO","Public Service Co. of Colorado","Xcel Energy","Electric","19AL-0268E","2020-02-25",158.3,34.9,10.35,9.3,None,55.61,"Fully litigated","Date is when the final rates began. The granted amount is the company's estimate from the February 2020 written decision; after its December 2019 vote the commission had estimated $41.5 million. The company had cut its request to $108.3 million during the case. The ROE had been 9.83%.","Colorado PUC newsletter, January 2020",_nl%"202001","release")
+D[-1].update(filed="2019-05-20",fsrc=dict(date=_q1,appr_rev=_q1,appr_eq=_q1,req_roe=_n919,filed=_n919))
+_q3=("Xcel Energy results release, third quarter 2020","https://www.businesswire.com/news/home/20201029005228/en/Xcel-Energy-Third-Quarter-2020-Earnings-Report")
+_n520=("Colorado PUC newsletter, May 2020",_nl%"202005")
+pr("CO","Public Service Co. of Colorado","Xcel Energy","Gas","20AL-0049G","2020-11-01",126.7,77.3,9.95,9.2,55.81,55.62,"Settled","The commission approved the settlement in October 2020; the date is when the new rates took effect. Customers' bills changed only from Apr 1, 2021, after the heating season. Amounts leave out pipeline safety costs moved into base rates. The ROE had been 9.35%.","Colorado PUC newsletter, January 2021",_nl%"202101","release")
+D[-1].update(bill=3.83,bill_note="typical residential customer",fsrc=dict(req_roe=_n520,req_eq=_q1,appr_eq=_q3))
+pr("IA","Interstate Power and Light (gas)","Alliant Energy","Gas","RPU-2019-0002","2019-12-18",21.0,11.8,None,None,None,None,"Settled","The settlement sets no ROE for this case; it caps the ROE at 9.6% if the company uses interim rates in its next one.","Iowa Utilities Board release, Dec 18, 2019","https://iub.iowa.gov/press-release/2019-12-18/iub-issues-decision-alliant-energys-request-increase-natural-gas-rates","release")
+D[-1].update(filed="2019-03-01")
+LABELS = {"Multi-year rate plan": ["15AL-0135G","17AL-0363G"], "Future test year": ["17AL-0363G"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
