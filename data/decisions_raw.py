@@ -4045,5 +4045,18 @@ pr("LA","Claiborne Electric Cooperative",_co,"Electric","U-37859","2026-10-14",N
 pr("LA","Washington-St. Tammany Electric Cooperative",_co,"Electric","U-37927","2026-10-12",None,0.0,None,None,None,None,"Not stated","Yearly formula rate review for 2025. No rate change was necessary.",*_o26)
 LABELS = {"Formula rates and annual adjusters": ["U-37222", "U-37741", "U-37859", "U-37927"]}
 
+# Batch 74: gaps found by comparing each state's list with known cases: MI Consumers gas 2022, KY Jackson Purchase + Jackson Energy 2019, AR OG&E 2021.
+_cd=("Consumers Energy summary of the settlement approval, Jul 2022","https://s26.q4cdn.com/888045447/files/doc_downloads/MPSC/2022/07/U21148_Investor_Summary_Settlement_Approval.pdf")
+pr("MI","Consumers Energy","CMS Energy","Gas","U-21148","2022-07-07",278.0,170.0,None,9.9,None,50.75,"Settled","The request was cut to $233M during the case. New rates began Oct 1, 2022. The equity share is the company's financial basis; in the table used for rates it is 41.68%.","MPSC Spotlight newsletter, Jul 2022","https://content.govdelivery.com/accounts/MILARA/bulletins/324f99d","release")
+D[-1].update(filed="2021-12-01",appr_rb=9170.0,appr_ror=5.64,bill=6.98,bill_note="typical residential customer using 100 Ccf a month",
+ fsrc={k:_cd for k in ("req_rev","appr_roe","appr_eq","appr_rb","appr_ror","filed","note")})
+_kk="https://psc.ky.gov/pscscf/2019%20Cases/"
+pr("KY","Jackson Purchase Energy","Member-owned cooperative","Electric","2019-00053","2019-06-20",1.325207,1.308142,None,None,None,None,"Fully litigated","The target is an interest coverage ratio (TIER) of 2.00, not an ROE. The fixed charge for homes rose from $12.45 to $16.40 a month.","Kentucky PSC order, Jun 20, 2019",_kk+"2019-00053//20190620_PSC_ORDER.pdf","order")
+D[-1].update(filed="2019-03-29",req_rb=100.55406,appr_rb=95.977068,bill=3.95,bill_note="average residential customer using 1,134 kWh a month")
+pr("KY","Jackson Energy Cooperative","Member-owned cooperative","Electric","2019-00066","2019-06-10",0.0,0.0,None,None,None,None,"Fully litigated","The cooperative asked only to change its rate design, with no change in total revenue. The fixed charge for homes rose from $16.44 to $24.00 a month and the energy price fell.","Kentucky PSC order, Jun 10, 2019",_kk+"2019-00066/20190610_PSC_ORDER.pdf","order")
+D[-1].update(filed="2019-03-28")
+pr("AR","Oklahoma Gas and Electric (Arkansas)","OGE Energy","Electric","18-046-FR (2020 filing)","2021-03-09",10.278133,6.679386,None,None,None,None,"Partly settled","Yearly formula rate review. The commission approved a settlement that not every party joined. A 4% yearly cap on revenue changes limited the increase.","Arkansas PSC Order No. 15, Mar 9, 2021 (copy on OG&E's site)","https://ogeenergy.gcs-web.com/static-files/c4051958-64bd-482b-a85e-24898c26ad43","order")
+LABELS = {"Formula rates and annual adjusters": ["18-046-FR (2020 filing)"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
