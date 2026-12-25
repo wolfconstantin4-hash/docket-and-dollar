@@ -175,7 +175,7 @@ if _sk_orph:
     sys.exit("Source labels in data/src_kinds.py have no matching decision (fix the key): " + ", ".join(_sk_orph))
 for r in dec:
     _k = r["docket"] if r["docket"] != "n/s" else f"{r['state']}|{r['date']}"
-    r["src_kind"] = _kind(r["src"], r["url"], SK.KINDS.get(_k)) if r["src_type"] == "press" else ("city ordinance" if re.search(r"ordinance", r["src"] or "", re.I) else "city council resolution" if re.search(r"resolution", r["src"] or "", re.I) else "commission order" if r["src_type"] == "order" else "commission release")
+    r["src_kind"] = _kind(r["src"], r["url"], SK.KINDS.get(_k)) if r["src_type"] == "press" else ("city ordinance" if re.search(r"ordinance", r["src"] or "", re.I) else "city council resolution" if re.search(r"resolution", r["src"] or "", re.I) else "city council document" if re.search(r"council paper", r["src"] or "", re.I) else "commission order" if r["src_type"] == "order" else "commission release")
     r["docket"] = r["docket"].replace(" (to verify)", " (number unconfirmed)")
 for c in CAL:
     for _f in ("docket", "cur_docket"):
