@@ -1076,8 +1076,7 @@ UPD += [{'key': ('NY', 'Electric', '22-E-0317', '2023-10-12'),
           'note': 'The settlement states the ROE only for construction financing and certain carrying costs.',
           'src_type': 'press',
           'src': 'Exelon 10-K rate case table, 2019',
-          'url': 'https://www.sec.gov/Archives/edgar/data/8192/000110935720000053/R10.htm'},
-  'fsrc': {'appr_ror': ('MD PSC Order No. 89400, Dec 17, 2019', 'https://psc.maryland.gov/wp-content/uploads/Order-No.-89400-Case-No.-9610-BGE-Rate-Case-Order.pdf')}},
+          'url': 'https://www.sec.gov/Archives/edgar/data/8192/000110935720000053/R10.htm'}},
  {'key': ('MD', 'Gas', 'Case 9610 (gas)', '2019-12-17'),
   'utility': 'Baltimore Gas and Electric (gas)',
   'set': {'req_rev': 67.6,
@@ -1092,8 +1091,7 @@ UPD += [{'key': ('NY', 'Electric', '22-E-0317', '2023-10-12'),
           'note': 'The settlement states the ROE only for construction financing and certain carrying costs.',
           'src_type': 'press',
           'src': 'Exelon 10-K rate case table, 2019',
-          'url': 'https://www.sec.gov/Archives/edgar/data/8192/000110935720000053/R10.htm'},
-  'fsrc': {'appr_ror': ('MD PSC Order No. 89400, Dec 17, 2019', 'https://psc.maryland.gov/wp-content/uploads/Order-No.-89400-Case-No.-9610-BGE-Rate-Case-Order.pdf')}},
+          'url': 'https://www.sec.gov/Archives/edgar/data/8192/000110935720000053/R10.htm'}},
  {'key': ('MD', 'Gas', 'Case 9484', '2019-01-04'),
   'utility': 'Baltimore Gas and Electric (gas)',
   'set': {'req_rev': 82.8,
@@ -2874,5 +2872,52 @@ UPD += [
   fsrc=dict(appr_roe=_wy, note=_wy)),
  dict(key=("IN", "Gas", "Cause 44880", "2017-08-16"), utility="Midwest Natural Gas (Indiana)",
   set=dict(), was=dict(), fsrc=dict(date=_in, appr_roe=_in)),
+]
+# verify-23: from the quality check of 100 random commission-sourced rows. 0 labels cleared.
+# RULE made consistent: an ROE agreed only for construction financing, surcharges or carrying costs is NOT shown as the allowed ROE (nor the return, equity or debt cost agreed with it); the note states it. Five rows still showed it.
+# Leftover links: the two Case 9610 rows keep an old appr_ror source link; drop it if easy.
+# DOCKET CHANGE: "n/s (CMP 2018 case)" -> "2018-00194" (not a key in extras.py or summaries). CMP stays a non-commission row.
+# PUCT 54634 also has an ROE reason in data/summaries/summaries-01.py ("Agreed in the settlement only for certain uses..."): keep or drop it, but the allowed ROE is now blank. No docket changes.
+# Indiana Michigan Power 2024: the linked Indiana consumer-office page is gone (404); the row now links the commission's order, which states the same figures.
+_im = ("IURC order, Cause 45933, May 8, 2024", "https://www.in.gov/iurc/files/ord_45933_050824.pdf")
+_me = ("Maine Office of the Public Advocate, annual report 2019-20", "https://lldc.mainelegislature.org/Open/Rpts/hd2767_m24m22_2019_20.pdf")
+_av = ("Avangrid 10-K regulatory note, 2023", "https://sec.gov/Archives/edgar/data/1634997/000163499724000031/R15.htm")
+_md = "The settlement states no ROE for base rates; it agreed %s only for construction financing, surcharges and certain carrying costs. Figures are the full base rate change in the order; the ask includes %s."
+_mdo = "The settlement states the ROE only for construction financing and certain carrying costs. Figures are the full base rate change in the order; the ask includes %s."
+UPD += [
+ dict(key=("TX", "Electric", "PUCT 54634", "2024-04-11"), utility="Southwestern Public Service (Xcel)",
+  set=dict(appr_roe=None, appr_eq=None, appr_ror=None, appr_cod=None,
+   note="The first ask was $148.5M, raised to $157.5M in March 2023 (shown) and lowered to $135.6M that August. The settlement gives no breakdown. A 9.55% ROE was agreed only for construction financing and certain later filings, so it is not shown as the allowed ROE. Rates relate back to Jul 13, 2023."),
+  was=dict(appr_roe=9.55, appr_eq=54.51, appr_ror=7.11, appr_cod=4.19,
+   note="The first ask was $148.5M, raised to $157.5M in March 2023 (shown) and lowered to $135.6M that August. The settlement gives no breakdown; its ROE applies only to construction financing and a few other uses. Rates relate back to Jul 13, 2023.")),
+ dict(key=("TX", "Electric", "PUCT 51802", "2022-05-12"), utility="Southwestern Public Service (Xcel)",
+  set=dict(appr_roe=None, note="The first ask was $143.4M; the final one is shown. The settlement gives no breakdown. A 9.35% ROE was agreed only for construction financing, so it is not shown as the allowed ROE."),
+  was=dict(appr_roe=9.35, note="The first ask was $143.4M; the final one is shown. The settlement gives no breakdown; the 9.35% ROE applies only to construction financing.")),
+ dict(key=("MD", "Electric", "Case 9610", "2019-12-17"), utility="Baltimore Gas and Electric (electric)",
+  set=dict(appr_roe=None, appr_ror=None, note=_md % ("9.7%", "$7.1M already collected through a separate charge")),
+  was=dict(appr_roe=9.7, appr_ror=6.94, note=_mdo % "$7.1M already collected through a separate charge")),
+ dict(key=("MD", "Gas", "Case 9610 (gas)", "2019-12-17"), utility="Baltimore Gas and Electric (gas)",
+  set=dict(appr_roe=None, appr_ror=None, note=_md % ("9.75%", "$8.7M already collected through the pipe replacement charge")),
+  was=dict(appr_roe=9.75, appr_ror=6.97, note=_mdo % "$8.7M already collected through the pipe replacement charge")),
+ dict(key=("MD", "Electric", "Case 9455", "2018-02-09"), utility="Delmarva Power & Light (MD)",
+  set=dict(appr_roe=None, note="The first ask was $27.0M. The settlement agreed a 9.5% ROE only for construction financing and carrying costs, so it is not shown as the allowed ROE."),
+  was=dict(appr_roe=9.5, note="The settlement sets the 9.5% ROE only for construction financing and carrying costs. The first ask was $27.0M.")),
+ dict(key=("IN", "Electric", "Cause 45933", "2024-05-08"), utility="Indiana Michigan Power",
+  set=dict(src_type="order", src=_im[0], url=_im[1]),
+  was=dict(src_type="release", src="Indiana OUCC case page", url="https://www.in.gov/oucc/featured-topics/indiana-michigan-power-i-and-m-rates/indiana-michigan-power-2023-rate-case/")),
+ dict(key=("LA", "Gas", "U-36152", "2022-01-04"), utility="CenterPoint Energy Entex (Louisiana)",
+  set=dict(note="Yearly review under the rate stabilization plan. The linked commission document states no ROE."),
+  was=dict(note="Yearly review under the rate stabilization plan. The ROE range of 9.45% to 10.45% was set earlier and did not change.")),
+ dict(key=("TN", "Gas", "24-00006", "2024-07-29"), utility="Atmos Energy (Tennessee)",
+  set=dict(note="Yearly rate review. Includes $5.1M to make up a past shortfall. Commission vote May 20, 2024. The review uses the ROE set in an earlier case; the order does not repeat it."),
+  was=dict(note="Yearly rate review. Includes $5.1M to make up a past shortfall. Commission vote May 20, 2024. The review uses the existing 9.80% ROE.")),
+ dict(key=("ME", "Electric", "n/s (CMP 2018 case)", "2020-02-19"), utility="Central Maine Power",
+  set=dict(docket="2018-00194", req_rev=49.5, appr_rev=17.4, filed="2018-10-15", src=_me[0], url=_me[1],
+   note="The first ask was $22.9M, raised to $49.5M in July 2019 (shown). The commission also cut the allowed ROE, by at least $10M in all, as a penalty for billing system and customer service failures."),
+  was=dict(docket="n/s (CMP 2018 case)", req_rev=None, appr_rev=17.0, filed=None, src=_av[0], url=_av[1], note=""),
+  fsrc=dict(appr_roe=_av, appr_eq=_av, date=_av)),
+ dict(key=("ME", "Electric", "2022-00152", "2023-06-06"), utility="Central Maine Power",
+  set=dict(note="Both figures are totals over the plan: asked in three yearly steps, granted in four equal steps of about $16.75M from Jul 2023 to Jan 2025."),
+  was=dict(note="Both figures are totals over the plan: asked in three yearly steps, granted in four equal steps of about $16.75M from Jul 2023 to Jan 2025. ROE not stated.")),
 ]
 # ---- new updates go above this line ----

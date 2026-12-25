@@ -3910,5 +3910,18 @@ pr("MI","Consumers Energy","CMS Energy","Gas","U-17882","2016-04-21",85.0,40.0,1
 D[-1].update(filed="2015-07",fsrc=dict(req_rev=_ce,appr_rev=_ce,req_roe=_ce,filed=_ce))
 LABELS = {"Multi-year rate plan": ["18-05-16"]}
 
+# Batch 68: Arkansas 2016 (Entergy, SourceGas now Black Hills), Kansas City Power & Light in Kansas 2017.
+_qr=("Arkansas PSC quarterly rate case report, Mar 31, 2016","https://media.ark.org/psc/QR_03-31-16.pdf")
+_etr=("Entergy quarterly report, Mar 31, 2016","https://www.sec.gov/Archives/edgar/data/7323/000006598416000539/R11.htm")
+_bkh=("Black Hills filing on the SourceGas purchase, 2016","https://www.sec.gov/Archives/edgar/data/1130464/000110465916106346/a16-6696_2ex99d1.htm")
+pr("AR","Entergy Arkansas","Entergy","Electric","15-015-U","2016-02-23",268.462995,None,10.2,9.75,None,None,"Settled","The commission accepted the settlement with changes; new rates began Feb 24, 2016. Entergy says the settlement was for about $225 million and the commission took $5 million off; no source read states the final total. The returns on equity come from Entergy's report.",_qr[0],_qr[1],"release")
+D[-1].update(filed="2015-04-24",fsrc=dict(req_roe=_etr,appr_roe=_etr,note=_etr))
+pr("AR","Black Hills Energy (Arkansas gas)","Black Hills Corp.","Gas","15-011-U","2016-01-28",17.275386,8.0,None,None,None,None,"Settled","Filed as SourceGas Arkansas, before Black Hills bought it. The commission approved the settlement as modified; the attorney general did not sign it. The $8.0 million is from the company, which puts its request at about $12.6 million and the approval of the revised settlement at Feb 4, 2016.",_qr[0],_qr[1],"release")
+D[-1].update(filed="2015-04-01",fsrc=dict(appr_rev=_bkh,note=_bkh))
+pr("KS","Evergy Kansas Metro","Evergy","Electric","17-KCPE-201-RTS","2017-06-28",None,-3.557588,None,None,None,None,"Not stated","Filed as Kansas City Power & Light, which asked for a cut of 0.5%. The date is the day the new rates began.","Kansas Citizens' Utility Ratepayer Board, KCP&L rate history","https://curb.kansas.gov/kcpl_rate_increase_2007_to_2019.pdf","release")
+_cn=("Kansas Citizens' Utility Ratepayer Board newsletter, Jan 2017","https://curb.kansas.gov/CURBnews_1701.pdf")
+D[-1].update(filed="2016-11-09",fsrc=dict(filed=_cn,note=_cn))
+LABELS = {}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

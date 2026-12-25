@@ -175,7 +175,6 @@ ROE_WHY = {
  "Cause 46258": "The commission cut the settlement's 9.75% to 9.50% to give affordability more weight, finding this would not endanger the company's access to capital.",
  "Cause 45933": "Set by settlement, below the 10.5% requested. The commission said 9.85% was in line with other Indiana utilities.",
  "PUCT 56165": "Agreed in a unanimous settlement rather than argued out. It also applies to the company's filings between rate cases.",
- "PUCT 54634": "Agreed in the settlement only for certain uses, such as financing costs during construction and later filings. The $65M total does not rest on it.",
  "20250029-GU": "Set by settlement. The commission found the rise from 10.15% reasonable because long-term Treasury yields had gone up by a full point.",
  "Case No. 9820": "The commission saw 9.0% to 9.5% as the reasonable range and made a small cut, saying higher interest rates alone did not justify the 10.5% requested.",
 }

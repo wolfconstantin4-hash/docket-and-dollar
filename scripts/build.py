@@ -55,6 +55,7 @@ for i, r in enumerate(sorted(D, key=lambda r: r["date"], reverse=True)):
     r["months"], r["months_approx"] = months_between(r.get("filed"), r["date"])
     r["fsrc"] = {k: list(v) for k, v in r.get("fsrc", {}).items()}
     if _key in SM.SRC and _key in SM.ROE_WHY: r["fsrc"]["roe_why"] = list(SM.SRC[_key])
+    r["fsrc"] = {k: v for k, v in r["fsrc"].items() if k not in r or r[k] not in (None, "")}  # no source link for a blank figure
     if _key in SM.SRC and _key in SM.ISSUES: r["sum_src"] = list(SM.SRC[_key])
     dec.append(r)
 
