@@ -56,6 +56,18 @@ def move_data(out, docs, root):
     v = hashlib.sha256(js.encode()).hexdigest()[:10]   # new address whenever the data changes, so nobody sees an old copy
     return out[:i] + f'<script src="{root}assets/data.js?v={v}">' + out[j:]
 
+def settle_signup(out, slug):
+    """Put the email sign-up box where the page shows it, so nothing jumps while the page loads."""
+    m = re.search(r'<section class="band signup" id="email".*?</section>\n?', out, re.S)
+    assert m, "settle_signup: sign-up box not found"
+    box = m.group(0)
+    if "bh-embed" in box or "<iframe" in box:
+        box = box.replace('<form id="sform" novalidate>', '<form id="sform" novalidate hidden>').replace('<p class="msg" id="smsg" role="status">', '<p class="msg" id="smsg" role="status" hidden>')
+    if slug == "home": return out[:m.start()] + box + out[m.end():]
+    out = out[:m.start()] + out[m.end():]
+    i = out.index("</main>", out.index('<main id="home"'))
+    return out[:i] + box + out[i:]
+
 def park_hidden(out, slug):
     """Every main page is built from one template. The sections that belong to other pages are parked as inert
     script text, so crawlers read only this page's content; a one-line script puts them back in place for the page's tools."""

@@ -3891,5 +3891,24 @@ pr("MI","Northern States Power-Wisconsin (Michigan)","Xcel Energy","Electric","U
 D[-1].update(filed="2017-11-17",fsrc=dict(filed=("Michigan PSC order on the 2017 federal tax cut","https://mi-psc.my.site.com/sfc/servlet.shepherd/version/download/068t00000016Yn3AAE")))
 LABELS = {}
 
+# Batch 67: gaps of 2016-2025 filled from state consumer advocates' and attorney general papers that restate the commission's decision (OH 2, CT, ME 2) and a later commission order (MI).
+_dp=("DP&L regulatory note, 2018 annual report","https://www.sec.gov/Archives/edgar/data/27430/000078725019000013/R12.htm")
+pr("OH","AES Ohio (formerly Dayton Power and Light)","AES Corp.","Electric","15-1830-EL-AIR","2018-09-26",None,29.8,None,9.999,None,None,"Settled","The state consumer counsel confirms the day and the amount. The return is from the company's annual report.","Ohio Consumers' Counsel filing, 2021, on the commission's order of Sep 26, 2018","https://occ.ohio.gov/sites/default/files/2021-09/AES-Rate-Increase-Objections.pdf","release")
+D[-1].update(appr_cod=4.8,fsrc=dict(appr_roe=_dp,appr_cod=_dp))
+_ve=("Vectren report to investors, Jan 2019","https://www.sec.gov/Archives/edgar/data/1130310/000119312519218597/d780368d8k.htm")
+pr("OH","CenterPoint Energy Ohio (formerly Vectren Energy Delivery of Ohio)","CenterPoint Energy","Gas","18-0298-GA-AIR","2019-08-28",34.0,22.7,None,None,None,None,"Partly settled","The state consumer counsel confirms the day, the 7.48% overall return and an increase of about $23M; the closer figure is the company's. The settlement was not signed by everyone. No ROE was stated.","Ohio Consumers' Counsel, Apr 2025, on the commission's order of Aug 28, 2019","https://www.occ.ohio.gov/media/923","release")
+D[-1].update(filed="2018-03-30",appr_rb=622.0,appr_ror=7.48,fsrc=dict(req_rev=_ve,appr_rev=_ve,appr_rb=_ve,filed=_ve))
+_cn=("Avangrid quarterly report, Sep 30, 2018","https://www.sec.gov/Archives/edgar/data/1634997/000163499718000029/avangrid2018q310-q.htm")
+pr("CT","Connecticut Natural Gas","Avangrid","Gas","18-05-16","2018-12-19",16.6,9.9,None,9.3,None,None,"Settled","Amounts are for 2019, from the company. The settlement added $4.6M in 2020 and $5.2M in 2021; the company had asked for $10.1M and $1.1M. The state attorney general confirms the day and the ROE.","Connecticut attorney general brief, 2024, on the commission's decision of Dec 19, 2018","https://portal.ct.gov/-/media/ag/press_releases/2024/23-11-02-ag-brief-cng-final.pdf","release")
+D[-1].update(filed="2018-06-29",fsrc=dict(req_rev=_cn,appr_rev=_cn,filed=_cn))
+pr("ME","Versant Power","Enmax","Electric","2020-00316","2021-11-01",22.2,15.7,None,None,None,None,"Not stated","About 17.8%, against 25.4% asked. The commission's final order came in October 2021; the date shown is the day new rates began. The report gives no ROE.","Maine Public Advocate annual report, 2021-22","https://lldc.mainelegislature.org/Open/Rpts/hd2767_m24m22_2021_22.pdf","release")
+D[-1].update(filed="2021-01")
+pr("ME","Versant Power","Enmax","Electric","2023-00336","2025-03-13",35.5,32.0,None,None,None,None,"Not stated","About 23%, from Apr 1, 2025. The company added $2M to its request in August 2024. The report gives no ROE.","Maine Public Advocate annual report, 2024-25","https://lldc.mainelegislature.org/Open/Rpts/hd2767_m24m22_2024_25.pdf","release")
+D[-1].update(filed="2024-03")
+_ce=("Consumers Energy quarterly report, Mar 31, 2016","https://www.sec.gov/Archives/edgar/data/811156/000110465916114973/a16-6613_110q.htm")
+pr("MI","Consumers Energy","CMS Energy","Gas","U-17882","2016-04-21",85.0,40.0,10.7,None,None,None,"Settled","The commission's 2017 order confirms the day and the settlement. The amounts are from the company. No ROE was stated.","Michigan PSC order, Jul 31, 2017, on Case U-18124","https://mi-psc.my.site.com/sfc/servlet.shepherd/version/download/068t0000001UUAgAAO","order")
+D[-1].update(filed="2015-07",fsrc=dict(req_rev=_ce,appr_rev=_ce,req_roe=_ce,filed=_ce))
+LABELS = {"Multi-year rate plan": ["18-05-16"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
