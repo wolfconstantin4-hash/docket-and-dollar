@@ -3728,5 +3728,19 @@ for _y,_dt,_f,_r,_g,_n,_l,_u,_x in(
 
 LABELS = {"Formula rates and annual adjusters": ["n/s (Atmos Cities %d rate review)"%y for y in (2016,2017,2018,2019,2020,2021,2023)]}
 
+# Batch 58: Atmos West Texas yearly rate reviews settled with Texas cities.
+_ap="Yearly rate review settled with a group of cities rather than decided by the state. "
+_ds="Date is when the new rates began. The settlement sets no new ROE."
+_wf="https://cms2.revize.com/revize/wolfforth/Document%20Center/Agenda%20&%20Minutes/2023/Council%20Packet%20"
+_p=("City of Wolfforth, Texas, council papers, Sep 18, 2023",_wf+"09.18.2023.pdf?t=202310171131500")
+for _y,_dt,_f,_r,_g,_n,_l,_u,_x in(
+ (2019,"2019-10-01","2019-04",None,4.7,"The amount is for the member cities; the increase for the whole system was $11.1M. ","City of Crosbyton, Texas, Ordinance 09-2019, Sep 17, 2019","https://ecode360.com/CR6286/document/700086856.pdf",{}),
+ (2020,"2020-12-01",None,None,5.9,"","City of Crosbyton, Texas, council minutes, Sep 15, 2020 (Ordinance 09-2020-01)","https://webgen1files1.revize.com/crosbytontx/Agendas%20and%20Minutes/RCM%2009.15.2020.pdf",{}),
+ (2023,"2023-10-01","2023-03-31",12.1,8.4,"The review rules cut the ask to $11.4M. Another $2.7M for Winter Storm Uri costs is left out. ","City of Wolfforth, Texas, minutes of Sep 18, 2023 (Resolution 2023-013)",_wf+"10.02.2023.pdf",dict(bill=5.04,bill_note="average home",fsrc={f:_p for f in("req_rev","appr_rev","bill","filed")}))):
+    pr("TX","Atmos Energy (West Texas)","Atmos Energy","Gas","n/s (Atmos West Texas Cities %d rate review)"%_y,_dt,_r,_g,None,None,None,None,"Settled",_ap+_n+_ds,_l,_u,"order")
+    D[-1].update(filed=_f,**_x)
+
+LABELS = {"Formula rates and annual adjusters": ["n/s (Atmos West Texas Cities %d rate review)"%y for y in (2019,2020,2023)]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

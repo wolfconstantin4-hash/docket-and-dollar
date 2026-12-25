@@ -594,6 +594,9 @@ _T = {
         "n/s (Atmos Cities 2020 rate review)",
         "n/s (Atmos Cities 2021 rate review)",
         "n/s (Atmos Cities 2023 rate review)",
+        "n/s (Atmos West Texas Cities 2019 rate review)",
+        "n/s (Atmos West Texas Cities 2020 rate review)",
+        "n/s (Atmos West Texas Cities 2023 rate review)",
     ],
     "Cost of capital only": [
         "PUR-2019-00050",
