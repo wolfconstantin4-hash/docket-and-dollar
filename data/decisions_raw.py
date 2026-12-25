@@ -3775,5 +3775,38 @@ pr("CO","Rocky Mountain Natural Gas (Black Hills)","Black Hills Corp.","Gas","17
 D[-1].update(filed="2017-10-03",req_cod=3.92,appr_cod=3.92,appr_ror=6.71,fsrc=dict(appr_ror=_rb))
 LABELS = {}
 
+# Batch 61: Texas gas rate reviews decided by cities: Dallas (7), Atmos West Texas Cities (3), SiEnergy 2023.
+_c2="https://citysecretary2.dallascityhall.com/"
+_h=("City of Dallas staff paper on the 2026 filing, with amounts by year","https://dallascityhall.com/government/citymanager/Documents/Council%20Materials/Atmos%20Dallas%20Annual%20Rate%20Review%20Filing%20for%202026.pdf")
+_m23=("City of Dallas memo, May 12, 2023","https://dallascityhall.com/government/citymanager/Documents/FY%2022-23%20Memos/1.%20Atmos%20Dallas%20Annual%20Rate%20Review%20Filing%20Update.pdf")
+_b25=("City of Dallas staff paper on the 2025 filing","https://dallascityhall.com/government/citymanager/Documents/Council%20Materials/C.%20Atmos%20Dallas%20Annual%20Rate%20Review%20Filing.pdf")
+_n="Yearly rate review for customers in Dallas, decided by the city council. It turned down the company's filing and set the lower rates agreed with city staff. "
+_no="No new ROE is set in these reviews."
+_f=("req_rev","appr_rev")
+for _y,_dt,_fd,_r,_g,_x,_l,_u,_k in(
+ (2016,"2016-05-11","2016-01-15",7.417758,5.3,"New rates began June 1, 2016. ","City of Dallas Ordinance 30088, May 11, 2016","resolutions/2016/05-11-16/16-0774.pdf",{}),
+ (2020,"2020-05-13","2020-01-15",18.3,15.8,"The company agreed to hold back the increase until at least September 1, 2020 because of COVID-19. ","City of Dallas Ordinance 31532, May 13, 2020","resolutions/2020/05-13-20/20-0761.pdf",dict(fsrc={k:_h for k in _f})),
+ (2022,"2022-05-25","2022-01-15",15.3,13.3,"New rates began September 1, 2022. ","Dallas City Council minutes, May 25, 2022 (Ordinance 32214)","pdf/CC2022/052522Min.pdf",dict(fsrc=dict({k:_h for k in _f},note=_m23))),
+ (2023,"2023-06-14","2023-01-13",20.6,18.2,"New rates began September 1, 2023. ","City of Dallas ordinance, June 14, 2023","resolutions/2023/06-14-23/23-0829.pdf",dict(bill=5.73,bill_note="average home",fsrc=dict(bill=_m23))),
+ (2024,"2024-05-22","2024-01-12",47.9,45.1,"","Dallas City Council minutes, May 22, 2024 (Ordinance 32732)","pdf/CC2024/052224Min.pdf",dict(fsrc={k:_h for k in _f})),
+ (2025,"2025-05-28","2025-01-15",31.4,27.9,"New rates began June 1, 2025. ","Dallas City Council minutes, May 28, 2025 (Ordinance 33116)","pdf/CC2025/052825Min.pdf",dict(bill=7.83,bill_note="average home",fsrc={k:_b25 for k in _f+("bill","note")})),
+ (2026,"2026-05-27","2026-01-15",38.1,34.1,"New rates began June 1, 2026. ","Dallas City Council minutes, May 27, 2026","pdf/CC2026/052726Min.pdf",dict(bill=9.46,bill_note="average home",fsrc={k:_h for k in _f+("bill","note")}))):
+    pr("TX","Atmos Energy (Mid-Tex, Dallas)","Atmos Energy","Gas","n/s (Dallas %d rate review)"%_y,_dt,_r,_g,None,None,None,None,"Settled",_n+_x+_no,_l,_c2+_u,"order")
+    D[-1].update(filed=_fd,**_k)
+_ap="Yearly rate review settled with a group of cities rather than decided by the state. "
+_e=" The settlement sets no new ROE."
+_wp=("City of Wolfforth, Texas, council papers, Aug 19, 2024","https://mccmeetings.blob.core.usgovcloudapi.net/wolffrthtx-pubu/MEET-Packet-2ea1b118c5ec49dfaf4ca0011b38e222.pdf")
+for _y,_dt,_fd,_r,_g,_x,_l,_u,_k in(
+ (2021,"2021-12-01","2021-04",None,0.152,"The amount is for the member cities; the company had asked for $903,390 across the whole system. Date is when the new rates began, two months later than first planned.","City of Levelland, Texas, council minutes, August 2021 (Ordinance 1058)","https://www.levellandtexas.org/DocumentCenter/View/4706/1-08-23-21-Minutes",dict(bill=0.07,bill_note="average customer",fsrc=dict(bill=("City of Levelland, Texas, council papers, Aug 23, 2021","https://www.levellandtexas.org/DocumentCenter/View/4674/08-23-21")))),
+ (2022,"2022-10-17",None,8.773727,6.72,"The cities' own consultants had recommended $5.48M. Date is the final city vote in Levelland.","City of Levelland, Texas, council minutes, Oct 17, 2022 (Ordinance 1066)","https://ecode360.com/LE6387/document/705964184.pdf",{}),
+ (2024,"2024-10-01","2024-04",6.7,4.3,"The review rules cut the ask to $5.8M. Date is when the new rates began.","City of Olton, Texas, Ordinance 0-08-001-2024, Aug 12, 2024","https://ecode360.com/OL6429/laws/LF2148571.pdf",dict(bill=1.27,bill_note="average home",fsrc=dict(req_rev=_wp,bill=_wp,note=_wp)))):
+    pr("TX","Atmos Energy (West Texas)","Atmos Energy","Gas","n/s (Atmos West Texas Cities %d rate review)"%_y,_dt,_r,_g,None,None,None,None,"Settled",_ap+_x+_e,_l,_u,"order")
+    D[-1].update(filed=_fd,**_k)
+_sf=("City of Forney, Texas, staff summary, Sep 5, 2023","https://www.forneytx.gov//AgendaCenter/ViewFile/Item/9680?fileID=15639")
+_so=("City of Forney, Texas, ordinance text, Sep 5, 2023","https://www.forneytx.gov/AgendaCenter/ViewFile/Item/9680?fileID=15613")
+pr("TX","SiEnergy","NW Natural Holdings","Gas","OS-23-00013504","2023-09-05",9.69,5.5,None,None,None,None,"Settled","Amounts are for the whole system. The company settled with its cities, which adopted the new rates; the date is the vote in Forney. The increase is stated as about $5.5M. The company also agreed not to use yearly add-on increases before its next full rate case. The city papers give no ROE.","City of Forney, Texas, council minutes, Sep 5, 2023 (Ordinance 23-23)","https://www.forneytx.gov//AgendaCenter/ViewFile/Item/9719?fileID=15748","order")
+D[-1].update(filed="2023-05-05",fsrc=dict(req_rev=_so,appr_rev=_sf,filed=_so,note=_sf))
+LABELS = {"Formula rates and annual adjusters": ["n/s (Dallas %d rate review)"%y for y in (2016,2020,2022,2023,2024,2025,2026)]+["n/s (Atmos West Texas Cities %d rate review)"%y for y in (2021,2022,2024)]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
