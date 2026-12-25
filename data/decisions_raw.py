@@ -3667,5 +3667,27 @@ D[-1].update(filed="2015-09-30",fsrc={"date":("Minnesota PUC report to the Legis
 
 LABELS = {"Formula rates and annual adjusters": ["2019-UN-219 (2022 plan)","2015-UN-109 (2022 review)"]}
 
+# Batch 55 (round 52): Washington final orders of 2016 to 2019 that were missing.
+_o="https://apiproxy.utc.wa.gov/cases/GetDocument?docID=%d&year=%d&docketNumber=%d"
+_a=("Washington UTC Order 05, UE-150204 and UG-150205, Jan 6, 2016",_o%(1862,2015,150204))
+_z=("Washington UTC Order 06, UE-160228 and UG-160229, Dec 15, 2016",_o%(2156,2016,160228))
+for _s,_d,_r,_g,_n in(("Electric","UE-150204",33.2,-8.1,"The company lowered its request to $17M during the case. After a court appeal, the commission ordered $4.919M in refunds in March 2020."),
+                  ("Gas","UG-150205",12.0,10.8,"The company lowered its request to $11.3M during the case. After a court appeal, the commission ordered $3.571M in refunds in March 2020.")):
+    pr("WA","Avista Utilities","Avista Corp.",_s,_d,"2016-01-06",_r,_g,9.9,9.5,48.0,48.5,"Partly settled",_n,_a[0],_a[1],"order")
+    D[-1].update(filed="2015-02-09",req_ror=7.46,appr_ror=7.29,roe_why="The ROE, equity share and overall return came from a settlement among most parties.")
+for _s,_d,_r,_n in(("Electric","UE-160228",38.6,"The company also asked for $10.3M more for 2018."),("Gas","UG-160229",4.4,"The company also asked for $0.9M more for 2018.")):
+    pr("WA","Avista Utilities","Avista Corp.",_s,_d,"2016-12-15",_r,0.0,9.9,None,48.5,None,"Fully litigated","The commission rejected the filing, so rates and the 9.5% ROE set in January 2016 stayed in place. "+_n,_z[0],_z[1],"order")
+    D[-1].update(filed="2016-02-19",req_ror=7.64)
+pr("WA","Pacific Power (PacifiCorp)","Berkshire Hathaway Energy","Electric","UE-152253","2016-09-01",10.0,5.395338,None,9.5,None,None,"Fully litigated","Two-year plan. The figures are for year one. For year two the company asked for $10.3M and got $7.607991M. The commission corrected its first figures on September 9, 2016.","Washington UTC Order 12, UE-152253, Sep 1, 2016",_o%(2289,2015,152253),"order")
+D[-1].update(filed="2015-11-25",appr_ror=7.3,fsrc={"appr_rev":("Washington UTC Order 13, UE-152253, Sep 9, 2016",_o%(2308,2015,152253))})
+pr("WA","Cascade Natural Gas","MDU Resources","Gas","UG-152286","2016-07-07",10.5,4.0,10.0,None,50.0,None,"Settled","The settlement sets an overall return but no ROE or equity share. New rates from September 1, 2016.","Washington UTC Order 04, UG-152286, Jul 7, 2016",_o%(422,2015,152286),"order")
+D[-1].update(filed="2015-12-01",req_cod=5.295,req_ror=7.647,appr_ror=7.35)
+_p=("Washington UTC Order 05, UE-180899 and UG-180900, Feb 21, 2019",_o%(712,2018,180899))
+for _s,_d,_r,_g,_n in(("Electric","UE-180899",18.9,0.0,"The increase was fully offset by returning tax savings to customers."),("Gas","UG-180900",21.7,21.5,"An increase of about 2.9%.")):
+    pr("WA","Puget Sound Energy","Puget Holdings",_s,_d,"2019-02-21",_r,_g,None,None,None,None,"Settled","Expedited rate filing, a faster update of the 2017 case. "+_n+" The order states an overall return but no ROE.",_p[0],_p[1],"order")
+    D[-1].update(filed="2018-11-07",appr_ror=7.49)
+
+LABELS = {"Multi-year rate plan": ["UE-152253"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)
