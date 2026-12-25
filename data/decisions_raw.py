@@ -3923,5 +3923,42 @@ _cn=("Kansas Citizens' Utility Ratepayer Board newsletter, Jan 2017","https://cu
 D[-1].update(filed="2016-11-09",fsrc=dict(filed=_cn,note=_cn))
 LABELS = {}
 
+# Batch 69: Arkansas cooperative supplier 2024 and 2025; Georgia: Atlanta Gas Light 2017, 2021, 2022 reviews, Georgia Power Vogtle 2021 and 2023; Florida 2018-2019 base rate steps for new plants.
+_ar="https://psc.ga.gov/site/downloads/annual_reports/%d_GAPSC_Annual_Report.pdf"
+_co="Arkansas Electric Cooperative Corporation"
+pr("AR",_co,_co,"Electric","23-072-U","2024-03-04",63.8,None,None,None,None,None,"Not stated","Wholesale supplier owned by its member cooperatives, so there is no ROE. Order No. 6 approved the application, which asked for 5% more. The commission's report does not restate the dollar amount granted.","Arkansas PSC quarterly rate case report, Mar 31, 2024","https://media.ark.org/psc/QR_03-31-24.pdf","release")
+D[-1].update(filed="2023-12-05")
+pr("AR",_co,_co,"Electric","24-069-U","2025-03-07",28.9,None,None,None,None,None,"Not stated","Wholesale supplier owned by its member cooperatives, so there is no ROE. Order No. 5 approved the application, which asked for 3% more. The commission's report does not restate the dollar amount granted.","Arkansas PSC quarterly rate case report, Mar 31, 2025","https://media.ark.org/psc/QR_03-31-25.pdf","release")
+D[-1].update(filed="2024-12-10")
+_h="Southern Company"
+_r17=("Georgia PSC annual report 2017",_ar%2017)
+pr("GA","Atlanta Gas Light",_h,"Gas","40828 (2017 review)","2017-02-21",20.370018,None,None,None,None,None,"Settled","First yearly review under a formula, set up by the same settlement. No new ROE is stated and the amount granted is not restated.","Georgia PSC staff paper, Dec 16, 2025","https://services.psc.ga.gov/api/v1/External/Public/Get/Document/DownloadFile/224900/106129","order")
+D[-1].update(filed="2016-12-01",fsrc=dict(req_rev=_r17,filed=_r17))
+pr("GA","Atlanta Gas Light",_h,"Gas","42315 (2021 review)","2021-01-01",37.6,None,None,None,None,None,"Not stated","Yearly formula review. The ask is held to a 5% yearly limit. The date is the day the new rates began; the report does not restate the amount granted.","Georgia PSC annual report 2020",_ar%2020,"release")
+D[-1].update(filed="2020-07-01")
+_g=("Atlanta Gas Light annual report to the Georgia PSC, 2021","https://services.psc.ga.gov/api/v1/External/Public/Get/Document/DownloadFile/189578/71391")
+pr("GA","Atlanta Gas Light",_h,"Gas","42315 (2022 review)","2021-11-18",None,41.672336,None,None,None,None,"Settled","Yearly formula review, after a 10% cut agreed with commission staff. The company puts the increase at $43 million, effective Jan 1, 2022.","Georgia PSC annual report 2021",_ar%2021,"release")
+D[-1].update(filed="2021-07",fsrc=dict(date=_g,note=_g))
+_a=("Georgia Power filing, Jun 15, 2021","https://www.sec.gov/Archives/edgar/data/92122/000009212221000059/so-20210615.htm")
+_b=("Georgia Power filing, Oct 13, 2021","https://www.sec.gov/Archives/edgar/data/92122/000009212221000085/so-20211013.htm")
+pr("GA","Georgia Power",_h,"Electric","43838","2021-11-02",369.0,302.0,None,None,None,None,"Settled","Adds the Vogtle Unit 3 nuclear plant and shared facilities to base rates, starting the month after the unit entered service. The dollar amounts are from the company.","Georgia PSC annual report 2021",_ar%2021,"release")
+D[-1].update(filed="2021-06-15",fsrc=dict(req_rev=_a,appr_rev=_b,note=_b))
+_v=("Georgia Power filing, Dec 19, 2023","https://www.sec.gov/Archives/edgar/data/92122/000009212223000108/so-20231219.htm")
+pr("GA","Georgia Power",_h,"Electric","29849 (Vogtle Units 3 and 4)","2023-12-19",None,729.0,None,None,None,None,"Settled","Unanimous vote on the remaining costs of the Vogtle Units 3 and 4 nuclear plant, with the share customers pay capped at $7.562 billion. The yearly increase is from the company and starts the month after Unit 4 enters service.","Georgia PSC release, Dec 19, 2023","https://psc.ga.gov/site/assets/files/7846/media_advisory_12_19_23_vogtle_prudency_agreement.pdf","release")
+D[-1].update(filed="2023-08-30",fsrc=dict(appr_rev=_v,note=_v,filed=("Georgia PSC annual report 2023",_ar%2023)))
+_fl="https://www.floridapsc.com/pscfiles/website-files/PDF/Agendas/archive/"
+_t=("Florida PSC staff paper, Aug 2020 (true-up of the first two steps)",_fl+"200818cc/20081807.html")
+_d=("Florida PSC staff paper, Nov 2020 (fourth step)",_fl+"201103cc/20110303.html")
+pr("FL","Tampa Electric","Emera","Electric","20170260-EI","2018-06-05",None,24.245,None,None,None,None,"Not stated","First of the base rate steps for new solar plants under the 2017 settlement (Payne Creek and Balm), effective Sep 1, 2018. The step sets no new ROE.",*_t,"release")
+D[-1].update(fsrc=dict(date=_d,note=_d))
+pr("FL","Tampa Electric","Emera","Electric","20180133-EI","2018-12-07",None,46.045,None,None,None,None,"Not stated","Second of the base rate steps for new solar plants under the 2017 settlement (five plants), effective Jan 1, 2019. The step sets no new ROE.",*_t,"release")
+D[-1].update(fsrc=dict(date=_d,note=_d))
+pr("FL","Tampa Electric","Emera","Electric","20190136-EI","2019-11-12",26.596,26.596,None,None,None,None,"Not stated","Third of the base rate steps for new solar plants under the 2017 settlement (Wimauma and Little Manatee River). A state tax cut then lowered it to $26.452M. The step sets no new ROE.","Florida PSC staff paper, Sep 30, 2021",_fl+"211012cc/21101205.html","release")
+D[-1].update(fsrc=dict(req_rev=("Hearing record in the case, 2019","https://www.psc.state.fl.us/library/filings/2019/09622-2019/09622-2019.pdf")))
+_c=("Florida PSC staff paper, Oct 2018",_fl+"181030cc/18103007.html")
+pr("FL","Duke Energy Florida","Duke Energy","Electric","20180084-EI","2018-07-25",200.488588,200.488588,None,None,None,None,"Not stated","Adds the Citrus gas power plant to base rates in two steps, Oct and Dec 2018, as the 2017 settlement allowed. The amount is from the commission staff's recommendation; the order approved adding the plant to base rates.","Florida PSC staff paper, Jul 2018",_fl+"180710cc/18071005.html","release")
+D[-1].update(fsrc=dict(date=_c,note=_c))
+LABELS = {"Formula rates and annual adjusters":["40828 (2017 review)","42315 (2021 review)","42315 (2022 review)"]}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

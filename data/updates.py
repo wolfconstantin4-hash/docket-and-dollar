@@ -2920,4 +2920,8 @@ UPD += [
   set=dict(note="Both figures are totals over the plan: asked in three yearly steps, granted in four equal steps of about $16.75M from Jul 2023 to Jan 2025."),
   was=dict(note="Both figures are totals over the plan: asked in three yearly steps, granted in four equal steps of about $16.75M from Jul 2023 to Jan 2025. ROE not stated.")),
 ]
+# Updates 36, Dec 25, 2026: Empire (Arkansas) 2023 showed total yearly revenue as if it were the increase; amounts removed, note says what the source gives.
+UPD += [
+ dict(key=("AR","Electric","22-085-U","2023-12-07"),utility="Empire District Electric (Liberty)",was={"req_rev":18.342,"appr_rev":16.328,"filed":None,"note":"Joint settlement approved (Order No. 8)."},set={"req_rev":None,"appr_rev":None,"filed":"2023-02-14","note":"Joint settlement approved (Order No. 8). The source gives total yearly revenue, not the increase: $18.3M asked and $16.3M approved, against $11.0M at the old rates."},fsrc={}),
+]
 # ---- new updates go above this line ----
