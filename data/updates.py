@@ -2924,4 +2924,56 @@ UPD += [
 UPD += [
  dict(key=("AR","Electric","22-085-U","2023-12-07"),utility="Empire District Electric (Liberty)",was={"req_rev":18.342,"appr_rev":16.328,"filed":None,"note":"Joint settlement approved (Order No. 8)."},set={"req_rev":None,"appr_rev":None,"filed":"2023-02-14","note":"Joint settlement approved (Order No. 8). The source gives total yearly revenue, not the increase: $18.3M asked and $16.3M approved, against $11.0M at the old rates."},fsrc={}),
 ]
+# verify-24: 8 Michigan labels cleared from the commission's own orders and minutes (new source: adms.apps.lara.state.mi.us). Paste last.
+# Corrected to the order's exact figures: Consumers 2020 $90.0M -> $90.22M, DTE Gas 2018 $9.0M -> $8.974M and rate base, Consumers 2018 $66.0M -> $65.76M, DTE Gas 2016 $122.3M -> $122.269M; equity shares, overall returns and rate bases added.
+# Two rows improved only (Upper Peninsula Power 2016, Black Hills Arkansas 2024). No docket changes.
+_O = "https://adms.apps.lara.state.mi.us/Mpsc/ViewCommissionOrderDocument/"
+_M = "https://adms.apps.lara.state.mi.us/Mpsc/ViewMeetingMinutesDocument/"
+_c20 = ("Michigan PSC order, Case U-20697, Dec 17, 2020", _O + "25707")
+_g20 = ("Michigan PSC order and settlement, Case U-20642, Aug 20, 2020", _O + "25612")
+_e20 = ("Michigan PSC order, Case U-20561, May 8, 2020", _O + "25519")
+_s19 = ("Michigan PSC order, Case U-20479, Dec 6, 2019", _O + "25410")
+_g18 = ("Michigan PSC order, Case U-18999, Sep 13, 2018", _O + "24839")
+_c19 = ("Michigan PSC order, Case U-20134, Jan 9, 2019", _O + "24962")
+_m18 = ("Michigan PSC meeting minutes, Jun 28, 2018", _M + "194")
+_m16 = ("Michigan PSC meeting minutes, Dec 9, 2016", _M + "176")
+_u16 = ("Michigan PSC meeting minutes, Sep 8, 2016", _M + "129")
+_ar = ("Arkansas PSC quarterly report, Sep 30, 2024", "https://apsc.arkansas.gov/wp-content/uploads/QR_09-30-24.pdf")
+_oc20 = ("Consumers Energy 2020 annual report (10-K note)", "https://www.sec.gov/Archives/edgar/data/201533/000081115621000016/R11.htm")
+_og20 = ("DTE Gas quarterly report, Sept 30, 2020 (8-K exhibit)", "https://www.sec.gov/Archives/edgar/data/936340/000093634020000264/dtegas-exhibit991x93020.htm")
+_oe20 = ("MPSC news release, May 8, 2020, reprinted by Michigan Environmental News", "https://mi-environmental-news.blogspot.com/2020/05/mpsc-decision-on-dtes-rate-case.html")
+_os19 = ("Michigan Attorney General release, Dec 13, 2019", "https://www.michigan.gov/ag/news/press-releases/2019/12/13/ag-nessel-instrumental-in-helping-cut-semco-energy-gas")
+_oc18 = ("Consumers Energy 2018 annual report (10-K note)", "https://www.sec.gov/Archives/edgar/data/201533/000081115619000003/R11.htm")
+_og18 = ("DTE summary of the MPSC order, Case U-18999 (8-K exhibit)", "https://www.sec.gov/Archives/edgar/data/936340/000093634018000213/u-18999gasratecaseirorders.htm")
+_og16 = ("DTE summary of the MPSC order, Case U-17999 (8-K exhibit)", "https://www.sec.gov/Archives/edgar/data/936340/000093634016000444/ratecaseu17999finalsummary.htm")
+def _r(svc, doc, date, util, new, old, set_, was, fsrc=None):
+    return dict(key=("MI", svc, doc, date), utility=util, set=dict(src_type="order", src=new[0], url=new[1], **set_),
+                was=dict(src_type="press", src=old[0], url=old[1], **was), fsrc=fsrc or {})
+UPD += [
+ _r("Electric", "U-20697", "2020-12-17", "Consumers Energy", _c20, _oc20,
+    dict(appr_rev=90.22, appr_eq=51.11, appr_ror=5.67, req_ror=6.09, appr_cod=3.81, appr_rb=11660.441, eq_basis="overall return counts deferred taxes at zero cost"),
+    dict(appr_rev=90.0), dict(note=_oc20, date=_c20, filed=_c20)),
+ _r("Gas", "U-20642", "2020-08-20", "DTE Gas", _g20, _og20,
+    dict(req_rev=203.8, appr_eq=52.0), dict(req_rev=204.0), dict(req_roe=_og20, note=_og20, date=_g20)),
+ _r("Electric", "U-20561", "2020-05-08", "DTE Electric", _e20, _oe20,
+    dict(filed="2019-07-08", appr_rb=17885.894, appr_cod=4.22, eq_basis="overall return counts deferred taxes at zero cost"), dict(filed="2019-07"),
+    dict(bill=_oe20, req_roe=_e20, appr_roe=_e20, filed=_e20, date=_e20)),
+ _r("Gas", "U-20479", "2019-12-06", "SEMCO Energy Gas", _s19, _os19,
+    dict(req_rev=38.114307, appr_eq=54.0, filed="2019-05-31"), dict(req_rev=38.0), dict(req_roe=_os19, appr_rev=_s19, date=_s19)),
+ _r("Electric", "U-20134", "2019-01-09", "Consumers Energy", _c19, _oc18,
+    dict(note="A tax refund to customers ended at the same time, so by the commission's count customers paid about $99M more. The request was cut to $44M during the case."),
+    dict(note="A $113M tax credit ended at the same time, so customers paid $89M more."), dict(req_roe=_oc18, date=_c19, filed=_c19)),
+ _r("Gas", "U-18999", "2018-09-13", "DTE Gas", _g18, _og18,
+    dict(req_rev=85.1, appr_rev=8.974, appr_rb=4236.432, rb_basis=None, appr_ror=5.56, req_ror=5.75, filed="2017-11-22"),
+    dict(req_rev=85.0, appr_rev=9.0, appr_rb=4200.0, rb_basis="rounded by the company"), dict(note=_og18)),
+ _r("Electric", "U-18322", "2018-03-29", "Consumers Energy", _m18, _oc18,
+    dict(appr_rev=65.76, note="Raised to $72.269M on rehearing in June 2018. The request was cut to $148M during the case."),
+    dict(appr_rev=66.0, note="Raised to $72M on rehearing in June 2018. The request was cut to $148M during the case."),
+    dict(req_rev=_oc18, req_roe=_oc18, appr_roe=_c19, note=_oc18)),
+ _r("Gas", "U-17999", "2016-12-09", "DTE Gas", _m16, _og16,
+    dict(appr_rev=122.269), dict(appr_rev=122.3), dict(req_rev=_og16, req_roe=_og16, appr_roe=_g18, appr_eq=_og16, appr_rb=_og16, note=_og16)),
+ dict(key=("MI", "Electric", "U-17895", "2016-09-08"), utility="Upper Peninsula Power", set={}, was={}, fsrc=dict(appr_rev=_u16, date=_u16)),
+ dict(key=("AR", "Gas", "23-074-U", "2024-10-01"), utility="Black Hills Energy (Arkansas gas)",
+  set=dict(note="The date is the commission's order, and new rates began the same day."), was=dict(note="Date is when new rates began."), fsrc=dict(appr_roe=_ar, date=_ar)),
+]
 # ---- new updates go above this line ----
