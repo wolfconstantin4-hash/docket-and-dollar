@@ -4058,5 +4058,18 @@ D[-1].update(filed="2019-03-28")
 pr("AR","Oklahoma Gas and Electric (Arkansas)","OGE Energy","Electric","18-046-FR (2020 filing)","2021-03-09",10.278133,6.679386,None,None,None,None,"Partly settled","Yearly formula rate review. The commission approved a settlement that not every party joined. A 4% yearly cap on revenue changes limited the increase.","Arkansas PSC Order No. 15, Mar 9, 2021 (copy on OG&E's site)","https://ogeenergy.gcs-web.com/static-files/c4051958-64bd-482b-a85e-24898c26ad43","order")
 LABELS = {"Formula rates and annual adjusters": ["18-046-FR (2020 filing)"]}
 
+# Batch 75: WA Cascade Natural Gas 2018 (order link found on the UTC docket page).
+_ca="https://apiproxy.utc.wa.gov/cases/GetDocument?docID=%d&year=2017&docketNumber=170929"
+_cs=("Settlement approved in the order (Appendix A)",_ca%1258)
+pr("WA","Cascade Natural Gas","MDU Resources","Gas","UG-170929","2018-07-20",5.9,-2.919365,9.9,9.4,50.0,49.0,"Partly settled","The settlement raised revenue by $750,000 before the 2018 federal tax cut and lowered it by $2.9M after. With refunds of past tax collections, customers' yearly cost falls by about $5.4M (2.6%). The commission decided one open tax question itself: $1.6M collected from January to July 2018 goes back to customers. New rates from Aug 1, 2018.","Washington UTC Order 06, UG-170929, Jul 20, 2018",_ca%1259,"order")
+D[-1].update(filed="2017-08-31",appr_rb=280.726628,req_ror=7.6,appr_ror=7.31,req_cod=5.295,appr_cod=5.295,fsrc={"appr_rev":_cs})
+LABELS = {}
+
+# Batch 76: NM El Paso Electric 2016 (commission hearing examiner's paper in PNM's case confirms day and ROE; $ from the company's report).
+_eq=("El Paso Electric quarterly report (10-Q), Sep 30, 2016","https://www.sec.gov/Archives/edgar/data/31978/000003197816000112/a2016september10q.htm")
+pr("NM","El Paso Electric (New Mexico)","Infrastructure Investments Fund","Electric","15-00127-UT","2016-06-08",8.6,1.1,9.95,9.48,None,None,"Fully litigated","The request was later cut to about $6.4M. The commission took the middle of the reasonable range for the ROE, below the 9.6% its hearing examiner had recommended. New rates from Jul 1, 2016. The commission paper linked here confirms the day and the ROE; the dollar amounts come from the company's report.","New Mexico PRC hearing examiner's decision of Aug 4, 2016 in PNM's case 15-00261-UT (copy on PNM's site)","https://www.txnmenergy.com/~/media/Files/P/PNM-Resources/rates-and-filings/Prior%20Years/15-00261-UT%20Recommended%20Decision.pdf","release")
+D[-1].update(filed="2015-05-11",fsrc={k:_eq for k in ("req_rev","appr_rev","filed","note")})
+LABELS = {}
+
 # ---- new rows go above this line ----
 # Apply stated bill impacts to rows added after the BILL dict (kept as marker)

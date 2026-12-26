@@ -460,6 +460,14 @@ CAL += [
       notes="First filed in October 2025 and amended on Aug 26, 2026. Commission staff found a need for $697,660. Interim rates approved Dec 22, 2025, refundable.", src="Kentucky PSC order, Oct 21, 2026", url="https://psc.ky.gov/pscscf/2025%20Cases/2025-00332//20261021_PSC_ORDER.pdf"),
 ]
 
+# Pending 15: TX Rayburn Country transmission rates.
+_txp="https://interchange.puc.texas.gov/Documents/"
+CAL += [
+ dict(state="TX", utility="Rayburn Country Electric Cooperative", holding="Member-owned cooperative", service="Electric", docket="PUCT 59742", filed="2026-06-09", req_rev=None, req_roe=None,
+      due_basis="no date published", due=None, due_note="Settlement reached in principle; status report due Feb 12, 2027",
+      notes="Transmission rates only. The cooperative asks for $112.0M a year.", src="Texas PUC staff recommendation, Aug 10, 2026", url=_txp+"59742_7_1672316.PDF"),
+]
+
 for _c in CAL:
     _k = _c["docket"] if _c["docket"] != "n/s" else "n/s|" + _c["utility"]
     _c.update(sched_checked="2026-12-22", events=[], sched_note="")
