@@ -761,6 +761,23 @@ _T = {
         "20190156-EI",
         "U-36339",
     ],
+    # Base rate increases for one plant or project, not full rate cases: labeled and left out of share-granted figures.
+    "Project step": [
+        "20250134-EI",
+        "20250034-EI",
+        "20200245-EI",
+        "20200064-EI",
+        "20190136-EI",
+        "20190072-EI",
+        "20180149-EI",
+        "20180133-EI",
+        "20170260-EI",
+        "170030-EI",
+        "160178-EI",
+        "160204-EI",
+        "43838",
+        "29849 (Vogtle Units 3 and 4)",
+    ],
     "Low-income customers": [
         "PUR-2023-00002",
         "E-002/GR-21-630",

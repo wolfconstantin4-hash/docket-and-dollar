@@ -16,6 +16,7 @@ def _p(v): return "–" if v is None else f"{v:.2f}%"
 def _avg(xs): xs = [x for x in xs if x is not None]; return sum(xs) / len(xs) if xs else None
 def _med(xs): xs = [x for x in xs if x is not None]; return statistics.median(xs) if xs else None
 E = H.escape
+PARENTS = set()  # parent companies with their own page
 
 def _shell(html, title, desc, canon, nav, home, body, signup_url, root, ix, ld=None):
     head = html[:html.index("</head>")]
@@ -43,7 +44,7 @@ def _dec_table(rows, root, ix, show_utility=True, show_state=True):
                    (f'<td><a href="{root}utilities/{r["ukey"]}/{ix}">{E(r["utility"])}</a></td>' if show_utility else "") +
                    (f'<td><a href="{root}states/{_slug(r["_sn"])}/{ix}">{E(r["_sn"])}</a></td>' if show_state else "") +
                    f'<td>{E(r["service"])}</td><td class="n">{_m(r["req_rev"])}</td><td class="n">{_m(r["appr_rev"])}{"<small>Rate cut</small>" if r["appr_rev"] is not None and r["appr_rev"] < 0 else ""}</td><td class="n">{roe}</td><td class="n">{eq}</td>'
-                   f'<td>{E(r["outcome"] or "–")}</td><td>{E(r["docket"] or "–")}<small>{src}{ver}</small></td></tr>')
+                   f'<td>{E(r["outcome"] or "–")}{"<small>Project step</small>" if "Project step" in (r.get("tags") or []) else ""}</td><td>{E(r["docket"] or "–")}<small>{src}{ver}</small></td></tr>')
     return f'<div class="scroll"><table class="stack"><thead><tr>{hd}</tr></thead><tbody>{"".join(out)}</tbody></table></div>'
 
 def _pend(cal, root, ix):
@@ -185,7 +186,7 @@ def build(html, docs, dec, cal, coms, make_nav, site_url, signup_url, ix):
                 + (f", average allowed ROE {_p(roe)}" if roe is not None else "") + f". {lastt} Free, with links to each order.")
         pc = [c for c in cal if _slug(re.sub(r"\s*\(.*?\)", "", c["utility"])) == k]
         body = (f'<p class="crumb"><a href="{root}utilities/{ix}">Utilities</a></p><h1>{E(name)}</h1>'
-                f'<p class="sub">{E(hold)}{" (" + E(__import__("tickers").TICKERS[hold][0]) + ")" if hold in __import__("tickers").TICKERS else ""} · {", ".join(f"<a href=\"{root}states/{_slug(s)}/{ix}\">{E(s)}</a>" for s in states)}</p>{figs}{_brief(rows, name, pc)}'
+                f'<p class="sub">{(f'<a href="{root}parents/{_slug(__import__("parent_pages").canon(hold))}/{ix}">' + E(hold) + '</a>') if __import__("parent_pages").canon(hold) in PARENTS else E(hold)}{" (" + E(__import__("tickers").TICKERS[hold][0]) + ")" if hold in __import__("tickers").TICKERS else ""} · {", ".join(f"<a href=\"{root}states/{_slug(s)}/{ix}\">{E(s)}</a>" for s in states)}</p>{figs}{_brief(rows, name, pc)}'
                 f'<h2>Rate case decisions</h2>{_dec_table(rows, root, ix, show_utility=len({r["utility"] for r in rows}) > 1, show_state=len(states) > 1)}{_pend(pc, root, ix)}'
                 f'<p style="margin-top:28px"><a href="{root}utilities/{ix}#u-{k}">Open {E(name)} in the interactive database, with credit ratings &rarr;</a></p>')
         canon = f"{site_url}utilities/{k}/"

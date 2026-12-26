@@ -52,6 +52,7 @@ for i, r in enumerate(sorted(D, key=lambda r: r["date"], reverse=True)):
     if _key in SM.ROE_WHY: r["roe_why"] = SM.ROE_WHY[_key]
     r["tags"] = EX.TAGS.get(_key, [])
     r["share"] = round(100 * r["appr_rev"] / r["req_rev"], 1) if r.get("appr_rev") is not None and (r.get("req_rev") or 0) > 0 else None
+    if "Project step" in r["tags"]: r["share"] = None  # project steps stay out of share-granted figures
     r["months"], r["months_approx"] = months_between(r.get("filed"), r["date"])
     r["fsrc"] = {k: list(v) for k, v in r.get("fsrc", {}).items()}
     if _key in SM.SRC and _key in SM.ROE_WHY: r["fsrc"]["roe_why"] = list(SM.SRC[_key])
@@ -297,7 +298,10 @@ excel.write(os.path.join(docs, "downloads", "docket-and-dollar-database.xlsx"), 
 
 # One static page per utility and per state (search engines read these without scripts).
 import seo_pages
+import parent_pages
+seo_pages.PARENTS = parent_pages.parents(dec)
 pages_out += seo_pages.build(html, docs, dec, CAL, coms, make_nav, SITE_URL, SIGNUP_PAGE_URL, IX)
+pages_out += parent_pages.build(html, docs, dec, CAL, coms, make_nav, SITE_URL, SIGNUP_PAGE_URL, IX, UPDATED)
 # Custom domain for GitHub Pages, plus robots and sitemap.
 from urllib.parse import urlparse
 open(os.path.join(docs, "CNAME"), "w").write(urlparse(SITE_URL).netloc + "\n")

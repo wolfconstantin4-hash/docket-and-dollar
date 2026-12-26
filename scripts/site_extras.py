@@ -31,7 +31,7 @@ def methodology(html, docs, dec, cal, coms, make_nav, site, signup_url, ix, upda
 <li>A dash (–) means the source does not state the figure, often because a settlement was "black box". We leave it blank rather than estimate it.</li>
 </ul>
 <h2>Averages and medians</h2>
-<p>Headline figures, state scorecards and utility pages use the decisions that state the figure in question. An average allowed ROE counts only decisions that set an ROE. A median share granted counts only decisions that state both the amount asked and the amount granted.</p>
+<p>Headline figures, state scorecards and utility pages use the decisions that state the figure in question. An average allowed ROE counts only decisions that set an ROE. A median share granted counts only decisions that state both the amount asked and the amount granted. Decisions labeled "Project step", base rate increases for a single plant or project under an earlier order rather than full rate cases, are left out of share-granted figures.</p>
 <h2>Topic labels and summaries</h2>
 <ul>
 <li>A decision gets a topic label, such as "Multi-year rate plan" or "Storm and wildfire costs", only when the case asked for, settled, ruled on or declined something on that topic in a document we link. A passing mention is not enough. {tagged} decisions carry at least one label.</li>
