@@ -58,7 +58,7 @@ def methodology(html, docs, dec, cal, coms, make_nav, site, signup_url, ix, upda
     open(os.path.join(d_, "index.html"), "w", encoding="utf-8").write(out)
     return [canon]
 
-def llms(docs, site, dec, cal, updated):
+def llms(docs, site, dec, cal, updated, parents=(), pubs=()):
     t = f"""# Docket & Dollar
 
 > Free database of US electric and gas utility rate case decisions: revenue asked and granted, return on equity (ROE) asked and allowed, equity ratios and outcomes, each figure linked to the commission order or other document it comes from. Also pending cases, state commission scorecards and commissioners.
@@ -78,6 +78,10 @@ def llms(docs, site, dec, cal, updated):
 - [Pending cases, CSV]({site}downloads/us-pending-rate-cases.csv)
 - [Full database, Excel]({site}downloads/docket-and-dollar-database.xlsx)
 """
+    if parents:
+        t += "\n## Parent companies\nAll rate case decisions of each parent company's utilities, with average allowed ROE by utility and by year.\n" + "".join(f"- [{p}]({site}parents/{re.sub(r'[^a-z0-9]+', '-', p.lower()).strip('-')}/)\n" for p in parents)
+    if pubs:
+        t += "\n## Publications\n" + "".join(f"- [{p['seo_title']}]({site}publications/{p['slug']}/): {p['desc']} [PDF]({site}publications/{p['slug']}/{p['slug']}.pdf)\n" for p in pubs)
     open(os.path.join(docs, "llms.txt"), "w", encoding="utf-8").write(t)
 
 def _main_hash(path):

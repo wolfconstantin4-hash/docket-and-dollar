@@ -4,7 +4,8 @@ import seo_pages as S, seo_meta, tickers
 E = S.E
 
 ALIAS = {"Southern Company Gas": "Southern Company", "PPL": "PPL Corp.", "NW Natural Holding": "NW Natural Holdings", "Unitil": "Unitil Corp.",
-         "PNM Resources": "TXNM Energy", "WGL Holdings": "AltaGas", "PacifiCorp": "Berkshire Hathaway Energy", "Puget Holdings": "Puget Energy"}
+         "PNM Resources": "TXNM Energy", "WGL Holdings": "AltaGas", "PacifiCorp": "Berkshire Hathaway Energy", "Puget Holdings": "Puget Energy",
+         "Black Hills Corp.": "Bright Horizon Energy", "NorthWestern Energy Group": "Bright Horizon Energy"}   # merger closed Nov 16, 2026
 # A state business sold apart from the rest of its utility: (utility key, state) -> current parent.
 STATE_OWNER = {("piedmont-natural-gas", "TN"): "Spire Inc."}   # Spire closed the purchase of Piedmont's Tennessee business in 2026 (Spire release)
 SKIP = re.compile(r"cooperative|member-owned|^city |^town |^village |municipal|board of public utilities|utility district|university|authority|department|commission", re.I)
@@ -20,6 +21,8 @@ def owner(r):
     k = (r["ukey"], r["state"])
     return canon(STATE_OWNER.get(k) or tickers.CURRENT.get(r["ukey"]) or _LATEST.get(k) or r["holding"])
 def _poss(h): return E(h) + ("'" if h.endswith("s") and not h.endswith("Gas") else "'s")
+
+OLD_SLUGS = {"black-hills-corp": "bright-horizon-energy"}   # old parent addresses that forward
 
 def parents(dec):
     """Parent companies that get a page: two or more utilities."""
@@ -70,10 +73,17 @@ def build(html, docs, dec, cal, coms, make_nav, site, signup_url, ix, updated, o
                 f'<p class="fn"><small>Simple average of the ROE allowed in each decision that sets one. Utilities sold to another owner are listed under their current parent. {press} of these {len(rows)} decisions rest on a source other than the commission\'s own documents and are labeled below. <a href="{root}allowed-roe/{ix}">US average allowed ROE by year</a> · <a href="{root}methodology/{ix}">How the data is built</a></small></p>'
                 f'<h2>Rate case decisions</h2>{S._dec_table(rows, root, ix)}{S._pend(pc, root, ix)}')
         title = f"{h} rate cases: allowed ROE by utility | Docket & Dollar"
-        desc = f"{h}{' (' + tk + ')' if tk else ''} rate case history: {len(rows)} decisions for {len(U)} utilities since {first}" + (f", average allowed ROE {S._p(roe)}" if roe is not None else "") + ". Free, with links to each order."
+        desc = f"{h}{' (' + tk + ')' if tk else ''} rate case history: {len(rows)} decisions for {len(U)} utilities since {first}" + (f", average allowed ROE {S._p(roe)}" if roe is not None else "") + ". Free, with links to each source."
         url = f"{site}parents/{slug}/"
-        out = S._shell(html, title, desc, url, make_nav(root, "utilities"), root + ix, body, signup_url, root, ix)
+        ld = seo_meta._ld(seo_meta._trail(site, ("Utilities", site + "utilities/"), (h, url)))
+        out = S._shell(html, title, desc, url, make_nav(root, "utilities"), root + ix, body, signup_url, root, ix, ld=ld)
         out = out.replace("</style>\n</head>", ".seo .pt td,.seo .pt th{padding:10px 12px}.seo .py{max-width:420px}.seo .py td b{font-size:18px}.seo .fn{margin-top:10px;color:var(--mute)}@media(max-width:600px){.seo .pt td,.seo .pt th{padding:8px 5px;font-size:13px}.seo .pt td:nth-child(2){white-space:nowrap}.seo .pt:not(.py) td:nth-child(4),.seo .pt:not(.py) th:nth-child(4),.seo .pt:not(.py) td:nth-child(5),.seo .pt:not(.py) th:nth-child(5){display:none}}</style>\n</head>", 1)
         d_ = os.path.join(docs, "parents", slug); os.makedirs(d_, exist_ok=True)
         open(os.path.join(d_, "index.html"), "w", encoding="utf-8").write(out); urls.append(url)
+    for old, new in OLD_SLUGS.items():
+        d_ = os.path.join(docs, "parents", old); os.makedirs(d_, exist_ok=True)
+        open(os.path.join(d_, "index.html"), "w", encoding="utf-8").write(
+            f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{site}parents/{new}/">'
+            f'<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../{new}/{ix}"></head>'
+            f'<body><p>This page has moved to <a href="../{new}/{ix}">{site}parents/{new}/</a>.</p></body></html>\n')
     return urls

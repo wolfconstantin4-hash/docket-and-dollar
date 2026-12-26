@@ -261,18 +261,22 @@ def tools_menu(root, on):
 _sl = lambda x: re.sub(r"[^a-z0-9]+", "-", x.lower()).strip("-")
 _uu = sorted({(re.sub(r"\s*\(.*?\)", "", r["utility"]).strip(), r["ukey"]) for r in dec}, key=lambda t: t[0].lower())
 html = html.replace("__SEO_UL__", "".join(f'<li><a href="__ROOT__utilities/{k}/{IX}">{_h.escape(n)}</a></li>' for n, k in _uu))
+import parent_pages
+_PAR = sorted(parent_pages.parents(dec), key=str.lower)
+html = html.replace("__SEO_PL__", "".join(f'<li><a href="__ROOT__parents/{_sl(p)}/{IX}">{_h.escape(p)}</a></li>' for p in _PAR))
 html = html.replace("__SEO_SL__", "".join(f'<li><a href="__ROOT__states/{_sl(c["state"])}/{IX}">{_h.escape(c["state"])}</a></li>' for c in sorted(coms, key=lambda c: c["state"])))
 pages_out = []
 import seo_meta
 def make_nav(root, slug):
     on = ' class="on" aria-current="page"'
     n = "".join(tools_menu(root, s2 == slug) if s2 == "tools" else states_menu(root, s2 == slug) if s2 == "states" else '<a href="' + root + s2 + '/' + IX + '"' + (on if s2 == slug else "") + '>' + l2 + '</a>' for s2, l2, *_ in PAGES if s2 != "home")
+    n += '<a href="' + root + 'publications/' + IX + '"' + (on if slug == "publications" else "") + '>Publications</a>'
     return n + '<a href="#contact">Contact</a>'
 for slug, label, title, desc in PAGES:
     root = "" if slug == "home" else "../"
     home = (root + IX) if (root or IX) else "./"
     nav = "".join(tools_menu(root, s2 == slug) if s2 == "tools" else states_menu(root, s2 == slug) if s2 == "states" else f'<a href="{root}{s2}/{IX}"{" class=\"on\" aria-current=\"page\"" if s2 == slug else ""}>{l2}</a>' for s2, l2, *_ in PAGES if s2 != "home")
-    nav += f'<a href="#contact">Contact</a>'
+    nav += f'<a href="{root}publications/{IX}">Publications</a><a href="#contact">Contact</a>'
     links = "".join(f'<a href="{root}{s2}/{IX}"><b>{l2}</b><span>{BLURB[s2]}</span></a>' for s2, l2, *_ in PAGES if s2 != "home")
     sel = ",".join(f'main#home>section[data-pg~="{x}"]' for x in (slug, "all"))
     canon = SITE_URL + ("" if slug == "home" else slug + "/")
@@ -302,6 +306,9 @@ import parent_pages
 seo_pages.PARENTS = parent_pages.parents(dec)
 pages_out += seo_pages.build(html, docs, dec, CAL, coms, make_nav, SITE_URL, SIGNUP_PAGE_URL, IX)
 pages_out += parent_pages.build(html, docs, dec, CAL, coms, make_nav, SITE_URL, SIGNUP_PAGE_URL, IX, UPDATED)
+import publications
+sys.path.insert(0, os.path.join(ROOT, "data")); from publication_list import PUBS
+pages_out += publications.build(html, docs, os.path.join(ROOT, "data"), PUBS, make_nav, SITE_URL, SIGNUP_PAGE_URL, IX, None)
 # Custom domain for GitHub Pages, plus robots and sitemap.
 from urllib.parse import urlparse
 open(os.path.join(docs, "CNAME"), "w").write(urlparse(SITE_URL).netloc + "\n")
@@ -309,7 +316,7 @@ open(os.path.join(docs, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSit
 import site_extras
 pages_out += site_extras.methodology(html, docs, dec, CAL, coms, make_nav, SITE_URL, SIGNUP_PAGE_URL, IX, UPDATED)
 pages_out += site_extras.roe_page(html, docs, dec, make_nav, SITE_URL, SIGNUP_PAGE_URL, IX, UPDATED)
-site_extras.llms(docs, SITE_URL, dec, CAL, UPDATED)
+site_extras.llms(docs, SITE_URL, dec, CAL, UPDATED, _PAR, PUBS)
 # First sitemap date for a page not seen before: the newest decision or filing it shows, but not before launch (Dec 23, 2026).
 def _seed(u):
     rel = u[len(SITE_URL):].strip("/").split("/")

@@ -8,7 +8,7 @@ TICKERS = {
     "Ameren": ("AEE", ""), "American Electric Power": ("AEP", ""), "American States Water": ("AWR", ""), "Atmos Energy": ("ATO", ""),
     "Avangrid": ("BME: IBE", "IBE Iberdrola"), "Avangrid (Iberdrola)": ("BME: IBE", "IBE Iberdrola"), "Avista Corp.": ("AVA", ""),
     "Berkshire Hathaway Energy": ("BRK.B", "BRK Berkshire"), "PacifiCorp (Berkshire Hathaway Energy)": ("BRK.B", "BRK Berkshire"),
-    "Black Hills Corp.": ("HZN", "Bright Horizon Energy BKH"), "NorthWestern Energy Group": ("HZN", "Bright Horizon Energy NWE"),
+    "Black Hills Corp.": ("HZN", "Bright Horizon Energy BKH"), "NorthWestern Energy Group": ("HZN", "Bright Horizon Energy NWE"), "Bright Horizon Energy": ("HZN", "Black Hills NorthWestern BKH NWE"),
     "CMS Energy": ("CMS", ""), "CenterPoint Energy": ("CNP", ""), "Chesapeake Utilities": ("CPK", ""), "Consolidated Edison": ("ED", "Con Edison"),
     "DTE Energy": ("DTE", ""), "Dominion Energy": ("D", ""), "Duke Energy": ("DUK", ""), "Edison International": ("EIX", ""), "Emera": ("TSX: EMA", "EMA"),
     "Enbridge": ("ENB", ""), "Entergy": ("ETR", ""), "Essential Utilities": ("WTRG", ""), "Evergy": ("EVRG", ""), "Eversource Energy": ("ES", ""),
