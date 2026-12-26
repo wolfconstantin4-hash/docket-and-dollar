@@ -2976,4 +2976,19 @@ UPD += [
  dict(key=("AR", "Gas", "23-074-U", "2024-10-01"), utility="Black Hills Energy (Arkansas gas)",
   set=dict(note="The date is the commission's order, and new rates began the same day."), was=dict(note="Date is when new rates began."), fsrc=dict(appr_roe=_ar, date=_ar)),
 ]
+# Updates 37, Dec 26, 2026: DTE Electric, DTE Gas and Consumers gas: rate base, overall return, debt cost, filing day and asked ROE/equity from the full Michigan PSC orders.
+def _mo(c,d,i): return ("Michigan PSC order, Case No. %s, %s"%(c,d),"https://adms.apps.lara.state.mi.us/Mpsc/ViewCommissionOrderDocument/%d"%i)
+def _mu(ut,sv,c,day,d,i,was=None,**s):
+    w={k:None for k in s}; w.update(was or {}); f={k:_mo(c,d,i) for k in s if k!="rb_basis"}
+    return dict(key=("MI",sv,c,day),utility=ut,was=w,set=s,fsrc=f)
+UPD += [
+ _mu("DTE Electric","Electric","U-20162","2019-05-02","May 2, 2019",25080,was={"appr_rb":17000.0,"rb_basis":"rounded by the company"},appr_rb=17058.834,rb_basis=None,req_ror=5.72,appr_ror=5.48,appr_cod=4.36),
+ _mu("DTE Gas","Gas","U-20940","2021-12-09","Dec 9, 2021",26054,filed="2021-02-12",req_roe=10.25,req_eq=51.9,req_rb=5608.0,appr_rb=5537.08,appr_ror=5.41),
+ _mu("DTE Electric","Electric","U-20836","2022-11-18","Nov 18, 2022",26377,filed="2022-01-21",req_roe=10.25,req_rb=21242.782,appr_rb=20406.679,req_ror=5.56,appr_ror=5.42,appr_cod=3.69),
+ _mu("DTE Electric","Electric","U-21297","2023-12-01","Dec 1, 2023",26686,filed="2023-02-10",req_rb=22533.543,appr_rb=22150.952,appr_ror=5.56,appr_cod=4.06),
+ _mu("DTE Gas","Gas","U-21291","2024-11-07","Nov 7, 2024",26990,filed="2024-01-08",req_roe=10.25,appr_rb=6888.851,appr_ror=5.80,appr_cod=4.44),
+ _mu("DTE Electric","Electric","U-21534","2025-01-23","Jan 23, 2025",27042,appr_rb=21787.037,appr_ror=5.69,appr_cod=4.24),
+ _mu("DTE Electric","Electric","U-21860","2026-02-19","Feb 19, 2026",27374,filed="2025-04-24",appr_rb=23047.49,appr_ror=5.64,appr_cod=4.27),
+ _mu("Consumers Energy","Gas","U-18124","2017-07-31","Jul 31, 2017",24757,was={"filed":"2016-08"},filed="2016-08-01",req_eq=53.1,appr_eq=53.1,req_rb=4402.0,appr_rb=4304.494,req_ror=6.17,appr_ror=5.97,appr_cod=4.74),
+]
 # ---- new updates go above this line ----
